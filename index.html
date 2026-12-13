@@ -51,19 +51,41 @@
     <div id="tradeTip" class="hidden"></div>
 
     <div id="topBar">
-      <button id="btnGameMenu"></button>
-      <span id="topTurn"></span>
-      <span id="topEra" class="era"></span>
-      <span id="topGold"></span>
-      <span id="topCities"></span>
-      <span id="topPrestige"></span>
-      <span id="topCulture"></span>
-      <span id="topScore"></span>
-      <button id="btnResearch"></button>
-      <button id="btnDiplo"></button>
-      <button id="btnArmies"></button>
-      <button id="btnEmpire"></button>
-      <button id="btnStats"></button>
+      <div class="barLeft">
+        <button id="btnGameMenu"></button>
+        <div class="barCtx">
+          <span id="topTurn"></span>
+          <span id="topEra" class="era"></span>
+        </div>
+      </div>
+      <div class="barVital">
+        <div class="vital" id="vGold"><span class="vIcon">🪙</span><span class="vVal"></span><span class="vDelta"></span></div>
+        <div class="vital" id="vSci"><span class="vIcon">🔬</span><span class="vVal"></span><span class="vDelta"></span></div>
+        <div class="vital" id="vCul"><span class="vIcon">🎭</span><span class="vVal"></span><span class="vDelta"></span></div>
+      </div>
+      <div class="barMinor">
+        <span id="topCities"></span>
+        <span id="topPrestige"></span>
+        <span id="topScore"></span>
+      </div>
+      <div class="barActions">
+        <button id="btnResearch"></button>
+        <button id="btnDiplo"></button>
+        <button id="btnArmies"></button>
+        <button id="btnEmpire"></button>
+        <button id="btnStats"></button>
+        <button id="btnJournal"></button>
+      </div>
+    </div>
+
+    <div id="attention" class="hidden"></div>
+    <div id="journalPanel" class="hidden">
+      <div class="journalHead">
+        <strong id="journalTitle"></strong>
+        <button id="journalFilter" class="jTab"></button>
+        <button id="journalClose" class="closeBtn">✕</button>
+      </div>
+      <div id="journalList"></div>
     </div>
 
     <div id="unitPanel" class="panel hidden">

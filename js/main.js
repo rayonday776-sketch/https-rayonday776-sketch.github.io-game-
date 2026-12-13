@@ -1,12 +1,12 @@
 import { hexDistance } from './hex.js';
 import { BUILDINGS, CIVS, DISTRICTS, DOCTRINES, EDICTS, ERAS, FACTIONS, FIGURES, GAME_SPEEDS, GOVERNMENTS, IMPROVEMENTS, MAP_SIZES, MAP_TYPES, NATURAL_WONDERS, RESOURCES, RESOURCE_LEVELS, SIDE_TECHS, UNIT_TYPES, WONDERS } from './data.js';
 import { getLang, setLang } from './i18n.js';
-import { PACT_KINDS, adoptDoctrine, advanceAlongPath, airStrike, applyEraPick, applyPromotion, armyRange, armyRangedStrength, attachTerritory, availableTechs, buildBarricade, buildLaunchSite, buyGood, buyProduction, canAirStrike, canFoundCity, canRebase, changeGovernment, checkElimination, checkGameOver, cityAt, cityCap, civOf, createGame, declareWar, deserialize, diploStatus, dismissFigure, districtBuildTurns, districtPrestigeCost, doPlaceAction, dropNuke, enactDecree, enactLaw, exploitResource, findPath, foundCity, improvementOptions, investInFund, inviteToPact, isArmy, isAtWar, isVisible, launchNuke, leavePact, openFund, openSummit, pressDemand, processPlayerEndTurn, rangedAttack, rangedAttackCity, rangedAttackDistrictTile, rebaseAir, relationOf, removeLegion, renounceGrievance, sellGood, serialize, setLadder, setResearch, setSideResearch, startDistrictConstruction, startDistrictWork, startImprovement, startPlayerTurn, startRoadWork, takeLoan, tileAt, toggleEdict, unitAt, upgradableLegions, upgradeArmy, upgradeCost, validDistrictTiles, validWonderTiles, workerDistrictOptions, workerRoadOptions } from './game.js';
+import { PACT_KINDS, adoptDoctrine, attachableTerritories, cityYields, tradeNetworkGold, canAdoptDoctrine, canAttachTerritory, cityInUnrest, upkeepOf, advanceAlongPath, airStrike, applyEraPick, applyPromotion, armyRange, armyRangedStrength, attachTerritory, availableTechs, buildBarricade, buildLaunchSite, buyGood, buyProduction, canAirStrike, canFoundCity, canRebase, changeGovernment, checkElimination, checkGameOver, cityAt, cityCap, civOf, createGame, declareWar, deserialize, diploStatus, dismissFigure, districtBuildTurns, districtPrestigeCost, doPlaceAction, dropNuke, enactDecree, enactLaw, exploitResource, findPath, foundCity, improvementOptions, investInFund, inviteToPact, isArmy, isAtWar, isVisible, launchNuke, leavePact, openFund, openSummit, pressDemand, processPlayerEndTurn, rangedAttack, rangedAttackCity, rangedAttackDistrictTile, rebaseAir, relationOf, removeLegion, renounceGrievance, sellGood, serialize, setLadder, setResearch, setSideResearch, startDistrictConstruction, startDistrictWork, startImprovement, startPlayerTurn, startRoadWork, takeLoan, tileAt, toggleEdict, unitAt, upgradableLegions, upgradeArmy, upgradeCost, validDistrictTiles, validWonderTiles, workerDistrictOptions, workerRoadOptions } from './game.js';
 import { alive, applyBattleResult, createBattle, endBattleRound, pawnAttack, pawnCanReach, pawnMove, pawnTargets, runBattleAI } from './battle.js';
 import { applyDeal, audienceDueNow, buildArmyOffer, buildPeaceTerms, closeAudience, diploTurn, doPlot, evaluateDeal, requestAudience, resolveProposal } from './diplomacy.js';
 import { runAutomation, takeAITurn } from './ai.js';
 import { centerCameraOn, createCamera, drawMinimap, minimapToHex, render, screenToHex } from './render.js';
-import { $, boardHexAt, demandText, hideArmiesPanel, hideAudiencePanel, hideBattlePanel, hideDiplomacyPanel, hideEmbassyPanel, hideEmpirePanel, hideStatsPanel, hideTechPanel, notify, showArmiesPanel, showAudiencePanel, showBattlePanel, showCasusBelliModal, showCityPanel, showDiplomacyPanel, showDistrictPanel, showEmbassyPanel, showEmpirePanel, showEraPickModal, showFundModal, showGameOver, showProposal, showStatsPanel, showTechPanel, showUnitPanel, updateTopBar } from './ui.js';
+import { $, bindJournal, measureTopBar, boardHexAt, demandText, renderAttention, setNotifyCtx, toggleJournal, hideArmiesPanel, hideAudiencePanel, hideBattlePanel, hideDiplomacyPanel, hideEmbassyPanel, hideEmpirePanel, hideStatsPanel, hideTechPanel, notify, showArmiesPanel, showAudiencePanel, showBattlePanel, showCasusBelliModal, showCityPanel, showDiplomacyPanel, showDistrictPanel, showEmbassyPanel, showEmpirePanel, showEraPickModal, showFundModal, showGameOver, showProposal, showStatsPanel, showTechPanel, showUnitPanel, updateTopBar } from './ui.js';
 
 // Point d'entrée : menus, boucle de jeu, entrées, audiences, batailles,
 // placement de quartiers ET de merveilles, files d'attente, automatisation.
@@ -211,6 +211,7 @@ export function cityName(cityId) {
 
 export function flushNotifications() {
   for (const n of game.notifications) {
+    setNotifyCtx(n.type, game.turn);
     if (n.type === 'war' && (n.a === 0 || n.b === 0)) {
       notify(t('ui.warDeclared', { a: t(civOf(game.players[n.a]).key), b: t(civOf(game.players[n.b]).key) }), 'bad');
     } else if (n.type === 'unitKilled' && n.owner === 0) {
@@ -390,11 +391,141 @@ export function selectNextIdleUnit() {
   refreshUI();
 }
 
+// ---------- Ce qui demande votre attention ----------
+
+// Au plus trois cartes, triées par urgence. Chacune mène directement
+// à l'endroit où l'on décide : une carte = un clic = un geste.
+export function attentionItems() {
+  const out = [];
+  const player = game.players[0];
+  const mine = game.cities.filter((c) => c.owner === 0);
+
+  // 1. une ville se révolte : les rendements s'effondrent
+  const revolt = mine.find((c) => cityInUnrest(game, c));
+  if (revolt) {
+    out.push({
+      icon: '🔥', tone: 'bad',
+      title: t('ui.att.unrest', { city: revolt.name }),
+      desc: t('ui.att.unrestD'),
+      act: () => focusCity(revolt),
+    });
+  }
+
+  // 2. le trésor se vide
+  let income = 0;
+  for (const c of mine) income += cityYields(game, c).gold;
+  const net = Math.round(income + tradeNetworkGold(game, 0) - upkeepOf(game, 0));
+  if (net < 0 && player.gold < -net * 10) {
+    out.push({
+      icon: '🪙', tone: 'bad',
+      title: t('ui.att.deficit', { n: net }),
+      desc: t('ui.att.deficitD'),
+      act: () => openEmpire(),
+    });
+  }
+
+  // 3. les savants attendent
+  if (!player.research && availableTechs(player).length && mine.length) {
+    out.push({
+      icon: '🔬', tone: 'warn',
+      title: t('ui.att.research'),
+      desc: t('ui.att.researchD'),
+      act: () => openTechPanel(),
+    });
+  }
+
+  // 4. villes sans production
+  const idleCities = mine.filter((c) => !c.production && !(c.queue || []).length);
+  if (idleCities.length === 1) {
+    out.push({
+      icon: '🏙️', tone: 'warn',
+      title: t('ui.att.city', { city: idleCities[0].name }),
+      desc: t('ui.att.cityD'),
+      act: () => focusCity(idleCities[0]),
+    });
+  } else if (idleCities.length > 1) {
+    out.push({
+      icon: '🏙️', tone: 'warn',
+      title: t('ui.att.cities', { n: idleCities.length }),
+      desc: t('ui.att.citiesD'),
+      act: () => focusCity(idleCities[0]),
+    });
+  }
+
+  // 5. un colon sans but : l'empire n'attend pas
+  const settler = game.units.find((u) =>
+    u.owner === 0 && u.type === 'settler' && u.moves > 0 && !u.path);
+  if (settler) {
+    out.push({
+      icon: '⛺',
+      title: t('ui.att.settler'),
+      desc: t('ui.att.settlerD'),
+      act: () => focusUnit(settler),
+    });
+  }
+
+  // 6. une doctrine est à portée
+  const doctrine = Object.keys(DOCTRINES).find((id) => canAdoptDoctrine(player, id));
+  if (doctrine) {
+    out.push({
+      icon: '📜',
+      title: t('ui.att.culture', { n: Math.floor(player.culture || 0) }),
+      desc: t('ui.att.cultureD'),
+      act: () => openEmpire(),
+    });
+  }
+
+  // 7. une province attend d'être rattachée
+  for (const c of mine) {
+    const free = attachableTerritories(game, c).filter((tr) => canAttachTerritory(game, c, tr.id));
+    if (free.length) {
+      out.push({
+        icon: '🗺️',
+        title: t('ui.att.province', { city: c.name }),
+        desc: t('ui.att.provinceD'),
+        act: () => focusCity(c),
+      });
+      break;
+    }
+  }
+
+  // 8. unités sans ordre
+  const idleUnits = game.units.filter((u) =>
+    u.owner === 0 && u.moves > 0 && !u.path && !u.fortified && !u.acted && !u.auto);
+  if (idleUnits.length) {
+    out.push({
+      icon: '⚔️',
+      title: idleUnits.length === 1 ? t('ui.att.unit') : t('ui.att.units', { n: idleUnits.length }),
+      desc: t('ui.att.unitsD'),
+      act: () => selectNextIdleUnit(),
+    });
+  }
+
+  return out.slice(0, 3);
+}
+
+function focusCity(city) {
+  view.selectedUnit = null;
+  view.selectedDistrict = null;
+  view.selectedCity = city;
+  centerCameraOn(camera, city.col, city.row);
+  refreshUI();
+}
+
+function focusUnit(unit) {
+  view.selectedCity = null;
+  view.selectedDistrict = null;
+  view.selectedUnit = unit;
+  centerCameraOn(camera, unit.col, unit.row);
+  refreshUI();
+}
+
 // ---------- Interface ----------
 
 export function refreshUI() {
   if (!game) return;
   updateTopBar(game);
+  renderAttention(attentionItems(), game.turn);
   // un fonds étranger est ouvert à l'investissement : le bouton Empire pulse
   $('btnEmpire').classList.toggle('attention', (game.funds || []).some((f) =>
     f.founder !== 0 && !f.done && game.turn <= f.openUntil && f.raised < f.cost));
@@ -1307,6 +1438,7 @@ export function setupInput() {
     if (e.key === 'e' || e.key === 'E') openEmpire();
     if (e.key === 'a' || e.key === 'A') openArmies();
     if (e.key === 's' || e.key === 'S') showStatsPanel(game);
+    if (e.key === 'j' || e.key === 'J') toggleJournal();
     if (e.key === 'Escape') {
       if (placing) { cancelPlacement(); refreshUI(); }
       else if (!$('techPanel').classList.contains('hidden')) hideTechPanel();
@@ -1315,6 +1447,7 @@ export function setupInput() {
       else if (!$('armiesPanel').classList.contains('hidden')) hideArmiesPanel();
       else if (!$('statsPanel').classList.contains('hidden')) hideStatsPanel();
       else if (!$('embassyPanel').classList.contains('hidden')) hideEmbassyPanel();
+      else if (!$('journalPanel').classList.contains('hidden')) toggleJournal(false);
       else if (!$('pauseMenu').classList.contains('hidden')) $('pauseMenu').classList.add('hidden');
       else if (view.selectedUnit || view.selectedCity || view.selectedDistrict) {
         view.selectedUnit = null; view.selectedCity = null; view.selectedDistrict = null; refreshUI();
@@ -1473,6 +1606,7 @@ export function loadGame() {
 export function resizeCanvas() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
+  measureTopBar();
 }
 
 export function loop() {
@@ -1504,6 +1638,7 @@ export function init() {
   $('btnEmpire').onclick = openEmpire;
   $('btnArmies').onclick = openArmies;
   $('btnStats').onclick = () => showStatsPanel(game);
+  bindJournal();
   $('btnGameMenu').onclick = () => $('pauseMenu').classList.toggle('hidden');
   $('btnResume').onclick = () => $('pauseMenu').classList.add('hidden');
   $('btnSave').onclick = () => { saveGame(); $('pauseMenu').classList.add('hidden'); };

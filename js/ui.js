@@ -49,6 +49,23 @@ export function armyDisplayName(game, unit, fallback) {
   return fallback;
 }
 
+// une donnée vitale : grosse valeur, variation discrète, infobulle
+function setVital(id, value, delta, tip) {
+  const box = $(id);
+  if (value !== null) box.querySelector('.vVal').textContent = String(value);
+  const d = box.querySelector('.vDelta');
+  d.textContent = `${delta >= 0 ? '+' : ''}${delta}`;
+  d.classList.toggle('neg', delta < 0);
+  box.title = tip;
+}
+
+// la barre change de hauteur selon l'écran : tout ce qui vient dessous
+// se place par rapport à elle plutôt qu'à une valeur devinée
+export function measureTopBar() {
+  const h = $('topBar').offsetHeight;
+  if (h) document.documentElement.style.setProperty('--barH', h + 'px');
+}
+
 export function updateTopBar(game) {
   const player = game.players[0];
   let income = 0, sciPerTurn = 0;
@@ -59,16 +76,27 @@ export function updateTopBar(game) {
   }
   $('topTurn').textContent = t('ui.turnOf', { t: game.turn, max: game.maxTurns });
   $('topEra').textContent = t('era.' + ERAS[player.era]);
+
   const net = Math.round(income + tradeNetworkGold(game, 0) - upkeepOf(game, 0));
-  $('topGold').textContent = `🪙 ${Math.floor(player.gold)} (${net >= 0 ? '+' : ''}${net})`;
-  $('topGold').title = `${t('ui.upkeep')} : -${upkeepOf(game, 0)}`;
+  setVital('vGold', Math.floor(player.gold), net, `${t('ui.upkeep')} : -${upkeepOf(game, 0)}`);
+  setVital('vSci', null, Math.round(sciPerTurn), t('ui.sciPerTurn'));
+  setVital('vCul', Math.floor(player.culture || 0), Math.round(cultureGain(game, player)), '');
+  if (player.research) {
+    const cost = techCost(player.research);
+    $('vSci').querySelector('.vVal').textContent =
+      `${Math.floor(player.researchProgress)}/${cost}`;
+  } else {
+    $('vSci').querySelector('.vVal').textContent = '—';
+  }
+
+  const unstable = isUnstable(game, player);
+  $('vCul').classList.toggle('unstable', unstable);
+  if (unstable) $('vCul').title = t('ui.instability');
+
   $('topCities').textContent = `🏙️ ${cityCount(game, 0)}/${cityCap(game, player)}`;
   $('topPrestige').textContent = `✦ ${Math.floor(player.prestige)} (+${prestigeGain(game, player).toFixed(1)})`;
-  $('topCulture').textContent = `🎭 ${Math.floor(player.culture || 0)} (+${cultureGain(game, player).toFixed(1)})`;
-  const unstable = isUnstable(game, player);
-  $('topCulture').classList.toggle('unstable', unstable);
-  $('topCulture').title = unstable ? t('ui.instability') : '';
   $('topScore').textContent = `⭐ ${score(game, player)}${unstable ? ' ⚠️' : ''}`;
+  measureTopBar();
 
   const btn = $('btnResearch');
   if (player.research) {
@@ -2423,15 +2451,136 @@ export function showProposal(game, proposal, onAnswer) {
 
 // ---------- Notifications ----------
 
+// ---------- Journal d'événements ----------
+
+// 2 = toast + journal, 1 = journal seul. Les types absents valent 2 par défaut :
+// un événement nouveau se fait entendre jusqu'à ce qu'on le range ici.
+const NOTIF_MINOR = new Set([
+  'prodDone', 'cityGrew', 'unitKilled', 'promoReady', 'districtEvolved',
+  'attach', 'deed', 'place', 'fundDelivered', 'fundPaid', 'loanRepaid',
+  'sideDone', 'demandMet', 'summitJoined', 'govChangedOther',
+]);
+
+export const journal = [];
+let journalUnread = 0;
+let journalFilter = 'all';
+let notifType = '';
+let notifTurn = 0;
+
+export function setNotifyCtx(type, turn) { notifType = type; notifTurn = turn; }
+
 export function notify(text, kind = '') {
+  const minor = NOTIF_MINOR.has(notifType);
+  const last = journal[0];
+  // deux fois la même ligne dans le même tour : on compte au lieu d'empiler
+  if (last && last.text === text && last.turn === notifTurn) {
+    last.n = (last.n || 1) + 1;
+  } else {
+    journal.unshift({ text, kind, turn: notifTurn, minor, n: 1 });
+    if (journal.length > 300) journal.pop();
+  }
+  journalUnread++;
+  if (!minor) toast(text, kind);
+  if (!$('journalPanel').classList.contains('hidden')) renderJournal();
+  $('btnJournal').classList.add('unread');
+  updateJournalButton();
+}
+
+function toast(text, kind) {
   const box = $('notifications');
   const div = document.createElement('div');
   div.className = 'toast' + (kind ? ' ' + kind : '');
   div.textContent = text;
   box.appendChild(div);
-  while (box.children.length > 6) box.firstChild.remove();
-  setTimeout(() => div.classList.add('fade'), 5200);
-  setTimeout(() => div.remove(), 6000);
+  while (box.children.length > 3) box.firstChild.remove();
+  setTimeout(() => div.classList.add('fade'), 4600);
+  setTimeout(() => div.remove(), 5400);
+}
+
+export function updateJournalButton() {
+  const btn = $('btnJournal');
+  btn.textContent = journalUnread ? `📜 ${journalUnread}` : '📜';
+  btn.title = t('ui.journal');
+  btn.classList.toggle('unread', journalUnread > 0);
+}
+
+export function renderJournal() {
+  const list = $('journalList');
+  list.innerHTML = '';
+  $('journalTitle').textContent = t('ui.journal');
+  const fb = $('journalFilter');
+  fb.textContent = t(journalFilter === 'all' ? 'ui.jAll' : 'ui.jKey');
+  fb.classList.toggle('on', journalFilter === 'key');
+  const rows = journal.filter((e) => journalFilter === 'all' || !e.minor);
+  if (!rows.length) {
+    list.innerHTML = `<div class="jEmpty">${t('ui.jEmpty')}</div>`;
+    return;
+  }
+  let turn = null;
+  for (const e of rows.slice(0, 160)) {
+    if (e.turn !== turn) {
+      turn = e.turn;
+      const h = document.createElement('div');
+      h.className = 'jTurn';
+      h.textContent = t('ui.jTurn', { t: turn });
+      list.appendChild(h);
+    }
+    const div = document.createElement('div');
+    div.className = 'jItem' + (e.kind ? ' ' + e.kind : '') + (e.minor ? ' minor' : '');
+    div.textContent = e.text;
+    if (e.n > 1) {
+      const c = document.createElement('span');
+      c.className = 'jCount';
+      c.textContent = `×${e.n}`;
+      div.appendChild(document.createTextNode(' '));
+      div.appendChild(c);
+    }
+    list.appendChild(div);
+  }
+}
+
+export function bindJournal() {
+  $('btnJournal').onclick = () => toggleJournal();
+  $('journalClose').onclick = () => toggleJournal(false);
+  $('journalFilter').onclick = () => {
+    journalFilter = journalFilter === 'all' ? 'key' : 'all';
+    renderJournal();
+  };
+  updateJournalButton();
+}
+
+export function toggleJournal(force) {
+  const panel = $('journalPanel');
+  const show = force === undefined ? panel.classList.contains('hidden') : force;
+  panel.classList.toggle('hidden', !show);
+  if (show) { journalUnread = 0; renderJournal(); }
+  updateJournalButton();
+}
+
+// ---------- Cartes d'attention ----------
+
+let attDismissedTurn = -1;
+
+export function renderAttention(items, turn = 0) {
+  const box = $('attention');
+  box.innerHTML = '';
+  if (!items.length || turn === attDismissedTurn) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  for (const it of items) {
+    const card = document.createElement('div');
+    card.className = 'attCard' + (it.tone ? ' ' + it.tone : '');
+    card.innerHTML = `<span class="attIcon">${it.icon}</span><span><span class="attTitle"></span><span class="attDesc"></span></span>`;
+    card.querySelector('.attTitle').textContent = it.title;
+    card.querySelector('.attDesc').textContent = it.desc;
+    card.onclick = it.act;
+    box.appendChild(card);
+  }
+  const close = document.createElement('button');
+  close.id = 'attDismiss';
+  close.textContent = '✕';
+  close.title = t('ui.attDismiss');
+  close.onclick = () => { attDismissedTurn = turn; box.classList.add('hidden'); };
+  box.appendChild(close);
 }
 
 // ---------- Fin de partie ----------

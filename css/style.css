@@ -112,6 +112,147 @@ select {
 #topPrestige { color: #c9a0f0; }
 #btnGameMenu { padding: 4px 10px; }
 
+/* --- barre hiérarchisée --- */
+.barLeft { display: flex; align-items: center; gap: 10px; }
+.barCtx { display: flex; flex-direction: column; line-height: 1.25; font-size: 11px; color: #9aa6b4; }
+.barCtx .era { font-size: 12px; font-weight: 600; }
+
+.barVital {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  padding: 2px 6px;
+  background: rgba(10, 14, 20, 0.55);
+  border: 1px solid #2c3744;
+  border-radius: 9px;
+}
+.vital {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  cursor: default;
+}
+.vital + .vital { border-left: 1px solid #2c3744; }
+.vital .vIcon { font-size: 15px; }
+.vital .vVal { font-size: 19px; font-weight: 700; letter-spacing: -0.3px; color: #eef2f7; }
+.vital .vDelta { font-size: 12px; font-weight: 600; color: #6fb58a; }
+.vital .vDelta.neg { color: #e0697a; }
+#vGold .vVal { color: #f0d47a; }
+#vSci .vVal { color: #8fc8ea; }
+#vCul .vVal { color: #d6aef5; }
+.vital.unstable { background: rgba(176, 58, 72, 0.22); box-shadow: inset 0 0 0 1px #b03a48; }
+
+.barMinor {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 12px;
+  color: #93a0ae;
+}
+.barActions { display: flex; align-items: center; gap: 7px; margin-left: auto; }
+.barActions button { font-size: 12px; padding: 5px 9px; }
+#btnJournal { position: relative; }
+#btnJournal.unread {
+  border-color: #d9b13b;
+  color: #f0d47a;
+}
+
+/* --- cartes d'attention --- */
+#attention {
+  position: fixed;
+  top: calc(var(--barH, 54px) + 8px); left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 18;
+  max-width: calc(100vw - 28px);
+}
+.attCard {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 190px;
+  max-width: 250px;
+  padding: 8px 11px;
+  text-align: left;
+  background: rgba(24, 32, 43, 0.96);
+  border: 1px solid #44536a;
+  border-left: 3px solid #7c8ca3;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #dde3ea;
+}
+.attCard:hover { background: rgba(34, 46, 62, 0.98); border-color: #6b7f99; }
+.attCard.warn { border-left-color: #d9b13b; }
+.attCard.bad { border-left-color: #b03a48; }
+.attCard .attIcon { font-size: 19px; line-height: 1; }
+.attCard .attTitle { font-weight: 600; display: block; }
+.attCard .attDesc { color: #96a2b1; font-size: 11px; }
+#attDismiss {
+  align-self: stretch;
+  padding: 0 9px;
+  background: rgba(24, 32, 43, 0.9);
+  border: 1px solid #3a4756;
+  border-radius: 8px;
+  color: #7f8b99;
+  cursor: pointer;
+  font-size: 13px;
+}
+#attDismiss:hover { color: #dde3ea; }
+
+/* --- journal d'événements --- */
+#journalPanel {
+  position: fixed;
+  top: calc(var(--barH, 54px) + 4px); right: 12px; bottom: 86px;
+  width: 310px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(18, 24, 33, 0.97);
+  border: 1px solid #34404f;
+  border-radius: 10px;
+  z-index: 22;
+}
+.journalHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border-bottom: 1px solid #2c3744;
+  font-size: 13px;
+}
+.journalHead strong { flex: 1; }
+.jTab {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.jTab.on { border-color: #d9b13b; color: #f0d47a; }
+#journalList { flex: 1; overflow-y: auto; padding: 6px 0 10px; }
+.jTurn {
+  padding: 7px 11px 3px;
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #6d7a89;
+}
+.jItem {
+  display: flex;
+  gap: 7px;
+  padding: 4px 11px 4px 9px;
+  font-size: 12px;
+  line-height: 1.35;
+  border-left: 2px solid transparent;
+  color: #c3ccd6;
+}
+.jItem.good { border-left-color: #3f9c63; }
+.jItem.bad { border-left-color: #b03a48; }
+.jItem.minor { color: #8b97a4; font-size: 11px; }
+.jItem .jCount { color: #d9b13b; font-weight: 600; }
+.jEmpty { padding: 16px 12px; color: #6d7a89; font-size: 12px; }
+
 #btnEndTurn {
   position: fixed;
   right: 18px; bottom: 18px;
@@ -435,7 +576,7 @@ button.lawAgainst:not(:disabled):hover { border-color: #e0a060; }
 
 #notifications {
   position: fixed;
-  top: 52px; right: 14px;
+  top: calc(var(--barH, 54px) + 8px); left: 14px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -817,6 +958,29 @@ button.lawAgainst:not(:disabled):hover { border-color: #e0a060; }
   #btnResearch { margin-left: 0; }
   #topBar button { padding: 6px 10px; }
 
+  /* les trois chiffres vitaux prennent la première ligne, le reste suit */
+  .barVital { flex: 1 1 100%; order: 1; justify-content: space-between; }
+  .vital { padding: 2px 4px; }
+  .vital .vVal { font-size: 17px; }
+  .barLeft { order: 0; }
+  .barMinor { order: 2; flex: 1 1 100%; justify-content: space-between; font-size: 11px; }
+  .barActions { order: 3; flex: 1 1 100%; margin-left: 0; flex-wrap: wrap; }
+  .barActions button { flex: 1 1 auto; }
+
+  /* attention : un bandeau qui se fait glisser, juste sous la barre */
+  #attention {
+    top: calc(var(--barH, 108px) + 6px); left: 6px; right: 6px;
+    transform: none;
+    max-width: none;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .attCard { flex: 0 0 auto; min-width: 196px; max-width: 220px; }
+  #attDismiss { flex: 0 0 auto; }
+
+  /* journal : plein écran, par-dessus tout */
+  #journalPanel { top: auto; left: 6px; right: 6px; bottom: 6px; width: auto; height: 60vh; }
+
   /* panneaux : pleine largeur, en bas, jamais plus haut que la moitié de l'écran */
   .panel {
     left: 6px; right: 6px; bottom: 6px;
@@ -860,7 +1024,7 @@ button.lawAgainst:not(:disabled):hover { border-color: #e0a060; }
   }
   #minimap { width: 108px; height: 70px; right: 8px; bottom: 60px; }
   #helpBar { display: none; }
-  #notifications { top: 46px; right: 6px; left: 6px; }
+  #notifications { top: calc(var(--barH, 108px) + 74px); right: 6px; left: 6px; }
   .toast { max-width: none; font-size: 12px; }
   #mapTip, #tradeTip { max-width: 200px; font-size: 11px; }
 
