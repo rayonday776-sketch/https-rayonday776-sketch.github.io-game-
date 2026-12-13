@@ -293,6 +293,23 @@ export function drawTradeMap(game, canvas) {
   ctx.restore();
 }
 
+// Un grain propre à chaque case, stable d'une image à l'autre : sans lui, mille
+// prairies rigoureusement identiques donnent une carte en papier peint.
+export function tileNoise(col, row) {
+  let h = (col * 374761393 + row * 668265263) | 0;
+  h = (h ^ (h >> 13)) * 1274126177;
+  return (((h ^ (h >> 16)) >>> 0) % 1000) / 1000;
+}
+
+// Teinte une couleur vers le clair ou le sombre d'une fraction donnée.
+export function vary(hex, amount) {
+  const n = parseInt(hex.slice(1), 16);
+  const f = 1 + amount;
+  const cl = (v) => Math.max(0, Math.min(255, Math.round(v * f)));
+  return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+    .map((v) => cl(v).toString(16).padStart(2, '0')).join('');
+}
+
 export function shade(hex, factor) {
   const n = parseInt(hex.slice(1), 16);
   const r = Math.min(255, Math.round(((n >> 16) & 255) * factor));
@@ -321,17 +338,26 @@ export function render(game, camera, ctx, view) {
     }
   }
 
-  // 1. terrain
+  // 1. terrain — et d'abord le monde que l'on ignore, qui a droit à une matière
+  const fogList = [];
   for (const [c, r] of drawList) {
-    if (!isExplored(game, player, c, r)) continue;
-    drawTile(ctx, game, c, r, isVisible(game, player, c, r));
+    if (!isExplored(game, player, c, r)) { drawUnknown(ctx, game, c, r); continue; }
+    const vis = isVisible(game, player, c, r);
+    drawTile(ctx, game, c, r, vis);
+    if (!vis) fogList.push([c, r]);
   }
+  // 1 bis. la côte : une frange d'écume là où la terre rencontre la mer
+  drawCoastlines(ctx, game, player, drawList);
 
   // 1 bis. routes (sous les frontières et unités)
   drawRoads(ctx, game, player, drawList);
 
-  // 2. frontières de territoire
+  // 2. frontières : empire au trait plein, provinces au pointillé intérieur
   drawBorders(ctx, game, player, drawList);
+  drawProvinceLines(ctx, game, player, drawList);
+
+  // 2 bis. le voile du souvenir sur ce que l'on ne surveille plus
+  for (const [c, r] of fogList) drawFogVeil(ctx, c, r);
 
   // 3. chemin de l'unité sélectionnée
   if (view.selectedUnit && view.selectedUnit.path) drawPath(ctx, view.selectedUnit);
@@ -451,16 +477,69 @@ export function strokeHex(ctx, x, y, size, color, width) {
   ctx.stroke();
 }
 
+// Le monde que l'on n'a pas encore vu. Il ne doit pas être un trou noir : c'est
+// une carte d'amirauté dont les marges attendent d'être remplies. On la dessine
+// sombre et granuleuse, avec une trame de hachures, pour qu'un empire se
+// détache sur un monde — et non sur du vide.
+export function drawUnknown(ctx, game, col, row) {
+  const [x, y] = hexToPixel(col, row, HEX_SIZE);
+  const n = tileNoise(col, row);
+  pathHex(ctx, x, y, HEX_SIZE + 0.5);
+  ctx.fillStyle = vary('#1b232e', (n - 0.5) * 0.3);
+  ctx.fill();
+  // quelques hachures éparses : la main du cartographe sur une marge vierge
+  if (n > 0.76) {
+    ctx.save();
+    pathHex(ctx, x, y, HEX_SIZE - 2);
+    ctx.clip();
+    ctx.strokeStyle = 'rgba(120,140,165,0.10)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = -2; i <= 2; i++) {
+      ctx.moveTo(x - HEX_SIZE + i * 11, y + HEX_SIZE);
+      ctx.lineTo(x + i * 11, y - HEX_SIZE);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+  strokeHex(ctx, x, y, HEX_SIZE + 0.5, 'rgba(0,0,0,0.22)', 1);
+}
+
+// Une terre déjà parcourue mais que nul ne surveille : on s'en souvient, on ne
+// la voit pas. Un voile froid la sépare de ce que l'on observe vraiment.
+export function drawFogVeil(ctx, col, row) {
+  const [x, y] = hexToPixel(col, row, HEX_SIZE);
+  pathHex(ctx, x, y, HEX_SIZE + 0.5);
+  ctx.fillStyle = 'rgba(22, 32, 46, 0.34)';
+  ctx.fill();
+}
+
 export function drawTile(ctx, game, col, row, visible) {
   const tile = tileAt(game, col, row);
   const [x, y] = hexToPixel(col, row, HEX_SIZE);
-  const base = TERRAINS[tile.terrain].color;
+  // le grain : ±7 % de clarté selon la case, pour que le terrain respire
+  const grain = (tileNoise(col, row) - 0.5) * 0.14;
+  const base = vary(TERRAINS[tile.terrain].color, grain);
   const color = visible ? base : shade(base, 0.55);
 
   pathHex(ctx, x, y, HEX_SIZE + 0.5);
   ctx.fillStyle = color;
   ctx.fill();
   strokeHex(ctx, x, y, HEX_SIZE + 0.5, 'rgba(0,0,0,0.13)', 1);
+
+  // l'eau bouge : deux bandes claires décalées selon la case
+  if (TERRAINS[tile.terrain].water) {
+    ctx.save();
+    pathHex(ctx, x, y, HEX_SIZE + 0.5);
+    ctx.clip();
+    ctx.globalAlpha = visible ? 0.16 : 0.08;
+    ctx.fillStyle = '#cfe6f2';
+    const o = tileNoise(col + 7, row) * 20 - 10;
+    ctx.fillRect(x - HEX_SIZE, y - 9 + o * 0.3, HEX_SIZE * 2, 2);
+    ctx.fillRect(x - HEX_SIZE, y + 7 + o * 0.2, HEX_SIZE * 2, 1.5);
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
 
   const dim = visible ? 1 : 0.55;
 
@@ -763,6 +842,76 @@ export function drawRoads(ctx, game, player, drawList) {
 }
 
 // Frontières : segments d'hexagone entre deux propriétaires différents.
+// Les côtes. Sans elles, la mer et la terre sont deux aplats qui se touchent ;
+// avec elles, le continent a une forme que l'œil retient.
+export function drawCoastlines(ctx, game, player, drawList) {
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(232, 240, 248, 0.30)';
+  for (const [c, r] of drawList) {
+    if (!isExplored(game, player, c, r)) continue;
+    const tile = tileAt(game, c, r);
+    if (!tile || TERRAINS[tile.terrain].water) continue;   // on borde la TERRE
+    const [x, y] = hexToPixel(c, r, HEX_SIZE);
+    const corners = hexCorners(x, y, HEX_SIZE - 0.5);
+    const dirs = (r & 1)
+      ? [[1, 0], [1, -1], [0, -1], [-1, 0], [0, 1], [1, 1]]
+      : [[1, 0], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1]];
+    const sideForDir = [0, 5, 4, 3, 2, 1];
+    ctx.beginPath();
+    dirs.forEach(([dc, dr], i) => {
+      const n = tileAt(game, c + dc, r + dr);
+      if (!n || !TERRAINS[n.terrain].water) return;
+      if (!isExplored(game, player, c + dc, r + dr)) return;
+      const side = sideForDir[i];
+      const a = corners[side], b = corners[(side + 1) % 6];
+      ctx.moveTo(a[0], a[1]);
+      ctx.lineTo(b[0], b[1]);
+    });
+    ctx.stroke();
+  }
+}
+
+// Les provinces. Un empire d'un seul tenant au trait plein, mais à l'intérieur
+// on doit lire ce qu'il administre : chaque territoire rattaché se distingue au
+// pointillé. C'est la carte qui raconte enfin la structure que le jeu possède.
+export function drawProvinceLines(ctx, game, player, drawList) {
+  const terr = (game.map && game.map.territories) || [];
+  if (!terr.length) return;
+  ctx.save();
+  ctx.lineWidth = 1.2;
+  ctx.setLineDash([4, 4]);
+  for (const [c, r] of drawList) {
+    if (!isExplored(game, player, c, r)) continue;
+    const tile = tileAt(game, c, r);
+    if (!tile || tile.owner === -1 || tile.territoryId == null || tile.territoryId < 0) continue;
+    const civ = CIVS.find((cv) => cv.id === game.players[tile.owner].civId);
+    const [x, y] = hexToPixel(c, r, HEX_SIZE);
+    const corners = hexCorners(x, y, HEX_SIZE - 4);
+    const dirs = (r & 1)
+      ? [[1, 0], [1, -1], [0, -1], [-1, 0], [0, 1], [1, 1]]
+      : [[1, 0], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1]];
+    const sideForDir = [0, 5, 4, 3, 2, 1];
+    ctx.strokeStyle = civ.color;
+    ctx.globalAlpha = 0.42;
+    ctx.beginPath();
+    dirs.forEach(([dc, dr], i) => {
+      const n = tileAt(game, c + dc, r + dr);
+      if (!n) return;
+      // on ne trace qu'entre deux provinces du MÊME empire : la frontière
+      // extérieure est déjà dite par le trait plein
+      if (n.owner !== tile.owner) return;
+      if (n.territoryId === tile.territoryId) return;
+      const side = sideForDir[i];
+      const a = corners[side], b = corners[(side + 1) % 6];
+      ctx.moveTo(a[0], a[1]);
+      ctx.lineTo(b[0], b[1]);
+    });
+    ctx.stroke();
+  }
+  ctx.restore();
+  ctx.globalAlpha = 1;
+}
+
 export function drawBorders(ctx, game, player, drawList) {
   ctx.lineWidth = 2.5;
   for (const [c, r] of drawList) {
