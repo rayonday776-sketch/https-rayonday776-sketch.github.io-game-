@@ -1,0 +1,886 @@
+/* Interface d'Imperium : sobre, sombre, lisible. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #141a22;
+  color: #e8e6e0;
+  overflow: hidden;
+  user-select: none;
+}
+
+.hidden { display: none !important; }
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #1e2836 0%, #10151d 100%);
+  z-index: 50;
+}
+
+.screen.overlay { background: rgba(10, 14, 20, 0.75); z-index: 60; }
+
+.menuBox {
+  background: #1c2430;
+  border: 1px solid #34404f;
+  border-radius: 12px;
+  padding: 36px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 340px;
+  max-width: 90vw;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.menuBox h1 {
+  font-size: 42px;
+  letter-spacing: 8px;
+  text-align: center;
+  color: #d9b13b;
+  font-weight: 700;
+}
+
+.menuBox h2 { text-align: center; font-size: 24px; }
+.subtitle { text-align: center; color: #97a3b3; margin-bottom: 12px; }
+.note { color: #97a3b3; font-size: 12px; text-align: center; }
+
+button {
+  font-family: inherit;
+  font-size: 14px;
+  color: #e8e6e0;
+  background: #2a3646;
+  border: 1px solid #3d4c60;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+button:hover:not(:disabled) { background: #364659; }
+button:disabled { opacity: 0.45; cursor: default; }
+button.big { padding: 12px 18px; font-size: 16px; }
+button.primary { background: #b08a2a; border-color: #d9b13b; }
+button.primary:hover { background: #c69c30; }
+
+.langRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  color: #97a3b3;
+}
+
+select {
+  font-family: inherit;
+  font-size: 14px;
+  background: #2a3646;
+  color: #e8e6e0;
+  border: 1px solid #3d4c60;
+  border-radius: 6px;
+  padding: 7px 10px;
+}
+
+.setupGrid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 16px;
+  align-items: center;
+  margin: 8px 0;
+}
+.setupGrid label { color: #b9c2ce; font-size: 14px; }
+
+#canvas { display: block; position: fixed; inset: 0; }
+
+#topBar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  background: rgba(20, 26, 34, 0.92);
+  border-bottom: 1px solid #34404f;
+  font-size: 13px;
+  z-index: 10;
+}
+#topBar .era { color: #d9b13b; }
+#topPrestige { color: #c9a0f0; }
+#btnGameMenu { padding: 4px 10px; }
+
+#btnEndTurn {
+  position: fixed;
+  right: 18px; bottom: 18px;
+  padding: 14px 26px;
+  font-size: 17px;
+  font-weight: 600;
+  background: #b08a2a;
+  border-color: #d9b13b;
+  border-radius: 10px;
+  z-index: 10;
+}
+#btnEndTurn:hover { background: #c69c30; }
+
+.panel {
+  position: fixed;
+  left: 14px; bottom: 14px;
+  width: 300px;
+  background: rgba(22, 29, 39, 0.95);
+  border: 1px solid #34404f;
+  border-radius: 10px;
+  padding: 12px 14px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+.panelHeader .closeBtn { margin-left: auto; padding: 2px 8px; font-size: 12px; }
+
+.stats { color: #b9c2ce; font-size: 13px; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.actions button { font-size: 13px; }
+
+.currentProd {
+  background: #2a3646;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: #d9b13b;
+}
+
+.prodList { display: flex; flex-direction: column; gap: 4px; }
+.prodRow { display: flex; gap: 4px; }
+.prodRow.wonder .prodOption { border-color: #d9b13b; }
+.prodOption {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  text-align: left;
+  font-size: 13px;
+}
+.prodOption .turns { color: #97a3b3; font-size: 12px; }
+.buyBtn { font-size: 11px; padding: 4px 8px; color: #d9b13b; white-space: nowrap; }
+
+/* files d'attente */
+.queueHead { color: #97a3b3; font-size: 12px; margin-top: 2px; }
+.queueRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #b9c2ce;
+  padding: 2px 6px;
+  border-left: 2px solid #3d4c60;
+}
+.queueRow.current { border-left-color: #d9b13b; color: #e8e6e0; }
+.queueRow .closeBtn { padding: 0 6px; font-size: 10px; }
+
+#btnResearch {
+  margin-left: auto;
+  border-color: #4a7ec9;
+  font-size: 13px;
+}
+#btnResearch.attention {
+  border-color: #d9b13b;
+  color: #d9b13b;
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 177, 59, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(217, 177, 59, 0); }
+}
+
+.techBox { max-width: 92vw; max-height: 86vh; overflow-y: auto; }
+.wideBox { max-width: 92vw; width: 760px; max-height: 86vh; overflow-y: auto; }
+
+#techList {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.techEra { min-width: 180px; }
+.techEra h3 {
+  color: #d9b13b;
+  font-size: 14px;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+.techCard {
+  border: 1px solid #3d4c60;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  background: #222c3a;
+}
+.techCard .techName { font-size: 13px; font-weight: 600; }
+.techCard .techMeta { font-size: 11px; color: #97a3b3; margin-top: 3px; }
+.techCard .techReq { font-size: 11px; color: #7d8794; margin-top: 3px; }
+.techCard.done { border-color: #3f9c63; opacity: 0.75; }
+.techCard.done .techName::after { content: ' ✓'; color: #5fc964; }
+.techCard.current { border-color: #4a7ec9; background: #26374e; }
+.techCard.avail { border-color: #d9b13b; cursor: pointer; }
+.techCard.avail:hover { background: #2e3b4d; }
+.techCard.locked { opacity: 0.45; }
+
+/* études subalternes */
+#sideTechList h3 { color: #c9a0f0; font-size: 15px; margin: 10px 0 6px; }
+.sideRow { display: flex; flex-wrap: wrap; gap: 6px; }
+.sideCard { width: 220px; margin-bottom: 0; }
+.sideCard.current { border-color: #c9a0f0; background: #2e2640; }
+.sideCard.avail { border-color: #c9a0f0; }
+
+.legionRow { font-size: 13px; color: #b9c2ce; }
+.formRow { display: flex; gap: 4px; margin-top: 4px; }
+.formBtn { font-size: 14px; padding: 4px 8px; }
+.formBtn.active { border-color: #d9b13b; background: #3a3423; }
+
+#diploList { display: flex; flex-direction: column; gap: 10px; }
+.audiencePlanned {
+  border: 1px solid #d9b13b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  background: #2a2a1e;
+}
+.diploRow {
+  border: 1px solid #34404f;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #202a37;
+}
+.diploHead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.diploHead .civName { font-weight: 700; font-size: 15px; }
+.diploHead .persona { color: #97a3b3; font-size: 12px; font-style: italic; }
+.diploHead .status { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #2a3646; }
+.diploHead .status.war { background: #4a2027; color: #e88; }
+.diploHead .status.alliance, .diploHead .status.union { background: #1f3a2a; color: #8e8; }
+.diploHead .opinion { margin-left: auto; font-size: 13px; font-weight: 600; }
+.treatyLine { color: #97a3b3; font-size: 12px; margin: 4px 0; min-height: 8px; }
+.diploActions { display: flex; flex-wrap: wrap; gap: 5px; }
+.diploActions button { font-size: 12px; padding: 5px 9px; }
+.diploActions button.danger { border-color: #b03a48; color: #e88; }
+
+.sectionLabel { color: #d9b13b; font-size: 13px; margin: 8px 0 6px; font-weight: 600; }
+.courtRow { display: flex; gap: 8px; flex-wrap: wrap; }
+.repBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 120px;
+  padding: 10px;
+}
+.repBtn.active { border-color: #d9b13b; background: #3a3423; }
+.repBtn .repIcon { font-size: 22px; }
+.repBtn .repName { font-size: 13px; font-weight: 600; }
+.repBtn .repDomain { font-size: 11px; color: #97a3b3; }
+.dealRow { display: flex; gap: 6px; flex-wrap: wrap; }
+.dealBtn { font-size: 13px; }
+.dealBtn.active { border-color: #d9b13b; background: #3a3423; }
+.offerCfg {
+  background: #222c3a;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+.miniBtn { font-size: 12px; padding: 3px 8px; margin: 0 3px; }
+.factorBox {
+  background: #1b232e;
+  border: 1px solid #34404f;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-top: 8px;
+}
+.factorLine {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 2px 0;
+}
+.factorLine .pos { color: #5fc964; font-weight: 600; }
+.factorLine .neg { color: #d94b3b; font-weight: 600; }
+.audienceMessage { text-align: center; font-size: 15px; min-height: 20px; color: #d9b13b; }
+
+.battleSides { display: flex; gap: 14px; align-items: stretch; }
+.battleSide {
+  flex: 1;
+  background: #222c3a;
+  border: 1px solid #34404f;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.battleVs { align-self: center; font-size: 26px; }
+.battleCiv { font-weight: 700; font-size: 15px; }
+.battleLegions { font-size: 22px; }
+.battleStats, .battleTerrain { font-size: 12px; color: #97a3b3; }
+.hpTrack {
+  height: 7px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.hpFill { height: 100%; background: #5fc964; transition: width 0.4s; }
+#battleLog {
+  background: #1b232e;
+  border: 1px solid #34404f;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  max-height: 120px;
+  overflow-y: auto;
+  color: #b9c2ce;
+}
+
+#cbList { display: flex; flex-direction: column; gap: 8px; }
+.cbBtn { text-align: left; padding: 10px 14px; }
+.cbBtn .cbDesc { font-size: 12px; color: #97a3b3; margin-top: 3px; }
+
+#projectList h3, #decreeList h3, #warList h3 { color: #d9b13b; font-size: 15px; margin: 10px 0 6px; }
+#warList h4 { color: #97a3b3; font-size: 13px; margin: 8px 0 4px; }
+.decreeRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #34404f;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.decreeDesc { color: #97a3b3; font-size: 12px; margin-top: 2px; }
+.projectCities { display: flex; gap: 5px; flex-wrap: wrap; }
+.projectCities button { font-size: 12px; padding: 5px 9px; }
+.warEntry {
+  border: 1px solid #34404f;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.warEntry.ongoing { border-color: #b03a48; }
+.warEntry .warHead { font-weight: 600; }
+.warEntry .period { color: #97a3b3; font-weight: 400; font-size: 12px; }
+.warEntry .warStats { color: #97a3b3; font-size: 12px; margin-top: 2px; }
+
+.proposalBody { text-align: center; font-size: 15px; margin: 8px 0; }
+.proposalBody .propAsk { font-size: 16px; font-weight: 700; color: #f0e4c8; margin-bottom: 10px; }
+.proposalBody .propCtx { font-size: 13px; color: #b7c2d0; margin: 4px 0; line-height: 1.45; }
+.proposalBody .propCtx:nth-of-type(2) { font-style: italic; color: #cdd6e0; }
+.proposalBody .propStakes { font-size: 12.5px; color: #8fa0b2; margin-top: 10px; padding-top: 8px; border-top: 1px solid #2b3743; }
+.diploNoMet { font-size: 12.5px; color: #8a97a6; font-style: italic; padding: 10px 8px; line-height: 1.5; }
+/* soutien politique & assemblée */
+.supportBar { height: 8px; background: #0e151d; border-radius: 4px; overflow: hidden; margin: 6px 0 3px; max-width: 320px; }
+.supportFill { display: block; height: 100%; border-radius: 4px; }
+.supportFill.high { background: linear-gradient(90deg, #4a9e5a, #6fd08a); }
+.supportFill.mid { background: linear-gradient(90deg, #b89a3a, #d9c368); }
+.supportFill.low { background: linear-gradient(90deg, #c07a3a, #e0a060); }
+.supportFill.crisis { background: linear-gradient(90deg, #b0413a, #e07068); }
+.supportMood { color: #b7c2d0; }
+button.lawAgainst { border-color: #7a4a3a; opacity: .92; }
+button.lawAgainst:not(:disabled):hover { border-color: #e0a060; }
+.lawFlavor { font-style: italic; color: #8a97a6; max-width: 420px; }
+
+/* édits du gouvernement : cartes stylisées */
+.edictSlots { font-size: 12px; color: #d9b13b; font-weight: 700; margin-left: 6px; }
+.edictGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; margin: 8px 0 14px; }
+.edictCard { display: flex; flex-direction: column; gap: 5px; background: linear-gradient(160deg, #151e28, #10171f);
+  border: 1px solid #2b3743; border-radius: 9px; padding: 10px 12px; }
+.edictCard.active { border-color: #d9b13b; box-shadow: 0 0 10px rgba(217,177,59,0.18), inset 0 1px 0 rgba(217,177,59,0.15); }
+.edictCard.locked { opacity: .55; }
+.edictHead { display: flex; align-items: center; gap: 7px; }
+.edictHead .edictIcon { font-size: 18px; }
+.edictHead strong { font-size: 13.5px; color: #f0e4c8; flex: 1; }
+.edictCtx { font-size: 10px; text-transform: uppercase; letter-spacing: .04em; color: #e0a060;
+  border: 1px solid #7a4a3a; border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+.edictFlavor { font-size: 11.5px; font-style: italic; color: #8fa0b2; line-height: 1.4; min-height: 30px; }
+.edictFx { font-size: 12px; color: #cdd6e0; }
+.edictMeta { font-size: 11px; color: #97a3b3; font-variant-numeric: tabular-nums; }
+.edictBtn { margin-top: 4px; font-size: 12px; padding: 6px 10px; border-radius: 6px;
+  border: 1px solid #4a5a6e; background: #1c2530; color: #cdd6e0; cursor: pointer; }
+.edictBtn.on:not(:disabled):hover { border-color: #d9b13b; color: #f0e4c8; }
+.edictBtn.off { border-color: #7a4a3a; }
+.edictBtn:disabled { cursor: default; color: #6b7686; }
+
+/* recueil d'archives */
+.archHint { font-size: 12.5px; color: #8a97a6; font-style: italic; line-height: 1.5; max-width: 520px; }
+.archBlock { margin: 8px 0 12px; }
+.archBlock h4 { margin: 0 0 4px; font-size: 12.5px; color: #d9b13b; }
+.archLine { font-size: 12.5px; color: #cdd6e0; padding: 2px 0; line-height: 1.45; }
+.archLine.ongoing { font-weight: 700; }
+.archDim { color: #8a97a6; font-weight: 400; }
+.archTurn { display: inline-block; min-width: 34px; color: #8a97a6; font-variant-numeric: tabular-nums; }
+.proposalButtons { display: flex; gap: 10px; justify-content: center; }
+
+#notifications {
+  position: fixed;
+  top: 52px; right: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.toast {
+  background: rgba(22, 29, 39, 0.95);
+  border: 1px solid #5b6c80;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  max-width: 300px;
+  transition: opacity 0.8s;
+}
+.toast.good { border-color: #3f9c63; }
+.toast.bad { border-color: #b03a48; }
+.toast.fade { opacity: 0; }
+
+#helpBar {
+  position: fixed;
+  bottom: 4px; left: 50%;
+  transform: translateX(-50%);
+  color: rgba(185, 194, 206, 0.55);
+  font-size: 11px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#gameOverScores {
+  border-collapse: collapse;
+  margin: 10px 0;
+  width: 100%;
+}
+#gameOverScores th { padding: 6px; color: #d9b13b; font-size: 15px; }
+#gameOverScores td {
+  padding: 5px 12px;
+  border-top: 1px solid #34404f;
+  font-size: 14px;
+}
+#gameOverScores td:last-child { text-align: right; font-weight: 600; }
+
+#battleCanvas { display:block; margin: 6px auto; border-radius: 8px; background:#1a2430; max-width:100%; cursor:pointer; }
+#battleForms { justify-content:center; margin-bottom:4px; }
+
+/* légions modifiables + onglet armées */
+.legionEdit { display:flex; align-items:center; gap:6px; font-size:12px; color:#b9c2ce; padding:2px 4px; }
+.legionEdit .legStat { color:#97a3b3; margin-left:auto; }
+.legionEdit .closeBtn { padding:0 6px; font-size:10px; }
+#armiesList { display:flex; flex-direction:column; gap:6px; }
+.armyRow { display:flex; align-items:center; gap:10px; border:1px solid #34404f; border-radius:8px; padding:6px 10px; }
+.armyFlag { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:4px; color:#fff; font-size:13px; }
+.armyName { font-weight:600; min-width:90px; }
+.armyLegs { font-size:15px; }
+.armyMeta { color:#97a3b3; font-size:12px; margin-left:auto; }
+
+/* onglet économie */
+#ecoMarket { display:flex; flex-direction:column; gap:5px; }
+.ecoRow { display:flex; align-items:center; gap:8px; border:1px solid #34404f; border-radius:8px; padding:5px 10px; font-size:13px; }
+.ecoName { min-width:120px; }
+.ecoHave { color:#d9b13b; min-width:34px; }
+.ecoPrice { color:#97a3b3; font-size:12px; margin-left:auto; }
+.ecoRow button { font-size:12px; padding:4px 8px; }
+
+/* ---------- Diplomatie unifiée (Humankind) ---------- */
+.diploBox { width: 940px; }
+.diploLayout { display: flex; gap: 14px; align-items: stretch; }
+.diploNations {
+  display: flex; flex-direction: column; gap: 6px;
+  width: 240px; flex: 0 0 240px; max-height: 62vh; overflow-y: auto;
+}
+.nationBtn {
+  display: grid; grid-template-columns: 14px 1fr auto; align-items: center;
+  gap: 8px; padding: 8px 10px; border: 1px solid #34404f; border-radius: 10px;
+  background: #202a37; text-align: left; cursor: pointer; color: inherit;
+}
+.nationBtn:hover { border-color: #4a5a6e; }
+.nationBtn.active { border-color: #d9b13b; background: #2a3040; }
+.nFlag { width: 14px; height: 14px; border-radius: 50%; }
+.nName { font-weight: 600; font-size: 14px; }
+.nStatus { grid-column: 2; font-size: 11px; color: #97a3b3; }
+.nStatus.war { color: #e88; }
+.nStatus.alliance, .nStatus.union { color: #8e8; }
+.nOp { grid-column: 3; grid-row: 1 / span 2; font-weight: 700; font-size: 14px; }
+.diploDetail { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.diploDetailHead h3 { margin: 0 0 4px; font-size: 18px; }
+.diploDetailHead .stats { color: #97a3b3; font-size: 12px; margin-bottom: 8px; }
+.wsRow { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 3px 0; }
+.wsRow span { width: 170px; color: #b7c2d0; }
+.wsRow b { width: 26px; text-align: right; }
+.wsBar { flex: 1; height: 9px; background: #1a222c; border-radius: 5px; overflow: hidden; }
+.wsFill { height: 100%; border-radius: 5px; }
+.wsFill.mine { background: #d9b13b; }
+.wsFill.theirs { background: #b03a48; }
+.diploTabs { display: flex; gap: 4px; border-bottom: 1px solid #34404f; }
+.diploTab {
+  font-size: 13px; padding: 6px 12px; border: none; background: none;
+  color: #97a3b3; cursor: pointer; border-bottom: 2px solid transparent;
+}
+.diploTab:hover { color: #d7dee6; }
+.diploTab.active { color: #d9b13b; border-bottom-color: #d9b13b; }
+.diploTabBody { display: flex; flex-direction: column; gap: 8px; min-height: 220px; }
+.grievRow {
+  display: flex; align-items: center; gap: 8px; justify-content: space-between;
+  border: 1px solid #34404f; border-radius: 8px; padding: 5px 10px; font-size: 13px;
+}
+.grievRow button { font-size: 12px; padding: 4px 8px; }
+.treatyCols { display: flex; gap: 10px; }
+.treatyCol {
+  flex: 1; border: 1px solid #34404f; border-radius: 10px; padding: 8px;
+  display: flex; flex-direction: column; gap: 5px; background: #202a37;
+}
+.treatyCol h4 { margin: 0 0 4px; font-size: 13px; color: #d9b13b; text-align: center; }
+.treatyStep {
+  font-size: 11px; text-align: center; padding: 4px 2px; border-radius: 6px;
+  background: #1a222c; color: #7a8698;
+}
+.treatyStep.done { background: #24382a; color: #8ec89a; }
+.treatyStep.current { background: #3a3423; color: #f0d886; font-weight: 700; border: 1px solid #d9b13b; }
+.treatyCtl { display: flex; gap: 6px; justify-content: center; margin-top: 4px; }
+.treatyCtl button { font-size: 14px; padding: 2px 12px; }
+.diploActions button.big { font-size: 14px; padding: 8px 16px; }
+
+/* ---------- Régimes et lois ---------- */
+.govRow { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.govRow button, #lawList .projectCities button {
+  display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 5px 10px;
+}
+.govCost { color: #d9b13b; font-size: 11px; }
+#topCulture.unstable { color: #e88; }
+.legionEdit { cursor: pointer; }
+.legionEdit.active { border-color: #d9b13b; background: #2a3040; }
+
+/* ---------- Mini-chemins de l'arbre technologique ---------- */
+.sideNode {
+  display: flex; gap: 4px; align-items: flex-start;
+  margin: 2px 0 2px 14px; padding: 4px 8px;
+  border: 1px dashed #34404f; border-radius: 8px; font-size: 11px;
+  background: #1c2530; cursor: default;
+}
+.sideNode .sideLink { color: #d9b13b; font-size: 13px; }
+.sideNode .sideBody { display: flex; flex-direction: column; gap: 1px; }
+.sideNode .techName { font-size: 12px; }
+.sideNode.avail { border-color: #d9b13b; cursor: pointer; }
+.sideNode.avail:hover { background: #2a3040; }
+.sideNode.current { border-color: #5fb8c9; border-style: solid; }
+.sideNode.done { opacity: 0.55; border-style: solid; border-color: #3f7a4a; }
+.sideNode.locked { opacity: 0.5; }
+
+/* ---------- Infobulle carte ---------- */
+#mapTip {
+  position: fixed; z-index: 40; pointer-events: none;
+  background: rgba(16,21,28,0.95); border: 1px solid #34404f; border-radius: 8px;
+  padding: 6px 10px; font-size: 12px; line-height: 1.5; max-width: 240px;
+}
+#mapTip .tipSt.war { color: #e88; }
+#mapTip .tipSt.alliance, #mapTip .tipSt.union { color: #8e8; }
+#mapTip .tipSt.peace, #mapTip .tipSt.truce { color: #97a3b3; }
+
+/* ---------- Classements ---------- */
+.rankGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.rankCol { border: 1px solid #34404f; border-radius: 10px; padding: 6px 8px; background: #202a37; }
+.rankCol h4 { margin: 0 0 5px; font-size: 12px; color: #d9b13b; }
+.rankRow { display: flex; align-items: center; gap: 5px; font-size: 11px; padding: 1px 0; }
+.rankRow.me { color: #f0d886; font-weight: 700; }
+.rankPos { width: 14px; color: #97a3b3; }
+.rankFlag { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
+.rankName { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rankVal { font-variant-numeric: tabular-nums; }
+#notifications, #notifications .toast { pointer-events: none; }
+
+/* ---------- Choix d'ère ---------- */
+#eraPickList { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.eraPickBtn {
+  display: grid; grid-template-columns: 34px 130px 1fr; align-items: center;
+  gap: 10px; text-align: left; padding: 10px 14px;
+  border: 1px solid #34404f; border-radius: 10px; background: #202a37;
+}
+.eraPickBtn:hover { border-color: #d9b13b; background: #2a3040; }
+.epIcon { font-size: 22px; }
+.epName { font-weight: 700; }
+.epDesc { color: #97a3b3; font-size: 12px; }
+
+/* ---------- Statistiques ---------- */
+.statsGrid { display: grid; grid-template-columns: 220px 1fr; gap: 4px 12px; font-size: 13px; margin-bottom: 10px; }
+.statsGrid span { color: #97a3b3; }
+.statsTable, .diploMatrix { border-collapse: collapse; font-size: 12px; margin: 6px 0 12px; }
+.statsTable th, .statsTable td, .diploMatrix th, .diploMatrix td {
+  border: 1px solid #34404f; padding: 3px 8px; text-align: center;
+}
+.statsTable td:first-child, .diploMatrix tr th:first-child { text-align: left; }
+.diploMatrix td.dm-war { background: #4a2027; }
+.diploMatrix td.dm-alliance, .diploMatrix td.dm-union { background: #1f3a2a; }
+.diploMatrix td.dm-truce { background: #2a3646; }
+.diploMatrix td.dm-self { color: #4a5a6e; }
+
+/* ---------- Fenêtre des Ambassades ---------- */
+.embassyBox { background: linear-gradient(180deg, #232d3a 0%, #1a222c 100%); border: 1px solid #d9b13b; }
+.embassyIntro { font-style: italic; margin-bottom: 10px; }
+.embassyCard {
+  border: 1px solid #34404f; border-left: 3px solid #d9b13b; border-radius: 8px;
+  padding: 8px 12px; margin-bottom: 8px; background: rgba(32,42,55,0.7);
+}
+.embassyCard.none { border-left-color: #4a5a6e; opacity: 0.75; }
+.embHead { display: flex; align-items: center; gap: 8px; }
+.embHead .nOp { margin-left: auto; font-weight: 700; }
+.embBody { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.embTag {
+  font-size: 11px; padding: 2px 8px; border-radius: 10px;
+  background: #2a3646; color: #b7c2d0;
+}
+.embTag.off { color: #7a8698; }
+.embTag.warn { background: #4a2027; color: #e88; }
+
+/* ---------- Pactes ---------- */
+.nationBtn.world { border-style: dashed; margin-top: 8px; }
+.pactRow {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  border: 1px solid #34404f; border-radius: 10px; padding: 8px 12px; margin-bottom: 8px;
+  background: #202a37;
+}
+.pactRow.mine { border-color: #d9b13b; }
+.pactMembers { font-size: 12px; margin-top: 3px; }
+.pactFound { margin-top: 12px; border-top: 1px solid #34404f; padding-top: 8px; }
+.pactFound .projectCities { margin: 8px 0; }
+
+/* ---------- Mini-carte ---------- */
+#minimap {
+  position: fixed; right: 12px; bottom: 74px; z-index: 9;
+  width: 200px; height: 128px;
+  border: 1px solid #34404f; border-radius: 8px;
+  background: #101820; cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+/* auto-production */
+.autoBtn {
+  display: block; width: 100%; font-size: 12px; padding: 5px 10px; margin-bottom: 6px;
+  border: 1px dashed #4a5a6e; border-radius: 8px; background: #1c2530; color: #97a3b3;
+}
+.autoBtn.active { border-color: #5fc964; color: #8ed89a; background: #1f3226; border-style: solid; }
+
+/* ---------- Audiences immersives ---------- */
+.audienceGreeting {
+  display: flex; flex-direction: column; gap: 3px;
+  border-left: 3px solid #d9b13b; padding: 8px 12px; margin-bottom: 10px;
+  background: rgba(217,177,59,0.08); border-radius: 0 8px 8px 0;
+}
+.audienceGreeting .agLeader { font-weight: 700; color: #d9b13b; font-size: 13px; }
+.audienceGreeting .agText { font-style: italic; color: #cdd6e0; }
+.audienceMessage { font-style: italic; color: #cdd6e0; min-height: 1.2em; }
+.pactProg { height: 5px; background: #1a222c; border-radius: 3px; margin-top: 4px; overflow: hidden; }
+.pactProgFill { height: 100%; background: #5fb8c9; border-radius: 3px; }
+.pactEffect { font-size: 11px; color: #5fc964; }
+.pactActs { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+.pactActs select { font-size: 11px; padding: 3px 6px; }
+.audienceGreeting .agCtx { font-size: 12px; color: #97a3b3; margin-top: 4px; }
+
+/* ---------- Statistiques (refonte) ---------- */
+#statsTitle .statsRank { font-size: 13px; color: #97a3b3; font-weight: 400; }
+.powerGrid { display: flex; flex-direction: column; gap: 5px; margin: 6px 0 12px; }
+.powerRow { display: grid; grid-template-columns: 22px 90px 1fr 56px 40px; align-items: center; gap: 8px; font-size: 13px; }
+.powerRow .pmIcon { text-align: center; }
+.powerRow .pmName { color: #b7c2d0; }
+.powerRow .pmBar { height: 9px; background: #1a222c; border-radius: 5px; overflow: hidden; }
+.powerRow .pmFill { display: block; height: 100%; background: #4a7ec9; border-radius: 5px; }
+.powerRow .pmFill.lead { background: #d9b13b; }
+.powerRow .pmVal { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.powerRow .pmRank { text-align: center; font-size: 11px; color: #97a3b3; }
+.powerRow .pmRank.first { color: #d9b13b; font-weight: 700; }
+.finGrid { grid-template-columns: repeat(2, auto 1fr); gap: 3px 14px; margin-bottom: 8px; }
+.finGrid b.pos, .statsTable .neg { }
+.finGrid b.pos { color: #5fc964; } .finGrid b.neg, .statsTable td.neg { color: #e88; }
+.statsFin { margin-bottom: 10px; }
+.statsTableWrap { max-height: 30vh; overflow-y: auto; margin-bottom: 12px; }
+.statsTable .totRow td { border-top: 2px solid #4a5a6e; font-weight: 700; color: #d9b13b; }
+.dmLegend { font-size: 11px; color: #97a3b3; margin-bottom: 6px; }
+
+/* onglets de l'almanach */
+.statsTabs { display: flex; gap: 6px; margin: 4px 0 12px; border-bottom: 1px solid #2b3743; }
+.statsTab { background: none; border: none; color: #8a97a6; font-size: 14px; font-weight: 600;
+  padding: 7px 14px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.statsTab:hover { color: #cdd6e0; }
+.statsTab.active { color: #f0e4c8; border-bottom-color: #d9b13b; }
+.statsPane.hidden { display: none; }
+.statsMapWrap { margin: 4px 0 14px; }
+.statsMapHead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+.statsMapHead span { font-weight: 600; color: #cdd6e0; font-size: 14px; }
+.statsMapHead small { color: #8a97a6; font-size: 11px; }
+#popDensityCanvas, #tradeMapCanvas { width: 100%; height: auto; display: block;
+  border: 1px solid #2b3743; border-radius: 6px; background: #0b1017; image-rendering: auto; }
+.worksLine { font-size: 13px; color: #b7c2d0; margin: 4px 0 8px; }
+.worksWrap, .resWrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.workTag, .resChip { background: #1a222c; border: 1px solid #2b3743; border-radius: 5px;
+  padding: 3px 8px; font-size: 12px; color: #cdd6e0; }
+.resChip b { color: #d9b13b; }
+.workNone { color: #8a97a6; font-size: 12px; font-style: italic; }
+
+/* fonds de développement */
+.fundRow { background: #131b24; border: 1px solid #26313d; border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; }
+.fundHead { display: flex; justify-content: space-between; align-items: baseline; }
+.fundHead strong { font-size: 14px; }
+.fundCiv { font-size: 12px; font-weight: 600; }
+.fundMeta { font-size: 12px; color: #97a3b3; margin: 3px 0 6px; }
+.fundBar { height: 8px; background: #0e151d; border-radius: 4px; overflow: hidden; }
+.fundFill { display: block; height: 100%; background: linear-gradient(90deg, #4a7ec9, #5fc964); border-radius: 4px; }
+.fundNums { font-size: 11px; color: #8a97a6; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.fundActs { display: flex; gap: 6px; margin-top: 7px; }
+.fundActs button { font-size: 12px; padding: 5px 10px; border-radius: 6px; border: 1px solid #4a5a6e; background: #1c2530; color: #cdd6e0; cursor: pointer; }
+.fundActs button:not(:disabled):hover { border-color: #5fc964; }
+.fundActs button:disabled { opacity: .45; cursor: default; }
+
+/* maturation naturelle des places + actions de place */
+.matBox { background: #131b24; border: 1px solid #26313d; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
+.matTop { font-size: 13px; color: #cdd6e0; font-weight: 600; }
+.matBar { height: 7px; background: #0e151d; border-radius: 4px; overflow: hidden; margin: 6px 0 4px; }
+.matFill { display: block; height: 100%; background: linear-gradient(90deg, #4a7ec9, #6fd0c0); border-radius: 4px; }
+.matHint { font-size: 11px; color: #8a97a6; font-variant-numeric: tabular-nums; }
+.placeHead { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #8a97a6; margin: 6px 2px 4px; }
+.prodOption.placeAct span:first-child { font-weight: 600; }
+.prodOption.placeAct:not(:disabled):hover { border-color: #d9b13b; }
+
+/* factions internes */
+.facRow { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 5px 14px; margin: 8px 0 4px; }
+.facCell { display: grid; grid-template-columns: 20px 72px 1fr 28px; align-items: center; gap: 6px; font-size: 12px; }
+.facCell .facName { color: #b7c2d0; }
+.facCell .facBar { height: 7px; background: #0e151d; border-radius: 4px; overflow: hidden; }
+.facCell .facVal { text-align: right; color: #97a3b3; font-variant-numeric: tabular-nums; }
+
+/* doléances des villes */
+.cityDemand { font-size: 12.5px; color: #e0c070; background: #241f14; border: 1px solid #5a4a28;
+  border-radius: 6px; padding: 6px 9px; line-height: 1.4; }
+.cityDemand .demandLeft { color: #97a3b3; float: right; font-variant-numeric: tabular-nums; }
+
+/* infobulle de la carte du commerce */
+#tradeTip {
+  position: fixed; z-index: 70; pointer-events: none;
+  background: rgba(16,21,28,0.97); border: 1px solid #d9b13b; border-radius: 8px;
+  padding: 7px 11px; font-size: 12px; line-height: 1.55; max-width: 260px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+}
+#tradeMapCanvas { cursor: grab; }
+#tradeMapCanvas:active { cursor: grabbing; }
+
+/* réseau commercial intérieur */
+.routeList { display: flex; flex-direction: column; gap: 3px; margin-bottom: 12px; }
+.routeRow { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center;
+  font-size: 12.5px; padding: 4px 9px; border-radius: 6px; background: #131b24;
+  border-left: 3px solid #4a5a6e; }
+.routeRow.on { border-left-color: #5fc964; }
+.routeRow.cut { border-left-color: #b03a48; }
+.routeRow.idle { opacity: .55; }
+.routeRow .routeWay { color: #8a97a6; font-variant-numeric: tabular-nums; }
+.routeRow .routeVal { color: #d9b13b; font-variant-numeric: tabular-nums; min-width: 96px; text-align: right; }
+.routeRow.cut .routeVal { color: #e88; }
+
+/* pilier du régime : la faction dont le pouvoir dépend */
+.facCell.keystone .facName { color: #f0d886; font-weight: 700; }
+.facCell.keystone .facBar { box-shadow: 0 0 0 1px rgba(217,177,59,0.5); }
+
+/* figures de la cour */
+.edictMeta.figAged { color: #e0a060; }
+
+/* ---------- Téléphones et petits écrans ---------- */
+/* Le jeu est né pour le bureau : ici on le replie sans rien lui retirer.
+   La barre du haut défile, les panneaux prennent toute la largeur, les
+   cibles tactiles grossissent, et rien ne sort de l'écran. */
+@media (max-width: 720px) {
+  /* la barre passe à la ligne : aucun bouton ne se cache hors de l'écran */
+  #topBar {
+    gap: 5px 8px;
+    padding: 5px 8px;
+    font-size: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  #topBar > span { flex: 0 0 auto; }
+  #topBar > button { flex: 1 1 auto; min-width: 0; }
+  #btnResearch { margin-left: 0; }
+  #topBar button { padding: 6px 10px; }
+
+  /* panneaux : pleine largeur, en bas, jamais plus haut que la moitié de l'écran */
+  .panel {
+    left: 6px; right: 6px; bottom: 6px;
+    width: auto;
+    max-height: 52vh;
+    padding: 10px;
+    /* on réserve le coin bas-droit : « Fin du tour » ne doit rien recouvrir */
+    padding-bottom: 56px;
+  }
+  .panel button { min-height: 34px; }
+
+  /* fenêtres : plein écran, marges minimales */
+  .menuBox {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 18px 14px;
+    border-radius: 10px;
+    max-height: 92vh;
+  }
+  .wideBox, .techBox, .diploBox { width: 100%; }
+  .screen.overlay { padding: 6px; align-items: flex-start; }
+  .menuBox h1 { font-size: 30px; letter-spacing: 4px; }
+  .menuBox h2 { font-size: 19px; }
+
+  /* la diplomatie passe en colonne */
+  .diploLayout { flex-direction: column; }
+  .diploNations { width: auto; flex: 0 0 auto; max-height: 30vh; flex-direction: row; overflow-x: auto; }
+  .diploNations .nationBtn { flex: 0 0 auto; min-width: 150px; }
+  .treatyCols { flex-direction: column; }
+  .rankGrid { grid-template-columns: 1fr; }
+  .edictGrid { grid-template-columns: 1fr; }
+  .statsGrid { grid-template-columns: 1fr; }
+  .facRow { grid-template-columns: 1fr; }
+
+  /* fin du tour : gros bouton, et la mini-carte lui laisse la place */
+  #btnEndTurn {
+    right: 8px; bottom: 8px;
+    padding: 12px 18px;
+    font-size: 15px;
+  }
+  #minimap { width: 108px; height: 70px; right: 8px; bottom: 60px; }
+  #helpBar { display: none; }
+  #notifications { top: 46px; right: 6px; left: 6px; }
+  .toast { max-width: none; font-size: 12px; }
+  #mapTip, #tradeTip { max-width: 200px; font-size: 11px; }
+
+  /* tableaux larges : ils défilent au lieu de déborder */
+  .statsTableWrap, .diploMatrix, .statsTable { max-width: 100%; overflow-x: auto; display: block; }
+  #techList { gap: 10px; }
+  .techEra { min-width: 150px; }
+  canvas#battleCanvas { width: 100%; height: auto; }
+}
+
+/* Écrans très étroits : on resserre encore */
+@media (max-width: 400px) {
+  #topBar { font-size: 11px; gap: 6px; }
+  .menuBox { padding: 14px 10px; }
+  .panel { max-height: 46vh; }
+}
+
+/* Le doigt n'a pas de survol : on ne cache rien derrière un hover */
+@media (hover: none) {
+  button { -webkit-tap-highlight-color: rgba(217,177,59,0.25); }
+  #canvas { touch-action: none; }   /* on gère nous-mêmes glisser et pincer */
+  #tradeMapCanvas { touch-action: none; }
+}

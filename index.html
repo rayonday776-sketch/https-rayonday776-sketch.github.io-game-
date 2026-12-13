@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imperium — 4X</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>&#127963;&#65039;</text></svg>">
+</head>
+<body>
+<!-- Menu principal -->
+  <div id="mainMenu" class="screen">
+    <div class="menuBox">
+      <h1 id="menuTitle">IMPERIUM</h1>
+      <p id="menuSubtitle" class="subtitle"></p>
+      <button id="btnNewGame" class="big"></button>
+      <button id="btnLoad" class="big"></button>
+      <div class="langRow">
+        <span id="langLabel"></span>
+        <select id="selLang">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Configuration de la partie -->
+  <div id="setupScreen" class="screen hidden">
+    <div class="menuBox">
+      <h2 id="setupTitle"></h2>
+      <div class="setupGrid">
+        <label id="labelCiv"></label><select id="selCiv"></select>
+        <label id="labelSize"></label><select id="selSize"></select>
+        <label id="labelType"></label><select id="selType"></select>
+        <label id="labelAI"></label><select id="selAI"></select>
+        <label id="labelRes"></label><select id="selRes"></select>
+        <label id="labelDiff"></label><select id="selDiff"></select>
+        <label id="labelSpeed"></label><select id="selSpeed"></select>
+      </div>
+      <p id="diffNote" class="note"></p>
+      <button id="btnStart" class="big primary"></button>
+      <button id="btnBack" class="big"></button>
+    </div>
+  </div>
+
+  <!-- Écran de jeu -->
+  <div id="gameScreen" class="hidden">
+    <canvas id="canvas"></canvas>
+    <div id="mapTip" class="hidden"></div>
+    <div id="tradeTip" class="hidden"></div>
+
+    <div id="topBar">
+      <button id="btnGameMenu"></button>
+      <span id="topTurn"></span>
+      <span id="topEra" class="era"></span>
+      <span id="topGold"></span>
+      <span id="topCities"></span>
+      <span id="topPrestige"></span>
+      <span id="topCulture"></span>
+      <span id="topScore"></span>
+      <button id="btnResearch"></button>
+      <button id="btnDiplo"></button>
+      <button id="btnArmies"></button>
+      <button id="btnEmpire"></button>
+      <button id="btnStats"></button>
+    </div>
+
+    <div id="unitPanel" class="panel hidden">
+      <div class="panelHeader"><span id="unitIcon"></span> <strong id="unitName"></strong></div>
+      <div id="unitStats" class="stats"></div>
+      <div id="unitArmy"></div>
+      <div id="unitActions" class="actions"></div>
+    </div>
+
+    <div id="districtPanel" class="panel hidden">
+      <div class="panelHeader"><strong id="districtName"></strong>
+        <button id="districtClose" class="closeBtn">✕</button>
+      </div>
+      <div id="districtCurrentProd" class="currentProd"></div>
+      <div id="districtQueueBox"></div>
+      <div id="districtProdList" class="prodList"></div>
+    </div>
+
+    <div id="cityPanel" class="panel hidden">
+      <div class="panelHeader"><strong id="cityName"></strong>
+        <button id="cityClose" class="closeBtn">✕</button>
+      </div>
+      <div id="cityPop" class="stats"></div>
+      <div id="cityYields" class="stats"></div>
+      <div id="cityDemand" class="cityDemand hidden"></div>
+      <div id="cityCurrentProd" class="currentProd"></div>
+      <div id="cityQueue"></div>
+      <div id="cityProdList" class="prodList"></div>
+      <div id="cityBuildings" class="stats"></div>
+      <div id="cityProvinces"></div>
+      <div id="cityExploit"></div>
+    </div>
+
+    <button id="btnEndTurn"></button>
+    <div id="notifications"></div>
+    <div id="helpBar"></div>
+    <canvas id="minimap" width="220" height="140"></canvas>
+
+    <div id="techPanel" class="screen overlay hidden">
+      <div class="menuBox techBox">
+        <h2 id="techTitle"></h2>
+        <div id="techList"></div>
+        <div id="sideTechList"></div>
+        <button id="techClose" class="big"></button>
+      </div>
+    </div>
+
+    <div id="diploPanel" class="screen overlay hidden">
+      <div class="menuBox wideBox diploBox">
+        <h2 id="diploTitle"></h2>
+        <div id="diploList"></div>
+        <button id="diploClose" class="big"></button>
+      </div>
+    </div>
+
+    <div id="audiencePanel" class="screen overlay hidden">
+      <div class="menuBox wideBox">
+        <h2 id="audienceTitle"></h2>
+        <div id="audiencePatience" class="stats"></div>
+        <div id="audienceCourt"></div>
+        <div id="audienceDeals"></div>
+        <div id="audienceOffer"></div>
+        <div id="audienceMessage" class="audienceMessage"></div>
+        <button id="audienceClose" class="big"></button>
+      </div>
+    </div>
+
+    <div id="battlePanel" class="screen overlay hidden">
+      <div class="menuBox wideBox">
+        <h2 id="battleTitle"></h2>
+        <div id="battleForms" class="formRow"></div>
+        <canvas id="battleCanvas" width="640" height="380"></canvas>
+        <div id="battleLog"></div>
+        <div id="battleActions" class="proposalButtons"></div>
+      </div>
+    </div>
+
+    <div id="embassyPanel" class="screen overlay hidden">
+      <div class="menuBox wideBox embassyBox">
+        <h2 id="embassyTitle"></h2>
+        <div id="embassyList"></div>
+        <button id="embassyClose" class="big"></button>
+      </div>
+    </div>
+
+    <div id="statsPanel" class="screen overlay hidden">
+      <div class="menuBox wideBox statsBox">
+        <h2 id="statsTitle"></h2>
+        <div id="statsTabs" class="statsTabs"></div>
+        <div class="statsBody">
+          <div id="statsPaneEmpire" class="statsPane">
+            <div id="statsEmpire"></div>
+            <div id="statsPopWrap" class="statsMapWrap">
+              <div class="statsMapHead"><span id="statsPopTitle"></span><small id="statsPopHint"></small></div>
+              <canvas id="popDensityCanvas" width="460" height="220"></canvas>
+            </div>
+            <div id="statsCities"></div>
+            <div id="statsWorks"></div>
+          </div>
+          <div id="statsPaneCompare" class="statsPane hidden">
+            <div id="statsPower"></div>
+            <div id="statsDiplo"></div>
+          </div>
+          <div id="statsPaneTrade" class="statsPane hidden">
+            <div id="statsTradeMapWrap" class="statsMapWrap">
+              <div class="statsMapHead"><span id="statsTradeTitle"></span><small id="statsTradeHint"></small></div>
+              <canvas id="tradeMapCanvas" width="460" height="240"></canvas>
+            </div>
+            <div id="tradeRoutes"></div>
+            <div id="statsTradeFlows"></div>
+            <div id="statsTradeRes"></div>
+          </div>
+        </div>
+        <button id="statsClose" class="big"></button>
+      </div>
+    </div>
+
+    <div id="eraPickModal" class="screen overlay hidden">
+      <div class="menuBox">
+        <h2 id="eraPickTitle"></h2>
+        <div id="eraPickDesc" class="stats"></div>
+        <div id="eraPickList"></div>
+      </div>
+    </div>
+
+    <div id="cbModal" class="screen overlay hidden">
+      <div class="menuBox">
+        <h2 id="cbTitle"></h2>
+        <div id="cbList"></div>
+        <button id="cbCancel" class="big"></button>
+      </div>
+    </div>
+
+    <div id="armiesPanel" class="screen overlay hidden">
+      <div class="menuBox wideBox">
+        <h2 id="armiesTitle"></h2>
+        <div id="armiesList"></div>
+        <button id="armiesClose" class="big"></button>
+      </div>
+    </div>
+
+    <div id="empirePanel" class="screen overlay hidden">
+      <div class="menuBox wideBox">
+        <h2 id="empireTitle"></h2>
+        <div id="empireStats" class="stats"></div>
+        <div id="empireTabs" class="statsTabs"></div>
+        <div id="empPanePol" class="statsPane">
+          <div id="govList"></div>
+          <div id="lawList"></div>
+          <div id="edictList"></div>
+          <div id="doctrineList"></div>
+          <div id="figureList"></div>
+        </div>
+        <div id="empPaneDev" class="statsPane hidden">
+          <div id="projectList"></div>
+          <div id="fundList"></div>
+          <div id="decreeList"></div>
+        </div>
+        <div id="empPaneArch" class="statsPane hidden">
+          <div id="rankList"></div>
+          <div id="warList"></div>
+        </div>
+        <button id="empireClose" class="big"></button>
+      </div>
+    </div>
+
+    <div id="fundModal" class="screen overlay hidden">
+      <div class="menuBox">
+        <h2 id="fundModalTitle"></h2>
+        <div id="fundModalDesc" class="stats"></div>
+        <div id="fundModalList"></div>
+        <button id="fundModalCancel" class="big"></button>
+      </div>
+    </div>
+
+    <div id="proposalModal" class="screen overlay hidden">
+      <div class="menuBox">
+        <h2 id="proposalTitle"></h2>
+        <p id="proposalBody" class="proposalBody"></p>
+        <div class="proposalButtons">
+          <button id="proposalAccept" class="big primary"></button>
+          <button id="proposalRefuse" class="big"></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pauseMenu" class="screen overlay hidden">
+      <div class="menuBox">
+        <button id="btnResume" class="big"></button>
+        <button id="btnSave" class="big"></button>
+        <button id="btnQuit" class="big"></button>
+      </div>
+    </div>
+
+    <div id="gameOver" class="screen overlay hidden">
+      <div class="menuBox">
+        <h2 id="gameOverTitle"></h2>
+        <table id="gameOverScores"></table>
+        <button id="gameOverBack" class="big primary"></button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
