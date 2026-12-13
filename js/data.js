@@ -2,13 +2,14 @@
 // merveilles, civilisations. Les libellés sont des clés de traduction (i18n.js).
 
 export const TERRAINS = {
-  grassland: { key: 'terrain.grassland', color: '#7fae5a', food: 2, prod: 0, gold: 0, moveCost: 1, water: false },
-  plains:    { key: 'terrain.plains',    color: '#b5a95c', food: 1, prod: 1, gold: 0, moveCost: 1, water: false },
-  desert:    { key: 'terrain.desert',    color: '#d9c07e', food: 0, prod: 0, gold: 0, moveCost: 1, water: false },
-  tundra:    { key: 'terrain.tundra',    color: '#9aa48c', food: 1, prod: 0, gold: 0, moveCost: 1, water: false },
-  snow:      { key: 'terrain.snow',      color: '#dfe6e8', food: 0, prod: 0, gold: 0, moveCost: 1, water: false },
-  coast:     { key: 'terrain.coast',     color: '#5f9ec7', food: 1, prod: 0, gold: 1, moveCost: 1, water: true },
-  ocean:     { key: 'terrain.ocean',     color: '#3d6f9c', food: 1, prod: 0, gold: 0, moveCost: 1, water: true },
+  grassland: { key: 'terrain.grassland', color: '#b9c288', food: 2, prod: 0, gold: 0, moveCost: 1, water: false },
+  plains:    { key: 'terrain.plains',    color: '#d4c68e', food: 1, prod: 1, gold: 0, moveCost: 1, water: false },
+  desert:    { key: 'terrain.desert',    color: '#e3d29f', food: 0, prod: 0, gold: 0, moveCost: 1, water: false },
+  tundra:    { key: 'terrain.tundra',    color: '#c4c4ae', food: 1, prod: 0, gold: 0, moveCost: 1, water: false },
+  snow:      { key: 'terrain.snow',      color: '#ece8de', food: 0, prod: 0, gold: 0, moveCost: 1, water: false },
+  lake:      { key: 'terrain.lake',      color: '#a7c8d6', food: 2, prod: 0, gold: 1, moveCost: 1, water: true, fresh: true },
+  coast:     { key: 'terrain.coast',     color: '#b2cacb', food: 1, prod: 0, gold: 1, moveCost: 1, water: true },
+  ocean:     { key: 'terrain.ocean',     color: '#9ab8be', food: 1, prod: 0, gold: 0, moveCost: 1, water: true },
 };
 
 export const RELIEFS = {

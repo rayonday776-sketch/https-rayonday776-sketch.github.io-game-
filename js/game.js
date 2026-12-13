@@ -2403,6 +2403,8 @@ export function tileYields(tile) {
       if (tile.improvement === 'farm' && tile.resource === 'wheat') food += 1;
     }
   }
+  // un fleuve : l'eau douce, les moulins, le limon
+  if (tile.river) { food += 1; gold += 1; }
   if (tile.district) prod += 1;
   if (tile.wonder) gold += 2; // une merveille attire les foules
   if (tile.road) gold += tile.road === 2 ? 1 : 0.5; // le commerce suit les routes

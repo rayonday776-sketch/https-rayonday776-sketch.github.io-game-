@@ -94,6 +94,7 @@ export function generateMap({ width, height, type, resourceLevel, seed }) {
       }
       tiles.push({
         col, row, terrain, relief, feature, resource: null,
+        elev, river: false, riverDirs: 0,
         improvement: null, naturalWonder: null, wonder: null,
         district: null, districtHp: 0, districtBuild: null,
         districtQueue: [], districtProd: 0,
@@ -115,6 +116,14 @@ export function generateMap({ width, height, type, resourceLevel, seed }) {
       if (nearLand) tile.terrain = 'coast';
     }
   }
+
+  // Des lacs : de l'eau douce au cœur des terres. Un monde sans lac n'a que
+  // deux états, la mer et le sec ; c'est un monde pauvre.
+  carveLakes(width, height, tiles, at, rng);
+
+  // Des fleuves : ils descendent des hauteurs et cherchent la mer. Ils ne
+  // suivent pas la grille, ils suivent la pente.
+  const rivers = carveRivers(width, height, tiles, at, rng);
 
   // Ressources naturelles
   const density = RESOURCE_LEVELS[resourceLevel] ?? RESOURCE_LEVELS.normal;
@@ -147,7 +156,112 @@ export function generateMap({ width, height, type, resourceLevel, seed }) {
   }
 
   const territories = carveTerritories(width, height, tiles, rng);
-  return { width, height, tiles, seed, type, naturalWonderTiles: nwTiles, territories };
+  return { width, height, tiles, seed, type, naturalWonderTiles: nwTiles, territories, rivers };
+}
+
+
+// Un lac : une cuvette intérieure, deux à cinq cases, loin de la côte. On part
+// d'un creux d'altitude et on inonde ses voisins les plus bas.
+export function carveLakes(width, height, tiles, at, rng) {
+  const inland = tiles.filter((t) => {
+    if (TERRAINS[t.terrain].water || t.relief === 'mountain') return false;
+    return neighbors(t.col, t.row).every(([c, r]) => {
+      const n = at(c, r);
+      return n && !TERRAINS[n.terrain].water;
+    });
+  });
+  if (!inland.length) return;
+  const count = Math.max(2, Math.round((width * height) / 420));
+  const made = [];
+  for (let k = 0; k < count; k++) {
+    let best = null;
+    for (let tries = 0; tries < 60; tries++) {
+      const t = inland[Math.floor(rng() * inland.length)];
+      if (!t || TERRAINS[t.terrain].water) continue;
+      if (made.some((m) => hexDistance(m.col, m.row, t.col, t.row) < 7)) continue;
+      if (!best || t.elev < best.elev) best = t;
+    }
+    if (!best) continue;
+    const size = 2 + Math.floor(rng() * 4);
+    const pool = [best];
+    best.terrain = 'lake';
+    while (pool.length < size) {
+      let next = null;
+      for (const p of pool) {
+        for (const [c, r] of neighbors(p.col, p.row)) {
+          const n = at(c, r);
+          if (!n || TERRAINS[n.terrain].water || n.relief === 'mountain') continue;
+          // on refuse de percer vers la mer : un lac qui touche l'océan est un golfe
+          const touchesSea = neighbors(n.col, n.row).some(([c2, r2]) => {
+            const m = at(c2, r2);
+            return m && (m.terrain === 'ocean' || m.terrain === 'coast');
+          });
+          if (touchesSea) continue;
+          if (!next || n.elev < next.elev) next = n;
+        }
+      }
+      if (!next) break;
+      next.terrain = 'lake';
+      next.relief = 'flat';
+      next.feature = 'none';
+      pool.push(next);
+    }
+    for (const p of pool) { p.relief = 'flat'; p.feature = 'none'; }
+    made.push(best);
+  }
+}
+
+// Un fleuve descend : depuis une source en altitude, il rejoint à chaque pas la
+// case voisine la plus basse, jusqu'à l'eau. On mémorise son tracé pour le
+// dessin, et on marque ses rives pour le jeu.
+export function carveRivers(width, height, tiles, at, rng) {
+  const sources = tiles
+    .filter((t) => !TERRAINS[t.terrain].water && t.elev > 0.62)
+    .sort((a, b) => b.elev - a.elev);
+  if (!sources.length) return [];
+  const target = Math.max(3, Math.round((width * height) / 190));
+  const rivers = [];
+  const used = new Set();
+  let guard = 0;
+  while (rivers.length < target && guard++ < target * 40 && sources.length) {
+    const src = sources[Math.floor(rng() * Math.min(sources.length, 90))];
+    if (!src || used.has(src.row * width + src.col)) continue;
+    const path = [];
+    let cur = src;
+    const seen = new Set();
+    let reachedWater = false;
+    for (let step = 0; step < 90; step++) {
+      const key = cur.row * width + cur.col;
+      if (seen.has(key)) break;
+      seen.add(key);
+      path.push(cur);
+      if (TERRAINS[cur.terrain].water) { reachedWater = true; break; }
+      let next = null;
+      for (const [c, r] of neighbors(cur.col, cur.row)) {
+        const n = at(c, r);
+        if (!n || seen.has(n.row * width + n.col)) continue;
+        const h = TERRAINS[n.terrain].water ? -1 : n.elev + (n.relief === 'mountain' ? 0.12 : 0);
+        if (!next || h < next.h) next = { n, h };
+      }
+      if (!next) break;
+      cur = next.n;
+    }
+    if (!reachedWater || path.length < 5) continue;
+    if (path.some((t) => used.has(t.row * width + t.col) && !TERRAINS[t.terrain].water)) continue;
+    for (const t of path) {
+      used.add(t.row * width + t.col);
+      if (!TERRAINS[t.terrain].water) {
+        t.river = true;
+        // les deux rives : un fleuve arrose ce qu'il longe
+        for (const [c, r] of neighbors(t.col, t.row)) {
+          const n = at(c, r);
+          if (n && !TERRAINS[n.terrain].water && rng() < 0.42) n.river = true;
+        }
+      }
+    }
+    rivers.push(path.map((t) => [t.col, t.row]));
+  }
+  return rivers;
 }
 
 // Positions de départ : cases de terre valables, aussi éloignées que possible

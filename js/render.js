@@ -1,5 +1,7 @@
 import { hexCorners, hexDistance, hexToPixel, neighbors, pixelToHex, tilesInRange } from './hex.js';
 import { CIVS, DISTRICTS, DISTRICT_MAX_HP, IMPROVEMENTS, NATURAL_WONDERS, RESOURCES, TERRAINS, UNIT_TYPES, WONDERS } from './data.js';
+import { CITY_ART, CITY_BUILDING_ART, IMPROVEMENT_GLYPH, RESOURCE_GLYPH, unitGlyph } from './glyphs.js';
+import { HEX_SIZE, INK, PAPER, SIDE_FOR_DIR, baseColor, dirsOf, drawFogLayer, drawTerrainLayer, edgePoints, hexOutline, invalidateFogCache, isWater, mix, shade, tileNoise, vary } from './terrain.js';
 import { CITY_MAX_HP, MAX_HP, airRange, cityAt, cityCivil, civOf, diploStatus, haveMet, isArmy, isExplored, isVisible, promoPointsLeft, tileAt, tradeFlow, tradePartnersOf, tradeRoutesOf, unitAt, xpLevel } from './game.js';
 
 // Rendu Canvas : style minimaliste et lisible (inspiration Unciv, en plus doux).
@@ -9,7 +11,6 @@ import { CITY_MAX_HP, MAX_HP, airRange, cityAt, cityCivil, civOf, diploStatus, h
 
 
 
-export const HEX_SIZE = 34;
 
 export function createCamera(canvas) {
   return { x: 0, y: 0, zoom: 1, canvas };
@@ -34,7 +35,7 @@ export function drawMinimap(game, camera, mmCanvas, view) {
   const W = mmCanvas.width, H = mmCanvas.height;
   const sx = W / width, sy = H / height;
   const player = game.players[0];
-  ctx.fillStyle = '#0d141c';
+  ctx.fillStyle = '#d9c9a6';
   ctx.fillRect(0, 0, W, H);
   // terrain exploré + propriétaires
   for (let r = 0; r < height; r++) {
@@ -45,9 +46,11 @@ export function drawMinimap(game, camera, mmCanvas, view) {
       if (tile.owner !== -1) {
         col = civOf(game.players[tile.owner]).color;
       } else if (TERRAINS[tile.terrain].water) {
-        col = '#2a4258';
+        col = tile.terrain === 'ocean' ? '#7fa3b3' : '#a6c6d2';
       } else {
-        col = tile.relief === 'mountain' ? '#5a5348' : '#39472e';
+        col = tile.relief === 'mountain' ? '#b0a68e'
+          : tile.feature === 'forest' ? '#93a872'
+            : TERRAINS[tile.terrain].color;
       }
       ctx.fillStyle = col;
       const px = (c + (r & 1) * 0.5) * sx;
@@ -58,7 +61,7 @@ export function drawMinimap(game, camera, mmCanvas, view) {
   for (const city of game.cities) {
     if (!isExplored(game, player, city.col, city.row)) continue;
     const px = (city.col + (city.row & 1) * 0.5) * sx, py = city.row * sy;
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = INK;
     ctx.fillRect(px - 1.5, py - 1.5, 3.5, 3.5);
   }
   for (const u of game.units) {
@@ -70,8 +73,8 @@ export function drawMinimap(game, camera, mmCanvas, view) {
   // cadre de la vue courante
   const [c0, r0] = pixelToHex(camera.x, camera.y, HEX_SIZE);
   const [c1, r1] = pixelToHex(camera.x + camera.canvas.width / camera.zoom, camera.y + camera.canvas.height / camera.zoom, HEX_SIZE);
-  ctx.strokeStyle = 'rgba(255,255,255,0.85)';
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(60,48,35,0.85)';
+  ctx.lineWidth = 1.2;
   ctx.strokeRect(c0 * sx, r0 * sy, (c1 - c0) * sx, (r1 - r0) * sy);
 }
 
@@ -295,33 +298,14 @@ export function drawTradeMap(game, canvas) {
 
 // Un grain propre à chaque case, stable d'une image à l'autre : sans lui, mille
 // prairies rigoureusement identiques donnent une carte en papier peint.
-export function tileNoise(col, row) {
-  let h = (col * 374761393 + row * 668265263) | 0;
-  h = (h ^ (h >> 13)) * 1274126177;
-  return (((h ^ (h >> 16)) >>> 0) % 1000) / 1000;
-}
 
 // Teinte une couleur vers le clair ou le sombre d'une fraction donnée.
-export function vary(hex, amount) {
-  const n = parseInt(hex.slice(1), 16);
-  const f = 1 + amount;
-  const cl = (v) => Math.max(0, Math.min(255, Math.round(v * f)));
-  return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255]
-    .map((v) => cl(v).toString(16).padStart(2, '0')).join('');
-}
 
-export function shade(hex, factor) {
-  const n = parseInt(hex.slice(1), 16);
-  const r = Math.min(255, Math.round(((n >> 16) & 255) * factor));
-  const g = Math.min(255, Math.round(((n >> 8) & 255) * factor));
-  const b = Math.min(255, Math.round((n & 255) * factor));
-  return `rgb(${r},${g},${b})`;
-}
 
 export function render(game, camera, ctx, view) {
   const { canvas } = camera;
   const player = game.players[0];
-  ctx.fillStyle = '#1a2430';
+  ctx.fillStyle = '#c6b996'; // la table sous la planche
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   ctx.save();
@@ -338,26 +322,27 @@ export function render(game, camera, ctx, view) {
     }
   }
 
-  // 1. terrain — et d'abord le monde que l'on ignore, qui a droit à une matière
-  const fogList = [];
-  for (const [c, r] of drawList) {
-    if (!isExplored(game, player, c, r)) { drawUnknown(ctx, game, c, r); continue; }
-    const vis = isVisible(game, player, c, r);
-    drawTile(ctx, game, c, r, vis);
-    if (!vis) fogList.push([c, r]);
-  }
-  // 1 bis. la côte : une frange d'écume là où la terre rencontre la mer
-  drawCoastlines(ctx, game, player, drawList);
+  // 1. le fond du monde : une peinture continue, mise en cache et floutée.
+  // Les hexagones restent la règle du jeu, ils ne sont plus son dessin.
+  drawTerrainLayer(ctx, game, camera);
 
-  // 1 bis. routes (sous les frontières et unités)
+  // 1 bis. les détails du relief, posés nets par-dessus la peinture.
+  // De loin, on allège : une carte du monde n'est pas une pluie d'icônes.
+  const detail = camera.zoom >= 0.72 ? 1 : 0;
+  for (const [c, r] of drawList) {
+    if (!isExplored(game, player, c, r)) continue;
+    drawTile(ctx, game, c, r, isVisible(game, player, c, r), detail);
+  }
+
+  // 1 ter. routes (sous les frontières et unités)
   drawRoads(ctx, game, player, drawList);
 
   // 2. frontières : empire au trait plein, provinces au pointillé intérieur
   drawBorders(ctx, game, player, drawList);
   drawProvinceLines(ctx, game, player, drawList);
 
-  // 2 bis. le voile du souvenir sur ce que l'on ne surveille plus
-  for (const [c, r] of fogList) drawFogVeil(ctx, c, r);
+  // 2 bis. brouillard et inconnu : une nappe molle, elle aussi en cache
+  drawFogLayer(ctx, game, player, camera, drawList);
 
   // 3. chemin de l'unité sélectionnée
   if (view.selectedUnit && view.selectedUnit.path) drawPath(ctx, view.selectedUnit);
@@ -367,7 +352,7 @@ export function render(game, camera, ctx, view) {
   for (const [c, r] of drawList) {
     const city = cityAt(game, c, r);
     if (!city) continue;
-    if (isVisible(game, player, c, r)) drawCity(ctx, game, city);
+    if (isVisible(game, player, c, r)) drawCity(ctx, game, city, camera.zoom);
     else if (isExplored(game, player, c, r)) drawKnownCity(ctx, game, city);
   }
   // unités : seulement en visibilité directe (jamais dans le brouillard)
@@ -481,109 +466,15 @@ export function strokeHex(ctx, x, y, size, color, width) {
 // une carte d'amirauté dont les marges attendent d'être remplies. On la dessine
 // sombre et granuleuse, avec une trame de hachures, pour qu'un empire se
 // détache sur un monde — et non sur du vide.
-export function drawUnknown(ctx, game, col, row) {
-  const [x, y] = hexToPixel(col, row, HEX_SIZE);
-  const n = tileNoise(col, row);
-  pathHex(ctx, x, y, HEX_SIZE + 0.5);
-  ctx.fillStyle = vary('#1b232e', (n - 0.5) * 0.3);
-  ctx.fill();
-  // quelques hachures éparses : la main du cartographe sur une marge vierge
-  if (n > 0.76) {
-    ctx.save();
-    pathHex(ctx, x, y, HEX_SIZE - 2);
-    ctx.clip();
-    ctx.strokeStyle = 'rgba(120,140,165,0.10)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let i = -2; i <= 2; i++) {
-      ctx.moveTo(x - HEX_SIZE + i * 11, y + HEX_SIZE);
-      ctx.lineTo(x + i * 11, y - HEX_SIZE);
-    }
-    ctx.stroke();
-    ctx.restore();
-  }
-  strokeHex(ctx, x, y, HEX_SIZE + 0.5, 'rgba(0,0,0,0.22)', 1);
-}
 
 // Une terre déjà parcourue mais que nul ne surveille : on s'en souvient, on ne
 // la voit pas. Un voile froid la sépare de ce que l'on observe vraiment.
-export function drawFogVeil(ctx, col, row) {
-  const [x, y] = hexToPixel(col, row, HEX_SIZE);
-  pathHex(ctx, x, y, HEX_SIZE + 0.5);
-  ctx.fillStyle = 'rgba(22, 32, 46, 0.34)';
-  ctx.fill();
-}
 
-export function drawTile(ctx, game, col, row, visible) {
+export function drawTile(ctx, game, col, row, visible, detail = 1) {
   const tile = tileAt(game, col, row);
   const [x, y] = hexToPixel(col, row, HEX_SIZE);
-  // le grain : ±7 % de clarté selon la case, pour que le terrain respire
-  const grain = (tileNoise(col, row) - 0.5) * 0.14;
-  const base = vary(TERRAINS[tile.terrain].color, grain);
-  const color = visible ? base : shade(base, 0.55);
-
-  pathHex(ctx, x, y, HEX_SIZE + 0.5);
-  ctx.fillStyle = color;
-  ctx.fill();
-  strokeHex(ctx, x, y, HEX_SIZE + 0.5, 'rgba(0,0,0,0.13)', 1);
-
-  // l'eau bouge : deux bandes claires décalées selon la case
-  if (TERRAINS[tile.terrain].water) {
-    ctx.save();
-    pathHex(ctx, x, y, HEX_SIZE + 0.5);
-    ctx.clip();
-    ctx.globalAlpha = visible ? 0.16 : 0.08;
-    ctx.fillStyle = '#cfe6f2';
-    const o = tileNoise(col + 7, row) * 20 - 10;
-    ctx.fillRect(x - HEX_SIZE, y - 9 + o * 0.3, HEX_SIZE * 2, 2);
-    ctx.fillRect(x - HEX_SIZE, y + 7 + o * 0.2, HEX_SIZE * 2, 1.5);
-    ctx.restore();
-    ctx.globalAlpha = 1;
-  }
-
+  const base = baseColor(game, tile);
   const dim = visible ? 1 : 0.55;
-
-  if (tile.relief === 'hills') {
-    ctx.fillStyle = shade(base, 0.8 * dim + (1 - dim) * 0.5);
-    for (const [dx, w] of [[-10, 9], [4, 11]]) {
-      ctx.beginPath();
-      ctx.ellipse(x + dx, y + 6, w, 6, 0, Math.PI, 0);
-      ctx.fill();
-    }
-  } else if (tile.relief === 'mountain') {
-    ctx.fillStyle = visible ? '#7d7468' : shade('#7d7468', 0.55);
-    ctx.beginPath();
-    ctx.moveTo(x - 16, y + 12); ctx.lineTo(x - 2, y - 14); ctx.lineTo(x + 10, y + 12);
-    ctx.closePath(); ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(x, y + 12); ctx.lineTo(x + 10, y - 6); ctx.lineTo(x + 18, y + 12);
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle = visible ? '#e8e6e0' : shade('#e8e6e0', 0.55);
-    ctx.beginPath();
-    ctx.moveTo(x - 7, y - 4.5); ctx.lineTo(x - 2, y - 14); ctx.lineTo(x + 2.8, y - 5);
-    ctx.closePath(); ctx.fill();
-  }
-
-  if (tile.feature === 'forest') {
-    ctx.fillStyle = visible ? '#3e6b3a' : shade('#3e6b3a', 0.55);
-    for (const [dx, dy, s] of [[-9, 4, 6], [1, 8, 7], [9, 2, 5.5]]) {
-      ctx.beginPath();
-      ctx.moveTo(x + dx - s, y + dy);
-      ctx.lineTo(x + dx, y + dy - s * 2);
-      ctx.lineTo(x + dx + s, y + dy);
-      ctx.closePath(); ctx.fill();
-    }
-  }
-
-  if (TERRAINS[tile.terrain].water) {
-    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
-    ctx.lineWidth = 1.4;
-    for (const [dx, dy] of [[-8, -4], [3, 5]]) {
-      ctx.beginPath();
-      ctx.arc(x + dx, y + dy + 3, 5, Math.PI * 1.15, Math.PI * 1.85);
-      ctx.stroke();
-    }
-  }
 
   if (tile.naturalWonder) {
     const glow = ctx.createRadialGradient(x, y, 4, x, y, HEX_SIZE);
@@ -601,22 +492,28 @@ export function drawTile(ctx, game, col, row, visible) {
     ctx.globalAlpha = 1;
   }
 
-  if (tile.resource) {
-    ctx.globalAlpha = dim;
-    ctx.font = '13px serif';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(RESOURCES[tile.resource].icon, x - HEX_SIZE * 0.62, y - HEX_SIZE * 0.42);
-    ctx.globalAlpha = 1;
+  if (tile.resource && detail >= 1) {
+    const g = RESOURCE_GLYPH[tile.resource];
+    if (g) {
+      ctx.save();
+      ctx.globalAlpha = dim * 0.92;
+      ctx.translate(x - HEX_SIZE * 0.5, y - HEX_SIZE * 0.44);
+      ctx.scale(0.8, 0.8);
+      g(ctx);
+      ctx.restore();
+    }
   }
 
-  if (tile.improvement) {
-    ctx.globalAlpha = dim;
-    ctx.font = '12px serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(IMPROVEMENTS[tile.improvement].icon, x + HEX_SIZE * 0.45, y + HEX_SIZE * 0.42);
-    ctx.globalAlpha = 1;
+  if (tile.improvement && detail >= 1) {
+    const g = IMPROVEMENT_GLYPH[tile.improvement];
+    if (g) {
+      ctx.save();
+      ctx.globalAlpha = dim * 0.95;
+      ctx.translate(x + HEX_SIZE * 0.42, y + HEX_SIZE * 0.4);
+      ctx.scale(0.82, 0.82);
+      g(ctx);
+      ctx.restore();
+    }
   }
 
   // merveille bâtie : halo doré, socle et nom — qu'elle rayonne sur la carte
@@ -844,32 +741,6 @@ export function drawRoads(ctx, game, player, drawList) {
 // Frontières : segments d'hexagone entre deux propriétaires différents.
 // Les côtes. Sans elles, la mer et la terre sont deux aplats qui se touchent ;
 // avec elles, le continent a une forme que l'œil retient.
-export function drawCoastlines(ctx, game, player, drawList) {
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = 'rgba(232, 240, 248, 0.30)';
-  for (const [c, r] of drawList) {
-    if (!isExplored(game, player, c, r)) continue;
-    const tile = tileAt(game, c, r);
-    if (!tile || TERRAINS[tile.terrain].water) continue;   // on borde la TERRE
-    const [x, y] = hexToPixel(c, r, HEX_SIZE);
-    const corners = hexCorners(x, y, HEX_SIZE - 0.5);
-    const dirs = (r & 1)
-      ? [[1, 0], [1, -1], [0, -1], [-1, 0], [0, 1], [1, 1]]
-      : [[1, 0], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1]];
-    const sideForDir = [0, 5, 4, 3, 2, 1];
-    ctx.beginPath();
-    dirs.forEach(([dc, dr], i) => {
-      const n = tileAt(game, c + dc, r + dr);
-      if (!n || !TERRAINS[n.terrain].water) return;
-      if (!isExplored(game, player, c + dc, r + dr)) return;
-      const side = sideForDir[i];
-      const a = corners[side], b = corners[(side + 1) % 6];
-      ctx.moveTo(a[0], a[1]);
-      ctx.lineTo(b[0], b[1]);
-    });
-    ctx.stroke();
-  }
-}
 
 // Les provinces. Un empire d'un seul tenant au trait plein, mais à l'intérieur
 // on doit lire ce qu'il administre : chaque territoire rattaché se distingue au
@@ -879,32 +750,26 @@ export function drawProvinceLines(ctx, game, player, drawList) {
   if (!terr.length) return;
   ctx.save();
   ctx.lineWidth = 1.2;
-  ctx.setLineDash([4, 4]);
+  ctx.setLineDash([3, 5]);
   for (const [c, r] of drawList) {
     if (!isExplored(game, player, c, r)) continue;
     const tile = tileAt(game, c, r);
     if (!tile || tile.owner === -1 || tile.territoryId == null || tile.territoryId < 0) continue;
     const civ = CIVS.find((cv) => cv.id === game.players[tile.owner].civId);
     const [x, y] = hexToPixel(c, r, HEX_SIZE);
-    const corners = hexCorners(x, y, HEX_SIZE - 4);
-    const dirs = (r & 1)
-      ? [[1, 0], [1, -1], [0, -1], [-1, 0], [0, 1], [1, 1]]
-      : [[1, 0], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1]];
-    const sideForDir = [0, 5, 4, 3, 2, 1];
-    ctx.strokeStyle = civ.color;
-    ctx.globalAlpha = 0.42;
+    ctx.strokeStyle = mix(civ.color, INK, 0.45);
+    ctx.globalAlpha = 0.5;
     ctx.beginPath();
-    dirs.forEach(([dc, dr], i) => {
+    dirsOf(r).forEach(([dc, dr], i) => {
       const n = tileAt(game, c + dc, r + dr);
       if (!n) return;
       // on ne trace qu'entre deux provinces du MÊME empire : la frontière
       // extérieure est déjà dite par le trait plein
       if (n.owner !== tile.owner) return;
       if (n.territoryId === tile.territoryId) return;
-      const side = sideForDir[i];
-      const a = corners[side], b = corners[(side + 1) % 6];
+      const [a, m, b] = edgePoints(x, y, HEX_SIZE - 4, SIDE_FOR_DIR[i]);
       ctx.moveTo(a[0], a[1]);
-      ctx.lineTo(b[0], b[1]);
+      ctx.quadraticCurveTo(m[0], m[1], b[0], b[1]);
     });
     ctx.stroke();
   }
@@ -913,54 +778,58 @@ export function drawProvinceLines(ctx, game, player, drawList) {
 }
 
 export function drawBorders(ctx, game, player, drawList) {
-  ctx.lineWidth = 2.5;
+  // Une frontière d'atlas est une BANDE de couleur posée à l'intérieur du
+  // territoire, plus un trait d'encre teintée. Jamais un lavis sur toute la
+  // case : le lavis salit le terrain et rend la carte boueuse.
+  const owned = [];
   for (const [c, r] of drawList) {
     if (!isExplored(game, player, c, r)) continue;
     const tile = tileAt(game, c, r);
-    if (tile.owner === -1) continue;
-    const color = CIVS.find((cv) => cv.id === game.players[tile.owner].civId).color;
-    const [x, y] = hexToPixel(c, r, HEX_SIZE);
-    const corners = hexCorners(x, y, HEX_SIZE - 1.5);
-    const dirs = (r & 1)
-      ? [[1, 0], [1, -1], [0, -1], [-1, 0], [0, 1], [1, 1]]
-      : [[1, 0], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1]];
-    const sideForDir = [0, 5, 4, 3, 2, 1];
-    dirs.forEach(([dc, dr], i) => {
-      const n = tileAt(game, c + dc, r + dr);
-      if (n && n.owner === tile.owner) return;
-      const side = sideForDir[i];
-      const a = corners[side], b = corners[(side + 1) % 6];
-      ctx.strokeStyle = color;
-      ctx.globalAlpha = 0.85;
-      ctx.beginPath();
-      ctx.moveTo(a[0], a[1]);
-      ctx.lineTo(b[0], b[1]);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-    });
-    pathHex(ctx, x, y, HEX_SIZE);
-    ctx.fillStyle = color;
-    ctx.globalAlpha = 0.07;
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    // lisibilité diplomatique : rouge = on est en guerre, vert = alliés
-    if (tile.owner !== 0) {
-      const st = diploStatus(game, 0, tile.owner);
-      if (st === 'war') {
-        pathHex(ctx, x, y, HEX_SIZE);
-        ctx.fillStyle = '#b03a48';
-        ctx.globalAlpha = 0.16;
-        ctx.fill();
-        ctx.globalAlpha = 1;
-      } else if (st === 'alliance' || st === 'union') {
-        pathHex(ctx, x, y, HEX_SIZE);
-        ctx.fillStyle = '#3f9c63';
-        ctx.globalAlpha = 0.10;
-        ctx.fill();
-        ctx.globalAlpha = 1;
-      }
+    if (!tile || tile.owner === -1) continue;
+    owned.push([c, r, tile]);
+  }
+  if (!owned.length) return;
+
+  ctx.save();
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  for (const [pass, width, alpha, inset] of [['band', 9, 0.2, 5.5], ['ink', 1.8, 0.9, 1.5]]) {
+    const paths = new Map();
+    for (const [c, r, tile] of owned) {
+      const [x, y] = hexToPixel(c, r, HEX_SIZE);
+      dirsOf(r).forEach(([dc, dr], i) => {
+        const n = tileAt(game, c + dc, r + dr);
+        if (n && n.owner === tile.owner) return;
+        const [a, m, b] = edgePoints(x, y, HEX_SIZE - inset, SIDE_FOR_DIR[i]);
+        let p = paths.get(tile.owner);
+        if (!p) { p = new Path2D(); paths.set(tile.owner, p); }
+        p.moveTo(a[0], a[1]);
+        p.quadraticCurveTo(m[0], m[1], b[0], b[1]);
+      });
+    }
+    ctx.lineWidth = width;
+    ctx.globalAlpha = alpha;
+    for (const [owner, path] of paths) {
+      const color = CIVS.find((cv) => cv.id === game.players[owner].civId).color;
+      ctx.strokeStyle = pass === 'ink' ? mix(color, INK, 0.3) : color;
+      ctx.stroke(path);
     }
   }
+  ctx.globalAlpha = 1;
+
+  // lisibilité diplomatique : un très léger voile rouge sur les terres d'un
+  // ennemi déclaré, rien d'autre
+  for (const [c, r, tile] of owned) {
+    if (tile.owner === 0) continue;
+    if (diploStatus(game, 0, tile.owner) !== 'war') continue;
+    const [x, y] = hexToPixel(c, r, HEX_SIZE);
+    pathHex(ctx, x, y, HEX_SIZE + 1);
+    ctx.fillStyle = '#b03a48';
+    ctx.globalAlpha = 0.11;
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
 }
 
 export function drawPath(ctx, unit) {
@@ -1008,155 +877,269 @@ export function drawKnownCity(ctx, game, city) {
   ctx.restore();
 }
 
-export function drawCity(ctx, game, city) {
+// Une ville d'atlas n'est pas une icône : c'est un lieu. De loin, un signe
+// conventionnel ; de près, une agglomération qui grandit avec sa population et
+// qui montre ce qu'elle a bâti. Les emplacements sont tirés du numéro de la
+// ville : une même ville a toujours le même plan.
+const CITY_SLOTS = (() => {
+  const out = [[0, 0]];
+  for (const [n, rad] of [[6, 12], [9, 21], [11, 29]]) {
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + (rad === 21 ? 0.33 : 0);
+      out.push([Math.cos(a) * rad * 1.08, Math.sin(a) * rad * 0.62]);
+    }
+  }
+  return out;
+})();
+
+export function cityTier(city) {
+  const p = city.pop || 1;
+  return p <= 2 ? 0 : p <= 5 ? 1 : p <= 9 ? 2 : p <= 14 ? 3 : 4;
+}
+
+export function drawCity(ctx, game, city, zoom = 1) {
   const [x, y] = hexToPixel(city.col, city.row, HEX_SIZE);
   const color = civOf(game.players[city.owner]).color;
+  const tier = cityTier(city);
 
-  // murs et château : l'enceinte se voit (crénelée autour de la ville)
-  const walled = city.buildings.includes('walls') || city.buildings.includes('castle');
+  // de loin : le signe conventionnel du cartographe
+  if (zoom < 0.62) {
+    ctx.save();
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = INK;
+    ctx.fillStyle = PAPER;
+    const rad = 4 + tier * 1.3;
+    ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(x, y, rad * 0.45, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    return;
+  }
+
+  const buildings = city.buildings || [];
+  const walled = buildings.includes('walls') || buildings.includes('castle');
+  const seed = (city.id + 1) * 97;
+
+  // ce que la ville montre : d'abord ses édifices marquants, puis ses maisons
+  const pieces = [];
+  if (zoom >= 0.95) {
+    const ranked = CITY_BUILDING_ART
+      .filter(([id, art]) => art && buildings.includes(id))
+      .sort((a, b) => b[2] - a[2])
+      .slice(0, 3 + tier);
+    for (const [, art] of ranked) pieces.push({ art: CITY_ART[art], scale: 0.62 });
+  }
+  if (city.capital && zoom >= 0.95 && !buildings.includes('castle')) {
+    pieces.unshift({ art: CITY_ART.temple, scale: 0.62 });
+  }
+  const houses = Math.min(16, 2 + tier * 3 + Math.round((city.pop || 1) * 0.5));
+  for (let i = 0; i < houses; i++) pieces.push({ house: true, scale: 0.6 });
+
+  // on pose chaque pièce sur son emplacement, puis on peint du fond vers
+  // l'avant : une ville vue de trois quarts se lit comme un tas
+  const placed = [];
+  for (let i = 0; i < pieces.length && i < CITY_SLOTS.length; i++) {
+    const [sx, sy] = CITY_SLOTS[i];
+    const n1 = tileNoise(seed + i, city.row + i * 7) - 0.5;
+    const n2 = tileNoise(city.col + i * 13, seed + i) - 0.5;
+    placed.push({ ...pieces[i], x: x + sx + n1 * 5, y: y + sy + n2 * 4 });
+  }
+  placed.sort((a, b) => a.y - b.y);
+
+  ctx.save();
+  // l'ombre du bourg, pour qu'il se décolle du papier
+  ctx.fillStyle = 'rgba(74,59,42,0.13)';
+  ctx.beginPath();
+  ctx.ellipse(x, y + 7, 15 + tier * 4.5, 8 + tier * 2.4, 0, 0, Math.PI * 2);
+  ctx.fill();
+
   if (walled) {
-    const stone = city.buildings.includes('castle') ? '#9a938a' : '#b0a898';
-    ctx.strokeStyle = stone;
-    ctx.lineWidth = 3;
+    const rx = 19 + tier * 4.6, ry = 12 + tier * 2.6;
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = INK;
+    ctx.fillStyle = 'rgba(236,226,200,0.55)';
     ctx.beginPath();
-    ctx.arc(x, y + 2, 19, 0, Math.PI * 2);
+    ctx.ellipse(x, y + 1, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
     ctx.stroke();
-    // créneaux
-    ctx.fillStyle = stone;
-    for (let a = 0; a < 8; a++) {
-      const ang = (a / 8) * Math.PI * 2;
-      ctx.fillRect(x + Math.cos(ang) * 19 - 2, y + 2 + Math.sin(ang) * 19 - 2, 4, 4);
+    // créneaux et tours de garde
+    ctx.fillStyle = 'rgba(240,232,210,0.95)';
+    for (let a = 0; a < 10; a++) {
+      const ang = (a / 10) * Math.PI * 2;
+      const px = x + Math.cos(ang) * rx, py = y + 1 + Math.sin(ang) * ry;
+      ctx.beginPath(); ctx.rect(px - 1.8, py - 1.8, 3.6, 3.6); ctx.fill(); ctx.stroke();
     }
   }
 
-  ctx.fillStyle = '#d8d3c8';
-  ctx.strokeStyle = 'rgba(0,0,0,0.35)';
-  ctx.lineWidth = 1;
-  for (const [dx, dy, w, h] of [[-12, -2, 9, 10], [-2, -8, 10, 16], [9, 0, 8, 8]]) {
-    ctx.fillRect(x + dx - w / 2, y + dy, w, h);
-    ctx.strokeRect(x + dx - w / 2, y + dy, w, h);
+  for (const p of placed) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.scale(p.scale, p.scale);
+    if (p.house) CITY_ART.house(ctx, 7 + tileNoise(p.x | 0, p.y | 0) * 3, 7);
+    else p.art(ctx);
+    ctx.restore();
   }
-  ctx.fillStyle = shade(color, 0.9);
-  for (const [dx, dy, w] of [[-12, -2, 9], [-2, -8, 10], [9, 0, 8]]) {
-    ctx.beginPath();
-    ctx.moveTo(x + dx - w / 2 - 1, y + dy);
-    ctx.lineTo(x + dx, y + dy - 6);
-    ctx.lineTo(x + dx + w / 2 + 1, y + dy);
-    ctx.closePath(); ctx.fill();
-  }
+
+  // l'étendard : la couleur du pays, plantée sur la ville
+  const fx = x + (walled ? 0 : 2), fy = y - (14 + tier * 3.4);
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx, fy + 13); ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(fx, fy);
+  ctx.lineTo(fx + (city.capital ? 13 : 9), fy + 2.6);
+  ctx.lineTo(fx, fy + 5.4);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
 }
 
 export function drawCityBanner(ctx, game, city) {
   const [x, y] = hexToPixel(city.col, city.row, HEX_SIZE);
   const color = civOf(game.players[city.owner]).color;
+  const tier = cityTier(city);
   const label = city.name;
-  ctx.font = 'bold 11px system-ui, sans-serif';
+  ctx.save();
+  ctx.font = '600 11px Georgia, "Times New Roman", serif';
   const tw = ctx.measureText(label).width;
-  const bw = tw + 30, bh = 16, bx = x - bw / 2, by = y - HEX_SIZE - 4;
-  ctx.fillStyle = 'rgba(20,26,34,0.85)';
-  roundRect(ctx, bx, by, bw, bh, 4);
+  const bw = tw + 26, bh = 16;
+  const bx = x - bw / 2, by = y - HEX_SIZE - 10 - tier * 3;
+
+  // l'étiquette : papier légèrement plus clair que la planche, filet d'encre
+  ctx.fillStyle = 'rgba(246,238,219,0.94)';
+  roundRect(ctx, bx, by, bw, bh, 3);
   ctx.fill();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 1.5;
-  roundRect(ctx, bx, by, bw, bh, 4);
+  ctx.strokeStyle = mix(color, INK, 0.35);
+  ctx.lineWidth = 1.1;
+  roundRect(ctx, bx, by, bw, bh, 3);
   ctx.stroke();
+  // la pastille du pays, à gauche
   ctx.fillStyle = color;
-  roundRect(ctx, bx, by, 16, bh, 4);
+  ctx.beginPath();
+  ctx.arc(bx + 9, by + bh / 2, 5.4, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = '#f6eedb';
+  ctx.font = 'bold 8px system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(String(city.pop), bx + 8, by + bh / 2 + 0.5);
-  ctx.textAlign = 'left';
-  ctx.fillText(label, bx + 20, by + bh / 2 + 0.5);
+  ctx.fillText(String(city.pop), bx + 9, by + bh / 2 + 0.5);
 
-  // barre de vie de la ville, toujours visible : une ville peut tomber
-  drawHpBar(ctx, x, by - 5, 36, city.hp / CITY_MAX_HP);
+  ctx.fillStyle = INK;
+  ctx.font = '600 11px Georgia, "Times New Roman", serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(label, bx + 18, by + bh / 2 + 0.5);
   if (city.capital) {
-    ctx.font = '9px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('★', bx + bw + 7, by + bh / 2 + 0.5);
+    ctx.fillStyle = '#9a6b2f';
+    ctx.font = '9px serif';
+    ctx.fillText('★', bx + bw + 3, by + bh / 2 + 0.5);
   }
+  ctx.restore();
+
+  if (city.hp < CITY_MAX_HP) drawHpBar(ctx, x, by - 5, 36, city.hp / CITY_MAX_HP);
 }
 
 export function drawUnit(ctx, game, unit, selected) {
   const [x, y] = hexToPixel(unit.col, unit.row, HEX_SIZE);
   const color = civOf(game.players[unit.owner]).color;
-  const def = UNIT_TYPES[unit.type];
+  const spent = unit.owner === 0 && unit.moves <= 0;
+  const cy = y + 4;
 
+  ctx.save();
+  // l'ombre portée du jeton
+  ctx.fillStyle = 'rgba(74,59,42,0.18)';
   ctx.beginPath();
-  ctx.arc(x, y + 6, 12, 0, Math.PI * 2);
-  ctx.fillStyle = shade(color, unit.moves > 0 || unit.owner !== 0 ? 1 : 0.6);
+  ctx.ellipse(x, cy + 12, 11, 4, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = selected ? '#ffffff' : 'rgba(0,0,0,0.4)';
-  ctx.lineWidth = selected ? 2.5 : 1.5;
-  ctx.stroke();
 
-  ctx.font = '13px serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(def.icon, x, y + 6);
+  // le jeton : papier fort, liseré au pays
+  ctx.beginPath();
+  ctx.arc(x, cy, 13, 0, Math.PI * 2);
+  ctx.fillStyle = spent ? 'rgba(226,215,189,0.9)' : 'rgba(246,238,219,0.97)';
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = spent ? mix(color, '#8f8572', 0.55) : color;
+  ctx.stroke();
+  if (selected) {
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = INK;
+    ctx.beginPath();
+    ctx.arc(x, cy, 16.5, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // la figure du métier
+  ctx.save();
+  ctx.translate(x, cy);
+  ctx.scale(0.86, 0.86);
+  ctx.globalAlpha = spent ? 0.55 : 1;
+  unitGlyph(unit.type)(ctx);
+  ctx.restore();
 
   if (unit.fortified) {
-    ctx.strokeStyle = 'rgba(255,255,255,0.8)';
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = mix(color, INK, 0.4);
+    ctx.setLineDash([3, 3]);
     ctx.beginPath();
-    ctx.arc(x, y + 6, 15, 0, Math.PI * 2);
+    ctx.arc(x, cy, 17.5, 0, Math.PI * 2);
     ctx.stroke();
+    ctx.setLineDash([]);
   }
   if (unit.auto) {
-    ctx.fillStyle = '#5fb8c9';
-    ctx.font = 'bold 9px system-ui, sans-serif';
-    ctx.fillText('⚙', x - 11, y - 2);
+    ctx.fillStyle = 'rgba(246,238,219,0.95)';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(x - 11, cy - 9, 5.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = INK;
+    ctx.font = 'bold 7px system-ui, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('A', x - 11, cy - 8.5);
   }
   if (isArmy(unit) && unit.legions.length > 1) {
-    ctx.fillStyle = '#141a22';
-    ctx.beginPath();
-    ctx.arc(x + 11, y - 2, 7, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = shade(color, 1.2);
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 9px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(String(unit.legions.length), x + 11, y - 1.5);
+    ctx.fillStyle = 'rgba(246,238,219,0.97)';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(x + 11, cy - 10, 6.6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = INK;
+    ctx.font = 'bold 9px Georgia, serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(unit.legions.length), x + 11, cy - 9.5);
   }
   if (unit.owner === 0 && promoPointsLeft(unit) > 0) {
-    ctx.font = '10px serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('🏅', x - 11, y - 10);
+    ctx.fillStyle = '#9a6b2f';
+    ctx.font = '11px serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('✦', x + 11, cy + 9);
   }
-  // banderole du pays sous les unités étrangères (guerre = rouge, allié = vert)
+
+  // banderole du pays sous les troupes étrangères
   if (unit.owner !== 0) {
     const civ = civOf(game.players[unit.owner]);
     const st = diploStatus(game, 0, unit.owner);
     const name = t(civ.key);
-    ctx.font = 'bold 8px system-ui, sans-serif';
-    const w = ctx.measureText(name).width + 8;
-    const by = y + 21;
-    ctx.fillStyle = st === 'war' ? 'rgba(120,30,40,0.92)'
-      : (st === 'alliance' || st === 'union') ? 'rgba(30,90,50,0.92)' : 'rgba(20,26,34,0.85)';
-    ctx.beginPath();
-    ctx.roundRect(x - w / 2, by - 6, w, 12, 4);
-    ctx.fill();
-    ctx.strokeStyle = civ.color;
-    ctx.lineWidth = 1;
+    ctx.font = '600 9px Georgia, serif';
+    const w = ctx.measureText(name).width + 10;
+    const by = cy + 20;
+    ctx.fillStyle = 'rgba(246,238,219,0.94)';
+    ctx.beginPath(); ctx.roundRect(x - w / 2, by - 6.5, w, 13, 3); ctx.fill();
+    ctx.strokeStyle = st === 'war' ? '#a8323f'
+      : (st === 'alliance' || st === 'union') ? '#3f7d52' : mix(civ.color, INK, 0.4);
+    ctx.lineWidth = st === 'war' ? 1.6 : 1;
     ctx.stroke();
-    ctx.fillStyle = st === 'war' ? '#ffb0b8' : '#e8e6e0';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    ctx.fillStyle = st === 'war' ? '#8e2733' : INK;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(name, x, by + 0.5);
   }
   const level = xpLevel(unit);
   if (level > 0) {
-    ctx.fillStyle = '#d9b13b';
-    ctx.font = '8px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('★'.repeat(level), x, y + 22);
+    ctx.fillStyle = '#9a6b2f';
+    ctx.font = '8px serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('★'.repeat(level), x, cy + 20);
   }
-  if (unit.hp < MAX_HP) drawHpBar(ctx, x, y - 12, 26, unit.hp / MAX_HP);
+  ctx.restore();
+  if (unit.hp < MAX_HP) drawHpBar(ctx, x, cy - 17, 26, unit.hp / MAX_HP);
 }
 
 export function drawHpBar(ctx, cx, cy, width, ratio) {

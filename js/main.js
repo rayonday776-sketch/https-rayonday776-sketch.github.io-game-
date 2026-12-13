@@ -5,6 +5,7 @@ import { PACT_KINDS, adoptDoctrine, attachableTerritories, cityYields, tradeNetw
 import { alive, applyBattleResult, createBattle, endBattleRound, pawnAttack, pawnCanReach, pawnMove, pawnTargets, runBattleAI } from './battle.js';
 import { applyDeal, audienceDueNow, buildArmyOffer, buildPeaceTerms, closeAudience, diploTurn, doPlot, evaluateDeal, requestAudience, resolveProposal } from './diplomacy.js';
 import { runAutomation, takeAITurn } from './ai.js';
+import { invalidateFogCache, resetMapCache } from './terrain.js';
 import { centerCameraOn, createCamera, drawMinimap, minimapToHex, render, screenToHex } from './render.js';
 import { $, bindJournal, measureTopBar, boardHexAt, demandText, renderAttention, setNotifyCtx, toggleJournal, hideArmiesPanel, hideAudiencePanel, hideBattlePanel, hideDiplomacyPanel, hideEmbassyPanel, hideEmpirePanel, hideStatsPanel, hideTechPanel, notify, showArmiesPanel, showAudiencePanel, showBattlePanel, showCasusBelliModal, showCityPanel, showDiplomacyPanel, showDistrictPanel, showEmbassyPanel, showEmpirePanel, showEraPickModal, showFundModal, showGameOver, showProposal, showStatsPanel, showTechPanel, showUnitPanel, updateTopBar } from './ui.js';
 
@@ -126,6 +127,7 @@ export function startNewGame() {
 }
 
 export function enterGame() {
+  resetMapCache(); // nouvelle carte : le cache du monde repart de zéro
   showScreen('gameScreen');
   for (const id of ['gameOver', 'pauseMenu', 'proposalModal', 'audiencePanel', 'battlePanel', 'cbModal', 'armiesPanel']) {
     $(id).classList.add('hidden');
@@ -524,6 +526,7 @@ function focusUnit(unit) {
 
 export function refreshUI() {
   if (!game) return;
+  invalidateFogCache();
   updateTopBar(game);
   renderAttention(attentionItems(), game.turn);
   // un fonds étranger est ouvert à l'investissement : le bouton Empire pulse

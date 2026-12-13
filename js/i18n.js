@@ -37,7 +37,8 @@ export const STRINGS = {
     'diff.note': '(la difficulté agit sur l’économie des IA)',
 
     'terrain.grassland': 'Prairie', 'terrain.plains': 'Plaine', 'terrain.desert': 'Désert',
-    'terrain.tundra': 'Toundra', 'terrain.snow': 'Neige', 'terrain.coast': 'Côte', 'terrain.ocean': 'Océan',
+    'terrain.tundra': 'Toundra', 'terrain.snow': 'Neige', 'terrain.lake': 'Lac',
+    'terrain.coast': 'Côte', 'terrain.ocean': 'Océan',
     'relief.flat': '', 'relief.hills': 'Collines', 'relief.mountain': 'Montagne',
     'feature.forest': 'Forêt',
     'res.wheat': 'Blé', 'res.cattle': 'Bétail', 'res.horses': 'Chevaux', 'res.iron': 'Fer',
@@ -820,7 +821,8 @@ export const STRINGS = {
     'diff.note': '(difficulty affects the AI economy)',
 
     'terrain.grassland': 'Grassland', 'terrain.plains': 'Plains', 'terrain.desert': 'Desert',
-    'terrain.tundra': 'Tundra', 'terrain.snow': 'Snow', 'terrain.coast': 'Coast', 'terrain.ocean': 'Ocean',
+    'terrain.tundra': 'Tundra', 'terrain.snow': 'Snow', 'terrain.lake': 'Lake',
+    'terrain.coast': 'Coast', 'terrain.ocean': 'Ocean',
     'relief.flat': '', 'relief.hills': 'Hills', 'relief.mountain': 'Mountain',
     'feature.forest': 'Forest',
     'res.wheat': 'Wheat', 'res.cattle': 'Cattle', 'res.horses': 'Horses', 'res.iron': 'Iron',
