@@ -166,14 +166,29 @@ export function findStartPositions(map, count, rng) {
   });
   if (!candidates.length) return [];
 
+  // On ne cherche plus le point le PLUS LOIN : des empires jetés aux quatre coins
+  // de la carte ne se rencontrent qu'au tiers de la partie, et toute la
+  // diplomatie arrive trop tard. On vise une BANDE de distance : assez loin pour
+  // avoir de la place, assez près pour que les voisins existent vite.
+  const span = Math.max(width, height);
+  const target = Math.max(7, Math.round(span * 0.28));
+  const floor = Math.max(5, Math.round(span * 0.17));
   const picks = [candidates[Math.floor(rng() * candidates.length)]];
   while (picks.length < count) {
-    let best = null, bestDist = -1;
-    // échantillonnage : garder le candidat le plus loin des choix existants
+    let best = null, bestScore = -Infinity;
     for (let i = 0; i < 400; i++) {
       const c = candidates[Math.floor(rng() * candidates.length)];
       const d = Math.min(...picks.map((p) => hexDistance(p.col, p.row, c.col, c.row)));
-      if (d > bestDist) { bestDist = d; best = c; }
+      if (d < floor) continue;                      // jamais collés
+      const score = -Math.abs(d - target);          // le plus proche de la cible
+      if (score > bestScore) { bestScore = score; best = c; }
+    }
+    if (!best) {                                     // bande introuvable : on reprend au plus loin
+      for (let i = 0; i < 200; i++) {
+        const c = candidates[Math.floor(rng() * candidates.length)];
+        const d = Math.min(...picks.map((p) => hexDistance(p.col, p.row, c.col, c.row)));
+        if (d > bestScore) { bestScore = d; best = c; }
+      }
     }
     picks.push(best);
   }

@@ -91,7 +91,7 @@ export const UNIT_TYPES = {
   // civiles
   settler: { key: 'unit.settler', icon: '🏕️', cost: 60, move: 2, strength: 0, ranged: 0, range: 0, sight: 2, civilian: true, tech: null },
   worker:  { key: 'unit.worker',  icon: '🛠️', cost: 40, move: 2, strength: 0, ranged: 0, range: 0, sight: 2, civilian: true, tech: null },
-  scout:   { key: 'unit.scout',   icon: '👁️', cost: 25, move: 3, strength: 8,  ranged: 0, range: 0, sight: 3, civilian: false, tech: null },
+  scout:   { key: 'unit.scout',   icon: '👁️', cost: 25, move: 3, strength: 8,  ranged: 0, range: 0, sight: 3, civilian: false, recon: true, tech: null },
   // terrestres — mêlée
   warrior:   { key: 'unit.warrior',   icon: '🗡️', cost: 35,  move: 2, strength: 18, ranged: 0, range: 0, sight: 2, civilian: false, tech: null },
   swordsman: { key: 'unit.swordsman', icon: '⚔️', cost: 65,  move: 2, strength: 35, ranged: 0, range: 0, sight: 2, civilian: false, tech: 'ironWorking' },

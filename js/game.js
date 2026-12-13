@@ -76,8 +76,16 @@ export function createGame(settings) {
       const t = tileAt(game, c, r);
       return t && !TERRAINS[t.terrain].water && t.relief !== 'mountain' && !t.naturalWonder;
     });
-    const [wc, wr] = spots.length ? spots[Math.floor(rng() * spots.length)] : [col, row];
+    const wIdx = spots.length ? Math.floor(rng() * spots.length) : -1;
+    const [wc, wr] = wIdx >= 0 ? spots[wIdx] : [col, row];
     spawnUnit(game, i, 'warrior', wc, wr); // l'armée de départ (1 légion)
+    // Un éclaireur, et il part de lui-même. Sans lui la carte reste noire :
+    // mesuré, un empire ne découvrait que 5 % du monde en quarante tours et ne
+    // rencontrait personne avant le tour 69 — la moitié du jeu jouée à l'aveugle.
+    const free = spots.filter((_, k) => k !== wIdx);
+    const [sc, sr] = free.length ? free[Math.floor(rng() * free.length)] : [col, row];
+    const scout = spawnUnit(game, i, 'scout', sc, sr);
+    if (scout) scout.auto = true;
   });
 
   for (const p of game.players) computeVisibility(game, p);
@@ -1570,6 +1578,10 @@ export function isAirMilitary(def) {
 
 // une pile peut porter des légions : armée de terre, flotte, escadrille
 export function isStackable(def) {
+  // L'éclaireur est un corps de reconnaissance : il ne se fond pas dans une
+  // armée. Il le faisait, et une armée qui passait sur lui l'absorbait sans
+  // un mot — un empire perdait sa vue dès le premier tour sans savoir pourquoi.
+  if (def.recon) return false;
   return isLandMilitary(def) || isNavalMilitary(def) || isAirMilitary(def);
 }
 
