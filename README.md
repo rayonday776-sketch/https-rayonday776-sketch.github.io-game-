@@ -3,6 +3,18 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.9 — élevage, taverne et tournois
+- Nouvel onglet **Élevage** : bergerie (laine), étable (lait), porcherie (viande), poulailler (œufs), fromagerie (lait → fromage)
+- Troupeaux visibles dans leurs enclos ; ils grandissent seuls, mangent du blé en hiver (sauf porcs et poules) et sont la cible des loups la nuit
+- Œufs, lait et fromage nourrissent le village même en hiver ; le tisserand fait des draps qui protègent du froid comme les fourrures
+- **Taverne** et **brasserie** : soirées entre amis, rumeurs, parfois des bagarres
+- **Lice de tournoi** : tous les 6 jours, joutes à cheval, le village applaudit et le vainqueur devient champion
+- **Événements au hasard** : saltimbanques, marchand de bétail, récolte exceptionnelle, grêle, pèlerin, trésor, réfugiés, querelle de voisins, loup blanc, comète, maître artisan, maladie du bétail
+- Villageois plus profonds : expérience et rang dans leur métier (apprenti → maître, recrue → capitaine), souhaits personnels, nouveaux traits (brave, peureux, bon vivant, habile), traits hérités des parents
+- Naissances corrigées : les couples se regroupent sous le même toit et les bébés ne comptent plus dans la place des maisons
+- Immigration plus prudente : il faut des réserves (plus en automne et en hiver) et une production qui nourrit tout le monde
+- Panneau des commandes repliable (clic), réduit automatiquement après quelques secondes
+
 ## Version 0.8 — militaire et loups
 - Nouvel onglet **Militaire** : caserne (jusqu'à 6 soldats), armurerie (planches → armes), tour de guet (un guetteur tire des flèches)
 - Soldats armés plus forts et plus résistants, entraînement près de la caserne, barres de vie
@@ -64,6 +76,8 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 - **Noblesse** : château, banquets, visite du roi, princes
 - **Technologie** : institut, académie, recherche, sciences, déblocage de nouveaux bâtiments
 - **Marchands** : port, caravanes, écuries, transporteurs, produits finis
-- **Élevage** : moutons (laine), vaches (lait, viande, cuir), porcs, poules, enclos et bergers
 - **Vie et monde (suite)** : ambitions et rivalités, héritage des traits, récoltes exceptionnelles, villages voisins qui vivent sans le joueur
+- **Monde en échiquier** : la carte devient une région parmi d'autres (par exemple 6 × 6), chacune avec ses atouts (plage, minerais, relief, climat, faune, flore, terres arables, rivières, montagnes) ; une ville rivale cherche aussi à s'étendre
+- **Relief** : collines et montagnes sur la carte
+- **Cultures et architectures** : bantoue, Afrique de l'Ouest, asiatique, européenne, arabe, avec leurs propres cartes
 - Plus tard : plusieurs villes reliées entre elles, modernisation
