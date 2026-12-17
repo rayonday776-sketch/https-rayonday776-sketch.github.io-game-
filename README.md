@@ -13,6 +13,7 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 - Lieux baptisés par les habitants (lacs, rivières, forêts, rochers) et affichés sur la carte
 - Vue carte lisible au dézoom, noms au-dessus des villageois de près, bulles de pensée
 - Équilibrage : pas d'immigration sans 3 jours de nourriture, départs pour famine plus lents
+- Panneau des mandats réductible et déplaçable (position mémorisée)
 
 ## Version 0.6
 - Religion : choix de la foi du royaume (catholicisme d'abord, les autres confessions viendront)

@@ -43,6 +43,9 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 #speed{display:flex;gap:3px}
 #speed button{width:40px;font:18px "Jersey 10",monospace}
 #quests{position:fixed;right:8px;top:92px;width:290px;padding:12px 14px;max-height:calc(100vh - 330px);overflow:auto}
+#qhead{cursor:move;display:flex;justify-content:space-between;align-items:center;user-select:none}
+#qmin{width:28px;height:26px;padding:0;font:18px "Jersey 10",monospace;margin-left:8px}
+#quests.min{width:auto;padding:6px 10px}#quests.min #qlist,#quests.min #advice{display:none}#quests.min h3{margin:0;font-size:20px}
 #quests h3,#info h3,#found h3{margin:0 0 8px;font:25px "Jersey 10",monospace;color:var(--gold);font-weight:400}
 .q{padding:8px 0;border-top:1px solid #6e523655}
 .q b{display:block;font-size:16px}
@@ -134,7 +137,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
   <p>Explorez la carte et cliquez là où vos colons s'installeront. Cherchez la forêt, la pierre, l'eau et la terre fertile.</p>
   <div id="fstats"></div>
 </div>
-<div id="quests" class="panel"><h3>Mandats du royaume</h3><div id="qlist"></div><div id="advice"></div></div>
+<div id="quests" class="panel"><h3 id="qhead" title="Glisser pour déplacer · clic sur ▾ pour réduire">Mandats du royaume<button id="qmin" title="Réduire / déployer">▾</button></h3><div id="qlist"></div><div id="advice"></div></div>
 <div id="info" class="panel" hidden></div>
 
 <div id="bottom">
@@ -1206,6 +1209,13 @@ $('info').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!
   else if(k==='diet'){const r=a.dataset.r;if(G.diet[r]&&FOOD.filter(f=>G.diet[f]).length<2)toast('Il faut garder au moins un aliment.',1);else G.diet[r]=G.diet[r]?0:1}
   else if(sel&&sel.b){const b=sel.b;if(k==='wm')wantJob(b,-1);if(k==='wp')wantJob(b,1);if(k==='prio')b.prio=b.prio?0:1;if(k==='move'){setTool({b:b.type,move:b.id,r:0});select(null);return}if(k==='demo')demolish(b)}
   if(sel)renderInfo();updateHUD()});
+{const q=$('quests'),st=JSON.parse(localStorage.getItem('royaume_qpos')||'{}');const keep=()=>{try{localStorage.setItem('royaume_qpos',JSON.stringify(st))}catch(e){}};
+  const place=()=>{if(st.x!=null){q.style.left=Math.min(innerWidth-60,Math.max(0,st.x))+'px';q.style.top=Math.min(innerHeight-40,Math.max(0,st.y))+'px';q.style.right='auto'}q.classList.toggle('min',!!st.min);$('qmin').textContent=st.min?'▸':'▾'};place();
+  $('qmin').addEventListener('click',e=>{e.stopPropagation();st.min=!st.min;place();keep()});
+  $('qhead').addEventListener('pointerdown',e=>{if(e.target.id==='qmin')return;const r=q.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;$('qhead').setPointerCapture(e.pointerId);
+    const mv=ev=>{st.x=ev.clientX-ox;st.y=ev.clientY-oy;place()},up=()=>{$('qhead').removeEventListener('pointermove',mv);$('qhead').removeEventListener('pointerup',up);keep()};
+    $('qhead').addEventListener('pointermove',mv);$('qhead').addEventListener('pointerup',up)});
+  addEventListener('resize',place)}
 $('crest').addEventListener('click',()=>{if(G.founded)select(sel&&sel.chron?null:{chron:1})});
 $('evB').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&!b.disabled)answerEv(+b.dataset.k)});
 $('resbar').addEventListener('click',e=>{if(e.target.closest('[data-cl]'))select({clergy:1});else if(e.target.closest('[data-p]'))select({pop:1});else if(e.target.closest('[data-e]'))select({eco:1})});
