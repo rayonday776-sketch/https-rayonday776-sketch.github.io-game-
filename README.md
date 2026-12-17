@@ -3,6 +3,15 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.8 — militaire et loups
+- Nouvel onglet **Militaire** : caserne (jusqu'à 6 soldats), armurerie (planches → armes), tour de guet (un guetteur tire des flèches)
+- Soldats armés plus forts et plus résistants, entraînement près de la caserne, barres de vie
+- **Loups** dès le jour 10, surtout en automne et en hiver : ils chassent les cerfs et rôdent la nuit près du village. Les villageois se défendent entre eux, chasseurs et soldats les abattent (peaux en butin)
+- **Camps de brigands** avec un chef nommé : raids réguliers qui pillent les réserves et l'or, alarme qui renvoie les villageois chez eux
+- **Assaut** : cliquer sur un camp puis « Lancer l'assaut ». Détruire le camp rapporte de l'or et des armes
+- Difficulté (paisible à rude) et fréquence des menaces réglables dans le menu
+- Mandats « La garde » et « Sus aux brigands », conseils du conseiller, événements dans la chronique
+
 ## Version 0.7 — la vie des villageois
 - Chaque villageois a un « cerveau » : 1 ou 2 traits (travailleur, paresseux, jovial, grincheux, pieux, sociable, romantique, gourmand, robuste, fragile)
 - Souvenirs qui changent l'humeur (messe, faim, froid, noces, naissance, deuil, incendie…), visibles dans sa fiche
@@ -50,11 +59,11 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 - Mandats (objectifs), sauvegarde locale
 
 ## Feuille de route : factions
-- **Militaire** : garnison, camps, petites batailles, invasions (difficulté et fréquence réglables)
+- **Militaire (suite)** : murailles et palissades, archers, armées d'invasion, équipement
 - **Clergé** : choix de la religion ; on commence par le catholicisme (église, monastère, prêtres). Plus tard : protestantisme, islam, judaïsme, spiritualité bantoue
 - **Noblesse** : château, banquets, visite du roi, princes
 - **Technologie** : institut, académie, recherche, sciences, déblocage de nouveaux bâtiments
 - **Marchands** : port, caravanes, écuries, transporteurs, produits finis
 - **Élevage** : moutons (laine), vaches (lait, viande, cuir), porcs, poules, enclos et bergers
-- **Vie et monde (suite)** : ambitions et rivalités, héritage des traits, loups, récoltes exceptionnelles, villages voisins qui vivent sans le joueur
+- **Vie et monde (suite)** : ambitions et rivalités, héritage des traits, récoltes exceptionnelles, villages voisins qui vivent sans le joueur
 - Plus tard : plusieurs villes reliées entre elles, modernisation
