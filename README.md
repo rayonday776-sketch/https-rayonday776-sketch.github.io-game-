@@ -3,6 +3,17 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.7 — la vie des villageois
+- Chaque villageois a un « cerveau » : 1 ou 2 traits (travailleur, paresseux, jovial, grincheux, pieux, sociable, romantique, gourmand, robuste, fragile)
+- Souvenirs qui changent l'humeur (messe, faim, froid, noces, naissance, deuil, incendie…), visibles dans sa fiche
+- Amitiés, mariages, naissances, enfants qui jouent puis travaillent à 14 ans, vieillesse et décès (1 an par saison)
+- Maladies et épidémies, herboriste pour soigner, cimetière pour adoucir le deuil
+- Incendies : les villageois forment une chaîne de seaux, un puits ou un point d'eau proche aide à sauver le bâtiment
+- Colporteur de passage (achat et vente), chronique du village (clic sur le blason)
+- Lieux baptisés par les habitants (lacs, rivières, forêts, rochers) et affichés sur la carte
+- Vue carte lisible au dézoom, noms au-dessus des villageois de près, bulles de pensée
+- Équilibrage : pas d'immigration sans 3 jours de nourriture, départs pour famine plus lents
+
 ## Version 0.6
 - Religion : choix de la foi du royaume (catholicisme d'abord, les autres confessions viendront)
 - Ferveur (0–100) : agit sur le bonheur et l'attractivité
@@ -44,5 +55,5 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 - **Technologie** : institut, académie, recherche, sciences, déblocage de nouveaux bâtiments
 - **Marchands** : port, caravanes, écuries, transporteurs, produits finis
 - **Élevage** : moutons (laine), vaches (lait, viande, cuir), porcs, poules, enclos et bergers
-- **Vie et monde** : un « cerveau » pour chaque villageois (traits, humeurs, mémoire, relations, familles, naissances et décès), événements dynamiques (incendies, maladies, loups, voyageurs, récoltes exceptionnelles), un monde qui vit sans le joueur
+- **Vie et monde (suite)** : ambitions et rivalités, héritage des traits, loups, récoltes exceptionnelles, villages voisins qui vivent sans le joueur
 - Plus tard : plusieurs villes reliées entre elles, modernisation
