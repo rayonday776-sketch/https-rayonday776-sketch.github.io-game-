@@ -3,6 +3,18 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.10 — relief et climats
+- **Montagnes en gradins** (jusqu'à 4 niveaux), falaises, sommets enneigés et quelques pins sur les pentes ; infranchissables et non constructibles
+- **4 climats** à choisir avant de fonder :
+  - Tempéré : quatre saisons, l'équilibre
+  - Montagnard : beaucoup de montagnes, hivers rudes (deux fois plus de bois de chauffage), mines riches
+  - Méditerranéen : peu de forêts, étés secs (baies et champs souffrent), hiver doux sans neige où l'on cultive un peu
+  - Tropical : forêts denses, jamais de froid, saison sèche à la place de l'hiver, maladies plus fréquentes
+- **Mine** au pied des montagnes : fer et pierre, parfois un filon d'or
+- **Forge** : le fer devient des outils ; avec des outils en réserve, tous les ouvriers travaillent 15 % plus vite
+- Les villageois baptisent aussi les montagnes ; l'aperçu de fondation indique les montagnes proches et le climat
+- Départs pendant une famine plus progressifs ; comètes plus rares
+
 ## Version 0.9 — élevage, taverne et tournois
 - Nouvel onglet **Élevage** : bergerie (laine), étable (lait), porcherie (viande), poulailler (œufs), fromagerie (lait → fromage)
 - Troupeaux visibles dans leurs enclos ; ils grandissent seuls, mangent du blé en hiver (sauf porcs et poules) et sont la cible des loups la nuit
@@ -78,6 +90,5 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 - **Marchands** : port, caravanes, écuries, transporteurs, produits finis
 - **Vie et monde (suite)** : ambitions et rivalités, héritage des traits, récoltes exceptionnelles, villages voisins qui vivent sans le joueur
 - **Monde en échiquier** : la carte devient une région parmi d'autres (par exemple 6 × 6), chacune avec ses atouts (plage, minerais, relief, climat, faune, flore, terres arables, rivières, montagnes) ; une ville rivale cherche aussi à s'étendre
-- **Relief** : collines et montagnes sur la carte
 - **Cultures et architectures** : bantoue, Afrique de l'Ouest, asiatique, européenne, arabe, avec leurs propres cartes
 - Plus tard : plusieurs villes reliées entre elles, modernisation

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Royaume — v0.9</title>
+<title>Royaume — v0.10</title>
 <meta name="claude:search" content="Royaume est un jeu de gestion et de construction de village médiéval dans le navigateur, en 2D isométrique façon pixel art avec rotation libre de la caméra. On choisit où fonder son village, on peint des zones résidentielles, on affecte bâtisseurs, bûcherons, pêcheurs, fermiers, meuniers et boulangers, on construit ponts, entrepôts et chaînes de production, et l'on traverse les saisons jusqu'à l'hiver enneigé. City-builder inspiré de Foundation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,6 +93,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 #found{position:fixed;left:50%;top:92px;transform:translateX(-50%);padding:12px 18px;width:min(520px,92vw);text-align:center}
 #found p{margin:2px 0;color:var(--dim)}
 #fstats{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin-top:8px;font:20px "Jersey 10",monospace}
+#fclim{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}#fclim button{width:auto;padding:2px 10px;font:18px 'Jersey 10',monospace}#fclim button.on{outline:2px solid #f0c860}#fclim p{width:100%;margin:2px 0 0;font-size:14px;text-align:center}
 #fstats span{display:flex;align-items:center;gap:5px}
 #toasts{position:fixed;top:96px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
 .toast{padding:8px 16px;font-size:15px;animation:tin .3s ease-out}
@@ -136,6 +137,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 <div id="found" class="panel" hidden>
   <h3>Fondez votre village</h3>
   <p>Explorez la carte et cliquez là où vos colons s'installeront. Cherchez la forêt, la pierre, l'eau et la terre fertile.</p>
+  <div id="fclim"></div>
   <div id="fstats"></div>
 </div>
 <div id="quests" class="panel"><h3 id="qhead" title="Glisser pour déplacer · clic sur ▾ pour réduire">Mandats du royaume<button id="qmin" title="Réduire / déployer">▾</button></h3><div id="qlist"></div><div id="advice"></div></div>
@@ -162,7 +164,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 <div id="sys" hidden>
   <div class="panel">
     <h2>Royaume</h2>
-    <p>Chroniques d'un nouveau monde · version 0.9</p>
+    <p>Chroniques d'un nouveau monde · version 0.10</p>
     <button id="bResume">Reprendre</button>
     <button id="bSave">Sauvegarder</button>
     <button id="bLoad">Charger la sauvegarde</button>
@@ -177,7 +179,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 {
 'use strict';
 /* ================================================================
-   ROYAUME v0.9 — city-builder médiéval, 2D isométrique pixel art
+   ROYAUME v0.10 — city-builder médiéval, 2D isométrique pixel art
    G = état d'UNE ville (prévu pour plusieurs villes reliées plus tard).
    Ressources stockées physiquement dans les bâtiments de stockage.
    ================================================================ */
@@ -219,7 +221,7 @@ function seg(c,a,b,col){c.strokeStyle=col;c.lineWidth=1;c.beginPath();c.moveTo(a
 
 /* ---------------- saisons ---------------- */
 const seasonIdx=()=>G?Math.floor((G.day-1)/SD)%4:1;
-const season=()=>SEASONS[seasonIdx()];
+const season=()=>(typeof CLIM!=='undefined'&&G&&G.clim?CL().seas:SEASONS)[seasonIdx()];
 const winter=()=>seasonIdx()===3;
 
 /* ---------------- sprites pixel art ---------------- */
@@ -286,6 +288,9 @@ function buildSprites(){
 /* ---------------- icônes pixel ---------------- */
 const IPAL={k:'#22170e',b:'#8a5a33',B:'#b07a45',y:'#e2b04a',Y:'#f6d98a',o:'#b5782a',g:'#7d796f',G:'#c2bdb0',r:'#b8432f',R:'#e0675a',n:'#4f7d36',N:'#86b04f',s:'#e6b98e',c:'#4a7aa8',C:'#9fc4e0',p:'#ece0c4',w:'#5a3d26',m:'#e8c063',P:'#f6f0e0'};
 const IBMP={
+ iron:["..........","..........","...kkk....","..kgGgk...",".kgGrgGk..",".kgrgGgkk.","kgGgGrgGk.","kggrgggk..",".kkkkkkk..",".........."],
+ tools:["..........",".kkkk.....",".kGGk.....","..kbk...k.","..kbk..kGk","..kbk.kGk.","..kbkkGk..","..kbbkk...","..kkk.....",".........."],
+ mtn:["..........","....k.....","...kPk....","..kPgGk...","..kgGgk.k.",".kgGgGkgk.",".kgggGgggk","kgGgggGggk","kkkkkkkkkk",".........."],
  sheep:["..........","..PPPPP...",".PPPPPPPkk","PPpPPpPPkk","PPPPPPPPk.",".PPpPPPP..",".k.k..k.k.",".k.k..k.k.","..........",".........."],
  milk:["..kkkkk...","..kPPPk...",".kPPPPPk..",".kPPPPPkkk",".kPPPPPk.k",".kPPPPPkkk",".kPPPPPk..",".kCPPPCk..","..kkkkk...",".........."],
  egg:["..........","...kkk....","..kPPPk...",".kPPPPPk..",".kPPPPPk..","kPPPPPPPk.","kPPPpPPPk.",".kPPpPPk..","..kkkkk...",".........."],
@@ -328,11 +333,11 @@ function buildIcons(){for(const k in IBMP){const c=mk(10,10,s=>{IBMP[k].forEach(
 const ic=(k,cls)=>`<img class="${cls||'ic'}" src="${ICON[k]}" alt="">`;
 
 /* ---------------- ressources ---------------- */
-const RES=['wood','planks','stone','berries','fish','meat','wheat','flour','bread','beer','hides','furs','weapons','wool','milk','eggs','cheese','cloth'];
+const RES=['wood','planks','stone','berries','fish','meat','wheat','flour','bread','beer','hides','furs','weapons','wool','milk','eggs','cheese','cloth','iron','tools'];
 const FOOD=['berries','fish','meat','bread','eggs','milk','cheese'];
 const RM={wood:['Bois','wood','#9a6a3c'],planks:['Planches','planks','#e0c08a'],stone:['Pierre','stone','#a9a294'],berries:['Baies','berries','#c23548'],
-  fish:['Poisson','fish','#9fb8c4'],wheat:['Blé','wheat','#e2c46a'],flour:['Farine','flour','#f2ead8'],bread:['Pain','food','#d6a052'],beer:['Bière','beer','#c98a2a'],meat:['Viande','meat','#b0473a'],hides:['Peaux','hides','#a07850'],furs:['Fourrures','furs','#8a6a4a'],weapons:['Armes','sword','#b8bcc0'],wool:['Laine','wool','#e8e2d4'],milk:['Lait','milk','#f4f2ea'],eggs:['Œufs','egg','#f2e6c8'],cheese:['Fromage','cheese','#e8c063'],cloth:['Draps','cloth','#6a8ab0'],gold:['Or','gold','#e8c063']};
-const PILE={wood:'logs',planks:'planks',stone:'stones',berries:'basket',fish:'fishcrate',wheat:'sackY',flour:'sack',bread:'breadcrate',beer:'barrel',meat:'meatcrate',hides:'hides',furs:'furs',weapons:'crates',wool:'sack',milk:'barrel',eggs:'basket',cheese:'breadcrate',cloth:'furs'};
+  fish:['Poisson','fish','#9fb8c4'],wheat:['Blé','wheat','#e2c46a'],flour:['Farine','flour','#f2ead8'],bread:['Pain','food','#d6a052'],beer:['Bière','beer','#c98a2a'],meat:['Viande','meat','#b0473a'],hides:['Peaux','hides','#a07850'],furs:['Fourrures','furs','#8a6a4a'],weapons:['Armes','sword','#b8bcc0'],wool:['Laine','wool','#e8e2d4'],milk:['Lait','milk','#f4f2ea'],eggs:['Œufs','egg','#f2e6c8'],cheese:['Fromage','cheese','#e8c063'],cloth:['Draps','cloth','#6a8ab0'],iron:['Fer','iron','#8a8f96'],tools:['Outils','tools','#a0a4a8'],gold:['Or','gold','#e8c063']};
+const PILE={wood:'logs',planks:'planks',stone:'stones',berries:'basket',fish:'fishcrate',wheat:'sackY',flour:'sack',bread:'breadcrate',beer:'barrel',meat:'meatcrate',hides:'hides',furs:'furs',weapons:'crates',wool:'sack',milk:'barrel',eggs:'basket',cheese:'breadcrate',cloth:'furs',iron:'stones',tools:'crates'};
 const rn=r=>RM[r][0].toLowerCase();
 
 /* ---------------- définitions ---------------- */
@@ -364,6 +369,8 @@ const DEF={
  brewery:{name:'Brasserie',cat:'prod',w:2,h:2,cost:{planks:12,stone:8},workers:1,bt:16,kind:'conv',conv:{i:'wheat',o:'beer',n:2,r:1,t:9},tier:0,desc:'Brasse la bière avec le blé. Indispensable à une bonne taverne.'},
  tavern:{name:'Taverne',cat:'serv',w:3,h:2,cost:{wood:20,planks:15,stone:10},workers:1,bt:20,radius:18,need:'tavern',tier:0,desc:'Le soir, les villageois viennent y boire une bière et se faire des amis… et parfois se battre. On y entend des rumeurs.'},
  lists:{name:'Lice de tournoi',cat:'mil',w:5,h:3,cost:{wood:30,planks:20},workers:0,bt:20,fence:1,tier:0,desc:'Tous les 6 jours, les hérauts proposent un tournoi : le village vient applaudir, les soldats s’aguerrissent et le vainqueur devient champion.'},
+ mine:{name:'Mine',cat:'prod',w:2,h:2,cost:{wood:20,planks:10},workers:3,bt:18,kind:'mine',mtn:1,tier:0,desc:'Creusée au pied d’une montagne : minerai de fer et pierre. Les mineurs tombent parfois sur un filon d’or.'},
+ forge:{name:'Forge',cat:'prod',w:2,h:2,cost:{planks:10,stone:15},workers:1,bt:16,kind:'conv',conv:{i:'iron',o:'tools',n:2,r:1,t:10},tier:0,desc:'Forge des outils avec le fer. Tant qu’il y a des outils en réserve, tous les ouvriers travaillent 15 % plus vite.'},
  storehouse:{name:'Entrepôt',cat:'store',w:3,h:3,cost:{wood:20,planks:10},workers:0,bt:18,store:200,tier:0,desc:'Réserve de 200 par ressource. Les marchandises s’empilent dans sa cour.'},
  well:{name:'Puits',cat:'serv',w:1,h:1,cost:{wood:5,stone:12},workers:0,bt:8,radius:9,tier:0,need:'water',desc:"Apporte l'eau aux maisons de son rayon."},
  market:{name:'Marché',cat:'serv',w:3,h:3,cost:{planks:20,stone:15},workers:2,bt:22,radius:12,tier:1,need:'market',desc:'Distribue les biens aux maisons proches. Demande des marchands.'},
@@ -376,9 +383,9 @@ const CATS=[{id:'zone',name:'Aménagement',icon:'flag'},{id:'food',name:'Nourrit
 const ZT={res:{name:'Zone résidentielle',icon:'house',desc:'Les colons y bâtissent leurs maisons.'},field:{name:'Champs',icon:'wheat',desc:'Cultivés par les fermes proches. Vert = terre fertile.'},
  road:{name:'Chemin',icon:'path',desc:'On y marche plus vite. Les sentiers naissent aussi des pas.'},bridge:{name:'Pont',icon:'bridge',desc:'Glissez par-dessus l’eau. 3 planches par case.'},
  erase:{name:'Effacer',icon:'x',desc:'Retire zones, champs et chemins.'},demolish:{name:'Démolir',icon:'hammer',desc:'Détruit un bâtiment (50 % remboursés).'}};
-const JOB={workshop:'Bâtisseur',woodcutter:'Bûcheron',quarry:'Carrier',sawmill:'Scieur',gatherer:'Cueilleur',fisher:'Pêcheur',farm:'Fermier',mill:'Meunier',bakery:'Boulanger',market:'Marchand',chapel:'Curé',church:'Curé',monastery:'Moine',hunter:'Chasseur',furrier:'Pelletier',herbalist:'Herboriste',barracks:'Soldat',armory:'Armurier',tower:'Guetteur',sheepfold:'Berger',cowshed:'Vacher',pigsty:'Porcher',henhouse:'Volailler',dairy:'Fromager',weaver:'Tisserand',brewery:'Brasseur',tavern:'Tavernier'};
-const SHIRT={none:'#8a8478',workshop:'#c8742a',woodcutter:'#5f7f34',quarry:'#767a82',sawmill:'#8a5a33',gatherer:'#9c3d4a',fisher:'#2f7f86',farm:'#c9a03c',mill:'#d8cfb8',bakery:'#e8dcc4',market:'#3f6fa0',chapel:'#2a2430',church:'#2a2430',monastery:'#6b4a2e',hunter:'#4d5a2c',furrier:'#9a7048',herbalist:'#5c8a4a',barracks:'#a8322a',armory:'#4a4a52',tower:'#3d6b3a',sheepfold:'#8a9a6a',cowshed:'#6a5a4a',pigsty:'#a8706a',henhouse:'#c8a060',dairy:'#d8d2c0',weaver:'#7a5a8a',brewery:'#a8782a',tavern:'#8a3a2a'};
-const HAT={workshop:'#e8b440',farm:'#e0c878',fisher:'#2c4a66',bakery:'#f6f2ea',chapel:'#1e1a26',church:'#1e1a26',monastery:'#56391f',hunter:'#6a4a2a',barracks:'#9aa0a6',tower:'#5a4a30',sheepfold:'#5a4a2a',dairy:'#f2eee4',woodcutter:'#3f5a25',mill:'#bfb6a0'};
+const JOB={workshop:'Bâtisseur',woodcutter:'Bûcheron',quarry:'Carrier',sawmill:'Scieur',gatherer:'Cueilleur',fisher:'Pêcheur',farm:'Fermier',mill:'Meunier',bakery:'Boulanger',market:'Marchand',chapel:'Curé',church:'Curé',monastery:'Moine',hunter:'Chasseur',furrier:'Pelletier',herbalist:'Herboriste',barracks:'Soldat',armory:'Armurier',tower:'Guetteur',sheepfold:'Berger',cowshed:'Vacher',pigsty:'Porcher',henhouse:'Volailler',dairy:'Fromager',weaver:'Tisserand',brewery:'Brasseur',tavern:'Tavernier',mine:'Mineur',forge:'Forgeron'};
+const SHIRT={none:'#8a8478',workshop:'#c8742a',woodcutter:'#5f7f34',quarry:'#767a82',sawmill:'#8a5a33',gatherer:'#9c3d4a',fisher:'#2f7f86',farm:'#c9a03c',mill:'#d8cfb8',bakery:'#e8dcc4',market:'#3f6fa0',chapel:'#2a2430',church:'#2a2430',monastery:'#6b4a2e',hunter:'#4d5a2c',furrier:'#9a7048',herbalist:'#5c8a4a',barracks:'#a8322a',armory:'#4a4a52',tower:'#3d6b3a',sheepfold:'#8a9a6a',cowshed:'#6a5a4a',pigsty:'#a8706a',henhouse:'#c8a060',dairy:'#d8d2c0',weaver:'#7a5a8a',brewery:'#a8782a',tavern:'#8a3a2a',mine:'#5a5450',forge:'#3a3a40'};
+const HAT={workshop:'#e8b440',farm:'#e0c878',fisher:'#2c4a66',bakery:'#f6f2ea',chapel:'#1e1a26',church:'#1e1a26',monastery:'#56391f',hunter:'#6a4a2a',barracks:'#9aa0a6',tower:'#5a4a30',sheepfold:'#5a4a2a',dairy:'#f2eee4',mine:'#c8a030',woodcutter:'#3f5a25',mill:'#bfb6a0'};
 const HAIR=['#2e1f14','#5a3a1e','#8a5a2a','#c9a45a','#3b3b3b','#7a2e1a'];
 const NM=['Jehan','Guillaume','Thibault','Bertrand','Arnaud','Gaspard','Mathieu','Renaud','Hugues','Aubin','Gauthier','Robert','Étienne','Colin','Perrin','Enguerrand'];
 const NF=['Isabeau','Mahaut','Aliénor','Jehanne','Margot','Perrine','Agnès','Béatrix','Clémence','Héloïse','Ysabel','Sibylle','Guillemette','Blanche','Ermengarde'];
@@ -417,6 +424,8 @@ const MODELS={
  barracks:{parts:[{r:[.2,.25,2.1,1.5],h:.7,roof:'gable',rh:.5,ax:'x',wall:'stone',rc:'red',door:1}],ex:[{k:'flag',p:[2.6,.5]},{k:'crates',p:[2.55,1.6]}]},
  armory:{parts:[{r:[.25,.3,1.6,1.45],h:.55,roof:'gable',rh:.42,ax:'x',wall:'stone',rc:'slate',door:1},{r:[.35,.45,.6,.7],z:.75,h:.4,roof:'none',wall:'stone',top:1,win:0,chim:2}],ex:[{k:'crates',p:[1.75,1.7]},{k:'block',p:[1.78,.65]}]},
  tower:{parts:[{r:[.2,.2,.8,.8],h:2.1,roof:'pyr',rh:.6,wall:'log',rc:'shingle',door:1,win:0}],ex:[]},
+ mine:{parts:[{r:[.3,.2,1.7,1.2],h:.5,roof:'gable',rh:.3,ax:'x',wall:'stone',rc:'slate',door:1,win:0}],ex:[{k:'stones',p:[1.75,1.7]},{k:'crates',p:[.3,1.7]}]},
+ forge:{parts:[{r:[.25,.3,1.6,1.45],h:.55,roof:'gable',rh:.42,ax:'x',wall:'stone',rc:'slate',door:1},{r:[1.15,.4,1.5,.75],z:.55,h:.45,roof:'none',wall:'stone',top:1,win:0,chim:2}],ex:[{k:'block',p:[1.78,1.7]}]},
  sheepfold:{parts:[{r:[.15,.15,1.6,1.2],h:.5,roof:'gable',rh:.42,ax:'x',wall:'plank',rc:'thatch',door:1,win:0}],ex:[{k:'hay',p:[3.4,.55]}]},
  cowshed:{parts:[{r:[.15,.15,2.2,1.3],h:.65,roof:'gable',rh:.55,ax:'x',wall:'plank',rc:'red',door:1,win:0}],ex:[{k:'hay',p:[3.35,.55]}]},
  pigsty:{parts:[{r:[.15,.15,1.3,1.05],h:.38,roof:'gable',rh:.32,ax:'x',wall:'plank',rc:'thatch',door:1,win:0}],ex:[]},
@@ -435,37 +444,42 @@ const MODELS={
 const modelOf=b=>MODELS[b.type==='house'&&b.level>1?'house2':b.type];
 
 /* ---------------- carte ---------------- */
-const TA=['ter','fert','tint','wdep','treeK','treeG','rock','berry','berryG','wear','road','zone','crop','bld','fish','bridge'];
-function newGame(seed){
+const TA=['hgt','ter','fert','tint','wdep','treeK','treeG','rock','berry','berryG','wear','road','zone','crop','bld','fish','bridge'];
+function newGame(seed,clim){
   rnd=mulberry(seed);
   const A=()=>new Float32Array(N*N),U=()=>new Uint8Array(N*N);
   const g={v:6,st:{p:{},c:{}},hist:[],diet:{berries:1,fish:1,meat:1,bread:1,eggs:1,milk:1,cheese:1},immig:1,reqc:0,animals:[],furOK:false,chron:[],regions:null,foes:[],camps:[],diff:{lvl:2,freq:1},relig:null,piety:0,tithe:0,mass:null,lastMass:null,fest:0,beerOK:false,seed,founded:false,name:pick(['Valfleur','Bois-Joli','Clairval','Montaubert','Rochebrune','Aigueval','Hautepierre','Bellerive']),
-    ter:U(),fert:A(),tint:A(),wdep:U(),treeK:U(),treeG:A(),rock:U(),berry:U(),berryG:A(),wear:A(),road:U(),zone:U(),crop:A().fill(-1),bld:new Int32Array(N*N),fish:A(),bridge:U(),
+    clim:clim||'tempere',hgt:U(),ter:U(),fert:A(),tint:A(),wdep:U(),treeK:U(),treeG:A(),rock:U(),berry:U(),berryG:A(),wear:A(),road:U(),zone:U(),crop:A().fill(-1),bld:new Int32Array(N*N),fish:A(),bridge:U(),
     buildings:[],villagers:[],gold:50,time:.27,day:1,nid:1,quests:[],tier:0,starving:0,cold:false,variety:1};
-  G=g;const s=seed%1000,lakes=[0,1,2].map(()=>[12+rnd()*(N-24),10+rnd()*(N*.5)]);
+  G=g;const C=CLIM[g.clim],s=seed%1000,lakes=Array.from({length:C.lakes},()=>[12+rnd()*(N-24),10+rnd()*(N*.5)]);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=idx(x,y);
     const rv=N*.62+Math.sin(x/9+s)*5+(fbm(x/13,3,s+3)-.5)*10;
     const ld=Math.min(...lakes.map(([lx,ly])=>Math.hypot(x-lx,(y-ly)*1.2)))-(3+fbm(x/4,y/4,s+9)*3);
     if(Math.abs(y-rv)<1.5||ld<0)g.ter[i]=1;
-    g.fert[i]=clamp(fbm(x/9,y/9,s+5)*1.5-.2,0,1);g.tint[i]=fbm(x/6,y/6,s+40)}
+    g.fert[i]=clamp(fbm(x/9,y/9,s+5)*1.5-.2+C.fert,0,1);g.tint[i]=fbm(x/6,y/6,s+40)}
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=idx(x,y);if(g.ter[i]!==1)continue;let land=9;
     for(let r=1;r<=3&&land===9;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=x+dx,Y=y+dy;if(inMap(X,Y)&&g.ter[idx(X,Y)]!==1)land=Math.min(land,r)}
     g.wdep[i]=land===9?3:land-1;g.fish[i]=2+rnd()*2}
+  const MM=new Float32Array(N*N);{const L=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=idx(x,y),e=Math.min(x,y,N-1-x,N-1-y)/N;MM[i]=fbm(x/20,y/20,s+60)*.75+(1-Math.abs(fbm(x/8,y/8,s+61)*2-1))*.25+(.2-e)*C.edge*.45;if(g.ter[i]===0)L.push(MM[i])}
+    L.sort((a,b)=>a-b);C.thr=L[Math.floor(L.length*(1-C.cov))]||9;C.top=L[L.length-1]||C.thr+1}
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=idx(x,y);if(g.ter[i]===1)continue;
     let nearW=false;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(inMap(X,Y)&&g.ter[idx(X,Y)]===1)nearW=true}
     if(nearW&&rnd()<.85)g.ter[i]=2;
-    const fo=fbm(x/11,y/11,s+11),ro=fbm(x/7,y/7,s+21);
+    const fo=fbm(x/11,y/11,s+11),ro=fbm(x/7,y/7,s+21),mm=MM[i];
+    if(g.ter[i]===0&&mm>C.thr&&x>1&&y>1&&x<N-2&&y<N-2){g.hgt[i]=clamp(1+Math.floor(Math.pow((mm-C.thr)/(C.top-C.thr+1e-6),.75)*4.2+(fbm(x/3,y/3,s+77)-.5)*1.6),1,4);continue}
+    if(g.ter[i]===0&&mm>C.thr-.03&&rnd()<.3){g.rock[i]=12+(rnd()*18|0);continue}
     if(ro>.69&&g.ter[i]===0&&rnd()<.6){g.rock[i]=12+(rnd()*18|0);continue}
-    if(g.ter[i]===0&&(fo>.56?rnd()<.72:rnd()<.025)){g.treeK[i]=(fo>.62?rnd()<.7:rnd()<.3)?1:2;g.treeG[i]=rnd()<.15?.5+rnd()*.5:1;continue}
+    if(g.ter[i]===0&&(fo>.56+(1-C.tree)*.1?rnd()<Math.min(.95,.72*C.tree):rnd()<.025*C.tree)){g.treeK[i]=rnd()<(C.pine!==undefined?C.pine*(fo>.62?1.15:.7):fo>.62?.7:.3)?1:2;g.treeG[i]=rnd()<.15?.5+rnd()*.5:1;continue}
     if(g.ter[i]===0&&fo>.42&&fo<.6&&rnd()<.07){g.berry[i]=1;g.berryG[i]=1}}
   g.quests=QUESTS.map(()=>0);
   cam.x=N/2;cam.y=N/2;cam.Z=cam.ZT=15;
   initTex();initAnimals();computeRegions();
 }
 function found(x,y){setTimeout(()=>chron(`Fondation de ${G.name} par ${G.villagers.length} colons.`,'flag'),0);
+  for(let dy=-3;dy<=6;dy++)for(let dx=-3;dx<=9;dx++)if(inMap(x+dx,y+dy))G.hgt[idx(x+dx,y+dy)]=0;
   const c=place('center',x,y,0,true);c.stock={wood:80,planks:20,stone:30,berries:80};
   place('workshop',x+5,y+1,0,true);
-  for(let dy=-3;dy<=6;dy++)for(let dx=-3;dx<=9;dx++){const X=x+dx,Y=y+dy;if(!inMap(X,Y))continue;const i=idx(X,Y);if(Math.hypot(dx-3,dy-1.5)<5.5){G.treeK[i]=0;G.berry[i]=0;dirty.add(i)}}
+  for(let dy=-3;dy<=6;dy++)for(let dx=-3;dx<=9;dx++){const X=x+dx,Y=y+dy;if(!inMap(X,Y))continue;const i=idx(X,Y);if(Math.hypot(dx-3,dy-1.5)<5.5){G.treeK[i]=0;G.berry[i]=0;G.hgt[i]=0;dirty.add(i)}}
   const e=arrivalTile(entry(c),9);for(let k=0;k<8;k++)spawnVillager(e%N+.5+(rnd()-.5)*1.5,((e/N)|0)+.5+(rnd()-.5)*1.5);
   G.founded=true;G.time=.26;tool=null;$('found').hidden=true;openCat=null;buildTabs();refreshMenu();updateHint();
   toast(`${G.name} est fondé ! Vos colons arrivent.`)}
@@ -478,14 +492,15 @@ function L2W(type,rot,lx,ly){const d=DEF[type],w=d.w,h=d.h;switch(rot){case 1:re
 const FRONT=[[0,1],[1,0],[0,-1],[-1,0]];
 const getB=id=>G.buildings.find(b=>b.id===id);
 const ti=i=>[i%N,(i/N)|0];
-function walk(i){return(G.ter[i]!==1||G.bridge[i])&&G.bld[i]===0}
+function walk(i){return(G.ter[i]!==1||G.bridge[i])&&G.bld[i]===0&&!(G.hgt&&G.hgt[i])}
 function doorOf(type,x,y,rot){const d=DEF[type];const p=L2W(type,rot,d.w/2-.01,d.h+.5);return[Math.floor(x+p[0]),Math.floor(y+p[1])]}
 function entry(b){const [dx,dy]=doorOf(b.type,b.x,b.y,b.rot);if(inMap(dx,dy)&&walk(idx(dx,dy)))return idx(dx,dy);const a=around(b);return a.length?a[0]:idx(clamp(dx,0,N-1),clamp(dy,0,N-1))}
 function around(b){const out=[];for(let y=b.y-1;y<=b.y+b.h;y++)for(let x=b.x-1;x<=b.x+b.w;x++){if(x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h)continue;if(inMap(x,y)&&walk(idx(x,y)))out.push(idx(x,y))}return out}
 function nearWater(x,y,w,h,r){for(let j=y-r;j<y+h+r;j++)for(let i=x-r;i<x+w+r;i++)if(inMap(i,j)&&G.ter[idx(i,j)]===1&&!G.bridge[idx(i,j)])return true;return false}
 function canPlace(type,x,y,rot){const [w,h]=fpOf(type,rot);if(x<1||y<1||x+w>N-1||y+h>N-1)return false;
-  for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++){const k=idx(i,j);if(G.ter[k]===1||G.bld[k]||G.rock[k])return false}
+  for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++){const k=idx(i,j);if(G.ter[k]===1||G.bld[k]||G.rock[k]||G.hgt[k])return false}
   if(DEF[type].water&&!nearWater(x,y,w,h,2))return false;
+  if(DEF[type].mtn&&!nearMtn(x,y,w,h))return false;
   const [dx,dy]=doorOf(type,x,y,rot);if(!inMap(dx,dy))return false;const dk=idx(dx,dy);return walk(dk)}
 function place(type,x,y,rot,instant){const [w,h]=fpOf(type,rot),d=DEF[type];
   const b={id:G.nid++,type,x,y,w,h,rot,built:instant?1:0,workers:[],want:d.def??d.workers,residents:[],level:1,upg:0,happy:50,needs:{},need:{...d.cost},got:{},inb:{},stock:{},busy:0};
@@ -571,7 +586,7 @@ function lifeDay(){const V=G.villagers.filter(v=>!v.leaving);
   for(const v of V.slice()){const h=getB(v.home);
     if(v.sick){v.sick--;const risk=(v.age>=55||v.age<4?.05:.012)*(has(v,'fragile')?2:1)*(healer(h)?.3:1);if(rnd()<risk){die(v,'de maladie');continue}
       if(v.sick<=0){v.sick=0;v.mem=v.mem.filter(o=>o.k!=='malade');remember(v,'gueri','S’est rétabli',5,2)}continue}
-    let pr=.003*(winter()?3:1)*(h&&h.needs&&!h.needs.water?2:1)*(G.starving?2:1)*(has(v,'robuste')?.4:has(v,'fragile')?2:1);
+    let pr=.003*CL().sick*(winter()&&CL().heat?3:1)*(h&&h.needs&&!h.needs.water?2:1)*(G.starving?2:1)*(has(v,'robuste')?.4:has(v,'fragile')?2:1);
     if(h&&G.villagers.some(o=>o.home===h.id&&o.sick))pr+=.07;
     if(rnd()<pr){v.sick=3+(rnd()*4|0);if(healer(h))v.sick=Math.max(1,v.sick-2);bubble(v,'x');remember(v,'malade','Est malade',-10,v.sick)}}
   const ns=G.villagers.filter(v=>v.sick).length;if(ns>=4&&!G.epid){G.epid=1;chron(`Épidémie : ${ns} villageois sont malades.`,'x');toast('Une épidémie frappe le village ! Un herboriste aiderait.',1)}if(ns<2)G.epid=0;
@@ -606,6 +621,7 @@ function peddler(){const buy=pick([['planks',20,30],['stone',25,25],['bread',20,
 const PLN={lake:['Lac aux Hérons','Lac Clair','Étang aux Brochets','Étang Dormant','Lac des Saules','Mare aux Grenouilles','Lac d’Argent','Étang de {n}','Lac {n}'],
  river:['Rivière Claire','Rivière aux Truites','Rivière Vive','Ruisseau des Saules','Rivière Bleue','Rivière de {n}'],
  forest:['Bois des Loups','Forêt Sombre','Bois aux Cerfs','Bois des Fées','Bois Joli','Forêt du Roi','Bois aux Chênes','Bois de {n}','Forêt de {n}','Bois Murmurant'],
+ mtn:['Mont des Aigles','Pic du Loup','Les Dents Grises','Mont Froid','Pic {n}','Mont {n}','Crêtes de {n}','Mont Chauve','Le Grand Pic','Montagne Noire','Mont aux Neiges','Pic des Corbeaux'],
  rocks:['Rochers Gris','Roc aux Aigles','Mont Pelé','Roche du Diable','Roche Fendue','Rochers de {n}','Pierres Levées']};
 function computeRegions(){const R=[],seen=new Uint8Array(N*N);
   for(let i=0;i<N*N;i++){if(G.ter[i]!==1||seen[i])continue;const q=[i],cells=[];seen[i]=1;while(q.length){const k=q.pop();cells.push(k);const x=k%N,y=(k/N)|0;for(const [dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(!inMap(X,Y))continue;const j=idx(X,Y);if(G.ter[j]===1&&!seen[j]){seen[j]=1;q.push(j)}}}
@@ -614,17 +630,20 @@ function computeRegions(){const R=[],seen=new Uint8Array(N*N);
   const C=8,M=Math.ceil(N/C),grid=k=>{const g=new Uint8Array(M*M);for(let cy=0;cy<M;cy++)for(let cx=0;cx<M;cx++){let t=0,r=0;for(let y=cy*C;y<Math.min(N,cy*C+C);y++)for(let x=cx*C;x<Math.min(N,cx*C+C);x++){const i=idx(x,y);if(G.treeK[i])t++;if(G.rock[i])r++}g[cy*M+cx]=k==='forest'?t>C*C*.42:r>=18}return g};
   for(const kind of['forest','rocks']){const g=grid(kind),sn=new Uint8Array(M*M);for(let c=0;c<M*M;c++){if(!g[c]||sn[c])continue;const q=[c],cs=[];sn[c]=1;while(q.length){const k=q.pop();cs.push(k);const x=k%M,y=(k/M)|0;for(const [dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=M||Y>=M)continue;const j=Y*M+X;if(g[j]&&!sn[j]){sn[j]=1;q.push(j)}}}
     if(cs.length<(kind==='forest'?3:2))continue;R.push({k:kind,cells:cs.map(k=>idx(Math.min(N-1,(k%M)*C+C/2),Math.min(N-1,((k/M)|0)*C+C/2)))})}}
+  {const C=8,M=Math.ceil(N/C),g=new Uint8Array(M*M),sn=new Uint8Array(M*M);for(let cy=0;cy<M;cy++)for(let cx=0;cx<M;cx++){let t=0;for(let y=cy*C;y<Math.min(N,cy*C+C);y++)for(let x=cx*C;x<Math.min(N,cx*C+C);x++)if(G.hgt[idx(x,y)]>=2)t++;g[cy*M+cx]=t>=C*C*.3}
+    for(let c0=0;c0<M*M;c0++){if(!g[c0]||sn[c0])continue;const q=[c0],cs=[];sn[c0]=1;while(q.length){const k=q.pop();cs.push(k);const x=k%M,y=(k/M)|0;for(const [dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=M||Y>=M)continue;const j=Y*M+X;if(g[j]&&!sn[j]){sn[j]=1;q.push(j)}}}
+      if(cs.length>=2)R.push({k:'mtn',cells:cs.map(k=>idx(Math.min(N-1,(k%M)*C+C/2),Math.min(N-1,((k/M)|0)*C+C/2)))})}}
   G.regions=R.map((r,n)=>{let sx=0,sy=0;for(const k of r.cells){sx+=k%N+.5;sy+=((k/N)|0)+.5}const cx=sx/r.cells.length,cy=sy/r.cells.length;
     const samp=[];const st=Math.max(1,Math.floor(r.cells.length/24));for(let k=0;k<r.cells.length;k+=st)samp.push(r.cells[k]);
     let lab=r.cells[0],bd=1e9;for(const k of r.cells){const d=Math.hypot(k%N+.5-cx,((k/N)|0)+.5-cy);if(d<bd){bd=d;lab=k}}return{id:n,k:r.k,x:lab%N+.5,y:((lab/N)|0)+.5,s:samp,name:null,size:r.cells.length}})}
-function discover(){if(!G.regions||rnd()>.2)return;for(const r of G.regions){if(r.name)continue;const rad=r.k==='forest'||r.k==='rocks'?6:3;
+function discover(){if(!G.regions||rnd()>.2)return;for(const r of G.regions){if(r.name)continue;const rad=r.k==='mtn'?12:r.k==='forest'||r.k==='rocks'?6:3;
   const v=G.villagers.find(v=>!v.leaving&&v.age>=10&&r.s.some(k=>Math.abs(k%N+.5-v.x)<rad&&Math.abs(((k/N)|0)+.5-v.y)<rad));if(!v)continue;
   const used=G.regions.map(o=>o.name).filter(Boolean);let nm='';for(let t=0;t<20;t++){nm=pick(PLN[r.k]).replace('de {n}',deN(first(v))).replace('{n}',first(v));if(!used.includes(nm))break}if(used.includes(nm))nm+=' '+['le Grand','le Petit','du Nord','du Sud'][used.filter(u=>u.startsWith(nm)).length%4];
-  r.name=nm;r.by=v.name;chron(`${v.name} baptise un lieu : « ${nm} ».`,r.k==='forest'?'wood':r.k==='rocks'?'stone':'fish');toast(`${first(v)} a baptisé « ${nm} ».`);return}}
+  r.name=nm;r.by=v.name;chron(`${v.name} baptise un lieu : « ${nm} ».`,r.k==='forest'?'wood':r.k==='rocks'?'stone':r.k==='mtn'?'mtn':'fish');toast(`${first(v)} a baptisé « ${nm} ».`);return}}
 function drawLabels(c){c.textAlign='center';c.textBaseline='bottom';c.lineJoin='round';
   const txt=(t,x,y,sz,col)=>{c.font=`${sz}px "Jersey 10", monospace`;c.lineWidth=3;c.strokeStyle='rgba(26,18,12,.9)';c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y)};
   if(cam.Z<18&&G.regions){c.globalAlpha=clamp((18-cam.Z)/5,0,1);for(const r of G.regions){if(!r.name)continue;const [sx,sy]=P(r.x,r.y,0);if(sx<-80||sx>W+80||sy<-20||sy>H+20)continue;
-      txt(r.name,Math.round(sx),Math.round(sy),r.size>200||cam.Z<8?12:10,r.k==='forest'?'#cfe3a6':r.k==='rocks'?'#e2dccd':'#bfe0f2')}c.globalAlpha=1}
+      txt(r.name,Math.round(sx),Math.round(sy),r.size>200||cam.Z<8?12:10,r.k==='forest'?'#cfe3a6':r.k==='rocks'||r.k==='mtn'?'#e2dccd':'#bfe0f2')}c.globalAlpha=1}
   if(cam.Z<20)for(const cp of G.camps){const [sx,sy]=P(cp.x,cp.y,cam.Z<12?0:1.2);txt('Camp '+deN(cp.chief),Math.round(sx),Math.round(sy)-(cam.Z<12?8:2),10,'#f0907a')}
   if(cam.Z<14&&G.buildings[0]){const [sx,sy]=P(...bc(G.buildings[0]),2.2);txt(G.name,Math.round(sx),Math.round(sy),cam.Z<8?16:14,'#f0c860')}
   if(cam.Z>=30||sel&&sel.v)for(const v of G.villagers){if(v.inside||(cam.Z<30&&!(sel&&sel.v===v)))continue;const [sx,sy]=P(v.x,v.y,0);if(sx<-40||sx>W+40||sy<0||sy>H+40)continue;
@@ -701,7 +720,7 @@ const EVENTS=[
      {l:'Les réconcilier (−10 or)',d:'Une tournée pour tout le monde',ok:G.gold>=10,f:()=>{G.gold-=10;a.fr[b.id]=Math.min(100,(a.fr[b.id]||0)+25);b.fr[a.id]=Math.min(100,(b.fr[a.id]||0)+25);chron(`${a.name} et ${b.name} se sont réconcilié${a.male||b.male?'s':'es'} autour d’un verre.`,'heart')}}])}},
  {c:()=>G.diff.lvl&&G.day>=12&&seasonIdx()>=2&&!G.foes.some(f=>f.white),f:()=>{const c0=G.buildings[0],[cx,cy]=bc(c0),t=farForest(cx,cy,25);if(t<0)return;const f=spawnFoe('wolf',t,{white:1});f.max=f.hp=150;f.dmg=13;const rg=nearRegion(t);
    askEvent('Le loup blanc',`Des bûcherons ont aperçu un énorme loup blanc${rg?` près de « ${rg.name} »`:''}. La légende dit qu’il ne craint ni les hommes ni les chiens.`,[{l:'Prudence…',d:'Prime de 40 or pour qui l’abattra',f:()=>{chron('Un loup blanc légendaire rôde dans la région.','x')}}])}},
- {c:()=>true,f:()=>askEvent('Une comète','Une étoile chevelue traverse le ciel nocturne. Les anciens y voient un présage.',[{l:'Un signe divin !',d:G.relig?'Ferveur +6':'Bonheur +4',f:()=>{if(G.relig)G.piety=clamp(G.piety+6,0,100);else for(const v of G.villagers)remember(v,'comete','A vu passer une comète',4,2);chron('Une comète a traversé le ciel.','happy')}}])},
+ {c:()=>!(G.comet>G.day-20),f:()=>(G.comet=G.day,askEvent('Une comète','Une étoile chevelue traverse le ciel nocturne. Les anciens y voient un présage.',[{l:'Un signe divin !',d:G.relig?'Ferveur +6':'Bonheur +4',f:()=>{if(G.relig)G.piety=clamp(G.piety+6,0,100);else for(const v of G.villagers)remember(v,'comete','A vu passer une comète',4,2);chron('Une comète a traversé le ciel.','happy')}}]))},
  {c:()=>G.buildings.some(b=>b.workers.length>=1&&DEF[b.type].kind),f:()=>{const b=pick(G.buildings.filter(o=>o.workers.length>=1&&DEF[o.type].kind));askEvent('Un maître artisan',`Un maître itinérant propose d’enseigner son art aux travailleurs du bâtiment « ${DEF[b.type].name} ».`,[{l:'L’engager (−25 or)',d:'Ses élèves progressent d’un coup',ok:G.gold>=25,f:()=>{G.gold-=25;for(const id of b.workers){const v=vById(id);if(v)gainXp(v,60)}chron(`Un maître artisan a formé les travailleurs : ${DEF[b.type].name.toLowerCase()}.`,'shield')}},{l:'Non merci',d:'',f:()=>{}}])}},
  {c:()=>G.buildings.some(b=>(b.herd||[]).length>=4),f:()=>{const b=pick(G.buildings.filter(o=>(o.herd||[]).length>=4)),hb=cnt('herbalist');askEvent('Maladie du bétail',`Les bêtes ${deN(DEF[b.type].name.toLowerCase())} toussent et refusent de manger.`,[{l:hb?'Appeler l’herboriste':'Attendre et prier',d:hb?'L’herboriste soigne le troupeau':'Quelques bêtes risquent de mourir',f:()=>{if(hb){chron('L’herboriste a soigné le troupeau malade.','x');return}const n=1+(rnd()*2|0);b.herd.splice(0,n);chron(`${n} bête${n>1?'s':''} emportée${n>1?'s':''} par la maladie.`,'x')}}])}}];
 function randEvent(){if(G.day<4||G.alarm||G.tourney||evQ.length||rnd()>.3)return;const ok=EVENTS.map((e,i)=>i).filter(i=>i!==G.lastEv&&EVENTS[i].c());if(!ok.length)return;const i=pick(ok);G.lastEv=i;EVENTS[i].f()}
@@ -867,7 +886,7 @@ function updateVillager(v,dt){
       if(v.cd<=0){v.cd=v.rng?1.6:1;if(v.rng)ARROWS.push({x0:v.x,y0:v.y,z0:.5,x1:f.x,y1:f.y,t:0});hitFoe(f,Math.round((v.rng?14:(v.armed?16:7)+(isSoldier(v)?skLvl(v)*3:0))*(has(v,'brave')?1.3:1)),v)}return}
     if(d>45||(f.st==='flee'&&d>7)||(f.st==='defend'&&!v.assault&&d>12))v.foe=0;else{v.rp=(v.rp||0)-dt;if(!v.path||v.rp<=0){v.rp=1.2;if(!goTo(v,tileOf(f)))v.foe=0}}}}
   if(v.hitT>0)v.hitT-=dt;
-  if(v.timer>0){v.timer-=dt*(WACT[v.act]?(has(v,'travailleur')?1.25:has(v,'paresseux')?.8:1)*(1+.1*skLvl(v)):1);if(v.act==='build'&&v.site){const s=getB(v.site);if(s)progress(s,dt)}
+  if(v.timer>0){v.timer-=dt*(WACT[v.act]?(has(v,'travailleur')?1.25:has(v,'paresseux')?.8:1)*(1+.1*skLvl(v))*(G.toolsOK?1.15:1):1);if(v.act==='build'&&v.site){const s=getB(v.site);if(s)progress(s,dt)}
     if(v.timer<=0){v.timer=0;if(WACT[v.act])gainXp(v,1);const f=v.onDone;v.onDone=null;if(f)f()}return}
   if(v.path){const j=v.path[v.pi];if(j===undefined){v.path=null;return}const tx=j%N+.5,ty=((j/N)|0)+.5,dx=tx-v.x,dy=ty-v.y,d=Math.hypot(dx,dy);
     const t0=tileOf(v);const sp=1.35*(G.road[t0]||G.bridge[t0]?1.6:G.wear[t0]>5?1.35:1)*(v.carry?.85:1)*(v.foe||v.assault?1.3:1);const st=sp*dt;v.walk+=dt;
@@ -928,11 +947,14 @@ function work(v,b){const d=DEF[b.type],[cx,cy]=bc(b);const res=k=>{if(v.rt>=0)G.
   case 'fish':{if(noRoom('fish')){b.status='Réserves pleines';return wander(v,b,2)}
     const k=nearestTile(cx,cy,d.radius,i=>walk(i)&&!G.bridge[i]&&!G.resv[i]&&wNb(i)>=0&&G.fish[wNb(i)]>=1);if(k<0){b.status='Plus de poissons à portée';return wander(v,b,2)}b.status='';res(k);
     goTo(v,k,()=>{v.ft=wNb(k);wait(v,7,'fish',()=>{const w=v.ft;if(w>=0&&G.fish[w]>=1){G.fish[w]-=1;v.carry='fish';v.camt=2;SPLASH.push({x:w%N+.5,y:((w/N)|0)+.5,t:0})}res(-1)})});break}
-  case 'farm':{if(winter()){b.status='Hiver : la terre se repose';return wander(v,b,2)}
+  case 'farm':{if(!CL().crop[seasonIdx()]){b.status=CL().snow?'Hiver : la terre se repose':'Saison sèche : la terre se repose';return wander(v,b,2)}
     const f=i=>G.zone[i]===2&&!G.resv[i]&&!G.bld[i];let k=nearestTile(cx,cy,d.radius,i=>f(i)&&G.crop[i]>=1),harv=true;
     if(k<0){k=nearestTile(cx,cy,d.radius,i=>f(i)&&G.crop[i]<0);harv=false}
     if(k<0||(harv&&noRoom('wheat')))return wander(v,b,2);res(k);b.status='';
-    goTo(v,k,()=>wait(v,harv?2.5:2,harv?'pick':'sow',()=>{if(harv&&G.crop[k]>=1){G.crop[k]=-1;v.carry='wheat';v.camt=Math.round(2+G.fert[k]*3)}else if(!harv&&!winter())G.crop[k]=0;dirty.add(k);res(-1)}));break}
+    goTo(v,k,()=>wait(v,harv?2.5:2,harv?'pick':'sow',()=>{if(harv&&G.crop[k]>=1){G.crop[k]=-1;v.carry='wheat';v.camt=Math.round(2+G.fert[k]*3)}else if(!harv&&CL().crop[seasonIdx()])G.crop[k]=0;dirty.add(k);res(-1)}));break}
+  case 'mine':{const r=((b.tc=(b.tc||0)+1)%3===0)?'stone':'iron';if(noRoom(r)){b.status='Réserves pleines';return wander(v,b,2)}b.status='';const e=entry(b),go=()=>{v.inside=true;b.busy++;wait(v,8,'mine',()=>{v.inside=false;b.busy=Math.max(0,b.busy-1);v.carry=r;v.camt=r==='iron'?2:3;
+      if(rnd()<.025*CL().ore){const g=10+(rnd()*25|0);G.gold+=g;remember(v,'filon','A trouvé un filon d’or',10,4);bubble(v,'gold');toast(`Filon d’or à la mine ! ${first(v)} rapporte ${g} or.`);chron(`${v.name} a trouvé un filon d’or (+${g} or).`,'gold')}})};
+    if(tileOf(v)===e)go();else if(!goTo(v,e,go))wander(v,b,2);break}
   case 'herd':{const H=d.herd;if(!b.herd)addHerd(b,H.s);if(!b.herd.length){b.status='Plus aucune bête : attendez un marchand de bétail';return wander(v,b,2)}
     if(noRoom(H.o)){b.status='Réserves pleines';return wander(v,b,2)}b.status=b.hungry?'Les bêtes ont faim : il faut du blé en hiver':'';const e=entry(b),go=()=>wait(v,7,'tend',()=>herdYield(v,b));
     if(tileOf(v)===e)go();else if(!goTo(v,e,go))wander(v,b,2);break}
@@ -955,11 +977,31 @@ function complete(s){s.need={};s.got={};if(s.type!=='house')toast(`${DEF[s.type]
 let tex,texCtx,texImg,tex32;const dirty=new Set();let wl=null;const WATER=[];
 function initTex(){tex=document.createElement('canvas');tex.width=tex.height=N*T;texCtx=tex.getContext('2d');texImg=texCtx.createImageData(N*T,N*T);tex32=new Uint32Array(texImg.data.buffer);
   wl=new Uint8Array(N*N);G.resv=new Int32Array(N*N);WATER.length=0;for(let i=0;i<N*N;i++){if(G.ter[i]===1)WATER.push(i);wl[i]=G.wear[i]>5?2:G.wear[i]>2?1:0}redrawAll()}
-function redrawAll(){const sI=seasonIdx();for(let i=0;i<N*N;i++)drawTile(i,0,sI);texCtx.putImageData(texImg,0,0)}
+function redrawAll(){const sI=vSI();for(let i=0;i<N*N;i++)drawTile(i,0,sI);texCtx.putImageData(texImg,0,0)}
 const pk=(r,g,b)=>(255<<24)|((b&255)<<16)|((g&255)<<8)|(r&255);
 const C_GR1=rgbOf('#7e9c4c'),C_GR2=rgbOf('#58873a'),C_AUT=rgbOf('#a89a4e'),C_SNOW=rgbOf('#e9eff2'),C_SNOW2=rgbOf('#cdd9e0'),C_SAND=rgbOf('#cdb684'),C_DIRT=rgbOf('#a58c5e'),
-  C_ROAD=rgbOf('#9a8156'),C_SOIL=rgbOf('#7d5c3b'),C_WS=rgbOf('#5b97ad'),C_WD=rgbOf('#2e5d80'),C_ICE=rgbOf('#c4dbe4'),C_PL=rgbOf('#a27646');
-function drawTile(i,fr,sI){if(sI===undefined)sI=seasonIdx();const x=i%N,y=(i/N)|0,win=sI===3;
+  C_ROAD=rgbOf('#9a8156'),C_ROCK=rgbOf('#7a7064'),C_SOIL=rgbOf('#7d5c3b'),C_WS=rgbOf('#5b97ad'),C_WD=rgbOf('#2e5d80'),C_ICE=rgbOf('#c4dbe4'),C_PL=rgbOf('#a27646');
+const CLIM={
+ tempere:{n:'Tempéré',d:'Quatre saisons, forêts, lacs et quelques montagnes. L’équilibre.',cov:.07,edge:1,tree:1,lakes:3,heat:1,snow:1,peak:4,crop:[1,1.2,1,0],sick:1,ore:1,fert:0,g:['#7e9c4c','#58873a'],seas:['Printemps','Été','Automne','Hiver']},
+ montagne:{n:'Montagnard',d:'Hautes montagnes, pins et lacs froids. Hivers rudes : deux fois plus de bois de chauffage. Mines riches.',cov:.18,edge:1.5,tree:1.1,pine:.85,lakes:4,heat:2,snow:1,peak:3,crop:[.85,1.05,.85,0],sick:1,ore:1.8,fert:-.05,g:['#6e9050','#4f7a3c'],seas:['Printemps','Été','Automne','Hiver']},
+ aride:{n:'Méditerranéen',d:'Terres sèches et peu de forêts. L’été brûle baies et champs, mais l’hiver est doux et sans neige : on cultive même un peu.',cov:.09,edge:1,tree:.45,pine:.25,lakes:2,heat:.5,snow:0,peak:4,crop:[1.2,.7,1,.4],sick:.8,ore:1,fert:-.12,g:['#a8a45c','#84884a'],seas:['Printemps','Été','Automne','Hiver doux']},
+ tropical:{n:'Tropical',d:'Forêts denses, eaux poissonneuses et jamais de froid. Une saison sèche remplace l’hiver ; les maladies circulent plus vite.',cov:.04,edge:.8,tree:1.35,pine:.05,lakes:4,heat:0,snow:0,peak:9,crop:[1.2,1.2,1,0],sick:1.6,ore:.8,fert:.1,g:['#5f9a3c','#3f7a2a'],seas:['Saison des pluies','Saison verte','Saison chaude','Saison sèche']}};
+for(const k in CLIM){CLIM[k].G1=rgbOf(CLIM[k].g[0]);CLIM[k].G2=rgbOf(CLIM[k].g[1])}
+const CL=()=>CLIM[(G&&G.clim)||'tempere']||CLIM.tempere;
+const vSI=()=>{const s=seasonIdx();return s===3&&!CL().snow?2:s};
+const HU=.75;
+function mtnTop(lv,sI){const C=CL();if(lv>=C.peak||(sI===3&&C.snow))return'#eef2f4';return(C===CLIM.tropical?['','#6a9444','#76885a','#8a857a','#9a958c']:C===CLIM.aride?['','#a09a66','#a49a7e','#aea692','#b8b2a4']:['','#7f8a58','#8a8470','#9a9488','#aaa59c'])[Math.min(4,lv)]}
+function drawMtn(c,i,sI){const x=i%N,y=(i/N)|0,lv=G.hgt[i],z=lv*HU,H=(X,Y)=>inMap(X,Y)?G.hgt[idx(X,Y)]:0;c.lineWidth=1;
+  for(const [dx,dy,a,b] of[[1,0,[x+1,y],[x+1,y+1]],[-1,0,[x,y+1],[x,y]],[0,1,[x+1,y+1],[x,y+1]],[0,-1,[x,y],[x+1,y]]]){if(dx*SS+dy*CC<=0)continue;const zl=H(x+dx,y+dy),zn=zl*HU;if(zn>=z)continue;
+    const sh=.72+.28*Math.max(0,-(dx*LS[0]+dy*LS[1])),col=`rgb(${126*sh|0},${114*sh|0},${100*sh|0})`;poly(c,[P(a[0],a[1],zn),P(b[0],b[1],zn),P(b[0],b[1],z),P(a[0],a[1],z)],col,col);
+    for(let k=zl+1;k<lv;k++){const zz=k*HU;seg(c,P(a[0],a[1],zz),P(b[0],b[1],zz),'rgba(40,30,20,.3)')}
+    const m1=P(a[0]+(b[0]-a[0])*.3,a[1]+(b[1]-a[1])*.3,z-HU*.4),m2=P(a[0]+(b[0]-a[0])*.7,a[1]+(b[1]-a[1])*.7,z-HU*.75);c.fillStyle='rgba(50,40,30,.25)';const u=Math.max(1,Math.round(cam.Z/ZREF));c.fillRect(Math.round(m1[0]),Math.round(m1[1]),u*2,u);c.fillRect(Math.round(m2[0]),Math.round(m2[1]),u,u)}
+  const tc=mtnTop(lv,sI);poly(c,[P(x,y,z),P(x+1,y,z),P(x+1,y+1,z),P(x,y+1,z)],tc,tc);
+  for(const [dx,dy,a,b] of[[1,0,[x+1,y],[x+1,y+1]],[-1,0,[x,y+1],[x,y]],[0,1,[x+1,y+1],[x,y+1]],[0,-1,[x,y],[x+1,y]]])if(dx*SS+dy*CC>0&&H(x+dx,y+dy)<lv)seg(c,P(a[0],a[1],z),P(b[0],b[1],z),'rgba(255,255,255,.22)');
+  if(lv<=2&&CL()!==CLIM.aride&&hash2(i,8,3)<.2){const tr=CL()===CLIM.tropical?SPR.oak[0]:sI===3&&CL().snow?SPR.pineW:SPR.pine;spr(c,tr[hash2(i,3,1)*3|0],x+.5,y+.5,z,.85)}
+  const u=Math.max(1,Math.round(cam.Z/ZREF));c.fillStyle=tc==='#eef2f4'?'rgba(150,170,190,.35)':'rgba(60,50,40,.22)';for(let k=0;k<3;k++){const [px,py]=P(x+.15+hash2(i,k,9)*.7,y+.15+hash2(i,k,10)*.7,z);c.fillRect(Math.round(px),Math.round(py),u*2,u)}}
+function nearMtn(x,y,w,h){for(let j=y-1;j<=y+h;j++)for(let i=x-1;i<=x+w;i++)if(inMap(i,j)&&G.hgt[idx(i,j)])return true;return false}
+function drawTile(i,fr,sI){if(sI===undefined)sI=vSI();const x=i%N,y=(i/N)|0,win=sI===3;
   for(let py=0;py<T;py++)for(let px=0;px<T;px++){const X=x*T+px,Y=y*T+py,h=hash2(X,Y,7);
     const jx=Math.floor(x+(px+.5)/T+(hash2(X,Y,11)-.5)*.7),jy=Math.floor(y+(py+.5)/T+(hash2(X,Y,17)-.5)*.7);
     const j=idx(clamp(jx,0,N-1),clamp(jy,0,N-1));let r,g,b;
@@ -969,7 +1011,8 @@ function drawTile(i,fr,sI){if(sI===undefined)sI=seasonIdx();const x=i%N,y=(i/N)|
       const w=hash2(X+((fr+((X*3+Y)>>4))%5)*7,Y,3);if(w>.965){r+=45;g+=50;b+=45}else if(w<.05){r-=10;g-=8;b-=6}
       if(G.wdep[j]===0&&h>.8){r+=20;g+=22;b+=18}if(win&&G.wdep[j]===0&&h>.25){[r,g,b]=C_ICE;r+=h*10;g+=h*10;b+=h*8}}
     else if(G.ter[j]===2){[r,g,b]=C_SAND;const f=.92+h*.14;r*=f;g*=f;b*=f}
-    else{const t=clamp(G.fert[i]*.8+G.tint[i]*.4-.2,0,1);r=C_GR1[0]+(C_GR2[0]-C_GR1[0])*t;g=C_GR1[1]+(C_GR2[1]-C_GR1[1])*t;b=C_GR1[2]+(C_GR2[2]-C_GR1[2])*t;
+    else if(G.hgt&&G.hgt[j]){const lv=G.hgt[j],C=CL();if(lv>=C.peak||(win&&C.snow)){[r,g,b]=C_SNOW}else{[r,g,b]=C_ROCK;const f=.9+lv*.08;r*=f;g*=f;b*=f}const Hn=(X,Y)=>inMap(X,Y)?G.hgt[idx(X,Y)]:0,sh=clamp((Hn(x-1,y)+Hn(x,y-1)-Hn(x+1,y)-Hn(x,y+1))*.07,-.2,.2);r*=1-sh;g*=1-sh;b*=1-sh;const f2=.92+h*.14;r*=f2;g*=f2;b*=f2;tex32[Y*N*T+X]=pk(r,g,b);continue}
+    else{const C1=CL().G1,C2=CL().G2,t=clamp(G.fert[i]*.8+G.tint[i]*.4-.2,0,1);r=C1[0]+(C2[0]-C1[0])*t;g=C1[1]+(C2[1]-C1[1])*t;b=C1[2]+(C2[2]-C1[2])*t;
       if(sI===2){const a=.45+G.tint[i]*.3;r+=(C_AUT[0]-r)*a;g+=(C_AUT[1]-g)*a;b+=(C_AUT[2]-b)*a}
       if(h>.93){r+=18;g+=20;b+=6}else if(h<.1){r-=14;g-=12;b-=8}
       if(sI<2&&h>.996){r=230;g=220;b=120}else if(sI<2&&h>.993){r=220;g=120;b=150}else if(sI===2&&h>.99){r=200;g=110;b=40}}
@@ -982,8 +1025,8 @@ function drawTile(i,fr,sI){if(sI===undefined)sI=seasonIdx();const x=i%N,y=(i/N)|
     tex32[Y*N*T+X]=pk(r,g,b)}}
 function wearTile(j){G.wear[j]=Math.min(12,G.wear[j]+.4);const l=G.wear[j]>5?2:G.wear[j]>2?1:0;if(l!==wl[j]){wl[j]=l;dirty.add(j)}}
 let waterFrame=0,waterT=0;
-function updateTex(dt){waterT+=dt;if(waterT>.45){waterT=0;waterFrame++;const sI=seasonIdx();for(const i of WATER)drawTile(i,waterFrame,sI);dirty.add(-1)}
-  if(dirty.size){const sI=seasonIdx();for(const i of dirty)if(i>=0){drawTile(i,waterFrame,sI);for(const o of[-1,1,-N,N]){const k=i+o;if(k>=0&&k<N*N)drawTile(k,waterFrame,sI)}}
+function updateTex(dt){waterT+=dt;if(waterT>.45){waterT=0;waterFrame++;const sI=vSI();for(const i of WATER)drawTile(i,waterFrame,sI);dirty.add(-1)}
+  if(dirty.size){const sI=vSI();for(const i of dirty)if(i>=0){drawTile(i,waterFrame,sI);for(const o of[-1,1,-N,N]){const k=i+o;if(k>=0&&k<N*N)drawTile(k,waterFrame,sI)}}
     dirty.clear();texCtx.putImageData(texImg,0,0)}}
 
 /* ---------------- rendu des volumes ---------------- */
@@ -1125,7 +1168,7 @@ function drawAlerts(c){const u=Math.max(1,Math.round(cam.Z/16));for(const b of G
     c.fillStyle='#2b1f14';c.fillRect(Math.round(sx-u),y+sz+3*u,2*u,2*u);if(im&&im.complete)c.drawImage(im,x+u,y+u,sz,sz)}}
 function render(){
   CC=Math.cos(cam.th);SS=Math.sin(cam.th);VW=W/2;VH=H/2;LIGHTS=[];
-  computeVIS();const c=ctx,sI=seasonIdx();c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;c.fillStyle='#1c2718';c.fillRect(0,0,W,H);
+  computeVIS();const c=ctx,sI=vSI();c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;c.fillStyle='#1c2718';c.fillRect(0,0,W,H);
   groundTf(c);c.fillStyle='#3a2c1e';c.fillRect(-.6,-.6,N+1.2,N+1.2);c.drawImage(tex,0,0,N,N);
   const showFert=tool&&tool.z==='field';
   for(const i of VIS){if(G.zone[i]===1){c.fillStyle='rgba(120,190,255,.16)';c.fillRect(i%N,(i/N)|0,1,1)}
@@ -1140,7 +1183,9 @@ function render(){
     for(const [ox,oy] of[[.2,.25],[.6,.25],[.4,.5],[.8,.5],[.2,.75],[.6,.75]]){const [px,py]=P(x+ox,y+oy);c.fillStyle=col2;c.fillRect(Math.round(px),Math.round(py)-hgt,u,hgt);c.fillStyle=col;c.fillRect(Math.round(px)+u,Math.round(py)-hgt+u,u,hgt-u||1)}}
   const O=[],M=60*s,vis=(x,y)=>{const [px,py]=P(x,y);return px>-M&&px<W+M&&py>-M&&py<H+M*2};
   const oakSet=SPR.oak[sI===2?1:sI===3?2:0],pineSet=sI===3?SPR.pineW:SPR.pine,rockSet=sI===3?SPR.rockW:SPR.rock;
+  const mtnOn=cam.Z>=9;
   for(const i of VIS){const x=i%N+.5,y=((i/N)|0)+.5;
+    if(mtnOn&&G.hgt[i]){if(vis(x,y))O.push([depth(x,y),9,i]);continue}
     if(G.bridge[i]){if(!vis(x,y))continue;const X=i%N,Y=(i/N)|0;for(const [dx,dy,a,b] of[[1,0,[X+1,Y],[X+1,Y+1]],[-1,0,[X,Y],[X,Y+1]],[0,1,[X,Y+1],[X+1,Y+1]],[0,-1,[X,Y],[X+1,Y]]]){
       const nx=X+dx,ny=Y+dy;if(inMap(nx,ny)&&G.ter[idx(nx,ny)]===1&&!G.bridge[idx(nx,ny)])O.push([depth((a[0]+b[0])/2,(a[1]+b[1])/2),3,'rail',0,0,[a,b]])}continue}
     if(!G.treeK[i]&&!G.rock[i]&&!G.berry[i])continue;if(!vis(x,y))continue;
@@ -1158,7 +1203,7 @@ function render(){
   for(const f of G.foes)if(vis(f.x,f.y))O.push([depth(f.x,f.y)+.01,6,f]);for(const cp of G.camps)if(vis(cp.x,cp.y))O.push([depth(cp.x,cp.y),7,cp]);
   if(tool&&(tool.b||tool.found)&&hover>=0)O.push([1e9,4]);
   O.sort((a,b)=>a[0]-b[0]);
-  for(const o of O){if(o[1]===0)spr(c,o[2],o[3],o[4],0,o[5]);else if(o[1]===1)drawBuilding(c,o[2]);else if(o[1]===2)drawVillager(c,o[2]);else if(o[1]===3)drawExtra(c,o[2],o[3],o[4],0,o[5]);else if(o[1]===5)drawAnimal(c,o[2]);else if(o[1]===6)drawFoe(c,o[2]);else if(o[1]===7)drawCamp(c,o[2]);else if(o[1]===8)drawHerd(c,o[2]);else drawGhost(c)}
+  for(const o of O){if(o[1]===0)spr(c,o[2],o[3],o[4],0,o[5]);else if(o[1]===1)drawBuilding(c,o[2]);else if(o[1]===2)drawVillager(c,o[2]);else if(o[1]===3)drawExtra(c,o[2],o[3],o[4],0,o[5]);else if(o[1]===5)drawAnimal(c,o[2]);else if(o[1]===6)drawFoe(c,o[2]);else if(o[1]===7)drawCamp(c,o[2]);else if(o[1]===8)drawHerd(c,o[2]);else if(o[1]===9)drawMtn(c,o[2],sI);else drawGhost(c)}
   drawArrows(c);
   drawFires(c);drawBubbles(c);drawBirds(c);drawLabels(c);
   if(G.founded&&cam.Z>8)drawAlerts(c);
@@ -1233,9 +1278,10 @@ function simStep(dt){
 function dawn(){const p=pop();const AF=FOOD.filter(r=>G.diet[r]);const types=AF.filter(r=>total(r)>0).length;G.variety=types;let eaten=0;
   for(let k=0;k<p;k++){let best=null,bv=0;for(const r of AF){const t=total(r);if(t>bv){bv=t;best=r}}if(!best)break;eaten+=take(best,1)}
   if(eaten>=p)G.starving=0;else{G.starving++;toast('La nourriture manque ! Vos villageois ont faim.',1)}
-  if(winter()){const hs=G.buildings.filter(b=>b.type==='house'&&b.built>=1&&b.residents.length).length;const got=take('wood',hs);G.cold=got<hs;if(G.cold)toast('Le bois de chauffage manque : les maisons ont froid.',1)}else G.cold=false;
-  if(winter()){const fn=Math.ceil(p/8),fg=take('furs',fn)+(total('furs')<fn?take('cloth',Math.max(0,fn-Math.floor(total('furs')))):0);G.furOK=fg>0&&fg>=fn*.5}else G.furOK=false;
+  if(winter()&&CL().heat){const hs=Math.ceil(G.buildings.filter(b=>b.type==='house'&&b.built>=1&&b.residents.length).length*CL().heat);const got=take('wood',hs);G.cold=got<hs;if(G.cold)toast('Le bois de chauffage manque : les maisons ont froid.',1)}else G.cold=false;
+  if(winter()&&CL().heat){const fn=Math.ceil(p/8*Math.max(1,CL().heat)),fg=take('furs',fn)+(total('furs')<fn?take('cloth',Math.max(0,fn-Math.floor(total('furs')))):0);G.furOK=fg>0&&fg>=fn*.5}else G.furOK=false;
   if(cnt('monastery')||total('beer')>0){const need=Math.ceil(p/5),got=take('beer',need);G.beerOK=got>0&&got>=need*.5}else G.beerOK=false;
+  {const w=G.villagers.filter(v=>v.job).length,need=Math.ceil(w/12);G.toolsOK=need>0&&take('tools',need)>=need}
   pietyDay();feasts();lifeDay();threatDay();herdDay();for(const v of G.villagers)if(!v.leaving)wishDay(v)}
 function forestAt(x,y){let n=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)if(inMap(x+i,y+j)&&G.treeK[idx(x+i,y+j)])n++;return n>=5}
 const deerCap=()=>Math.round(N*N/220);
@@ -1289,9 +1335,9 @@ function onSeason(){const sI=seasonIdx();redrawAll();if(sI===0)deerBirths();life
   if(sI===2)setTimeout(()=>toast('L’hiver approche : stockez nourriture et bois de chauffage.'),1500)}
 function slowTick(){for(const a of G.animals)if(a.hunted){const v=G.villagers.find(o=>o.id===a.hunted);if(!v||jobType(v)!=='hunter'||(!v.path&&v.act!=='shoot'))a.hunted=0}
 
-  const grow=!winter();
-  for(let i=0;i<N*N;i++){if(grow&&G.treeK[i]&&G.treeG[i]<1)G.treeG[i]=Math.min(1,G.treeG[i]+1/(DAY*3.5));if(grow&&G.berry[i]&&G.berryG[i]<1)G.berryG[i]=Math.min(1,G.berryG[i]+1/(DAY*.7));
-    if(grow&&G.crop[i]>=0&&G.crop[i]<1&&G.zone[i]===2)G.crop[i]=Math.min(1,G.crop[i]+1/(DAY*1.3)*(.7+G.fert[i]*.6)*(seasonIdx()===1?1.2:1));
+  const grow=!winter()||!CL().snow,gm=winter()?.5:1,cm=CL().crop[seasonIdx()];
+  for(let i=0;i<N*N;i++){if(grow&&G.treeK[i]&&G.treeG[i]<1)G.treeG[i]=Math.min(1,G.treeG[i]+gm/(DAY*3.5));if(grow&&G.berry[i]&&G.berryG[i]<1)G.berryG[i]=Math.min(1,G.berryG[i]+gm*(CL()===CLIM.aride&&seasonIdx()===1?.4:1)/(DAY*.7));
+    if(cm>0&&G.crop[i]>=0&&G.crop[i]<1&&G.zone[i]===2)G.crop[i]=Math.min(1,G.crop[i]+cm/(DAY*1.3)*(.7+G.fert[i]*.6));
     if(G.ter[i]===1&&G.fish[i]<4)G.fish[i]+=1/(DAY*1.5);
     if(G.wear[i]>0){G.wear[i]=Math.max(0,G.wear[i]-.006);const l=G.wear[i]>5?2:G.wear[i]>2?1:0;if(l!==wl[i]){wl[i]=l;dirty.add(i)}}}
   G.villagers.forEach(v=>{if(v.home&&!getB(v.home))v.home=0});
@@ -1322,13 +1368,13 @@ function spawnHouse(){const pending=G.buildings.filter(b=>b.type==='house'&&b.bu
 function tryUpgrade(){if(G.tier<1||G.buildings.some(b=>b.upg))return;const h=G.buildings.find(b=>b.type==='house'&&b.built>=1&&b.level===1&&b.happy>=70);
   if(h&&total('planks')>=8&&total('stone')>=8){take('planks',8);take('stone',8);h.upg=.0001}}
 function attractParts(){const free=Math.max(0,housing()-pop()),p=Math.max(1,pop()),df=foodDays(),svc=['well','market','chapel','church'].filter(t=>G.buildings.some(b=>b.type===t&&b.built>=1)).length;
-  return[['Bonheur',Math.round(avgHappy()*.5)],['Logements libres',Math.min(6,free)*4],['Réserves de nourriture',df<(seasonIdx()>=2?8:5)?-20:Math.round(Math.min(10,df)*2)],['Services',svc*4],['Ferveur',G.relig?Math.round(G.piety/10):0],['Tournoi récent',G.tourD>=G.day-3?8:0],['Hiver',winter()?-15:0],['Production de nourriture',foodProd()<pop()?-10:0],['Famine',G.starving?-30:0]]}
+  return[['Bonheur',Math.round(avgHappy()*.5)],['Logements libres',Math.min(6,free)*4],['Réserves de nourriture',df<(seasonIdx()>=2?8:5)?-20:Math.round(Math.min(10,df)*2)],['Services',svc*4],['Ferveur',G.relig?Math.round(G.piety/10):0],['Tournoi récent',G.tourD>=G.day-3?8:0],['Hiver',winter()?Math.round(-15*Math.min(1,CL().heat)):0],['Production de nourriture',foodProd()<pop()?-10:0],['Famine',G.starving?-30:0]]}
 function attract(){return clamp(attractParts().reduce((s,x)=>s+x[1],0),0,100)}
 function foodDays(){const p=pop();return p?FOOD.filter(r=>G.diet[r]).reduce((s,r)=>s+total(r),0)/p:99}
 function foodProd(){const y=G.hist&&G.hist[0];return y?FOOD.reduce((a,r)=>a+(y.p[r]||0),0):999}
 function migration(){const free=housing()-pop(),hap=avgHappy();
   const at=attract();if(G.immig&&free>0&&at>=30&&foodDays()>=(seasonIdx()>=2?8:5)&&(foodProd()>=pop()||foodDays()>=15)&&!G.starving&&rnd()<at/100){const n=Math.min(free,hap>70?2:1);for(let k=0;k<n;k++){const e=edgeTile();spawnVillager(e%N+.5,((e/N)|0)+.5)}toast(n>1?`${n} colons rejoignent ${G.name}.`:`Un colon rejoint ${G.name}.`)}
-  else if((hap<15||G.starving>=3)&&G.villagers.filter(o=>!o.leaving).length>6&&rnd()<.25){const v=G.villagers.filter(o=>!o.leaving&&o.age>=14).sort((a,b)=>a.happy-b.happy)[0];if(v){fire(v);v.leaving=true;toast(`${v.name.split(' ')[0]} quitte le village, mécontent${v.male?'':'e'}.`,1)}}}
+  else if((hap<15||G.starving>=3)&&G.villagers.filter(o=>!o.leaving).length>6&&rnd()<.09){const v=G.villagers.filter(o=>!o.leaving&&o.age>=14).sort((a,b)=>a.happy-b.happy)[0];if(v){fire(v);v.leaving=true;toast(`${v.name.split(' ')[0]} quitte le village, mécontent${v.male?'':'e'}.`,1)}}}
 
 /* ---------------- mandats ---------------- */
 const QUESTS_ADD=[
@@ -1336,6 +1382,7 @@ const QUESTS_ADD=[
  {t:'La chasse',d:'Construisez un pavillon de chasse et un pelletier : viande et fourrures pour l’hiver.',c:()=>cnt('hunter')>=1&&cnt('furrier')>=1,r:{gold:40}},
  {t:'Une famille',d:'Qu’un enfant naisse au village (il faut des couples et de la place dans les maisons).',c:()=>G.villagers.some(v=>v.parents&&v.parents.length),r:{gold:30}},
  {t:'Les soins',d:'Construisez un herboriste pour soigner les malades.',c:()=>cnt('herbalist')>=1,r:{gold:30}},
+ {t:'Le mineur',d:'Creusez une mine au pied d’une montagne et forgez 5 outils.',c:()=>total('tools')>=5||(G.toolsOK&&cnt('forge')),r:{gold:50}},
  {t:'Le berger',d:'Bâtissez une bergerie et laissez le troupeau grandir jusqu’à 6 moutons.',c:()=>G.buildings.some(b=>b.type==='sheepfold'&&(b.herd||[]).length>=6),r:{gold:40}},
  {t:'Une bonne table',d:'Ayez 6 aliments différents en réserve.',c:()=>FOOD.filter(r=>total(r)>=1).length>=6,r:{gold:50}},
  {t:'Santé !',d:'Bâtissez une taverne et une brasserie.',c:()=>cnt('tavern')&&cnt('brewery'),r:{gold:40}},
@@ -1385,11 +1432,11 @@ function updateHUD(){
   $('advice').textContent=advice();
   if(sel)renderInfo()}
 function needle(){$('needle').style.transform=`rotate(${Math.atan2(-.5*Math.cos(cam.th),Math.sin(cam.th))+Math.PI/2}rad)`}
-function foundStats(){const el=$('fstats');if(hover<0){el.innerHTML='';return}const [hx,hy]=ti(hover);let t=0,r=0,b=0,w=0,f=0,fn=0;
+function foundStats(){const el=$('fstats');if(hover<0){el.innerHTML='';return}const [hx,hy]=ti(hover);let t=0,r=0,b=0,w=0,f=0,fn=0,mt=0;
   for(let y=hy-10;y<=hy+10;y++)for(let x=hx-10;x<=hx+10;x++){if(!inMap(x,y)||Math.hypot(x-hx,y-hy)>10)continue;const i=idx(x,y);
-    if(G.treeK[i])t++;if(G.rock[i])r+=G.rock[i];if(G.berry[i])b++;if(G.ter[i]===1)w++;else{f+=G.fert[i];fn++}}
+    if(G.treeK[i])t++;if(G.rock[i])r+=G.rock[i];if(G.berry[i])b++;if(G.hgt[i])mt++;if(G.ter[i]===1)w++;else if(!G.hgt[i]){f+=G.fert[i];fn++}}
   const q=(v,a,b2)=>v>=b2?'beaucoup':v>=a?'un peu':'aucun';
-  el.innerHTML=`<span>${ic('wood')} Forêt : ${q(t,10,40)}</span><span>${ic('stone')} Pierre : ${q(r,20,120)}</span><span>${ic('berries')} Baies : ${q(b,2,6)}</span><span>${ic('fish')} Eau : ${q(w,4,25)}</span><span>${ic('wheat')} Fertilité ${fn?Math.round(f/fn*100):0} %</span>`}
+  el.innerHTML=`<span>${ic('wood')} Forêt : ${q(t,10,40)}</span><span>${ic('stone')} Pierre : ${q(r,20,120)}</span><span>${ic('berries')} Baies : ${q(b,2,6)}</span><span>${ic('fish')} Eau : ${q(w,4,25)}</span><span>${ic('wheat')} Fertilité ${fn?Math.round(f/fn*100):0} %</span>${mt?`<span>${ic('mtn')} Montagne : ${mt>=40?'proche':'au loin'}</span>`:''}<span>Climat : ${CL().n}</span>`}
 function advice(){const p=pop(),homeless=G.villagers.filter(v=>!v.home).length,sites=G.buildings.filter(b=>b.built<1);
   if(sites.length&&!G.buildings.some(b=>b.type==='workshop'&&b.workers.length))return'Conseiller : personne ne travaille à l’atelier du bâtisseur — les chantiers sont à l’arrêt.';
   if(foodTotal()<p*2&&!cnt('gatherer')&&!cnt('fisher')&&!cnt('farm'))return'Conseiller : les réserves de nourriture fondent. Un cueilleur ou un pêcheur sauvera la colonie.';
@@ -1401,6 +1448,7 @@ function advice(){const p=pop(),homeless=G.villagers.filter(v=>!v.home).length,s
   if(seasonIdx()===2&&foodDays()<12)return`Conseiller : l’hiver approche et vous n’avez que ${Math.floor(foodDays())} jours de vivres. Poulailler, porcherie et étable nourrissent le village même en hiver (onglet Élevage).`;
   if(winter()&&G.buildings.some(b=>b.hungry))return'Conseiller : vos bêtes ont faim. Gardez du blé en réserve pour l’hiver.';
   if(cnt('tavern')&&!cnt('brewery')&&!cnt('monastery')&&total('beer')<3)return'Conseiller : une taverne sans bière… Bâtissez une brasserie (onglet Production).';
+  if(cnt('mine')&&!cnt('forge')&&total('iron')>=10)return'Conseiller : du fer s’entasse. Une forge en ferait des outils qui accélèrent tout le travail (onglet Production).';
   if(G.camps.length&&!cnt('barracks'))return'Conseiller : des brigands campent dans la région. Bâtissez une caserne (onglet Militaire).';
   if(G.foes.some(f=>f.k==='wolf')&&!cnt('hunter')&&!cnt('tower')&&!cnt('barracks'))return'Conseiller : des loups rôdent. Chasseurs, tour de guet ou soldats protégeront le village.';
   if(G.villagers.filter(v=>v.sick).length>=3&&!cnt('herbalist'))return'Conseiller : plusieurs villageois sont malades. Un herboriste les soignerait.';
@@ -1588,17 +1636,19 @@ $('bDiff').onclick=()=>{G.diff.lvl=(G.diff.lvl+1)%4;if(!G.diff.lvl){G.foes=[];G.
 $('bSave').onclick=()=>{toast(save('royaume_v05')?'Partie sauvegardée.':'Sauvegarde impossible dans ce navigateur.')};
 $('bLoad').onclick=()=>{if(load('royaume_v05')){toggleSys();toast('Partie chargée.')}else toast('Aucune sauvegarde trouvée.',1)};
 $('bNew').onclick=()=>{startNew();toggleSys()};
-function startNew(){newGame((Math.random()*1e9)|0);select(null);openCat=null;tool={found:true};$('found').hidden=false;buildTabs();refreshMenu();updateHint()}
+function climUI(){const el=$('fclim');if(!el)return;el.innerHTML=Object.keys(CLIM).map(k=>`<button data-c="${k}" class="${G.clim===k?'on':''}">${CLIM[k].n}</button>`).join('')+`<p>${CL().d}</p>`;
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(G.founded)return;newGame((Math.random()*1e9)|0,b.dataset.c);G.lastClim=b.dataset.c;localStorage.setItem('royaume_clim',b.dataset.c);tool={found:true};climUI()})}
+function startNew(){newGame((Math.random()*1e9)|0,localStorage.getItem('royaume_clim')||'tempere');climUI();select(null);openCat=null;tool={found:true};$('found').hidden=false;buildTabs();refreshMenu();updateHint()}
 
 /* ---------------- sauvegarde ---------------- */
 function save(key){if(!G.founded)return false;try{const o={...G};for(const k of TA)o[k]=Array.from(G[k],v=>Math.round(v*1000)/1000);delete o.resv;
   o.villagers=G.villagers.map(v=>({...v,path:null,onArrive:null,onDone:null,timer:0,inside:false,rt:-1,site:0,pend:null,act:'',aim:null,fireB:0,mass:0,bub:null,foe:0}));o.foes=G.foes.map(f=>({...f,path:null}));
   o.cam={x:cam.x,y:cam.y,th:cam.thT,Z:cam.Z};localStorage.setItem(key,JSON.stringify(o));return true}catch(e){return false}}
 function load(key){try{const s=localStorage.getItem(key);if(!s)return false;const o=JSON.parse(s);if(!(o.v>=5)||!o.founded)return false;
-  const ctor={ter:Uint8Array,wdep:Uint8Array,treeK:Uint8Array,rock:Uint8Array,berry:Uint8Array,road:Uint8Array,zone:Uint8Array,bld:Int32Array,bridge:Uint8Array};
-  for(const k of TA)o[k]=new (ctor[k]||Float32Array)(o[k]);for(const b of o.buildings){b.busy=0;b.inb={}}
+  const ctor={hgt:Uint8Array,ter:Uint8Array,wdep:Uint8Array,treeK:Uint8Array,rock:Uint8Array,berry:Uint8Array,road:Uint8Array,zone:Uint8Array,bld:Int32Array,bridge:Uint8Array};
+  for(const k of TA)o[k]=new (ctor[k]||Float32Array)(o[k]||N*N);for(const b of o.buildings){b.busy=0;b.inb={}}
   for(const v of o.villagers)if(v.carry&&v.dest){const t=o.buildings.find(b=>b.id===v.dest);if(t&&DEF[t.type].conv&&DEF[t.type].conv.o===v.carry)v.dest=0}
-  G=o;rnd=mulberry(o.seed+o.day);if(!G.animals||!G.animals.length)initAnimals();if(!G.regions)computeRegions();G.chron=G.chron||[];G.foes=(G.foes||[]).map(f=>({...f,path:null}));G.camps=G.camps||[];G.diff=G.diff||{lvl:2,freq:1};for(const r of FOOD)if(G.diet[r]===undefined)G.diet[r]=1;G.tourney=null;for(const v of G.villagers)ensureBrain(v);for(const a of G.animals)a.hunted=0;if(G.diet&&G.diet.meat===undefined)G.diet.meat=1;if(G.v<6){G.v=6;G.relig=null;G.piety=0;G.tithe=0;G.mass=null;G.lastMass=null;G.fest=0;G.beerOK=false}
+  G=o;rnd=mulberry(o.seed+o.day);if(!G.animals||!G.animals.length)initAnimals();if(!G.regions)computeRegions();G.chron=G.chron||[];G.foes=(G.foes||[]).map(f=>({...f,path:null}));G.camps=G.camps||[];G.diff=G.diff||{lvl:2,freq:1};G.clim=G.clim||'tempere';for(const r of FOOD)if(G.diet[r]===undefined)G.diet[r]=1;G.tourney=null;for(const v of G.villagers)ensureBrain(v);for(const a of G.animals)a.hunted=0;if(G.diet&&G.diet.meat===undefined)G.diet.meat=1;if(G.v<6){G.v=6;G.relig=null;G.piety=0;G.tithe=0;G.mass=null;G.lastMass=null;G.fest=0;G.beerOK=false}
   if(o.cam){cam.x=o.cam.x;cam.y=o.cam.y;cam.th=cam.thT=o.cam.th;cam.Z=cam.ZT=o.cam.Z}initTex();tool=null;$('found').hidden=true;select(null);buildTabs();refreshMenu();updateHint();return true}catch(e){console.warn(e);return false}}
 function autosave(){save('royaume_v05_auto')}
 
@@ -1619,7 +1669,7 @@ function frame(now){const rdt=Math.min(.1,(now-last)/1000);last=now;animT+=rdt;
 resize();buildSprites();buildIcons();
 if(!load('royaume_v05_auto'))startNew();else toast(`Bon retour à ${G.name}.`);
 buildTabs();setSpeed(1);updateHint();updateHUD();
-window.__R={get G(){return G},addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
+window.__R={get G(){return G},CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
 requestAnimationFrame(frame);
 }
 </script>
