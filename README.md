@@ -3,6 +3,16 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.6
+- Religion : choix de la foi du royaume (catholicisme d'abord, les autres confessions viendront)
+- Ferveur (0–100) : agit sur le bonheur et l'attractivité
+- Messe du dimanche : les fidèles se rendent à l'église au son des cloches
+- Fêtes de Pâques et de Noël (grande fête ou simple messe), dîme optionnelle
+- Croix de chemin, chapelle, église à clocher, monastère (les moines brassent la bière)
+- Chasse : cerfs et biches en liberté, qui fuient les villageois et se reproduisent au printemps
+- Pavillon de chasse (viande + peaux) et pelletier (fourrures qui protègent du froid en hiver)
+- Oiseaux dans le ciel, jours de la semaine, dézoom jusqu'à voir toute la carte
+
 ## Version 0.5
 - Carte doublée (160 × 160, plusieurs lacs), seule la partie visible est dessinée
 - Emplois corrigés : + sur un bâtiment y envoie un colon libre, sinon le prochain colon libéré (−) y va
@@ -33,4 +43,6 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 - **Noblesse** : château, banquets, visite du roi, princes
 - **Technologie** : institut, académie, recherche, sciences, déblocage de nouveaux bâtiments
 - **Marchands** : port, caravanes, écuries, transporteurs, produits finis
+- **Élevage** : moutons (laine), vaches (lait, viande, cuir), porcs, poules, enclos et bergers
+- **Vie et monde** : un « cerveau » pour chaque villageois (traits, humeurs, mémoire, relations, familles, naissances et décès), événements dynamiques (incendies, maladies, loups, voyageurs, récoltes exceptionnelles), un monde qui vit sans le joueur
 - Plus tard : plusieurs villes reliées entre elles, modernisation

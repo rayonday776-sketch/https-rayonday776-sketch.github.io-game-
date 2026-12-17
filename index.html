@@ -253,6 +253,13 @@ function buildSprites(){
   SPR.crates=mk(11,9,s=>{const B=(x0,y0)=>{for(let y=0;y<5;y++)for(let x=0;x<5;x++){const e=x===0||y===0||x===4||y===4;s(x0+x,y0+y,e?'#5a3a20':(x+y)%3===0?'#8a5f35':'#a7773f')}};B(0,4);B(5,4);B(2,0)});
   const crate=(fill)=>mk(9,7,s=>{for(let y=2;y<7;y++)for(let x=0;x<9;x++)s(x,y,x===0||x===8||y===6||y===2?'#5a3a20':'#a7773f');for(let x=1;x<8;x++){s(x,0,fill(x,0));s(x,1,fill(x,1))}});
   SPR.fishcrate=crate((x,y)=>(x+y)%3?'#9fb8c4':'#5f7f90');SPR.breadcrate=crate((x,y)=>(x+y)%2?'#d6a052':'#a8702e');
+  const bm=(rows,pal,flip)=>mk(rows[0].length,rows.length,st=>rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.')st(flip?r.length-1-x:x,y,pal[ch])})));
+  const DP={b:'#7a4e2a',B:'#a46c3c',w:'#4e3420',k:'#33221a',p:'#efe6d4'};
+  const stag=[".......w.w",".......ww.","......bBbk","pbbbbbbB..","bBBBBBBb..",".bBpppBb..",".k.k..k.k.",".k.k..k.k."],doe=["..........","..........","......bBbk","pbbbbbbB..","bBBBBBBb..",".bBpppBb..",".k.k..k.k.",".k.k..k.k."];
+  SPR.stagR=bm(stag,DP);SPR.stagL=bm(stag,DP,1);SPR.doeR=bm(doe,DP);SPR.doeL=bm(doe,DP,1);
+  SPR.hides=bm(["..BBBBBB..",".BbbbbbbB.","BbbBbbbbbB",".bbbbbbbb.","BBbbbbbbBB","wwwwwwwwww"],{B:'#b88a5a',b:'#9a6e44',w:'#5a3a20'});
+  SPR.furs=bm(["..gGGGg...",".gGGPGGGg.","gGGGGGGGGg","gGgGGGgGGg",".ggggggggg","wwwwwwwwww"],{g:'#6e5a48',G:'#9a8470',P:'#c8b8a4',w:'#4a3020'});
+  SPR.meatcrate=bm(["kkkkkkkk","kRrPRrRk","kRRrRRrk","kkkkkkkk","kbbbbbbk","kbBbbBbk","kkkkkkkk"],{k:'#3e2715',R:'#c0503f',r:'#8e3528',P:'#efe0d0',b:'#7a5030',B:'#9a6a3c'});
   SPR.barrel=mk(6,8,s=>{for(let y=0;y<8;y++)for(let x=0;x<6;x++){const e=x===0||x===5||y===0||y===7;s(x,y,e?'#3e2715':y===2||y===5?'#5d5a55':x<3?'#9a6a3c':'#7a5030')}});
   SPR.basket=mk(8,6,s=>{for(let x=1;x<7;x++){s(x,0,hash2(x,0,4)>.4?'#c23548':'#8f2436');s(x,1,'#d94a5d')}for(let y=2;y<6;y++)for(let x=0;x<8;x++)s(x,y,x===0||x===7||y===5?'#5a3a1a':(x+y)%2?'#b98a4a':'#9a6e35')});
   SPR.block=mk(6,5,s=>{for(let x=0;x<6;x++){s(x,0,'#c9a06a');s(x,1,'#8a5f35');s(x,2,'#7a5030');s(x,3,'#7a5030');s(x,4,'#3a2616')}});
@@ -286,6 +293,9 @@ const IBMP={
  hammer:["..........",".kkkkkk...",".kGGGGGk..",".kgggggk..","..kkbkk...","....kbk...","....kbk...","....kbk...","....kbk...","....kk...."],
  heart:["..........",".kk...kk..","kRRk.kRrk.","kRPRkRRrk.","kRRRRRRrk.",".kRRRRrk..","..kRRrk...","...kRk....","....k.....",".........."],
  beer:["..........",".PPPPP....","kPPPPPk...","kyyyyyk...","kyYyyykkk.","kyYyyyk.k.","kyYyyykkk.","kyyyyyk...",".kkkkk....",".........."],
+ meat:["..........","....kkk...","...kRRrk..","..kRRPRrk.",".kRRRRRrk.",".kRRRRrrk.","..krrrrk..","...kkkkP..","......PPk.","......kk.."],
+ hides:["..........","..kkkkkk..",".kBBBBBBk.","kBbbBbbBBk","kbbbbbbbbk",".kbbbbbbk.","kBbbbbbbBk","kkk....kkk","..........",".........."],
+ furs:["..........","...kkkk...","..kGPGGk..",".kGGGPGGk.","kGgGGGGgGk","kGGgGGGGgk",".kGGGgGGk.","..kkGGkk..","...k..k...",".........."],
  cross:["....kk....","...kYYk...","..kkYYkk..",".kYYYYYYk.",".kkkYYkkk.","...kYYk...","...kYyk...","...kYyk...","...kyyk...","....kk...."],
  snow:["....C.....","..C.C.C...","...CCC....","CCCCPCCCC.","...CCC....","..C.C.C...","....C.....","..........","..........",".........."],
 };
@@ -294,11 +304,11 @@ function buildIcons(){for(const k in IBMP){const c=mk(10,10,s=>{IBMP[k].forEach(
 const ic=(k,cls)=>`<img class="${cls||'ic'}" src="${ICON[k]}" alt="">`;
 
 /* ---------------- ressources ---------------- */
-const RES=['wood','planks','stone','berries','fish','wheat','flour','bread','beer'];
-const FOOD=['berries','fish','bread'];
+const RES=['wood','planks','stone','berries','fish','meat','wheat','flour','bread','beer','hides','furs'];
+const FOOD=['berries','fish','meat','bread'];
 const RM={wood:['Bois','wood','#9a6a3c'],planks:['Planches','planks','#e0c08a'],stone:['Pierre','stone','#a9a294'],berries:['Baies','berries','#c23548'],
-  fish:['Poisson','fish','#9fb8c4'],wheat:['Blé','wheat','#e2c46a'],flour:['Farine','flour','#f2ead8'],bread:['Pain','food','#d6a052'],beer:['Bière','beer','#c98a2a'],gold:['Or','gold','#e8c063']};
-const PILE={wood:'logs',planks:'planks',stone:'stones',berries:'basket',fish:'fishcrate',wheat:'sackY',flour:'sack',bread:'breadcrate',beer:'barrel'};
+  fish:['Poisson','fish','#9fb8c4'],wheat:['Blé','wheat','#e2c46a'],flour:['Farine','flour','#f2ead8'],bread:['Pain','food','#d6a052'],beer:['Bière','beer','#c98a2a'],meat:['Viande','meat','#b0473a'],hides:['Peaux','hides','#a07850'],furs:['Fourrures','furs','#8a6a4a'],gold:['Or','gold','#e8c063']};
+const PILE={wood:'logs',planks:'planks',stone:'stones',berries:'basket',fish:'fishcrate',wheat:'sackY',flour:'sack',bread:'breadcrate',beer:'barrel',meat:'meatcrate',hides:'hides',furs:'furs'};
 const rn=r=>RM[r][0].toLowerCase();
 
 /* ---------------- définitions ---------------- */
@@ -314,6 +324,8 @@ const DEF={
  farm:{name:'Ferme',cat:'food',w:3,h:2,cost:{wood:20,planks:5},workers:3,bt:18,radius:7,kind:'farm',out:'wheat',tier:0,desc:'Sème et moissonne le blé des champs peints dans son rayon. Rien ne pousse en hiver.'},
  mill:{name:'Moulin',cat:'food',w:2,h:2,cost:{wood:15,planks:10,stone:15},workers:1,bt:20,kind:'conv',conv:{i:'wheat',o:'flour',n:3,r:1,t:8},tier:1,desc:'Le meunier moud le blé en farine.'},
  bakery:{name:'Boulangerie',cat:'food',w:2,h:2,cost:{planks:15,stone:20},workers:2,bt:20,kind:'conv',conv:{i:'flour',o:'bread',n:2,r:2,t:8},tier:1,desc:'Cuit la farine en pain : deux fois plus de nourriture.'},
+ hunter:{name:'Pavillon de chasse',cat:'food',w:2,h:2,cost:{wood:18},workers:2,bt:12,radius:16,kind:'hunt',out:'meat',tier:0,desc:'Les chasseurs traquent le gibier du rayon : viande pour la table, peaux pour le pelletier. Le gibier se reproduit au printemps.'},
+ furrier:{name:'Pelletier',cat:'prod',w:2,h:2,cost:{wood:15,planks:8},workers:1,bt:16,kind:'conv',conv:{i:'hides',o:'furs',n:2,r:1,t:9},tier:0,desc:'Tanne les peaux et coud des fourrures. En hiver, les fourrures protègent du froid.'},
  storehouse:{name:'Entrepôt',cat:'store',w:3,h:3,cost:{wood:20,planks:10},workers:0,bt:18,store:200,tier:0,desc:'Réserve de 200 par ressource. Les marchandises s’empilent dans sa cour.'},
  well:{name:'Puits',cat:'serv',w:1,h:1,cost:{wood:5,stone:12},workers:0,bt:8,radius:9,tier:0,need:'water',desc:"Apporte l'eau aux maisons de son rayon."},
  market:{name:'Marché',cat:'serv',w:3,h:3,cost:{planks:20,stone:15},workers:2,bt:22,radius:12,tier:1,need:'market',desc:'Distribue les biens aux maisons proches. Demande des marchands.'},
@@ -326,9 +338,9 @@ const CATS=[{id:'zone',name:'Aménagement',icon:'flag'},{id:'food',name:'Nourrit
 const ZT={res:{name:'Zone résidentielle',icon:'house',desc:'Les colons y bâtissent leurs maisons.'},field:{name:'Champs',icon:'wheat',desc:'Cultivés par les fermes proches. Vert = terre fertile.'},
  road:{name:'Chemin',icon:'path',desc:'On y marche plus vite. Les sentiers naissent aussi des pas.'},bridge:{name:'Pont',icon:'bridge',desc:'Glissez par-dessus l’eau. 3 planches par case.'},
  erase:{name:'Effacer',icon:'x',desc:'Retire zones, champs et chemins.'},demolish:{name:'Démolir',icon:'hammer',desc:'Détruit un bâtiment (50 % remboursés).'}};
-const JOB={workshop:'Bâtisseur',woodcutter:'Bûcheron',quarry:'Carrier',sawmill:'Scieur',gatherer:'Cueilleur',fisher:'Pêcheur',farm:'Fermier',mill:'Meunier',bakery:'Boulanger',market:'Marchand',chapel:'Curé',church:'Curé',monastery:'Moine'};
-const SHIRT={none:'#8a8478',workshop:'#c8742a',woodcutter:'#5f7f34',quarry:'#767a82',sawmill:'#8a5a33',gatherer:'#9c3d4a',fisher:'#2f7f86',farm:'#c9a03c',mill:'#d8cfb8',bakery:'#e8dcc4',market:'#3f6fa0',chapel:'#2a2430',church:'#2a2430',monastery:'#6b4a2e'};
-const HAT={workshop:'#e8b440',farm:'#e0c878',fisher:'#2c4a66',bakery:'#f6f2ea',chapel:'#1e1a26',church:'#1e1a26',monastery:'#56391f',woodcutter:'#3f5a25',mill:'#bfb6a0'};
+const JOB={workshop:'Bâtisseur',woodcutter:'Bûcheron',quarry:'Carrier',sawmill:'Scieur',gatherer:'Cueilleur',fisher:'Pêcheur',farm:'Fermier',mill:'Meunier',bakery:'Boulanger',market:'Marchand',chapel:'Curé',church:'Curé',monastery:'Moine',hunter:'Chasseur',furrier:'Pelletier'};
+const SHIRT={none:'#8a8478',workshop:'#c8742a',woodcutter:'#5f7f34',quarry:'#767a82',sawmill:'#8a5a33',gatherer:'#9c3d4a',fisher:'#2f7f86',farm:'#c9a03c',mill:'#d8cfb8',bakery:'#e8dcc4',market:'#3f6fa0',chapel:'#2a2430',church:'#2a2430',monastery:'#6b4a2e',hunter:'#4d5a2c',furrier:'#9a7048'};
+const HAT={workshop:'#e8b440',farm:'#e0c878',fisher:'#2c4a66',bakery:'#f6f2ea',chapel:'#1e1a26',church:'#1e1a26',monastery:'#56391f',hunter:'#6a4a2a',woodcutter:'#3f5a25',mill:'#bfb6a0'};
 const HAIR=['#2e1f14','#5a3a1e','#8a5a2a','#c9a45a','#3b3b3b','#7a2e1a'];
 const NM=['Jehan','Guillaume','Thibault','Bertrand','Arnaud','Gaspard','Mathieu','Renaud','Hugues','Aubin','Gauthier','Robert','Étienne','Colin','Perrin','Enguerrand'];
 const NF=['Isabeau','Mahaut','Aliénor','Jehanne','Margot','Perrine','Agnès','Béatrix','Clémence','Héloïse','Ysabel','Sibylle','Guillemette','Blanche','Ermengarde'];
@@ -362,6 +374,8 @@ const MODELS={
    {r:[2.85,1.2,3.8,3.8],h:.8,roof:'gable',rh:.5,ax:'y',wall:'stone',rc:'red'},{r:[1.15,3.5,2.85,3.8],h:.42,roof:'none',wall:'stone',win:0,door:1},
    {r:[3.05,.4,3.55,.9],z:.95,h:.9,roof:'pyr',rh:.55,wall:'stone',rc:'slate',win:0,top:1}],
    ex:[{k:'barrel',p:[1.55,2.1]},{k:'barrel',p:[2.4,2.45]},{k:'sackY',p:[1.6,2.95]},{k:'cross',p:[3.3,.65],z:2.4,top:1}]},
+ hunter:{parts:[{r:[.25,.3,1.35,1.4],h:.5,roof:'gable',rh:.45,ax:'y',wall:'log',rc:'thatch',door:1}],ex:[{k:'hides',p:[1.7,.7]},{k:'meatcrate',p:[1.68,1.7]}]},
+ furrier:{parts:[{r:[.25,.3,1.6,1.45],h:.55,roof:'gable',rh:.45,ax:'x',wall:'plank',rc:'red',door:1}],ex:[{k:'fishrack',p:[1.78,.7]},{k:'furs',p:[1.72,1.75]}]},
  calvary:{parts:[{r:[.3,.3,.7,.7],h:.14,roof:'none',wall:'stone',win:0}],ex:[{k:'calv',p:[.5,.5],z:.14,top:1}]},
  chapel:{parts:[{r:[.25,.95,1.75,2.85],h:.95,roof:'gable',rh:.75,ax:'y',wall:'stone',rc:'slate',door:1},{r:[.5,.15,1.5,1.05],h:1.75,roof:'pyr',rh:.95,wall:'stone',rc:'slate'}],ex:[{k:'cross',p:[1,.6],z:2.7,top:1}]},
 };
@@ -372,7 +386,7 @@ const TA=['ter','fert','tint','wdep','treeK','treeG','rock','berry','berryG','we
 function newGame(seed){
   rnd=mulberry(seed);
   const A=()=>new Float32Array(N*N),U=()=>new Uint8Array(N*N);
-  const g={v:6,st:{p:{},c:{}},hist:[],diet:{berries:1,fish:1,bread:1},immig:1,reqc:0,relig:null,piety:0,tithe:0,mass:null,lastMass:null,fest:0,beerOK:false,seed,founded:false,name:pick(['Valfleur','Bois-Joli','Clairval','Montaubert','Rochebrune','Aigueval','Hautepierre','Bellerive']),
+  const g={v:6,st:{p:{},c:{}},hist:[],diet:{berries:1,fish:1,meat:1,bread:1},immig:1,reqc:0,animals:[],furOK:false,relig:null,piety:0,tithe:0,mass:null,lastMass:null,fest:0,beerOK:false,seed,founded:false,name:pick(['Valfleur','Bois-Joli','Clairval','Montaubert','Rochebrune','Aigueval','Hautepierre','Bellerive']),
     ter:U(),fert:A(),tint:A(),wdep:U(),treeK:U(),treeG:A(),rock:U(),berry:U(),berryG:A(),wear:A(),road:U(),zone:U(),crop:A().fill(-1),bld:new Int32Array(N*N),fish:A(),bridge:U(),
     buildings:[],villagers:[],gold:50,time:.27,day:1,nid:1,quests:[],tier:0,starving:0,cold:false,variety:1};
   G=g;const s=seed%1000,lakes=[0,1,2].map(()=>[12+rnd()*(N-24),10+rnd()*(N*.5)]);
@@ -393,7 +407,7 @@ function newGame(seed){
     if(g.ter[i]===0&&fo>.42&&fo<.6&&rnd()<.07){g.berry[i]=1;g.berryG[i]=1}}
   g.quests=QUESTS.map(()=>0);
   cam.x=N/2;cam.y=N/2;cam.Z=cam.ZT=15;
-  initTex();
+  initTex();initAnimals();
 }
 function found(x,y){
   const c=place('center',x,y,0,true);c.stock={wood:80,planks:20,stone:30,berries:80};
@@ -524,7 +538,7 @@ function deliver(v){const t=getB(v.dest);
   if(t&&DEF[t.type].conv&&DEF[t.type].conv.i===v.carry&&v.job===t.id){goTo(v,entry(t),()=>{if(!G.buildings.includes(t)){v.dest=0;return}
       v.inside=true;t.busy++;const c=DEF[t.type].conv,a=v.camt;wait(v,c.t*a/c.n,'craft',()=>{t.busy=Math.max(0,t.busy-1);v.inside=false;v.carry=c.o;v.camt=a*c.r;v.dest=0})});return}
   v.dest=0;const s=storeFor(v.carry,v.x,v.y);if(!s){wait(v,2,'idle');return}
-  goTo(v,entry(s),()=>{if(!G.buildings.includes(s))return;const left=put(s,v.carry,v.camt);stat('p',v.carry,v.camt-left);if(left>0)v.camt=left;else{v.carry=null;v.camt=0}})}
+  goTo(v,entry(s),()=>{if(!G.buildings.includes(s))return;const left=put(s,v.carry,v.camt);stat('p',v.carry,v.camt-left);if(v.c2){const l2=put(s,v.c2,v.c2n);stat('p',v.c2,v.c2n-l2);v.c2=null;v.c2n=0}if(left>0)v.camt=left;else{v.carry=null;v.camt=0}})}
 function work(v,b){const d=DEF[b.type],[cx,cy]=bc(b);const res=k=>{if(v.rt>=0)G.resv[v.rt]=0;v.rt=k;if(k>=0)G.resv[k]=v.id};
   const noRoom=r=>!storeFor(r,cx,cy);
   switch(d.kind){
@@ -549,6 +563,11 @@ function work(v,b){const d=DEF[b.type],[cx,cy]=bc(b);const res=k=>{if(v.rt>=0)G.
     if(k<0){k=nearestTile(cx,cy,d.radius,i=>f(i)&&G.crop[i]<0);harv=false}
     if(k<0||(harv&&noRoom('wheat')))return wander(v,b,2);res(k);b.status='';
     goTo(v,k,()=>wait(v,harv?2.5:2,harv?'pick':'sow',()=>{if(harv&&G.crop[k]>=1){G.crop[k]=-1;v.carry='wheat';v.camt=Math.round(2+G.fert[k]*3)}else if(!harv&&!winter())G.crop[k]=0;dirty.add(k);res(-1)}));break}
+  case 'hunt':{if(noRoom('meat')){b.status='Réserves pleines';return wander(v,b,2)}let best=null,bd=1e9;
+    for(const a of G.animals){if(a.hunted&&a.hunted!==v.id)continue;const dd=Math.hypot(a.x-cx,a.y-cy);if(dd<=d.radius&&dd<bd){bd=dd;best=a}}
+    if(!best){b.status='Plus de gibier à portée';return wander(v,b,2)}b.status='';best.hunted=v.id;const t=nearestTile(best.x,best.y,3,i=>walk(i));
+    if(!goTo(v,t>=0?t:idx(best.x|0,best.y|0),()=>{const a=best;if(!G.animals.includes(a)||Math.hypot(a.x-v.x,a.y-v.y)>5){a.hunted=0;return}v.aim=a;
+      wait(v,1.6,'shoot',()=>{v.aim=null;if(G.animals.includes(a)&&Math.hypot(a.x-v.x,a.y-v.y)<=6){G.animals=G.animals.filter(o=>o!==a);v.carry='meat';v.camt=4;v.c2='hides';v.c2n=2}else a.hunted=0})}))best.hunted=0;break}
   case 'conv':{const c=d.conv;if(noRoom(c.o)){b.status='Réserves pleines';return wander(v,b,2)}const src=sourceFor(c.i,cx,cy);
     if(!src){b.status=`Manque : ${rn(c.i)}`;return wander(v,b,2)}b.status='';
     goTo(v,entry(src),()=>{if(!G.buildings.includes(src))return;const a=Math.min(c.n,src.stock[c.i]||0);if(a<=0)return;src.stock[c.i]-=a;stat('c',c.i,a);v.carry=c.i;v.camt=a;v.dest=b.id});break}
@@ -694,6 +713,7 @@ function drawVillager(c,v){if(v.inside)return;const [sx,sy]=P(v.x,v.y,0);const k
   if(v.carry){const col=RM[v.carry][2];if(v.carry==='wood'||v.carry==='planks'){R(-1,6,5,1,col);R(-1,7,5,1,sh(col,.75))}else{R(0,8,3,2,col);R(2,8,1,2,sh(col,.75))}}
   const a=v.act;if(a==='chop'||a==='mine'||a==='build'){const up=((animT*(a==='build'?6:4))|0)%2;const tc=a==='chop'?'#9aa0a6':a==='mine'?'#6a6f75':'#8a5a33';
     const hx=v.fx>0?3:-1;R(hx,up?7:4,1,up?2:1,tc);if(up)R(hx,9,1,1,'#5a3a20')}
+  if(a==='shoot'){R(v.fx>0?3:-1,3,1,4,'#6a4422');if(((animT*2)|0)%2)R(v.fx>0?4:-3,5,2,1,'#d8cfb8')}
   if(a==='pick'||a==='sow'){if(((animT*3)|0)%2)R(v.fx>0?3:-1,2,1,1,'#e2b48a')}
   if(a==='fish'&&v.ft>=0){const wx=v.ft%N+.5,wy=((v.ft/N)|0)+.5;const hand=[x+(v.fx>0?3:0)*k,y-4*k];const tip=P(v.x+(wx-v.x)*.8,v.y+(wy-v.y)*.8,.55);const bob=P(wx,wy,0);
     seg(c,hand,tip,'#5a3a20');c.strokeStyle='rgba(230,230,230,.7)';c.beginPath();c.moveTo(tip[0],tip[1]);c.lineTo(bob[0],bob[1]+Math.sin(animT*3));c.stroke();c.fillStyle='#e0475a';c.fillRect(Math.round(bob[0]),Math.round(bob[1]),k,k)}
@@ -739,9 +759,11 @@ function render(){
     if(m.slots){let si=0;for(const r of RES){const a=b.stock[r]||0;if(a<1||si>=m.slots.length)continue;const w=L2W(b.type,b.rot,...m.slots[si++]);
       O.push([depth(b.x+w[0],b.y+w[1]),3,PILE[r],b.x+w[0],b.y+w[1],clamp(Math.ceil(a/capOf(b)*3),1,3)])}}}
   for(const v of G.villagers)if(!v.inside&&vis(v.x,v.y))O.push([depth(v.x,v.y)+.01,2,v]);
+  for(const a of G.animals)if(vis(a.x,a.y))O.push([depth(a.x,a.y)+.01,5,a]);
   if(tool&&(tool.b||tool.found)&&hover>=0)O.push([1e9,4]);
   O.sort((a,b)=>a[0]-b[0]);
-  for(const o of O){if(o[1]===0)spr(c,o[2],o[3],o[4],0,o[5]);else if(o[1]===1)drawBuilding(c,o[2]);else if(o[1]===2)drawVillager(c,o[2]);else if(o[1]===3)drawExtra(c,o[2],o[3],o[4],0,o[5]);else drawGhost(c)}
+  for(const o of O){if(o[1]===0)spr(c,o[2],o[3],o[4],0,o[5]);else if(o[1]===1)drawBuilding(c,o[2]);else if(o[1]===2)drawVillager(c,o[2]);else if(o[1]===3)drawExtra(c,o[2],o[3],o[4],0,o[5]);else if(o[1]===5)drawAnimal(c,o[2]);else drawGhost(c)}
+  drawBirds(c);
   if(G.founded&&cam.Z>8)drawAlerts(c);
   for(const p of SMOKE){const [sx,sy]=P(p.x,p.y,p.z+p.t*.6);c.fillStyle=`rgba(220,220,215,${.5*(1-p.t/3)})`;const w=Math.max(1,Math.round((1+p.t)*s));c.fillRect(Math.round(sx+Math.sin(p.t*2)*2*s),Math.round(sy),w,w)}
   for(const p of SPLASH){const [sx,sy]=P(p.x,p.y,Math.sin(Math.min(1,p.t/.6)*Math.PI)*.35);if(p.t<.6){c.fillStyle='#d8e4ea';c.fillRect(Math.round(sx),Math.round(sy),2*u,u)}
@@ -801,6 +823,7 @@ function simStep(dt){
   const t0=G.time;G.time+=dt/DAY;
   if(G.time>=1){G.time-=1;const before=seasonIdx();G.day++;G.hist=[G.st||{p:{},c:{}},...(G.hist||[])].slice(0,5);G.st={p:{},c:{}};if(seasonIdx()!==before)onSeason();autosave()}
   const cross=m=>t0<m&&G.time>=m;
+  updateAnimals(dt);accB+=dt;if(accB>20){accB=rnd()*8;spawnFlock()}for(const b of BIRDS){b.x+=b.vx*dt;b.y+=b.vy*dt;b.t+=dt}if(BIRDS.length)BIRDS=BIRDS.filter(b=>b.t<30);
   if(cross(.25))dawn();
   if(cross(.36)&&G.day%7===0)startMass();if(cross(.5)&&G.mass)endMass();
   if(cross(.5)){let tax=0;for(const b of G.buildings)if(b.type==='house')tax+=b.residents.length*(b.level>1?.9:.5)*b.happy/100;G.gold+=Math.floor(tax)}
@@ -814,8 +837,28 @@ function dawn(){const p=pop();const AF=FOOD.filter(r=>G.diet[r]);const types=AF.
   for(let k=0;k<p;k++){let best=null,bv=0;for(const r of AF){const t=total(r);if(t>bv){bv=t;best=r}}if(!best)break;eaten+=take(best,1)}
   if(eaten>=p)G.starving=0;else{G.starving++;toast('La nourriture manque ! Vos villageois ont faim.',1)}
   if(winter()){const hs=G.buildings.filter(b=>b.type==='house'&&b.built>=1&&b.residents.length).length;const got=take('wood',hs);G.cold=got<hs;if(G.cold)toast('Le bois de chauffage manque : les maisons ont froid.',1)}else G.cold=false;
+  if(winter()){const fn=Math.ceil(p/8),fg=take('furs',fn);G.furOK=fg>0&&fg>=fn*.5}else G.furOK=false;
   if(cnt('monastery')||total('beer')>0){const need=Math.ceil(p/5),got=take('beer',need);G.beerOK=got>0&&got>=need*.5}else G.beerOK=false;
   pietyDay();feasts()}
+function forestAt(x,y){let n=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)if(inMap(x+i,y+j)&&G.treeK[idx(x+i,y+j)])n++;return n>=5}
+const deerCap=()=>Math.round(N*N/220);
+function herd(x,y,n){for(let k=0;k<n;k++){const a={id:G.nid++,x:x+(rnd()-.5)*2,y:y+(rnd()-.5)*2,t:rnd()*4,fx:1,ant:rnd()<.4,run:0,hunted:0};a.tx=a.x;a.ty=a.y;if(inMap(a.x|0,a.y|0)&&walk(idx(a.x|0,a.y|0)))G.animals.push(a)}}
+function initAnimals(){G.animals=[];for(let k=0;k<4000&&G.animals.length<deerCap();k++){const x=rnd()*N|0,y=rnd()*N|0;if(walk(idx(x,y))&&forestAt(x,y))herd(x+.5,y+.5,2+(rnd()*3|0))}}
+function deerBirths(){const n=G.animals.length,cap=deerCap();if(n>=cap)return;if(n<4){for(let k=0;k<400;k++){const x=rnd()*N|0,y=rnd()*N|0;if(walk(idx(x,y))&&forestAt(x,y)){herd(x+.5,y+.5,4);break}}return}
+  const b=Math.min(cap-n,Math.round(n*.35)+2);for(let k=0;k<b;k++){const m=pick(G.animals);herd(m.x,m.y,1)}toast('Printemps : des faons sont nés dans les forêts.')}
+function updateAnimals(dt){for(const a of G.animals){if(a.run<=0){for(const v of G.villagers){if(v.inside||Math.abs(v.x-a.x)>2.5||Math.abs(v.y-a.y)>2.5)continue;if(jobType(v)==='hunter')continue;
+      const dx=a.x-v.x,dy=a.y-v.y,d=Math.hypot(dx,dy)||1;const tx=a.x+dx/d*5,ty=a.y+dy/d*5;if(inMap(tx|0,ty|0)&&walk(idx(tx|0,ty|0))){a.tx=tx;a.ty=ty;a.run=2.2}break}}
+    a.run-=dt;const dx=a.tx-a.x,dy=a.ty-a.y,d=Math.hypot(dx,dy),sp=a.run>0?2.6:.55;
+    if(d>.05){const st=Math.min(d,sp*dt),nx=a.x+dx/d*st,ny=a.y+dy/d*st;if(inMap(nx|0,ny|0)&&walk(idx(nx|0,ny|0))){a.x=nx;a.y=ny}else{a.tx=a.x;a.ty=a.y}const sx=dx*CC-dy*SS;if(Math.abs(sx)>.01)a.fx=sx>0?1:-1;a.mv=1}
+    else{a.mv=0;a.t-=dt;if(a.t<=0){a.t=3+rnd()*8;const tx=a.x+(rnd()-.5)*5,ty=a.y+(rnd()-.5)*5;if(inMap(tx|0,ty|0)&&walk(idx(tx|0,ty|0))){a.tx=tx;a.ty=ty}}}}}
+let BIRDS=[],accB=0;
+function spawnFlock(){if(winter()&&rnd()<.6)return;const a=rnd()*6.28,vx=Math.cos(a)*2.2,vy=Math.sin(a)*2.2,x0=cam.x-vx*10,y0=cam.y-vy*10,n=4+(rnd()*5|0);
+  for(let k=0;k<n;k++)BIRDS.push({x:x0+(rnd()-.5)*3-vx*k*.3,y:y0+(rnd()-.5)*3-vy*k*.3,vx,vy,t:0,z:3+rnd(),p:rnd()*6})}
+function drawAnimal(c,a){const im=a.ant?(a.fx>0?SPR.stagR:SPR.stagL):(a.fx>0?SPR.doeR:SPR.doeL);const [sx,sy]=P(a.x,a.y,0);const s=cam.Z/ZREF*1.4,w=Math.max(2,Math.round(im.width*s)),h=Math.max(2,Math.round(im.height*s));
+  const bob=a.mv&&a.run>0?Math.round(Math.abs(Math.sin(animT*14))*s*1.5):0;c.fillStyle='rgba(20,15,10,.25)';c.fillRect(Math.round(sx-w/2),Math.round(sy-s),w,Math.max(1,Math.round(s)));
+  c.drawImage(im,Math.round(sx-w/2),Math.round(sy-h-bob),w,h)}
+function drawBirds(c){const u=Math.max(1,Math.round(cam.Z/22));for(const b of BIRDS){const [sx,sy]=P(b.x,b.y,b.z);if(sx<-10||sx>W+10||sy<-10||sy>H+10)continue;const up=Math.sin(animT*11+b.p)>0,x=Math.round(sx),y=Math.round(sy);
+  c.fillStyle='#2a2420';c.fillRect(x,y,u,u);c.fillRect(x-u,y-(up?u:0),u,u);c.fillRect(x+u,y-(up?u:0),u,u);c.fillRect(x-2*u,y-(up?2*u:-u),u,u);c.fillRect(x+2*u,y-(up?2*u:-u),u,u)}}
 const RELIGIONS=[['catho','Catholicisme','Messe du dimanche, Noël et Pâques, dîme, curés et monastères.',1],['protestant','Protestantisme','',0],['islam','Islam','',0],['judaisme','Judaïsme','',0],['bantou','Spiritualité bantoue','',0]];
 function chooseReligion(){if(G.relig)return;askEvent('La foi du royaume','Ce choix guide vos bâtiments religieux, vos fêtes et votre clergé. Les autres confessions arriveront dans de prochaines versions.',
   RELIGIONS.map(([k,n,d,ok])=>({l:n+(ok?'':' — bientôt'),d:ok?d:'Arrive dans une prochaine version.',dis:!ok,f:()=>{G.relig=k;G.piety=30;toast(`${n} : le royaume a choisi sa foi. Les bâtiments religieux sont disponibles.`)}})).concat([{l:'Plus tard',d:'',f:()=>{}}]))}
@@ -843,11 +886,12 @@ function askEvent(t,d,ch){evQ.push({t,d,ch});if(evQ.length===1)showEv()}
 function showEv(){const e=evQ[0];if(!e){$('ev').hidden=true;if(evPrev!==null){setSpeed(evPrev||1);evPrev=null}return}if(evPrev===null){evPrev=speed;setSpeed(0)}
   $('evT').textContent=e.t;$('evD').innerHTML=e.d;$('evB').innerHTML=e.ch.map((c,k)=>`<button data-k="${k}" ${c.ok===false||c.dis?'disabled':''}><b>${c.l}</b>${c.d?`<small>${c.d}</small>`:''}</button>`).join('');$('ev').hidden=false}
 function answerEv(k){const ev=evQ.shift();if(!ev)return;const c=ev.ch[k];if(c&&c.f)c.f();showEv();updateHUD();refreshMenu();if(sel)renderInfo()}
-function onSeason(){const sI=seasonIdx();redrawAll();
+function onSeason(){const sI=seasonIdx();redrawAll();if(sI===0)deerBirths();
   if(sI===3){for(let i=0;i<N*N;i++)if(G.crop[i]>=0&&G.crop[i]<1)G.crop[i]=-1;toast('L’hiver est là : les cultures ont gelé, les maisons brûlent du bois.')}
   else toast(`Une nouvelle saison commence : ${season()}.`);
   if(sI===2)setTimeout(()=>toast('L’hiver approche : stockez nourriture et bois de chauffage.'),1500)}
-function slowTick(){
+function slowTick(){for(const a of G.animals)if(a.hunted){const v=G.villagers.find(o=>o.id===a.hunted);if(!v||jobType(v)!=='hunter'||(!v.path&&v.act!=='shoot'))a.hunted=0}
+
   const grow=!winter();
   for(let i=0;i<N*N;i++){if(grow&&G.treeK[i]&&G.treeG[i]<1)G.treeG[i]=Math.min(1,G.treeG[i]+1/(DAY*3.5));if(grow&&G.berry[i]&&G.berryG[i]<1)G.berryG[i]=Math.min(1,G.berryG[i]+1/(DAY*.7));
     if(grow&&G.crop[i]>=0&&G.crop[i]<1&&G.zone[i]===2)G.crop[i]=Math.min(1,G.crop[i]+1/(DAY*1.3)*(.7+G.fert[i]*.6)*(seasonIdx()===1?1.2:1));
@@ -863,7 +907,7 @@ function slowTick(){
   const fed=G.starving===0&&foodTotal()>0;
   for(const b of G.buildings)if(b.type==='house'){const [x,y]=bc(b);const cov=need=>G.buildings.some(s=>DEF[s.type].need===need&&s.built>=1&&(DEF[s.type].workers===0||s.workers.length>0)&&Math.hypot(bc(s)[0]-x,bc(s)[1]-y)<=DEF[s.type].radius);
     b.needs={food:fed,variety:G.variety>=2,water:cov('water'),market:cov('market'),faith:cov('faith'),warm:!G.cold,beer:G.beerOK,calv:G.buildings.some(s=>s.type==='calvary'&&s.built>=1&&Math.hypot(bc(s)[0]-x,bc(s)[1]-y)<=DEF.calvary.radius)};
-    b.happy=clamp(38+(fed?18:-25)+(G.variety-1)*5+(b.needs.water?10:0)+(b.needs.market?13:0)+(b.needs.faith?12:0)+(b.level>1?5:0)-(G.cold?18:0)+(b.needs.beer?6:0)+(b.needs.calv?4:0)+(G.relig?Math.round((G.piety-40)/8):0)+(G.fest>=G.day?10:0)-(G.tithe?3:0),0,100)}
+    b.happy=clamp(38+(fed?18:-25)+(G.variety-1)*5+(b.needs.water?10:0)+(b.needs.market?13:0)+(b.needs.faith?12:0)+(b.level>1?5:0)-(G.cold?(G.furOK?9:18):0)+(winter()&&G.furOK?6:0)+(b.needs.beer?6:0)+(b.needs.calv?4:0)+(G.relig?Math.round((G.piety-40)/8):0)+(G.fest>=G.day?10:0)-(G.tithe?3:0),0,100)}
   for(const v of G.villagers){const h=getB(v.home);const target=h?h.happy:(fed?26:5)-(winter()?10:0);v.happy+=(target-v.happy)*.1}
   const p=pop();let t=0;TIERS.forEach((x,k)=>{if(p>=x[1])t=k});if(t>G.tier){G.tier=t;toast(`Votre colonie devient : ${TIERS[t][0]} !`);refreshMenu()}
   checkQuests()}
@@ -888,6 +932,7 @@ function migration(){const free=housing()-pop(),hap=avgHappy();
 /* ---------------- mandats ---------------- */
 const QUESTS_ADD=[
  {t:'Le clocher',d:'Bâtissez une église et réunissez au moins 10 fidèles à la messe du dimanche.',c:()=>cnt('church')>=1&&G.lastMass&&G.lastMass.n>=10,r:{gold:60}},
+ {t:'La chasse',d:'Construisez un pavillon de chasse et un pelletier : viande et fourrures pour l’hiver.',c:()=>cnt('hunter')>=1&&cnt('furrier')>=1,r:{gold:40}},
  {t:'Ora et labora',d:'Fondez un monastère et réunissez 20 bières.',c:()=>cnt('monastery')>=1&&total('beer')>=20,r:{gold:60}}];
 const QUESTS=[
  {t:'Des toits pour tous',d:'Peignez une zone résidentielle près du centre : vos bâtisseurs y élèveront des maisons.',c:()=>G.buildings.filter(b=>b.type==='house'&&b.built>=1).length>=2,r:{gold:20}},
@@ -967,7 +1012,7 @@ function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x"
       <p style="margin-top:8px">Régime alimentaire</p>`+FOOD.map(r=>`<div class="row"><button data-a="diet" data-r="${r}" style="width:auto;padding:0 8px">${G.diet[r]?'✓':'✗'}</button><span style="flex:1">${ic(RM[r][1])} ${RM[r][0]}</span><b class="px">${Math.floor(total(r))}</b></div>`).join('')+
       `<p class="names">Les aliments décochés sont gardés en réserve. Chaque aliment consommé ajoute de la variété (bonheur).</p>
       <p>Nourriture : <b class="${df<SD?'no':'ok'}">${df>=99?'—':Math.floor(df)+' jours'}</b> d’avance</p>
-      <p class="names">Prévision d’hiver : ${p*SD} nourriture et ${hs*SD} bois de chauffage pour ${SD} jours.${seasonIdx()<3?` Vous avez ${Math.floor(foodTotal())} et ${Math.floor(total('wood'))}.`:''}</p>`}
+      <p class="names">Prévision d’hiver : ${p*SD} nourriture et ${hs*SD} bois de chauffage et ${Math.ceil(p/8)*SD} fourrures pour ${SD} jours.${seasonIdx()<3?` Vous avez ${Math.floor(foodTotal())} et ${Math.floor(total('wood'))}.`:''}</p>`}
   else if(sel.clergy){const BS="style=\"width:auto;padding:0 10px;font:18px 'Jersey 10',monospace\"",Rl=RELIGIONS.find(r=>r[0]===G.relig),cs=churches();
     h+=`<h3>Clergé</h3>`;
     if(!Rl)h+=`<p>Le royaume n’a pas encore choisi sa foi.</p><div class="row"><button data-a="relig" ${BS}>Choisir la foi</button></div>`;
@@ -981,7 +1026,7 @@ function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x"
       <div class="row"><button data-a="tithe" ${BS}>${G.tithe?'Abolir la dîme':'Lever la dîme'}</button><span class="names">${G.tithe?'1 or par fidèle à la messe · bonheur −3':'Aucune dîme'}</span></div>
       <div class="need"><span><i class="sw" style="background:${SHIRT.church}"></i>Curés</span><span class="px">${cu}</span></div><div class="need"><span><i class="sw" style="background:${SHIRT.monastery}"></i>Moines</span><span class="px">${mo}</span></div>`}}
   else if(sel.v){const v=sel.v;if(!G.villagers.includes(v)){select(null);return}const home=getB(v.home);
-    const actN={walk:'Se déplace',chop:'Abat un arbre',mine:'Taille la pierre',pick:'Récolte',sow:'Sème',build:'Construit',sleep:'Dort',rest:'Se repose',serve:'Travaille',chat:'Flâne au marché',idle:'Attend',pray:'Assiste à la messe',fish:'Pêche',craft:'Travaille à l’atelier'}[v.act]||'Réfléchit';
+    const actN={walk:'Se déplace',chop:'Abat un arbre',mine:'Taille la pierre',pick:'Récolte',sow:'Sème',build:'Construit',sleep:'Dort',rest:'Se repose',serve:'Travaille',chat:'Flâne au marché',idle:'Attend',shoot:'Tire à l’arc',pray:'Assiste à la messe',fish:'Pêche',craft:'Travaille à l’atelier'}[v.act]||'Réfléchit';
     h+=`<h3>${v.name}</h3><p class="st">${v.age} ans · <i class="sw" style="display:inline-block;width:10px;height:10px;background:${SHIRT[jobType(v)]||SHIRT.none}"></i> ${JOB[jobType(v)]||'Sans emploi'}</p>
     <p>${v.inside?'À l’intérieur':actN}${v.carry?' · porte '+v.camt+' '+rn(v.carry):''}</p><p>Logement : ${home?'Maison n°'+home.id:'sans-abri'}</p>
     <p>Bonheur</p><div class="bar"><i style="width:${v.happy|0}%;background:${v.happy<35?'#c0533a':v.happy<60?'#d8a33a':'#7fae4a'}"></i></div>`}
@@ -998,7 +1043,7 @@ function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x"
     if(d.store&&b.built>=1)h+=`<p>Réserves</p>`+stockList(b.stock,capOf(b));
     if(b.type==='house'&&b.built>=1){const n=b.needs||{};const L=(k,t)=>`<div class="need"><span>${t}</span><span class="${n[k]?'ok':'no'}">${n[k]?'✓':'✗'}</span></div>`;
       h+=`<p>Habitants : ${b.residents.length} / ${b.level>1?6:4}</p><p class="names">${b.residents.map(nameOf).filter(Boolean).join(', ')||'—'}</p>
-      <p>Bonheur ${b.happy|0} %</p><div class="bar"><i style="width:${b.happy}%"></i></div>${L('food','Nourriture')}${L('variety','Variété (2 aliments ou plus)')}${L('water','Eau (puits)')}${L('market','Marché')}${L('faith','Foi (chapelle, église)')}${L('warm','Chauffage (hiver)')}${cnt('monastery')||total('beer')>0?L('beer','Bière (monastère)'):''}${n.calv?L('calv','Croix de chemin (+4)'):''}
+      <p>Bonheur ${b.happy|0} %</p><div class="bar"><i style="width:${b.happy}%"></i></div>${L('food','Nourriture')}${L('variety','Variété (2 aliments ou plus)')}${L('water','Eau (puits)')}${L('market','Marché')}${L('faith','Foi (chapelle, église)')}${L('warm','Chauffage (hiver)')}${cnt('monastery')||total('beer')>0?L('beer','Bière (monastère)'):''}${winter()||cnt('furrier')?`<div class="need"><span>Fourrures (hiver)</span><span class="${G.furOK?'ok':'no'}">${G.furOK?'✓':'✗'}</span></div>`:''}${n.calv?L('calv','Croix de chemin (+4)'):''}
       ${b.level<2?`<p class="names">Évolue en maison à étage (6 places) à 70 % de bonheur, au rang de Hameau, pour 8 planches et 8 pierre.</p>`:''}`}
     if(d.workers&&b.built>=1){h+=`<div class="row"><button data-a="wm" title="Retirer un poste">−</button><b class="px">${b.workers.length} / ${b.want} ${JOB[b.type]?JOB[b.type].toLowerCase()+'s':'travailleurs'}</b><button data-a="wp" title="Ajouter un poste">+</button></div>
       <p class="names">${b.workers.map(nameOf).filter(Boolean).join(', ')||'Personne'} · max ${d.workers}</p>`;
@@ -1072,7 +1117,7 @@ cv.addEventListener('pointerup',e=>{const b=mouse.down;mouse.down=-1;
   const o=pickAt(e.clientX/PX,e.clientY/PX);
   if(tool&&tool.z==='demolish'){if(o&&o.b)demolish(o.b);return}
   select(o)});
-cv.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(-e.deltaY*.0015);const [wx,wy]=S2W(e.clientX/PX,e.clientY/PX);cam.Z=clamp(cam.Z*f,8,72);cam.ZT=cam.Z;
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(-e.deltaY*.0015);const [wx,wy]=S2W(e.clientX/PX,e.clientY/PX);cam.Z=clamp(cam.Z*f,3,72);cam.ZT=cam.Z;
   const [nx,ny]=S2W(e.clientX/PX,e.clientY/PX);cam.x=clamp(cam.x+wx-nx,0,N);cam.y=clamp(cam.y+wy-ny,0,N)},{passive:false});
 function pickAt(sx,sy){let best=null,bd=1e9;for(const v of G.villagers){if(v.inside)continue;const [x,y]=P(v.x,v.y);const k=Math.max(1,Math.round(cam.Z/16));const d=Math.hypot(sx-x,sy-(y-4*k));if(d<5*k+2&&d<bd){bd=d;best={v}}}
   if(best)return best;const t=toTile(sx*PX,sy*PX);let cand=null,cd=-1e9;
@@ -1087,7 +1132,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]
 addEventListener('keyup',e=>{keys[e.code]=0});
 function rot90(d){const q=Math.round((cam.thT-Math.PI/4)/(Math.PI/2));cam.thT=Math.PI/4+(q+d)*Math.PI/2}
 $('rotL').onclick=()=>rot90(-1);$('rotR').onclick=()=>rot90(1);
-$('zIn').onclick=()=>cam.ZT=clamp(cam.Z*1.3,8,72);$('zOut').onclick=()=>cam.ZT=clamp(cam.Z/1.3,8,72);
+$('zIn').onclick=()=>cam.ZT=clamp(cam.Z*1.3,3,72);$('zOut').onclick=()=>cam.ZT=clamp(cam.Z/1.3,3,72);
 $('center').onclick=()=>{if(G.founded){const [x,y]=bc(G.buildings[0]);cam.x=x;cam.y=y}else{cam.x=cam.y=N/2}};
 function setSpeed(s){speed=s;document.querySelectorAll('#speed button').forEach(b=>b.classList.toggle('on',+b.dataset.s===s))}
 $('speed').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setSpeed(+b.dataset.s)});
@@ -1100,13 +1145,13 @@ function startNew(){newGame((Math.random()*1e9)|0);select(null);openCat=null;too
 
 /* ---------------- sauvegarde ---------------- */
 function save(key){if(!G.founded)return false;try{const o={...G};for(const k of TA)o[k]=Array.from(G[k],v=>Math.round(v*1000)/1000);delete o.resv;
-  o.villagers=G.villagers.map(v=>({...v,path:null,onArrive:null,onDone:null,timer:0,inside:false,rt:-1,site:0,pend:null,act:''}));
+  o.villagers=G.villagers.map(v=>({...v,path:null,onArrive:null,onDone:null,timer:0,inside:false,rt:-1,site:0,pend:null,act:'',aim:null}));
   o.cam={x:cam.x,y:cam.y,th:cam.thT,Z:cam.Z};localStorage.setItem(key,JSON.stringify(o));return true}catch(e){return false}}
 function load(key){try{const s=localStorage.getItem(key);if(!s)return false;const o=JSON.parse(s);if(!(o.v>=5)||!o.founded)return false;
   const ctor={ter:Uint8Array,wdep:Uint8Array,treeK:Uint8Array,rock:Uint8Array,berry:Uint8Array,road:Uint8Array,zone:Uint8Array,bld:Int32Array,bridge:Uint8Array};
   for(const k of TA)o[k]=new (ctor[k]||Float32Array)(o[k]);for(const b of o.buildings){b.busy=0;b.inb={}}
   for(const v of o.villagers)if(v.carry&&v.dest){const t=o.buildings.find(b=>b.id===v.dest);if(t&&DEF[t.type].conv&&DEF[t.type].conv.o===v.carry)v.dest=0}
-  G=o;rnd=mulberry(o.seed+o.day);if(G.v<6){G.v=6;G.relig=null;G.piety=0;G.tithe=0;G.mass=null;G.lastMass=null;G.fest=0;G.beerOK=false}
+  G=o;rnd=mulberry(o.seed+o.day);if(!G.animals||!G.animals.length)initAnimals();for(const a of G.animals)a.hunted=0;if(G.diet&&G.diet.meat===undefined)G.diet.meat=1;if(G.v<6){G.v=6;G.relig=null;G.piety=0;G.tithe=0;G.mass=null;G.lastMass=null;G.fest=0;G.beerOK=false}
   if(o.cam){cam.x=o.cam.x;cam.y=o.cam.y;cam.th=cam.thT=o.cam.th;cam.Z=cam.ZT=o.cam.Z}initTex();tool=null;$('found').hidden=true;select(null);buildTabs();refreshMenu();updateHint();return true}catch(e){console.warn(e);return false}}
 function autosave(){save('royaume_v05_auto')}
 
@@ -1127,7 +1172,7 @@ function frame(now){const rdt=Math.min(.1,(now-last)/1000);last=now;animT+=rdt;
 resize();buildSprites();buildIcons();
 if(!load('royaume_v05_auto'))startNew();else toast(`Bon retour à ${G.name}.`);
 buildTabs();setSpeed(1);updateHint();updateHUD();
-window.__R={get G(){return G},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
+window.__R={get G(){return G},initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
 requestAnimationFrame(frame);
 }
 </script>
