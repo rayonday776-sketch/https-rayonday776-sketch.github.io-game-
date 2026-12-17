@@ -232,7 +232,7 @@ function buildSprites(){
   SPR.rockW=[0,1,2].map(n=>mk(13,9,(s,x)=>{x.drawImage(SPR.rock[n],0,0);for(let X=2;X<11;X++){const top=[...Array(9).keys()].find(Y=>x.getImageData(X,Y,1,1).data[3]>0);if(top!==undefined){s(X,top+1,'#eef3f5');if(hash2(X,n,4)>.5)s(X,top+2,'#d6e0e6')}}}));
   const bush=(ripe,leaf)=>blob(10,7,(x,y)=>((x-5)/4.6)**2+((y-4)/3.2)**2<1,(x,y)=>{const h=hash2(x,y,31);if(ripe&&h>.78)return h>.9?'#e0475a':'#b42f45';const l=-(x-5)*.1-(y-3)*.15;return l>.2?leaf[0]:l>-.2?leaf[1]:leaf[2]},'#243d18');
   SPR.bush=bush(false,['#6a9a46','#4f7d36','#3b6128']);SPR.bushR=bush(true,['#6a9a46','#4f7d36','#3b6128']);SPR.bushA=bush(false,['#c89a40','#a8722c','#7a4e20']);
-  SPR.bushW=mk(10,7,s=>{for(let k=0;k<14;k++){const x=1+(hash2(k,1,2)*8|0),y=1+(hash2(k,2,2)*5|0);s(x,y,k%3?'#5a3a22':'#eef3f5')}for(let x=2;x<8;x++)s(x,6,'#3a2616')});
+  SPR.bushW=mk(10,7,s=>{for(let k=0;k<14;k++){const x=1+(hash2(k,1,2)*8|0),y=1+(hash2(k,2,2)*5|0);s(x,y,k%5?'#5a3a22':'#dfe8ec')}for(let x=2;x<8;x++)s(x,6,'#3a2616')});
   SPR.logs=mk(12,7,s=>{const L=(x0,y0,w)=>{for(let x=0;x<w;x++){s(x0+x,y0,'#9a6a3c');s(x0+x,y0+1,'#7a5030');s(x0+x,y0+2,'#4e321c')}s(x0+w-1,y0,'#d9b07a');s(x0+w-1,y0+1,'#c09060');s(x0+w-1,y0+2,'#6a4528')};
     L(0,4,11);L(1,1,10);L(3,-2,7);for(let x=0;x<12;x++)s(x,6,'#3a2616')});
   SPR.planks=mk(12,7,s=>{for(let r=0;r<3;r++)for(let x=r;x<12-r;x++){const y=5-r*2;s(x,y,'#e0c08a');s(x,y+1,r%2?'#b8945e':'#a88450')}for(let x=0;x<12;x++)s(x,6,'#6a4a28')});
@@ -858,7 +858,7 @@ function select(o){sel=o;$('info').hidden=!o;if(o)renderInfo()}
 const nameOf=id=>(G.villagers.find(v=>v.id===id)||{}).name;
 function stockList(st,cap){return RES.filter(r=>(st[r]||0)>=1).map(r=>`<div class="need"><span>${ic(RM[r][1])} ${RM[r][0]}</span><span class="px">${Math.floor(st[r])}${cap?' / '+cap:''}</span></div>`).join('')||'<p class="names">Vide</p>'}
 function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x" data-a="close" title="Fermer">✕</button>';
-  if(sel.pop){const c={};for(const v of G.villagers){const k=JOB[jobType(v)]||'Sans emploi';c[k]=(c[k]||0)+1}
+  if(sel.pop){const c={};for(const v of G.villagers){const k=v.leaving?'Sur le départ':JOB[jobType(v)]||'Sans emploi';c[k]=(c[k]||0)+1}
     h+=`<h3>Population</h3><p class="st">${pop()} habitants · ${housing()} places de logement</p>`+Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="need"><span><i class="sw" style="background:${SHIRT[Object.keys(JOB).find(t=>JOB[t]===k)]||SHIRT.none}"></i>${k}</span><span class="px">${n}</span></div>`).join('')+
       `<p class="names" style="margin-top:8px">Les colons sans emploi rejoignent automatiquement les bâtiments qui manquent de bras. Réglez les postes avec + et − sur chaque bâtiment.</p>`}
   else if(sel.v){const v=sel.v;if(!G.villagers.includes(v)){select(null);return}const home=getB(v.home);
