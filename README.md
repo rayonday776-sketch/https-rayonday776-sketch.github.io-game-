@@ -3,6 +3,11 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.16.1 — correctif construction
+
+- **Bâtisseurs bloqués** : un chantier inaccessible (de l'autre côté d'une rivière sans pont, ou encerclé de bâtiments) arrêtait **tous** les chantiers, parce que les bâtisseurs le réessayaient sans fin. Ils passent maintenant au chantier suivant. Le conseiller signale le chantier inaccessible, et l'atelier affiche « Chantier inaccessible ».
+- Quand on fonde une colonie, les colons qui partent ne sont plus pris parmi les bâtisseurs, sauf s'il n'y a personne d'autre.
+
 ## Version 0.16 — cultures du monde
 
 - **Cinq cultures** au choix à la fondation (écran de départ, ligne « Culture ») :
