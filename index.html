@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Royaume — v0.14</title>
+<title>Royaume — v0.15</title>
 <meta name="claude:search" content="Royaume est un jeu de gestion et de construction de village médiéval dans le navigateur, en 2D isométrique façon pixel art avec rotation libre de la caméra. On choisit où fonder son village, on peint des zones résidentielles, on affecte bâtisseurs, bûcherons, pêcheurs, fermiers, meuniers et boulangers, on construit ponts, entrepôts et chaînes de production, et l'on traverse les saisons jusqu'à l'hiver enneigé. City-builder inspiré de Foundation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,6 +95,14 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 #fstats{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin-top:8px;font:20px "Jersey 10",monospace}
 #info .tech{background:rgba(0,0,0,.18);border-radius:4px;padding:3px 6px;margin:3px 0}#info .tech.done{opacity:.55}#info .tech.cur{outline:1px solid #7aa8d8}#info .tech.lockd{opacity:.7}#info .tech small{display:block;opacity:.8}
 #info .lg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px}#info .lg i{display:inline-block;width:12px;height:3px;margin-right:4px;vertical-align:middle;border-radius:2px}#info .chain>p{margin:7px 0 2px;font-size:13px}#info .cr{display:flex;flex-wrap:wrap;align-items:center;gap:3px}#info .cn{display:inline-flex;flex-direction:column;padding:2px 5px;border-radius:4px;font-size:12px;line-height:1.15;background:rgba(0,0,0,.22)}#info .cn small{font-size:10px;opacity:.85}#info .cn.b{border:1px solid #7fae4a}#info .cn.b.warn{border-color:#e8a070}#info .cn.b.off{border-color:#6a5a4a;opacity:.6}#info .ar{opacity:.6}
+#bWorld{position:fixed;right:8px;bottom:104px;width:auto;padding:4px 14px;font:20px 'Jersey 10',monospace;color:#f0c860;cursor:pointer}
+#world{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,96vw);max-height:92vh;overflow:auto;padding:12px 16px;z-index:4}
+#world .wl{display:flex;gap:16px;flex-wrap:wrap}#world .wg{display:grid;grid-template-columns:repeat(6,62px);gap:3px;flex:none}
+#world .wc{width:62px;height:62px;border-radius:4px;position:relative;cursor:pointer;border:3px solid #0004;padding:2px;overflow:hidden;color:#f3e6c4;font-size:10px;line-height:1.1;text-shadow:0 1px 0 #000}
+#world .wc.sel{outline:2px solid #ffe28a;outline-offset:1px}#world .wc .ow{position:absolute;right:2px;top:2px;width:11px;height:15px;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+#world .wc .ri{position:absolute;left:2px;bottom:1px;display:flex;gap:1px}#world .wc .ri svg,#world .wc .ri img,#world .wc .ri canvas{width:12px;height:12px}#world .wd{flex:1;min-width:300px}#world .wd button{width:auto;padding:0 10px;font:18px 'Jersey 10',monospace;margin:2px 4px 2px 0}
+#wmap{width:480px;max-width:100%;image-rendering:pixelated;border:3px solid #6b4a2a;border-radius:4px;cursor:pointer;display:block;box-shadow:0 2px 8px #0008}
+#world .dots{letter-spacing:1px;color:#f0c860}
 #fclim{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}#fclim button{width:auto;padding:2px 10px;font:18px 'Jersey 10',monospace}#fclim button.on{outline:2px solid #f0c860}#fclim p{width:100%;margin:2px 0 0;font-size:14px;text-align:center}
 #info .tr{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0;padding-bottom:4px;border-bottom:1px dashed rgba(255,255,255,.1)}#info .tr small{width:100%;opacity:.7}#info .tp{padding:1px 6px;border:1px solid rgba(255,255,255,.15);border-radius:3px;font-size:14px}#info .tp.me{border-color:#f0c860;color:#f0c860}#info .tp.dead{opacity:.55}
 #slots{margin:6px 0;text-align:left}#slots .sl{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08)}#slots .sl span{flex:1;font-size:14px}#slots .sl b{display:block;font-size:16px}#slots button{width:auto;padding:0 8px;margin:0;font:16px 'Jersey 10',monospace}
@@ -146,6 +154,8 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 </div>
 <div id="quests" class="panel"><h3 id="qhead" title="Glisser pour déplacer · clic sur ▾ pour réduire">Mandats du royaume<button id="qmin" title="Réduire / déployer">▾</button></h3><div id="qlist"></div><div id="advice"></div></div>
 <div id="info" class="panel" hidden></div>
+<button id="bWorld" class="panel" title="Carte du monde (touche M)">Monde</button>
+<div id="world" class="panel" hidden></div>
 
 <div id="bottom">
   <div id="menu" class="panel" hidden></div>
@@ -168,7 +178,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 <div id="sys" hidden>
   <div class="panel">
     <h2>Royaume</h2>
-    <p>Chroniques d'un nouveau monde · version 0.11</p>
+    <p>Chroniques d'un nouveau monde · version 0.15</p>
     <button id="bResume">Reprendre</button>
     <button id="bSave">Sauvegarde rapide</button>
     <button id="bLoad">Sauvegardes…</button>
@@ -177,6 +187,11 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
     <p style="margin:14px 0 2px">Menaces (loups et brigands)</p>
     <button id="bDiff"></button>
     <button id="bFreq"></button>
+    <p style="margin:14px 0 2px">Options de jeu</p>
+    <button id="oRevolt" data-o="revolt"></button>
+    <button id="oFeud" data-o="feud"></button>
+    <button id="oWar" data-o="war"></button>
+    <button id="oEvents" data-o="events"></button>
   </div>
 </div>
 
@@ -184,7 +199,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 {
 'use strict';
 /* ================================================================
-   ROYAUME v0.14 — city-builder médiéval, 2D isométrique pixel art
+   ROYAUME v0.15 — city-builder médiéval, 2D isométrique pixel art
    G = état d'UNE ville (prévu pour plusieurs villes reliées plus tard).
    Ressources stockées physiquement dans les bâtiments de stockage.
    ================================================================ */
@@ -473,7 +488,7 @@ function newGame(seed,clim,mapT){
   rnd=mulberry(seed);
   const A=()=>new Float32Array(N*N),U=()=>new Uint8Array(N*N);
   const g={v:6,st:{p:{},c:{}},hist:[],diet:{berries:1,fish:1,meat:1,bread:1,eggs:1,milk:1,cheese:1},immig:1,reqc:0,animals:[],furOK:false,chron:[],regions:null,foes:[],camps:[],car:[],prest:30,diff:{lvl:2,freq:1},relig:null,piety:0,tithe:0,mass:null,lastMass:null,fest:0,beerOK:false,seed,founded:false,name:pick(['Valfleur','Bois-Joli','Clairval','Montaubert','Rochebrune','Aigueval','Hautepierre','Bellerive']),
-    clim:clim||'tempere',mapT:MAPS[mapT]?mapT:'classique',tech:{},tprog:{},know:0,res:null,spring:null,quarters:[],hgt:U(),ter:U(),fert:A(),tint:A(),wdep:U(),treeK:U(),treeG:A(),rock:U(),berry:U(),berryG:A(),wear:A(),road:U(),zone:U(),crop:A().fill(-1),bld:new Int32Array(N*N),fish:A(),bridge:U(),
+    clim:clim||'tempere',mapT:MAPS[mapT]?mapT:'classique',tech:{},tprog:{},know:0,res:null,opt:{revolt:1,feud:1,war:1,events:1},world:null,spring:null,quarters:[],hgt:U(),ter:U(),fert:A(),tint:A(),wdep:U(),treeK:U(),treeG:A(),rock:U(),berry:U(),berryG:A(),wear:A(),road:U(),zone:U(),crop:A().fill(-1),bld:new Int32Array(N*N),fish:A(),bridge:U(),
     buildings:[],villagers:[],gold:50,time:.27,day:1,nid:1,quests:[],tier:0,starving:0,cold:false,variety:1};
   G=g;const C=CLIM[g.clim],s=seed%1000,lakes=Array.from({length:C.lakes},()=>[12+rnd()*(N-24),10+rnd()*(N*.5)]);
   const MT=g.mapT,side=rnd()*4|0,UV=(x,y)=>[[y,x],[x,N-1-y],[N-1-y,N-1-x],[N-1-x,y]][side],sea=MT==='plage'||MT==='lagune',seaL=N*(MT==='lagune'?.66:.8),beach=new Uint8Array(N*N);
@@ -520,7 +535,7 @@ function found(x,y){setTimeout(()=>chron(`Fondation de ${G.name} par ${G.village
   place('workshop',x+5,y+1,0,true);
   for(let dy=-3;dy<=6;dy++)for(let dx=-3;dx<=9;dx++){const X=x+dx,Y=y+dy;if(!inMap(X,Y))continue;const i=idx(X,Y);if(Math.hypot(dx-3,dy-1.5)<5.5){G.treeK[i]=0;G.berry[i]=0;G.hgt[i]=0;dirty.add(i)}}
   const e=arrivalTile(entry(c),9);for(let k=0;k<8;k++)spawnVillager(e%N+.5+(rnd()-.5)*1.5,((e/N)|0)+.5+(rnd()-.5)*1.5);
-  G.founded=true;G.time=.26;tool=null;$('found').hidden=true;openCat=null;buildTabs();refreshMenu();updateHint();
+  G.founded=true;initWorld();G.time=.26;tool=null;$('found').hidden=true;openCat=null;buildTabs();refreshMenu();updateHint();
   toast(`${G.name} est fondé ! Vos colons arrivent.`)}
 function arrivalTile(target,dist){const [tx,ty]=ti(target);for(let k=0;k<60;k++){const a=rnd()*Math.PI*2,d=dist+rnd()*4;const x=Math.floor(tx+Math.cos(a)*d),y=Math.floor(ty+Math.sin(a)*d);
   if(inMap(x,y)&&walk(idx(x,y))&&findPath(idx(x,y),target))return idx(x,y)}return target}
@@ -590,6 +605,17 @@ function bubble(v,i){v.bub={i,t:4}}
 function chron(t,i){(G.chron=G.chron||[]).unshift({d:G.day,t,i:i||'flag'});if(G.chron.length>250)G.chron.length=250}
 const vById=id=>G.villagers.find(o=>o.id===id);
 const hcap=h=>h.level>1?6:4;
+const commute=v=>{const h=getB(v.home),j=getB(v.job);if(!h||!j)return null;const[a,b]=bc(h),[c,d]=bc(j);return Math.round(Math.hypot(a-c,b-d))};
+function household(v){const h=getB(v.home);if(!h)return[v];const sp=v.spouse&&vById(v.spouse);return[v,...(sp&&sp.home===v.home?[sp]:[]),...h.residents.map(vById).filter(o=>o&&o.age<16&&(o.parents||[]).some(p=>p===v.id||(sp&&p===sp.id)))]}
+function freeHouses(){return G.buildings.filter(o=>o.type==='house'&&o.built>=1&&!o.fire)}
+// un foyer déménage pour se rapprocher du travail
+function relocateDay(){let moves=0;const done=new Set();
+  for(const v of G.villagers.slice().sort(()=>rnd()-.5)){if(moves>=2)break;if(done.has(v.id)||v.noble||v.leaving||v.age<16||!v.home||!v.job)continue;const h=getB(v.home);if(!h||h.type!=='house')continue;
+    const hh=household(v),wk=hh.filter(o=>o.age>=16&&getB(o.job)),pts=wk.map(o=>bc(getB(o.job)));if(!pts.length)continue;
+    const dist=b=>{const[x,y]=bc(b);return pts.reduce((a,[c,d])=>a+Math.hypot(x-c,y-d),0)/pts.length},cur=dist(h);if(cur<14)continue;
+    let best=null,bd=cur-10;for(const o of freeHouses())if(o!==h&&hcap(o)-o.residents.length>=hh.length){const d=dist(o);if(d<bd){bd=d;best=o}}
+    if(!best)continue;for(const o of hh){moveHome(o,best);o.inside=false;done.add(o.id);remember(o,'demenage','A emménagé près de son travail',6,3)}
+    moves++;chron(`${hh.length>1?'La famille de '+v.name:v.name} emménage près de son travail (${Math.round(cur)} → ${Math.round(bd)} cases).`,'house')}}
 function moveHome(v,h){const o=getB(v.home);if(o)o.residents=o.residents.filter(id=>id!==v.id);v.home=h.id;if(!h.residents.includes(v.id))h.residents.push(v.id)}
 function marry(a,b){a.spouse=b.id;b.spouse=a.id;const ch=G.relig&&churches().length;const ha=getB(a.home),hb=getB(b.home);
   if(ha!==hb){if(ha&&ha.residents.length<hcap(ha))moveHome(b,ha);else if(hb&&hb.residents.length<hcap(hb))moveHome(a,hb)}
@@ -1362,7 +1388,7 @@ function simStep(dt){
   const t0=G.time;G.time+=dt/DAY;
   if(G.time>=1){G.time-=1;const before=seasonIdx();G.day++;G.ledY=G.led||{};G.led={};G.hist=[G.st||{p:{},c:{}},...(G.hist||[])].slice(0,30);G.snap=[{d:G.day-1,r:Object.fromEntries(RES.map(r=>[r,Math.floor(total(r))])),pop:G.villagers.length,gold:Math.floor(G.gold)},...(G.snap||[])].slice(0,40);G.st={p:{},c:{}};if(seasonIdx()!==before)onSeason();autosave()}
   const cross=m=>t0<m&&G.time>=m;
-  updateAnimals(dt);updateFires(dt);updateFoes(dt);updateCaravans(dt);accC+=dt;if(accC>=.25){accC=0;combatTick()}if(cross(.55))for(const cp of G.camps.slice())if(cp.raidQ)launchRaid(cp);updatePens(dt);if(cross(.4))tourneyDay();if(cross(.62))randEvent();if(cross(.87))tavernNight();if(G.tourney&&clock()>G.tourney.until)endTourney();for(const v of G.villagers)if(v.bub){v.bub.t-=dt;if(v.bub.t<=0)v.bub=null}accB+=dt;if(accB>20){accB=rnd()*8;spawnFlock()}for(const b of BIRDS){b.x+=b.vx*dt;b.y+=b.vy*dt;b.t+=dt}if(BIRDS.length)BIRDS=BIRDS.filter(b=>b.t<30);
+  updateAnimals(dt);updateFires(dt);updateFoes(dt);updateCaravans(dt);accC+=dt;if(accC>=.25){accC=0;combatTick()}if(cross(.55))for(const cp of G.camps.slice())if(cp.raidQ)launchRaid(cp);updatePens(dt);if(cross(.4))tourneyDay();if(cross(.62)&&!(G.opt&&G.opt.events===0))randEvent();if(cross(.87))tavernNight();if(G.tourney&&clock()>G.tourney.until)endTourney();for(const v of G.villagers)if(v.bub){v.bub.t-=dt;if(v.bub.t<=0)v.bub=null}accB+=dt;if(accB>20){accB=rnd()*8;spawnFlock()}for(const b of BIRDS){b.x+=b.vx*dt;b.y+=b.vy*dt;b.t+=dt}if(BIRDS.length)BIRDS=BIRDS.filter(b=>b.t<30);
   if(cross(.25))dawn();
   if(cross(.36)&&G.day%7===0)startMass();if(cross(.5)&&G.mass)endMass();
   if(cross(.5)){let tax=0;for(const b of G.buildings)if(b.type==='house')tax+=b.residents.length*(b.level>1?.9:.5)*b.happy/100;tax=Math.floor(tax*TAXM[G.tax??2]*(hasT('droit')?1.25:1));G.gold+=tax;led('tax',tax)}
@@ -1379,7 +1405,7 @@ function dawn(){const p=pop();const AF=FOOD.filter(r=>G.diet[r]);const types=AF.
   if(winter()&&CL().heat){const fn=Math.ceil(p/8*Math.max(1,CL().heat)),fg=take('furs',fn)+(total('furs')<fn?take('cloth',Math.max(0,fn-Math.floor(total('furs')))):0);G.furOK=fg>0&&fg>=fn*.5}else G.furOK=false;
   if(cnt('monastery')||total('beer')>0){const need=Math.ceil(p/5),got=take('beer',need);G.beerOK=got>0&&got>=need*.5}else G.beerOK=false;
   {const w=G.villagers.filter(v=>v.job).length,need=Math.ceil(w/12);G.toolsOK=need>0&&take('tools',need)>=need}
-  wagesDay();healDay();researchDay();nobleDay();tradeDay();computeQuarters();quarterDay();brainDay();
+  wagesDay();healDay();researchDay();nobleDay();tradeDay();computeQuarters();quarterDay();brainDay();worldDay();relocateDay();
   pietyDay();feasts();lifeDay();threatDay();herdDay();for(const v of G.villagers)if(!v.leaving)wishDay(v)}
 function forestAt(x,y){let n=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)if(inMap(x+i,y+j)&&G.treeK[idx(x+i,y+j)])n++;return n>=5}
 const deerCap=()=>Math.round(N*N/220);
@@ -1443,13 +1469,16 @@ function slowTick(){for(const a of G.animals)if(a.hunted){const v=G.villagers.fi
   for(const v of G.villagers){if(v.pend){const s=getB(v.pend.s);if(s)s.inb[v.pend.r]=(s.inb[v.pend.r]||0)+v.pend.n}
     if(v.carry&&v.dest){const s=getB(v.dest);if(s&&s.built<1)s.inb[v.carry]=(s.inb[v.carry]||0)+v.camt}}
   const homeless=G.villagers.filter(v=>!v.home&&!v.leaving);
-  for(const b of G.buildings)if(b.type==='house'&&b.built>=1){const cap=b.level>1?6:4;while(b.residents.length<cap&&homeless.length){const v=homeless.shift();v.home=b.id;b.residents.push(v.id)}}
+  for(const v of homeless){const hs=freeHouses().filter(o=>o.residents.length<hcap(o));if(!hs.length)break;
+    const fam=[v.spouse,...(v.age<16?v.parents||[]:[])].map(vById).map(o=>o&&getB(o.home)).find(o=>o&&o.type==='house'&&o.residents.length<hcap(o));
+    const j=getB(v.job),[tx,ty]=j?bc(j):(G.buildings[0]?bc(G.buildings[0]):[N/2,N/2]),b=fam||hs.reduce((a,o)=>{const d=Math.hypot(bc(o)[0]-tx,bc(o)[1]-ty);return d<a[1]?[o,d]:a},[null,1e9])[0];
+    v.home=b.id;b.residents.push(v.id)}
   assignJobs();
   const fed=G.starving===0&&foodTotal()>0;
   for(const b of G.buildings)if(b.type==='house'){const [x,y]=bc(b);const cov=need=>G.buildings.some(s=>DEF[s.type].need===need&&s.built>=1&&(DEF[s.type].workers===0||s.workers.length>0)&&Math.hypot(bc(s)[0]-x,bc(s)[1]-y)<=DEF[s.type].radius);
     b.needs={food:fed,variety:G.variety>=2,water:cov('water')||!!(G.spring&&Math.hypot(G.spring[0]-x,G.spring[1]-y)<=12),market:cov('market'),faith:cov('faith'),tavern:cov('tavern'),warm:!G.cold,beer:G.beerOK,calv:G.buildings.some(s=>s.type==='calvary'&&s.built>=1&&Math.hypot(bc(s)[0]-x,bc(s)[1]-y)<=DEF.calvary.radius),quart:!!(b.qid&&(G.quarters||[]).some(q=>q.id===b.qid&&q.meet)),jard:G.buildings.some(s=>s.type==='garden'&&s.built>=1&&Math.hypot(bc(s)[0]-x,bc(s)[1]-y)<=DEF.garden.radius)};
     b.happy=clamp(38+(fed?18:-25)+(G.variety-1)*5+(b.needs.water?10:0)+(b.needs.market?13:0)+(b.needs.faith?12:0)+(b.level>1?5:0)-(G.cold?(G.furOK?9:18):0)+(winter()&&G.furOK?6:0)+(b.needs.beer?6:0)+(b.needs.calv?4:0)+(b.needs.jard?5:0)+(b.needs.quart?3:0)+(b.needs.tavern?5:0)+(G.relig?Math.round((G.piety-40)/8):0)+(G.fest>=G.day?10:0)-(G.tithe?3:0)+TAXH[G.tax??2],0,100)}
-  for(const v of G.villagers){ensureBrain(v);const h=getB(v.home);const target=clamp((h?h.happy:(fed?26:5)-(winter()?10:0))+memSum(v)+(has(v,'jovial')?8:0)-(has(v,'grincheux')?8:0),0,100);v.happy+=(target-v.happy)*.1;
+  for(const v of G.villagers){ensureBrain(v);const h=getB(v.home);const cm=commute(v),target=clamp((h?h.happy:(fed?26:5)-(winter()?10:0))+(cm===null?0:cm<=12?3:cm>30?-4:0)+memSum(v)+(has(v,'jovial')?8:0)-(has(v,'grincheux')?8:0),0,100);v.happy+=(target-v.happy)*.1;
     if(!v.bub&&!v.inside&&rnd()<.015)bubble(v,v.sick?'x':G.starving?'food':G.cold?'snow':v.happy>75?'heart':v.happy<30?'x':'happy')}
   for(const v of G.villagers)if(v.spouse&&!vById(v.spouse))v.spouse=0;
   for(const b of G.buildings)if(b.fire)callHelpers(b);discover();
@@ -1466,7 +1495,7 @@ function spawnHouse(){const pending=G.buildings.filter(b=>b.type==='house'&&b.bu
 function tryUpgrade(){if(G.tier<1||G.buildings.some(b=>b.upg))return;const h=G.buildings.find(b=>b.type==='house'&&b.built>=1&&b.level===1&&b.happy>=70);
   if(h&&total('planks')>=8&&total('stone')>=8){take('planks',8);take('stone',8);h.upg=.0001}}
 function attractParts(){const free=Math.max(0,housing()-pop()),p=Math.max(1,pop()),df=foodDays(),svc=['well','market','chapel','church'].filter(t=>G.buildings.some(b=>b.type===t&&b.built>=1)).length;
-  return[['Bonheur',Math.round(avgHappy()*.5)],['Logements libres',Math.min(6,free)*4],['Réserves de nourriture',df<(seasonIdx()>=2?8:5)?-20:Math.round(Math.min(10,df)*2)],['Services',svc*4],['Ferveur',G.relig?Math.round(G.piety/10):0],['Tournoi récent',G.tourD>=G.day-3?8:0],['Impôts',TAXA[G.tax??2]],['Prime d’installation',G.prime?12:0],['Prestige de la noblesse',G.lord?Math.round(((G.prest??30)-30)/5):0],['Charte royale',G.charter?6:0],['Commerce',(G.carD??-9)>=G.day-4?5:0],['Hiver',winter()?Math.round(-15*Math.min(1,CL().heat)):0],['Production de nourriture',foodProd()<pop()?-10:0],['Famine',G.starving?-30:0]]}
+  return[['Bonheur',Math.round(avgHappy()*.5)],['Logements libres',Math.min(6,free)*4],['Réserves de nourriture',df<(seasonIdx()>=2?8:5)?-20:Math.round(Math.min(10,df)*2)],['Services',svc*4],['Ferveur',G.relig?Math.round(G.piety/10):0],['Tournoi récent',G.tourD>=G.day-3?8:0],['Impôts',TAXA[G.tax??2]],['Prime d’installation',G.prime?12:0],['Prestige de la noblesse',G.lord?Math.round(((G.prest??30)-30)/5):0],['Charte royale',G.charter?6:0],['Commerce',(G.carD??-9)>=G.day-4?5:0],['Rayonnement des colonies',G.world?Math.min(8,G.world.cells.filter(c=>c.own==='p'&&!c.home).length*2):0],['Guerre',G.world&&G.world.rival.war?-8:0],['Hiver',winter()?Math.round(-15*Math.min(1,CL().heat)):0],['Production de nourriture',foodProd()<pop()?-10:0],['Famine',G.starving?-30:0]]}
 function attract(){return clamp(attractParts().reduce((s,x)=>s+x[1],0),0,100)}
 function foodDays(){const p=pop();return p?FOOD.filter(r=>G.diet[r]).reduce((s,r)=>s+total(r),0)/p:99}
 const occ=()=>G.villagers.reduce((s,v)=>s+(v.leaving||v.noble?0:v.age<14?.5:1),0);
@@ -1683,7 +1712,7 @@ function brainDay(){computeClans();const ad=G.villagers.filter(v=>v.age>=16&&!v.
     const c=clanOf(v),ch=c&&c.chief!==v.id&&vById(c.chief);if(ch&&ch.op!=null)t+=(ch.op-t)*.25;if(v.noble)t=Math.max(t,70);
     v.op=clamp(v.op+(clamp(t,0,100)-v.op)*.15,0,100)}
   plotDay(ad);feudDay()}
-function feudDay(){const cl=G.clans||[];for(const a of cl){if(a.feud){if(!cl.some(c=>c.n===a.feud)||rnd()<.03){const b=cl.find(c=>c.n===a.feud);if(b)b.feud=null;chron(`La querelle entre les ${a.n} et les ${a.feud} s’apaise.`,'heart');a.feud=null}continue}
+function feudDay(){if(G.opt&&G.opt.feud===0)return;const cl=G.clans||[];for(const a of cl){if(a.feud){if(!cl.some(c=>c.n===a.feud)||rnd()<.03){const b=cl.find(c=>c.n===a.feud);if(b)b.feud=null;chron(`La querelle entre les ${a.n} et les ${a.feud} s’apaise.`,'heart');a.feud=null}continue}
   for(const id of a.m){const v=vById(id);if(!v||a.feud)continue;for(const [k,g] of Object.entries(v.gr||{})){if(g<45)continue;const b=cl.find(c=>c!==a&&c.m.includes(+k));if(b&&!b.feud){a.feud=b.n;b.feud=a.n;chron(`Querelle de clans : les ${a.n} et les ${b.n} se vouent une haine tenace.`,'x');toast(`Querelle entre les clans ${a.n} et ${b.n} !`,1);break}}}}
   const f=cl.find(c=>c.feud&&c.n<c.feud);if(f&&rnd()<.12){const b=cl.find(c=>c.n===f.feud);if(b)feudEvent(f,b)}}
 function feudEvent(a,b){const A=vById(a.chief),B=vById(b.chief);if(!A||!B)return;askEvent('Querelle de clans',`Les ${a.n} et les ${b.n} en viennent aux mains dans la rue. ${A.name} et ${B.name}, chefs des deux clans, exigent que vous tranchiez.`,[
@@ -1691,7 +1720,7 @@ function feudEvent(a,b){const A=vById(a.chief),B=vById(b.chief);if(!A||!B)return
   {l:`Donner raison aux ${a.n}`,d:`Les ${a.n} vous soutiennent, les ${b.n} vous en veulent`,f:()=>{for(const id of a.m){const v=vById(id);if(v)v.op=Math.min(100,v.op+12)}for(const id of b.m){const v=vById(id);if(v)v.op=Math.max(0,v.op-18)}}},
   {l:'Laisser faire',d:'Des coups et des blessures',f:()=>{const vs=a.m.concat(b.m).map(vById).filter(v=>v&&v.age>=16);for(let k=0;k<2&&vs.length;k++){const v=pick(vs);injure(v,null);remember(v,'rixe','Blessé dans une rixe entre clans',-8,4)}}}])}
 const RIVN=['Libreval','Francmont','Bois-Rebelle','Neuvehaie','Roche-Libre','Hautefranche','Val-Perdu','Bellefronde'];
-function plotDay(ad){const ok=ad.filter(v=>!v.noble),mal=ok.filter(v=>v.op<30);let P=G.plot;
+function plotDay(ad){if(G.opt&&G.opt.revolt===0){G.plot=null;return}const ok=ad.filter(v=>!v.noble),mal=ok.filter(v=>v.op<30);let P=G.plot;
   if(!P){if(mal.length>=Math.max(4,ok.length*.2)){const L=mal.filter(v=>has(v,'ambitieux')||has(v,'rancunier')).sort((a,b)=>a.op-b.op)[0]||mal.filter(v=>v.op<20).sort((a,b)=>a.op-b.op)[0];if(L)G.plot=P={leader:L.id,m:[],d:G.day,known:0}}if(!P)return}
   const L=vById(P.leader);if(!L||L.leaving||L.op>=40){if(P.known)chron('Le complot s’est éteint de lui-même.','heart');G.plot=null;return}
   P.m=ok.filter(v=>v!==L&&(v.op<32||(v.op<45&&(v.fr[L.id]||0)>=40)||(v.op<50&&clanOf(v)&&clanOf(v)===clanOf(L)))).map(v=>v.id);
@@ -1704,7 +1733,7 @@ function revolt(){const P=G.plot,L=P&&vById(P.leader);if(!L)return;const M=P.m.m
    {l:'Céder (supprimer l’impôt, −30 or)',d:'Les révoltés rentrent chez eux, apaisés',ok:G.gold>=30,f:()=>{G.gold-=30;G.tax=0;for(const v of[L,...M])v.op=Math.min(100,v.op+30);chron(`Face à la révolte ${deN(first(L))}, vous avez cédé : l’impôt est supprimé.`,'heart');G.plot=null}},
    {l:`Réprimer (${sol} soldat${sol>1?'s':''})`,d:sol*2>=BS?'Les soldats devraient l’emporter':'Trop peu de soldats : risque d’émeute',f:()=>{if(sol*2>=BS){remember(L,'cachot','Jeté au cachot',-25,10);injure(L,null);for(const v of G.villagers)if(v.age>=16)v.op=Math.max(0,v.op-(P.m.includes(v.id)?12:4));chron(`La révolte ${deN(first(L))} est écrasée par les soldats.`,'shield')}
       else{const bs=G.buildings.filter(b=>b.built>=1&&b.type!=='center'&&!b.fire);if(bs.length)startFire(pick(bs));const st=Math.min(Math.floor(G.gold),40);G.gold-=st;for(const v of G.villagers)v.op=Math.max(0,v.op-6);chron(`Émeute ! Les partisans ${deN(first(L))} incendient un bâtiment et pillent ${st} or.`,'x')}G.plot=null}},
-   {l:'Les laisser partir',d:'Ils quittent le village pour fonder le leur',f:()=>{const nm=pick(RIVN.filter(n=>!(G.rivals||[]).some(r=>r.n===n)))||'Val-Perdu';const kids=G.villagers.filter(k=>k.age<16&&k.parents.some(id=>id===L.id||P.m.includes(id)));for(const v of[L,...M,...kids]){fire(v);v.leaving=true}G.rivals=(G.rivals||[]).concat({n:nm,leader:L.name,pop:M.length+1,d:G.day});for(const v of G.villagers)if(!v.leaving)v.op=Math.min(100,v.op+5);chron(`${L.name} et ${M.length} partisans quittent ${G.name} et fondent le village dissident de ${nm}.`,'flag');toast(`${M.length+1} dissidents partent fonder ${nm}.`,1);G.plot=null}}])}
+   {l:'Les laisser partir',d:'Ils quittent le village pour fonder le leur',f:()=>{const nm=pick(RIVN.filter(n=>!(G.rivals||[]).some(r=>r.n===n)))||'Val-Perdu';const kids=G.villagers.filter(k=>k.age<16&&k.parents.some(id=>id===L.id||P.m.includes(id)));for(const v of[L,...M,...kids]){fire(v);v.leaving=true}G.rivals=(G.rivals||[]).concat({n:nm,leader:L.name,pop:M.length+1,d:G.day});if(G.world)worldDissident(G.rivals[G.rivals.length-1]);for(const v of G.villagers)if(!v.leaving)v.op=Math.min(100,v.op+5);chron(`${L.name} et ${M.length} partisans quittent ${G.name} et fondent le village dissident de ${nm}.`,'flag');toast(`${M.length+1} dissidents partent fonder ${nm}.`,1);G.plot=null}}])}
 function brainHTML(v){if(v.age<16)return'';const op=Math.round(v.op??60),c=clanOf(v),gr=Object.entries(v.gr||{}).filter(([,g])=>g>=20).map(([id])=>vById(+id)).filter(Boolean),P=G.plot,inP=P&&P.known&&(P.leader===v.id||P.m.includes(v.id));
   return`<div class="need"><span>Loyauté envers ${G.lord&&!v.noble?'le seigneur':'vous'}</span><span class="px">${op}</span></div><div class="bar"><i style="width:${op}%;background:${op<30?'#c0533a':op<55?'#d8a33a':'#7fae4a'}"></i></div>
   <p class="names">${c?`Clan ${c.n}${c.chief===v.id?' — <b>chef du clan</b>':''}${c.feud?' · en querelle avec les '+c.feud:''}`:'Sans clan'}${gr.length?`<br>Rancune envers : ${gr.map(o=>`<a href="#" data-a="vsel" data-id="${o.id}">${first(o)}</a>`).join(', ')}`:''}${inP?`<br><span style="color:#e8a070">${P.leader===v.id?'Mène un complot !':'Trempe dans un complot'}</span>`:''}</p>`}
@@ -1713,6 +1742,164 @@ function politicsHTML(){const ad=G.villagers.filter(v=>v.age>=16&&!v.leaving&&!v
   <p class="names">${mal?`${mal} mécontent${mal>1?'s':''}.`:'Personne ne gronde.'}${L?` <span style="color:#e8a070">Complot mené par <a href="#" data-a="vsel" data-id="${L.id}">${L.name}</a> (${P.m.length} partisans).</span>`:''} La loyauté suit le bonheur, les impôts, le prestige du seigneur et l’avis des chefs de clan.</p>
   ${cl.length?`<p>Clans</p>`+cl.map(c=>{const ch=vById(c.chief);return`<div class="need"><span>${c.n} (${c.m.length})${ch?` · chef <a href="#" data-a="vsel" data-id="${ch.id}">${first(ch)}</a>`:''}${c.feud?' · <span style="color:#e8a070">querelle</span>':''}</span><span class="px">renom ${c.ren}</span></div>`}).join(''):''}
   ${(G.rivals||[]).length?`<p class="names">Villages dissidents : ${G.rivals.map(r=>`${r.n} (fondé par ${r.leader}, ${r.pop} colons, jour ${r.d})`).join(' · ')}</p>`:''}`}
+/* ---------------- monde en échiquier ---------------- */
+const WN=6,OWC={p:'#338ced',r:'#e76624',d:'#d28e05'},WCOL={tempere:'#5f7f3a',montagne:'#7a8a8e',aride:'#b49a5a',tropical:'#3a7a46'};
+const WPRE=['Comté','Val','Marche','Plaine','Terres','Baronnie','Pays','Haute-Vallée'];
+const WNAM=['d’Aubrac','des Saules','de Brumeval','d’Ormeaux','de Rocheclaire','des Fougères','de Vertbois','du Lys','de Hautefage','des Genêts','de Belcombe','d’Argentière','de Morlaix','des Aulnes','de Combe-Noire','du Serein','de Fontfroide','des Cigales','de Mirabel','d’Escarène','de Saint-Aubin','des Landes','de Pierrelatte','du Mistral','de Corail','des Palmes','de Sablonne','du Ponant','de Clairbois','de Montrouge','des Brumes','de Valrose','du Roc','de Sombreval','des Vignes','d’Ambre'];
+const RIVK=['le Royaume d’Ostrevant','la Principauté de Morvane','le Duché de Valtaire','le Royaume de Castelbrun','la Marche de Kervan'];
+const capF=t=>t[0].toUpperCase()+t.slice(1),rvDu=n=>n.startsWith('le ')?'du '+n.slice(3):'de '+n,rvAu=n=>n.startsWith('le ')?'au '+n.slice(3):'à '+n;
+const SPN={wine:'vignobles',spices:'comptoir aux épices',gold:'filon d’or'};
+const wadj=i=>{const x=i%WN,y=(i/WN)|0;return[[1,0],[-1,0],[0,1],[0,-1]].filter(([a,b])=>x+a>=0&&x+a<WN&&y+b>=0&&y+b<WN).map(([a,b])=>(y+b)*WN+x+a)};
+const wOwnedAdj=(i,o)=>wadj(i).some(n=>G.world.cells[n].own===o);
+const mkPerson=()=>{const m=rnd()<.5;return{name:pick(m?NM:NF)+' '+pick(SURN),male:m,age:18+(rnd()*25|0),traits:rollTraits()}};
+function initWorld(){if(!G.founded)return;const r=mulberry((G.seed|0)+99),P=a=>a[r()*a.length|0],cells=[],names=WNAM.slice().sort(()=>r()-.5),hx=2+(r()*2|0),hy=2+(r()*2|0);
+  for(let y=0;y<WN;y++)for(let x=0;x<WN;x++){const lat=y/(WN-1),clim=lat<.2?(r()<.6?'montagne':'tempere'):lat<.7?(r()<.8?'tempere':'montagne'):lat<.9?(r()<.6?'aride':'tempere'):(r()<.6?'tropical':'aride');
+    const coast=x===0||(y===WN-1&&r()<.6),ridge=x+y===5&&!coast,mt=coast?(r()<.3?'lagune':'plage'):ridge?'chaines':P(['classique','classique','vallee','source','chaines']);
+    const c={i:cells.length,x,y,n:P(WPRE)+' '+names[cells.length],clim,mt,own:null,col:[],exp:0};
+    c.res={wood:clamp(Math.round((clim==='aride'?.5:clim==='tropical'?2.6:1.8)+r()-.5),0,3),fert:clamp(Math.round(({vallee:2.6,source:2.2,classique:1.8,plage:1.2,lagune:1,chaines:.6}[mt])-(clim==='aride'?.8:clim==='montagne'?.6:0)+r()-.5),0,3),
+      ore:clamp(Math.round(({chaines:2.6,vallee:1.2}[mt]||.4)+(clim==='montagne'?.8:0)+r()-.5),0,3),game:clamp(Math.round(1.4+r()*1.6-(clim==='aride'?.8:0)),0,3),fish:coast?3:['classique','vallee'].includes(mt)?1:0};
+    c.sp=coast&&clim==='tropical'?'spices':(clim==='aride'||(clim==='tempere'&&lat>.6))&&r()<.45?'wine':mt==='chaines'&&r()<.3?'gold':coast&&r()<.15?'spices':null;cells.push(c)}
+  const home=cells[hy*WN+hx];Object.assign(home,{own:'p',home:1,clim:G.clim,mt:G.mapT,n:G.name,exp:1});
+  const rc=cells[(hy<3?WN-1:0)*WN+(hx<3?WN-1:0)];rc.own='r';rc.cap=1;
+  G.world={cells,home:home.i,rival:{n:P(RIVK),ruler:P(NM)+' '+P(['le Hardi','le Sombre','le Juste','l’Ancien','le Fier','le Roux']),str:14,att:0,war:0,treaty:0,next:G.day+5,emb:G.day+8},sel:home.i,conv:{}};
+  for(const r0 of G.rivals||[])worldDissident(r0)}
+function worldDissident(r0){const W=G.world,h=W.cells[W.home];const fr=W.cells.filter(c=>!c.own).sort((a,b)=>Math.hypot(a.x-h.x,a.y-h.y)-Math.hypot(b.x-h.x,b.y-h.y))[0];if(!fr)return;
+  Object.assign(fr,{own:'d',dn:r0.n,leader:r0.leader,att:-20,exp:1,col:Array.from({length:r0.pop||3},mkPerson)})}
+const wVis=c=>c.exp||c.own==='p'||wOwnedAdj(c.i,'p');
+const soldiers=()=>G.villagers.filter(v=>isSoldier(v)&&!v.sick&&!v.leaving);
+const pStr=()=>Math.round(soldiers().reduce((a,v)=>a+(v.armed?4.5:3)*(1+.2*skLvl(v)),0)+cnt('tower')*2+cnt('castle')*10+(G.world?G.world.cells.filter(c=>c.own==='p'&&!c.home).length:0));
+function colYield(c){const f=c.col.length/6,crop=CLIM[c.clim].crop[seasonIdx()],y={wood:c.res.wood*2*f,stone:c.res.ore*1.5*f,iron:c.res.ore*f,meat:c.res.game*1.2*f,hides:c.res.game*.5*f,fish:c.res.fish*1.5*f};
+  if(crop)y.wheat=c.res.fert*2.5*f;if(c.sp)y[c.sp]=(c.sp==='gold'?4:c.sp==='wine'?1.5:1)*f;return y}
+function worldDay(){const W=G.world;if(!W)return;const rv=W.rival,cv={};
+  for(const c of W.cells){if(c.scout&&G.day>=c.scout){c.scout=0;c.exp=1;chron(`Nos éclaireurs reviennent de ${c.n} : ${CLIM[c.clim].n.toLowerCase()}, ${MAPS[c.mt].n.toLowerCase()}${c.sp?', '+SPN[c.sp]:''}.`,'flag')}
+    if(c.own==='p'&&!c.home&&c.col.length){for(const [r,n] of Object.entries(colYield(c))){const q=Math.floor(n+rnd());if(q<=0)continue;if(r==='gold'){G.gold+=q;led('trade',q)}else{addAny(r,q);stat('p',r,q)}cv[r]=(cv[r]||0)+q}}
+    if(c.own==='d'){c.att=Math.min(40,(c.att||0)+.3)}}
+  W.conv=cv;if(rv.dead)return;
+  const rc=W.cells.filter(c=>c.own==='r');rv.str+=.4+rc.length*.15;const border=W.cells.filter(c=>c.own==='p'&&wOwnedAdj(c.i,'r')).length;
+  rv.att=clamp(rv.att+(rv.treaty?1:0)-border*.5+(rv.war?0:.1),-100,100);if(rv.treaty){G.gold+=3;led('trade',3)}
+  if(G.day>=rv.next){rv.next=G.day+5+(rnd()*3|0);const cand=W.cells.filter(c=>!c.own&&wOwnedAdj(c.i,'r')).sort((a,b)=>(b.res.fert+b.res.ore+b.res.wood+(b.sp?3:0))-(a.res.fert+a.res.ore+a.res.wood+(a.sp?3:0)));
+    if(cand.length){const c=cand[0];c.own='r';chron(`${capF(rv.n)} s’empare de ${c.n}.`,'flag');if(wOwnedAdj(c.i,'p')){rv.att-=8;toast(`${capF(rv.n)} est désormais à nos frontières !`,1)}}}
+  const war=!(G.opt&&G.opt.war===0);
+  if(war&&!rv.war&&rv.att<-60){rv.war=1;rv.wd=G.day;rv.atk=G.day+3;rv.treaty=0;chron(`${capF(rv.n)} nous déclare la guerre !`,'sword');toast(`Guerre ! ${rv.ruler} ${rvDu(rv.n)} nous déclare la guerre.`,1)}
+  if(rv.war&&war&&G.day>=rv.atk){rv.atk=G.day+4+(rnd()*3|0);rivalAttack()}
+  if(rv.war&&G.day-rv.wd>=15&&rv.str<pStr()*1.1&&rnd()<.25)askEvent('Offre de paix',`${rv.ruler} propose de faire la paix. Sa guerre ne lui rapporte rien.`,[{l:'Accepter la paix',d:'La guerre prend fin',f:()=>{rv.war=0;rv.att=-20;chron(`Paix signée avec ${rv.n}.`,'heart')}},{l:'Continuer la guerre',d:'',f:()=>{}}]);
+  if(G.day>=rv.emb){rv.emb=G.day+8+(rnd()*5|0);if(!rv.war)embassy()}}
+function rivalAttack(){const W=G.world,rv=W.rival,tg=W.cells.filter(c=>c.own==='p'&&!c.home&&wOwnedAdj(c.i,'r'));
+  if(tg.length&&rnd()<.6){const c=pick(tg),def=c.col.length*1.2+(c.fort?6:0),atk=rv.str*.35*(.7+rnd()*.6);
+    if(atk>def){const back=c.col.filter(()=>rnd()<.5);c.own='r';c.col=[];for(const pp of back)returnColonist(pp);chron(`${capF(rv.n)} prend notre colonie de ${c.n} ! ${back.length} colons rentrent au village.`,'sword');toast(`Notre colonie de ${c.n} est tombée !`,1)}
+    else{rv.str=Math.max(5,rv.str-3);chron(`Nos colons de ${c.n} repoussent une attaque ${rvDu(rv.n)}.`,'shield');toast(`${c.n} a repoussé l’ennemi !`)}return}
+  const n=clamp(Math.round(rv.str/6),3,10);for(let k=0;k<n;k++)spawnFoe('bandit',edgeTile(),{st:'march',t:rnd()*2,rv:1});chron(`${n} soldats ${rvDu(rv.n)} marchent sur ${G.name} !`,'sword');toast(`L’armée ${rvDu(rv.n)} attaque le village : ${n} soldats !`,1)}
+function embassy(){const W=G.world,rv=W.rival,ps=pStr(),L=G.lord&&vById(G.lord),E=(t,x,ch)=>askEvent(t,x,ch);
+  if(rv.str>ps*1.3&&rv.att<20)E('Ambassade '+rvDu(rv.n),`Les envoyés de ${rv.ruler} exigent un tribut de 40 or, « pour la paix entre nos peuples ».`,[{l:'Payer le tribut (−40 or)',d:'Ils repartent satisfaits',ok:G.gold>=40,f:()=>{G.gold-=40;led('trade',-40);rv.att+=15;rv.str+=2}},{l:'Refuser',d:'Leur attitude se dégrade',f:()=>{rv.att-=20}}]);
+  else if(L&&rv.att>15&&!rv.wed)E('Ambassade '+rvDu(rv.n),`${rv.ruler} propose de marier un de ses neveux à la maison ${surname(L)}.`,[{l:'Accepter l’alliance',d:'Prestige +10, relations bien meilleures',f:()=>{rv.wed=1;rv.att+=30;G.prest=Math.min(100,(G.prest??30)+10);chron(`Alliance matrimoniale avec ${rv.n}.`,'heart')}},{l:'Décliner poliment',d:'',f:()=>{rv.att-=5}}]);
+  else if(rv.att>0&&!rv.treaty)E('Ambassade '+rvDu(rv.n),`Les marchands ${rvDu(rv.n)} proposent un traité de commerce.`,[{l:'Signer le traité',d:'+3 or par jour, relations en hausse',f:()=>{rv.treaty=1;rv.att+=5;chron(`Traité de commerce signé avec ${rv.n}.`,'gold')}},{l:'Refuser',d:'',f:()=>{rv.att-=3}}]);
+  else if(rv.att>40){G.gold+=25;toast(`${capF(rv.n)} nous envoie des présents : +25 or.`);chron(`Présents ${rvDu(rv.n)} : 25 or.`,'gold')}}
+function returnColonist(pp){const e=edgeTile(),[x,y]=ti(e),v=spawnVillager(x+.5,y+.5);Object.assign(v,{name:pp.name,male:pp.male,age:pp.age,traits:pp.traits||rollTraits()});ensureBrain(v);return v}
+function battle(def){const S=soldiers(),atk=S.reduce((a,v)=>a+(v.armed?4.5:3)*(1+.2*skLvl(v)),0)*(.75+rnd()*.5),win=atk>def;let dead=0;
+  for(const v of S){if(rnd()<(win?.07:.25)){die(v,'au combat');dead++}else if(rnd()<.2)injure(v,null);else gainXp(v,15)}return{win,dead,n:S.length}}
+function worldAct(a){const W=G.world,c=W.cells[W.sel],rv=W.rival;if(a==='close'){$('world').hidden=true;return}
+  if(a==='scout'){if(G.gold<5)return toast('Il faut 5 or.',1);G.gold-=5;c.scout=G.day+2;toast(`Des éclaireurs partent vers ${c.n} (2 jours).`)}
+  else if(a==='colon'||a==='more'){const n=a==='colon'?6:2,vs=G.villagers.filter(v=>v.age>=16&&!v.noble&&!v.leaving&&!isSoldier(v)&&!v.sick).sort((x,y)=>(x.job?1:0)-(y.job?1:0)||y.age-x.age).slice(0,n);
+    const cost=a==='colon'?{wood:40,planks:20,bread:0}:{};if(vs.length<n)return toast(`Il faut ${n} adultes disponibles.`,1);
+    if(a==='colon'){if(total('wood')<40||total('planks')<20||foodTotal()<30||G.gold<20)return toast('Il faut 40 bois, 20 planches, 30 nourriture et 20 or.',1);take('wood',40);take('planks',20);eatFood(30);G.gold-=20;c.own='p';c.exp=1;c.d=G.day}
+    for(const v of vs){c.col.push({name:v.name,male:v.male,age:v.age,traits:v.traits});fire(v);const h=getB(v.home);if(h)h.residents=h.residents.filter(id=>id!==v.id);G.villagers=G.villagers.filter(o=>o!==v)}
+    chron(a==='colon'?`${n} colons partent fonder une colonie à ${c.n}.`:`${n} colons rejoignent ${c.n}.`,'flag');toast(a==='colon'?`Nouvelle colonie : ${c.n} !`:`${n} colons de plus pour ${c.n}.`)}
+  else if(a==='fort'){if(total('stone')<30||total('planks')<15)return toast('Il faut 30 pierre et 15 planches.',1);take('stone',30);take('planks',15);c.fort=1;toast(`${c.n} est fortifiée.`)}
+  else if(a==='recall'){for(const pp of c.col)returnColonist(pp);chron(`Les colons de ${c.n} rentrent au village.`,'flag');c.col=[];c.own=null}
+  else if(a==='gift'){if(G.gold<30)return toast('Il faut 30 or.',1);G.gold-=30;led('trade',-30);rv.att=Math.min(100,rv.att+15);toast(`${capF(rv.n)} apprécie vos présents.`)}
+  else if(a==='treaty'){rv.treaty=1;chron(`Traité de commerce signé avec ${rv.n}.`,'gold')}
+  else if(a==='war'){rv.war=1;rv.wd=G.day;rv.atk=G.day+4;rv.treaty=0;rv.att=Math.min(rv.att,-60);chron(`Nous déclarons la guerre ${rvAu(rv.n)} !`,'sword')}
+  else if(a==='peace'){const pay=rv.str>pStr()?60:0;if(G.gold<pay)return toast(`Ils exigent ${pay} or pour la paix.`,1);G.gold-=pay;rv.war=0;rv.att=-20;chron(`Paix signée avec ${rv.n}${pay?' contre '+pay+' or':''}.`,'heart')}
+  else if(a==='attack'){if(!soldiers().length)return toast('Aucun soldat disponible.',1);if(c.own==='r'&&!rv.war){rv.war=1;rv.wd=G.day;rv.atk=G.day+3;rv.treaty=0;rv.att=Math.min(rv.att,-60)}
+    const def=c.own==='r'?rv.str*.25+(c.cap?12:0):c.col.length*1.5,b=battle(def),nm=c.own==='d'?c.dn:c.n;
+    if(b.win){const was=c.own;c.own='p';c.exp=1;c.d=G.day;if(was==='r'){rv.str=Math.max(4,rv.str-8);c.col=Array.from({length:4},mkPerson);if(c.cap)c.cap=0;if(!W.cells.some(o=>o.own==='r')){rv.dead=1;rv.war=0;chron(`${capF(rv.n)} n’est plus : toutes ses terres sont à nous !`,'crown');toast(`Victoire totale sur ${rv.n} !`)}}
+      chron(`Victoire ! Nos ${b.n} soldats prennent ${nm}${b.dead?' (morts : '+b.dead+')':''}.`,'shield');toast(`${nm} est à nous !`)}
+    else{if(c.own==='r')rv.str=Math.max(4,rv.str-3);chron(`Défaite devant ${nm}${b.dead?' : '+b.dead+' soldats tués':''}.`,'x');toast(`Nos soldats sont repoussés devant ${nm}.`,1)}}
+  else if(a==='reconcile'){if(G.gold<25)return toast('Il faut 25 or.',1);G.gold-=25;if((c.att||0)>-30){c.own='p';c.d=G.day;chron(`Les dissidents de ${c.dn} acceptent de revenir dans le giron de ${G.name} : ${c.n} devient notre colonie.`,'heart');toast(`${c.dn} se rallie à nous !`)}else{c.att=(c.att||0)+15;toast(`${c.dn} refuse encore, mais l’or a adouci les cœurs.`)}}}
+function wCell(c){const W=G.world,v=wVis(c),bg=v?WCOL[c.clim]:'#1a120c',coast=v&&(c.mt==='plage'||c.mt==='lagune');
+  const ri=c.exp?[c.res.ore>=2?'mtn':null,c.res.fert>=2?'wheat':null,c.res.wood>=2?'wood':null,c.res.fish>=2?'fish':null,c.sp?{wine:'wine',spices:'spice',gold:'gold'}[c.sp]:null].filter(Boolean).slice(0,4):[];
+  return`<div class="wc${W.sel===c.i?' sel':''}" data-w="${c.i}" style="background:${coast?`linear-gradient(90deg,#3f6c9e 0 24%,${bg} 24%)`:bg};${c.own?'border-color:'+OWC[c.own]:''}" title="${v?c.n:'Terres inconnues'}">
+   ${c.own?`<span class="ow" style="background:${OWC[c.own]}"></span>`:''}${v?`<b>${c.home?G.name:c.own==='d'?c.dn:wShort(c.n)}</b>`:'<b style="opacity:.5">?</b>'}${c.mt==='chaines'&&v?`<div style="position:absolute;right:3px;bottom:14px;opacity:.7">▲▲</div>`:''}<div class="ri">${ri.map(k=>ic(k)).join('')}</div></div>`}
+const wShort=n=>n.split(' ').slice(1).join(' ').replace(/^(des |de |du |d’)/,'');
+
+/* ---- carte continue du monde ---- */
+const WS=16,WM=WN*WS,WSC=5;let WGEO=null;
+function wGeo(){const W=G.world,sd=(G.seed|0)%100000,key=sd+':'+W.home;if(WGEO&&WGEO.key===key)return WGEO;
+  const cen=W.cells.map(c=>[(c.x+.5+(hash2(c.x,c.y,sd+3)-.5)*.5)*WS,(c.y+.5+(hash2(c.x,c.y,sd+5)-.5)*.5)*WS]);
+  const reg=new Int8Array(WM*WM),reg2=new Int8Array(WM*WM),edge=new Float32Array(WM*WM),ter=new Uint8Array(WM*WM),nz=new Float32Array(WM*WM);
+  for(let y=0;y<WM;y++)for(let x=0;x<WM;x++){const k=y*WM+x,wx=x+(fbm(x*.07,y*.07,sd+11)-.5)*14,wy=y+(fbm(x*.07,y*.07,sd+17)-.5)*14,gx=Math.floor(wx/WS),gy=Math.floor(wy/WS);
+    let b1=1e9,b2=1e9,i1=0,i2=0;for(let j=gy-1;j<=gy+1;j++)for(let i=gx-1;i<=gx+1;i++){if(i<0||j<0||i>=WN||j>=WN)continue;const n=j*WN+i,dx=wx-cen[n][0],dy=wy-cen[n][1],d=Math.sqrt(dx*dx+dy*dy);if(d<b1){b2=b1;i2=i1;b1=d;i1=n}else if(d<b2){b2=d;i2=n}}
+    reg[k]=i1;reg2[k]=i2;edge[k]=b2-b1;nz[k]=fbm(x*.18,y*.18,sd+23)}
+  // côtes : mer à l'ouest, baies au sud
+  const cf=px=>{const f=px/WS-.5,i=clamp(Math.floor(f),0,WN-1),j=clamp(i+1,0,WN-1),t=clamp(f-i,0,1),co=n=>{const c=W.cells[(WN-1)*WN+n];return(c.mt==='plage'||c.mt==='lagune')?1:0};return co(i)*(1-t)+co(j)*t};
+  const lagW=py=>{const f=py/WS-.5,i=clamp(Math.floor(f),0,WN-1),j=clamp(i+1,0,WN-1),t=clamp(f-i,0,1),co=n=>W.cells[n*WN].mt==='lagune'?1:0;return co(i)*(1-t)+co(j)*t};
+  for(let y=0;y<WM;y++)for(let x=0;x<WM;x++){const k=y*WM+x,t1=5+fbm(0,y*.12,sd+31)*5,t2=(4+fbm(x*.12,0,sd+37)*6)*cf(x),e1=x-t1,e2=(WM-1-y)-t2,lg=lagW(y)>.5;
+    if(e1<0||e2<0)ter[k]=1;else if(lg&&e1<1.5)ter[k]=2;else if(lg&&e1<4.5)ter[k]=3;else if(Math.min(e1-(lg?4.5:0),e2)<1.6)ter[k]=2}
+  // rivières : des sources et vallées vers la mer
+  const rr=mulberry(sd+41);for(const c of W.cells.filter(c=>c.mt==='source'||c.mt==='vallee').slice(0,4)){let x=cen[c.i][0]|0,y=cen[c.i][1]|0;for(let st=0;st<220;st++){const k=y*WM+x;if(ter[k]===1||ter[k]===3)break;if(!ter[k])ter[k]=4;const r=rr();if(r<.55)x--;else if(r<.8)y+=(y<WM*.75?1:-1)*(rr()<.6?1:-1);else y++;x=clamp(x,0,WM-1);y=clamp(y,0,WM-1)}}
+  // montagnes
+  const mtn=[];for(let y=3;y<WM-1;y+=4)for(let x=2;x<WM-2;x+=5){const ox=x+(hash2(x,y,sd+51)*3|0),k=y*WM+ox,c=W.cells[reg[k]];if(ter[k])continue;const p=c.mt==='chaines'?.75:c.clim==='montagne'?.45:c.res.ore>=2?.2:0;if(hash2(x,y,sd+53)<p&&edge[k]>2)mtn.push([ox,y,reg[k]])}
+  const ctr=W.cells.map(()=>[0,0,0]);for(let k=0;k<WM*WM;k++)if(ter[k]!==1&&ter[k]!==3&&edge[k]>3){const o=ctr[reg[k]];o[0]+=k%WM;o[1]+=(k/WM)|0;o[2]++}
+  WGEO={key,reg,reg2,edge,ter,nz,mtn,ctr:ctr.map((o,i)=>o[2]?[o[0]/o[2],o[1]/o[2]]:cen[i])};return WGEO}
+const WPAL={tempere:[[93,138,60],[104,146,67],[59,97,40]],montagne:[[124,133,102],[134,141,112],[77,94,69]],aride:[[196,164,99],[205,176,110],[150,128,72]],tropical:[[62,122,58],[71,132,65],[38,88,40]]};
+const hexRGB=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function drawWorldMap(cv){const W=G.world,g=wGeo(),cx=cv.getContext('2d'),sd=(G.seed|0)%100000,off=document.createElement('canvas');off.width=off.height=WM;const oc=off.getContext('2d'),im=oc.createImageData(WM,WM),D=im.data;
+  const vis=W.cells.map(c=>!!wVis(c)),sel=W.sel;
+  for(let y=0;y<WM;y++)for(let x=0;x<WM;x++){const k=y*WM+x,h=hash2(x,y,sd+61);let r=g.reg[k];
+    if(g.edge[k]<2.2&&h<.5&&vis[g.reg2[k]]===vis[r])r=g.reg2[k]; // tramage entre régions
+    const c=W.cells[r],t=g.ter[k];let col;
+    if(!vis[r]){const f=g.nz[k];col=f<.45?[52,40,27]:f<.6?[60,46,31]:[67,52,35];if(h<.12)col=col.map(v=>v-8);if(t===1)col=h<.5?[34,44,58]:[38,49,64]}
+    else if(t===1)col=h<.06?[86,128,176]:g.nz[k]<.4?[52,94,140]:[59,107,156];
+    else if(t===2)col=h<.5?[216,196,138]:[206,186,128];
+    else if(t===3||t===4)col=h<.15?[118,170,200]:[74,134,184];
+    else{const P=WPAL[c.clim]||WPAL.tempere,fr=(c.clim==='aride'?.18:.12)+c.res.wood*.13;col=g.nz[k]<fr&&hash2(x,y,sd+67)<.75?P[2]:(h<.5?P[0]:P[1]);if(c.clim==='montagne'&&g.nz[k]>.82&&h<.5)col=[176,182,174]}
+    if(vis[r]&&c.own&&t!==1){const o=hexRGB(OWC[c.own]);col=col.map((v,i)=>v*.8+o[i]*.2)}
+    if(vis[r]&&r===sel&&t!==1)col=col.map(v=>Math.min(255,v*1.12+8));
+    D[k*4]=col[0];D[k*4+1]=col[1];D[k*4+2]=col[2];D[k*4+3]=255}
+  for(const[x,y,r]of g.mtn){if(!vis[r])continue;const sn=W.cells[r].clim==='montagne';const px=(a,b,c)=>{const k=(b*WM+a)*4;if(a<0||b<0||a>=WM||b>=WM)return;D[k]=c[0];D[k+1]=c[1];D[k+2]=c[2]};
+    px(x,y-2,sn?[240,242,236]:[160,160,150]);px(x-1,y-1,[150,150,140]);px(x,y-1,sn?[200,204,198]:[150,150,140]);px(x+1,y-1,[95,96,92]);for(let i=-2;i<=2;i++)px(x+i,y,i<=0?[130,130,122]:[86,88,84])}
+  oc.putImageData(im,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(off,0,0,WM*WSC,WM*WSC);
+  // frontières
+  const S=WSC,side=(a,b,vx)=>{const ra=g.reg[a],rb=g.reg[b];if(ra===rb)return;const ta=g.ter[a]===1,tb=g.ter[b]===1;if(ta&&tb)return;if(!vis[ra]&&!vis[rb])return;
+    const x=a%WM,y=(a/WM)|0,oa=W.cells[ra].own,ob=W.cells[rb].own;
+    cx.fillStyle='rgba(25,16,8,.55)';if((x+y)%2===0){vx?cx.fillRect((x+1)*S-1,y*S,1,S):cx.fillRect(x*S,(y+1)*S-1,S,1)}
+    const st=(r,own,first)=>{if(!vis[r]||!own||oa===ob)return;cx.fillStyle=OWC[own];vx?cx.fillRect(first?(x+1)*S-3:(x+1)*S,y*S,3,S):cx.fillRect(x*S,first?(y+1)*S-3:(y+1)*S,S,3)};
+    st(ra,oa,1);st(rb,ob,0);
+    if(ra===sel||rb===sel){cx.fillStyle='#ffe28a';const f=ra===sel;vx?cx.fillRect(f?(x+1)*S-2:(x+1)*S,y*S,2,S):cx.fillRect(x*S,f?(y+1)*S-2:(y+1)*S,S,2)}};
+  for(let y=0;y<WM;y++)for(let x=0;x<WM;x++){const k=y*WM+x;if(x<WM-1)side(k,k+1,1);if(y<WM-1)side(k,k+WM,0)}
+  // étiquettes
+  cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';
+  const label=(t,x,y,sz,col)=>{cx.font=`${sz}px 'Jersey 10',monospace`;cx.lineWidth=3;cx.strokeStyle='#1a1008';cx.strokeText(t,x,y);cx.fillStyle=col;cx.fillText(t,x,y)};
+  const glyph=(m,x,y,col)=>{const rows=m.split('/');for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){const ch=rows[j][i];if(ch==='.')continue;cx.fillStyle=ch==='x'?'#1a1008':ch==='o'?col:'#f3e6c4';cx.fillRect(x+(i-rows[j].length/2)*2,y+j*2,2,2)}};
+  const CASTLE='x.x.x/xoxox/xooox/xoxox/xxxxx',TOWER='.x.../.xoo./.xox./.x.../xxx..',HOUSE='..x../.xox./xooox/xowox/xxxxx',FLAG='xoo./xooo/xoo./x.../x...';
+  for(const c of W.cells){const[mx,my]=g.ctr[c.i],X=mx*S,Y=my*S;if(!vis[c.i]){if(c.scout)label('…',X,Y,16,'#b9a888');continue}
+    const col=c.own?OWC[c.own]:'#f3e6c4';
+    if(c.home){glyph(CASTLE,X,Y-22,OWC.p);label(G.name,X,Y+2,19,'#ffe9a8')}
+    else{if(c.own==='r')glyph(c.cap?CASTLE:FLAG,X,Y-20,OWC.r);else if(c.own==='p')glyph(HOUSE,X,Y-20,OWC.p);else if(c.own==='d')glyph(FLAG,X,Y-20,OWC.d);
+      label(c.own==='d'?c.dn:wShort(c.n),X,Y,15,c.exp?'#f3e6c4':'#cbbd9c');if(c.sp&&c.exp)label({wine:'vignes',spices:'épices',gold:'or'}[c.sp],X,Y+12,12,'#f0c860')}}
+  cx.save();cx.translate(2.6*S,WM*S*.62);cx.rotate(-Math.PI/2);cx.font="italic 15px 'Alegreya Sans',serif";cx.fillStyle='rgba(220,232,245,.55)';cx.fillText('Mer occidentale',0,0);cx.restore();
+  // rose des vents
+  const rx=WM*S-26,ry=24;cx.fillStyle='rgba(26,16,8,.6)';cx.beginPath();cx.arc(rx,ry,16,0,7);cx.fill();cx.fillStyle='#f0c860';cx.beginPath();cx.moveTo(rx,ry-14);cx.lineTo(rx+4,ry);cx.lineTo(rx,ry+14);cx.lineTo(rx-4,ry);cx.fill();label('N',rx,ry-22+30,12,'#f3e6c4')}
+function wPick(cv,e){const g=wGeo(),r=cv.getBoundingClientRect(),x=clamp(((e.clientX-r.left)/r.width*WM)|0,0,WM-1),y=clamp(((e.clientY-r.top)/r.height*WM)|0,0,WM-1);return g.reg[y*WM+x]}
+const dots=n=>'●'.repeat(n)+'○'.repeat(3-n);
+function renderWorld(){const W=G.world,el=$('world');if(!W||el.hidden)return;const c=W.cells[W.sel],rv=W.rival,v=wVis(c),ps=pStr(),cols=W.cells.filter(o=>o.own==='p'&&!o.home);
+  let d=`<h3 style="margin:0">${v?(c.home?G.name+' — notre village':c.own==='d'?c.dn+' ('+c.n+')':c.n):'Terres inconnues'}</h3>`;
+  if(v){d+=`<p class="st">${c.own==='p'?(c.home?'Capitale':'Notre colonie'):c.own==='r'?'Terres '+rvDu(rv.n)+(c.cap?' — capitale':''):c.own==='d'?'Village dissident mené par '+c.leader:'Terres libres'} · ${CLIM[c.clim].n} · ${MAPS[c.mt].n}</p>`;
+    d+=c.exp?`<div class="need"><span>${ic('wheat')} Terres arables</span><span class="dots">${dots(c.res.fert)}</span></div><div class="need"><span>${ic('wood')} Forêts</span><span class="dots">${dots(c.res.wood)}</span></div><div class="need"><span>${ic('mtn')} Minerai</span><span class="dots">${dots(c.res.ore)}</span></div><div class="need"><span>${ic('meat')} Gibier</span><span class="dots">${dots(c.res.game)}</span></div><div class="need"><span>${ic('fish')} Pêche</span><span class="dots">${dots(c.res.fish)}</span></div>${c.sp?`<p>Richesse : <b>${SPN[c.sp]}</b></p>`:''}`:`<p class="names">Région inexplorée.${c.scout?' Éclaireurs en route (retour jour '+c.scout+').':''}</p>`}
+  else d+=`<p class="names">Personne ne sait ce qu’il y a là-bas. Étendez vos terres pour la découvrir.</p>`;
+  const A=(k,t,ok=true)=>`<button data-wa="${k}" ${ok?'':'disabled'}>${t}</button>`;
+  if(c.own==='p'&&!c.home){const y=colYield(c);d+=`<p>${c.col.length} colons${c.fort?' · fortifiée':''} · ${c.d?'fondée le jour '+c.d:'rattachée à nous'}</p><p class="names">Chaque jour : ${Object.entries(y).filter(([,n])=>n>=.3).map(([r,n])=>`${n.toFixed(1)} ${r==='gold'?'or':rn(r)}`).join(', ')||'rien'}.</p><div>${A('more','+2 colons')}${c.fort?'':A('fort','Fortifier (30 pierre, 15 planches)')}${A('recall','Rappeler les colons')}</div>`}
+  else if(!c.own&&v){const adj=wOwnedAdj(c.i,'p');d+=`<div>${c.exp?'':A('scout','Envoyer des éclaireurs (5 or)',!c.scout)}${A('colon','Fonder une colonie',adj&&c.exp)}</div><p class="names">${adj?'Une colonie demande 6 colons adultes, 40 bois, 20 planches, 30 nourriture et 20 or. Elle envoie chaque jour ce que produit sa région.':'Trop loin : il faut une région voisine à nous.'}${c.exp?'':' Explorez d’abord la région.'}</p>`}
+  else if(c.own==='r'){const adj=wOwnedAdj(c.i,'p');d+=`<div>${A('attack',`Attaquer avec ${soldiers().length} soldats`,adj&&soldiers().length>0)}</div><p class="names">${adj?`Défense estimée ${Math.round(rv.str*.25+(c.cap?12:0))} · notre armée ${Math.round(soldiers().reduce((a,v)=>a+(v.armed?4.5:3)*(1+.2*skLvl(v)),0))}. Attaquer déclare la guerre.`:'Il faut une région voisine pour attaquer.'}</p>`}
+  else if(c.own==='d'){d+=`<p class="names">${c.col.length} dissidents · rancœur ${Math.round(-(c.att||0))}</p><div>${A('reconcile','Réconcilier (25 or)')}${A('attack','Annexer par la force',wOwnedAdj(c.i,'p')&&soldiers().length>0)}</div>`}
+  d+=rv.dead?`<p style="margin-top:10px">Le royaume rival n’est plus.</p>`:`<p style="margin-top:10px"><span style="color:${OWC.r}">■</span> <b>${capF(rv.n)}</b> — ${rv.ruler}</p><div class="need"><span>Attitude envers nous</span><span class="px">${Math.round(rv.att)}</span></div><div class="bar"><i style="width:${(rv.att+100)/2}%;background:${rv.att<-30?'#c0533a':rv.att<20?'#d8a33a':'#7fae4a'}"></i></div>
+   <p class="names">${rv.war?'<b style="color:#e8a070">En guerre</b>':rv.treaty?'Traité de commerce (+3 or par jour)':'En paix'} · ${W.cells.filter(o=>o.own==='r').length} régions · force ${Math.round(rv.str)} contre ${ps} pour nous.</p>
+   <div>${A('gift','Présents (30 or)')}${rv.war?A('peace','Proposer la paix'):A('treaty','Traité de commerce',rv.att>=20&&!rv.treaty)+A('war','Déclarer la guerre')}</div>`;
+  const cv=Object.entries(W.conv||{});
+  el.innerHTML=`<button class="x" data-wa="close" title="Fermer" style="float:right">✕</button><h3>Le monde</h3><div class="wl"><div><canvas id="wmap" width="${WM*WSC}" height="${WM*WSC}"></canvas>
+   <p class="names" style="width:480px;max-width:100%"><span style="color:${OWC.p}">■</span> nous · <span style="color:${OWC.r}">■</span> ${capF(rv.n)} · <span style="color:${OWC.d}">■</span> dissidents. ${cols.length} colonie${cols.length>1?'s':''}${cv.length?' · convoi d’hier : '+cv.map(([r,n])=>n+' '+(r==='gold'?'or':rn(r))).join(', '):''}.</p></div><div class="wd">${d}</div></div>`;
+  const mc=$('wmap');drawWorldMap(mc);mc.onclick=e=>{W.sel=wPick(mc,e);renderWorld()};mc.onmousemove=e=>{const c=W.cells[wPick(mc,e)];mc.title=wVis(c)?(c.home?G.name:c.n):'Terres inconnues'}}
+function toggleWorld(){const el=$('world');el.hidden=!el.hidden;if(!el.hidden){if(!G.world)initWorld();renderWorld()}}
 function wagesDay(){const sol=G.villagers.filter(v=>isSoldier(v)||['tower','castle'].includes(jobType(v))).length;if(!sol)return;const pay=Math.min(Math.floor(G.gold),sol);G.gold-=pay;led('solde',-pay);if(pay<sol){for(const v of G.villagers)if(isSoldier(v))remember(v,'solde','Solde impayée',-10,2);toast('Le trésor est vide : la solde des soldats n’est pas payée !',1)}}
 function foodProd(){const y=G.hist&&G.hist[0];return y?FOOD.reduce((a,r)=>a+(y.p[r]||0),0):999}
 function migration(){const free=housing()-occ(),hap=avgHappy();
@@ -1788,6 +1975,7 @@ function advice(){const p=pop(),homeless=G.villagers.filter(v=>!v.home).length,s
   if(seasonIdx()===2&&total('wood')<housing()/2)return'Conseiller : l’hiver approche, chaque maison brûlera 1 bois par jour.';
   if(foodTotal()<p*2)return'Conseiller : la nourriture devient rare.';
   if(G.plot&&G.plot.known&&vById(G.plot.leader))return`Conseiller : un complot se trame autour ${deN(vById(G.plot.leader).name)}. Baissez les impôts, donnez un banquet, ou préparez vos soldats.`;
+  if(G.world&&G.world.rival.war)return`Conseiller : nous sommes en guerre contre ${G.world.rival.n}. Formez des soldats, ou proposez la paix (bouton Monde).`;
   if(!G.res&&Object.keys(TECH).some(techOpen)&&G.day>=2)return'Conseiller : aucune recherche en cours. Cliquez sur le livre en haut pour choisir quoi étudier.';
   if(!G.relig&&p>=10)return'Conseiller : le peuple réclame un clergé. Choisissez la foi du royaume (onglet Religion).';
   if(seasonIdx()===2&&foodDays()<12)return`Conseiller : l’hiver approche et vous n’avez que ${Math.floor(foodDays())} jours de vivres. Poulailler, porcherie et étable nourrissent le village même en hiver (onglet Élevage).`;
@@ -1842,7 +2030,7 @@ function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x"
     const role=v.noble?nobleTitle(v):v.age<14?(v.age<4?'Nourrisson':'Enfant'):(JOB[jobType(v)]||'Sans emploi');
     const fr=Object.entries(v.fr).filter(([id,n])=>n>=30&&vById(+id)&&+id!==v.spouse).sort((a,b)=>b[1]-a[1]).slice(0,3);
     h+=`<h3>${v.name}</h3><p class="st">${v.age} ans · <i class="sw" style="display:inline-block;width:10px;height:10px;background:${SHIRT[jobType(v)]||SHIRT.none}"></i> ${role}${v.sick?' · <span style="color:#b8d890">malade</span>':''}</p>
-    <p>${v.inside?(v.sick?'Alité':'À l’intérieur'):({water:'Combat l’incendie',play:'Joue',sick:'Se repose, malade'}[v.act]||actN)}${v.carry?' · porte '+v.camt+' '+rn(v.carry):''}</p><p>Logement : ${home?(home.type==='manor'?'Manoir':'Maison n°'+home.id):'sans-abri'}</p>
+    <p>${v.inside?(v.sick?'Alité':'À l’intérieur'):({water:'Combat l’incendie',play:'Joue',sick:'Se repose, malade'}[v.act]||actN)}${v.carry?' · porte '+v.camt+' '+rn(v.carry):''}</p><p>Logement : ${home?(home.type==='manor'?'Manoir':'Maison n°'+home.id):'sans-abri'}${commute(v)!==null?` · trajet ${commute(v)} cases (${commute(v)<=12?'tout près':commute(v)>30?'loin : −4 bonheur':'correct'})`:''}</p>
     ${v.age>=14&&v.job?`<p>${skTitle(v)}${v.champ?` · champion${v.male?'':'ne'} ×${v.champ}`:''} <span class="names">(${(v.sk&&v.sk[jobType(v)]||0)} expérience)</span></p>`:''}${v.age>=16&&v.amb&&AMB[v.amb]?`<p class="names">Ambition : <b>${AMB[v.amb].t}</b>${v.ambOk?' · '+v.ambOk+' déjà réalisée'+(v.ambOk>1?'s':''):''}</p>`:''}${v.wish&&WISH[v.wish]?`<p class="names">Souhait : <b>${WISH[v.wish].t}</b></p>`:''}
     <div class="traits">${v.traits.map(t=>`<span title="${TRAITS[t].d}">${TRAITS[t].n}</span>`).join('')}</div>${brainHTML(v)}
     <p>Humeur ${v.happy|0} %</p><div class="bar"><i style="width:${v.happy|0}%;background:${v.happy<35?'#c0533a':v.happy<60?'#d8a33a':'#7fae4a'}"></i></div>
@@ -1929,6 +2117,8 @@ $('info').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!
     const mv=ev=>{st.x=ev.clientX-ox;st.y=ev.clientY-oy;place()},up=()=>{$('qhead').removeEventListener('pointermove',mv);$('qhead').removeEventListener('pointerup',up);keep()};
     $('qhead').addEventListener('pointermove',mv);$('qhead').addEventListener('pointerup',up)});
   addEventListener('resize',place)}
+$('bWorld').addEventListener('click',()=>{if(G.founded)toggleWorld()});
+$('world').addEventListener('click',e=>{const c=e.target.closest('[data-w]');if(c){G.world.sel=+c.dataset.w;renderWorld();return}const a=e.target.closest('[data-wa]');if(a&&!a.disabled){worldAct(a.dataset.wa);renderWorld();updateHUD()}});
 $('crest').addEventListener('click',()=>{if(G.founded)select(sel&&sel.chron?null:{chron:1})});
 $('evB').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&!b.disabled)answerEv(+b.dataset.k)});
 $('resbar').addEventListener('click',e=>{if(e.target.closest('[data-rs]'))select({tech:1});else if(e.target.closest('[data-ad]'))select({adm:1});else if(e.target.closest('[data-cl]'))select({clergy:1});else if(e.target.closest('[data-p]'))select({pop:1});else if(e.target.closest('[data-e]'))select({eco:1})});
@@ -1994,7 +2184,7 @@ function pickAt(sx,sy){let best=null,bd=1e9;for(const cp of G.camps){const [x,y]
     const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);if(sx>=Math.min(...xs)&&sx<=Math.max(...xs)&&sy>=Math.min(...ys)&&sy<=Math.max(...ys)){const dd=depth(...bc(b))+(t>=0&&G.bld[t]===b.id?100:0);if(dd>cd){cd=dd;cand=b}}}
   return cand?{b:cand}:null}
 const keys={};
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=1;const k=e.key.toLowerCase();
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=1;const k=e.key.toLowerCase();if(k==='m'&&G.founded){toggleWorld();return}
   if(e.code==='KeyQ')rot90(-1);if(e.code==='KeyE')rot90(1);if(e.code==='KeyR'&&tool&&tool.b)tool.r=(tool.r+1)%4;
   if(k===' '){e.preventDefault();setSpeed(speed?0:1)}if(k==='1')setSpeed(1);if(k==='2')setSpeed(2);if(k==='3')setSpeed(4);
   if(k==='escape'){if(tool&&!tool.found)setTool(null);else if(sel)select(null);else if(openCat){openCat=null;buildTabs();refreshMenu()}else toggleSys()}});
@@ -2007,7 +2197,8 @@ function setSpeed(s){speed=s;document.querySelectorAll('#speed button').forEach(
 $('speed').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setSpeed(+b.dataset.s)});
 let prevSpeed=1;function toggleSys(){const s=$('sys');if(s.hidden){if(G&&G.diff)diffLabels();$('slots').hidden=true;prevSpeed=speed;setSpeed(0);s.hidden=false}else{s.hidden=true;setSpeed(prevSpeed||1)}}
 $('menuBtn').onclick=toggleSys;$('bResume').onclick=toggleSys;
-function diffLabels(){$('bDiff').textContent='Difficulté : '+LVN[G.diff.lvl];$('bFreq').textContent='Fréquence : '+FQN[G.diff.freq]}
+function diffLabels(){$('bDiff').textContent='Difficulté : '+LVN[G.diff.lvl];$('bFreq').textContent='Fréquence : '+FQN[G.diff.freq];const O=G.opt||{};for(const [id,k,t] of [['oRevolt','revolt','Complots et révoltes'],['oFeud','feud','Querelles de clans'],['oWar','war','Guerres du royaume rival'],['oEvents','events','Événements au hasard']])$(id).textContent=t+' : '+(O[k]===0?'désactivés':'activés')}
+for(const id of['oRevolt','oFeud','oWar','oEvents'])$(id).onclick=()=>{const k=$(id).dataset.o;G.opt=G.opt||{};G.opt[k]=G.opt[k]===0?1:0;if(k==='revolt'&&!G.opt[k])G.plot=null;if(k==='feud'&&!G.opt[k])for(const c of G.clans||[])c.feud=null;if(k==='war'&&!G.opt[k]&&G.world)G.world.rival.war=0;diffLabels()};
 $('hint').onclick=()=>{if(tool)return;hintMin=!hintMin;localStorage.setItem('royaume_hint',hintMin?'1':'0');updateHint()};
 setTimeout(()=>{if(localStorage.getItem('royaume_hint')===null){hintMin=true;updateHint()}},12000);
 $('bDiff').onclick=()=>{G.diff.lvl=(G.diff.lvl+1)%4;if(!G.diff.lvl){G.foes=[];G.camps=[];G.alarm=0}diffLabels()};$('bFreq').onclick=()=>{G.diff.freq=(G.diff.freq+1)%3;diffLabels()};
@@ -2041,7 +2232,7 @@ function load(key){try{const s=localStorage.getItem(key);if(!s)return false;cons
   const ctor={hgt:Uint8Array,ter:Uint8Array,wdep:Uint8Array,treeK:Uint8Array,rock:Uint8Array,berry:Uint8Array,road:Uint8Array,zone:Uint8Array,bld:Int32Array,bridge:Uint8Array};
   for(const k of TA)o[k]=o.pk&&typeof o[k]==='string'?unpackA(k,o[k],ctor[k]||Float32Array):new (ctor[k]||Float32Array)(o[k]||N*N);for(const b of o.buildings){b.busy=0;b.inb={}}
   for(const v of o.villagers)if(v.carry&&v.dest){const t=o.buildings.find(b=>b.id===v.dest);if(t&&DEF[t.type].conv&&DEF[t.type].conv.o===v.carry)v.dest=0}
-  G=o;rnd=mulberry(o.seed+o.day);if(!G.animals||!G.animals.length)initAnimals();if(!G.regions)computeRegions();G.chron=G.chron||[];G.foes=(G.foes||[]).map(f=>({...f,path:null}));G.camps=G.camps||[];G.car=(G.car||[]).map(c=>({...c,path:null}));G.diff=G.diff||{lvl:2,freq:1};G.clim=G.clim||'tempere';G.mapT=G.mapT||'classique';techInit();if(!G.quarters)computeQuarters();for(const r of FOOD)if(G.diet[r]===undefined)G.diet[r]=1;G.tourney=null;for(const v of G.villagers)ensureBrain(v);for(const a of G.animals)a.hunted=0;if(G.diet&&G.diet.meat===undefined)G.diet.meat=1;if(G.v<6){G.v=6;G.relig=null;G.piety=0;G.tithe=0;G.mass=null;G.lastMass=null;G.fest=0;G.beerOK=false}
+  G=o;rnd=mulberry(o.seed+o.day);if(!G.animals||!G.animals.length)initAnimals();if(!G.regions)computeRegions();G.chron=G.chron||[];G.foes=(G.foes||[]).map(f=>({...f,path:null}));G.camps=G.camps||[];G.car=(G.car||[]).map(c=>({...c,path:null}));G.diff=G.diff||{lvl:2,freq:1};G.clim=G.clim||'tempere';G.mapT=G.mapT||'classique';techInit();G.opt=G.opt||{revolt:1,feud:1,war:1,events:1};if(G.founded&&!G.world)setTimeout(initWorld,0);if(!G.quarters)computeQuarters();for(const r of FOOD)if(G.diet[r]===undefined)G.diet[r]=1;G.tourney=null;for(const v of G.villagers)ensureBrain(v);for(const a of G.animals)a.hunted=0;if(G.diet&&G.diet.meat===undefined)G.diet.meat=1;if(G.v<6){G.v=6;G.relig=null;G.piety=0;G.tithe=0;G.mass=null;G.lastMass=null;G.fest=0;G.beerOK=false}
   if(o.cam){cam.x=o.cam.x;cam.y=o.cam.y;cam.th=cam.thT=o.cam.th;cam.Z=cam.ZT=o.cam.Z}initTex();tool=null;$('found').hidden=true;select(null);buildTabs();refreshMenu();updateHint();return true}catch(e){console.warn(e);return false}}
 function autosave(){save('royaume_v05_auto')}
 
@@ -2062,7 +2253,7 @@ function frame(now){const rdt=Math.min(.1,(now-last)/1000);last=now;animT+=rdt;
 resize();buildSprites();buildIcons();
 if(!load('royaume_v05_auto'))startNew();else toast(`Bon retour à ${G.name}.`);
 buildTabs();setSpeed(1);updateHint();updateHUD();
-window.__R={get G(){return G},brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
+window.__R={get G(){return G},getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
 requestAnimationFrame(frame);
 }
 </script>

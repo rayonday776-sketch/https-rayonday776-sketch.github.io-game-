@@ -3,6 +3,16 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.15 — l'échiquier du monde
+
+- **Carte du monde** (bouton « Monde » ou touche M) : une grande carte continue de 6 × 6 régions aux frontières irrégulières, avec la mer à l'ouest, les plages et les lagunes, les rivières, les montagnes, les forêts et les climats (montagnes au nord, terres arides et tropicales au sud). Les régions inconnues restent dans le brouillard.
+- **Régions** : chacune a ses ressources (terres, forêts, minerai, gibier, pêche) et parfois une richesse (vignobles, épices, filon d'or).
+- **Colonies** : envoyez des éclaireurs, puis fondez une colonie à côté de vos terres (6 colons et des matériaux). Chaque jour, elle envoie un convoi avec ce que produit sa région. Vous pouvez la renforcer, la fortifier ou rappeler les colons.
+- **Royaume rival** : un voisin qui s'étend, avec son souverain et son attitude envers vous. Il envoie des ambassades (tribut, mariage, traité de commerce, présents), peut déclarer la guerre et attaquer vos colonies ou votre village. Vous pouvez faire des présents, signer un traité, proposer la paix ou conquérir ses régions.
+- **Dissidents** : les révoltés qui partent fondent un village sur une région voisine. On peut se réconcilier avec eux ou les annexer.
+- **Options** (menu) : désactiver les révoltes, les querelles de clans, les guerres du rival ou les événements au hasard.
+- **Logement près du travail** : les nouveaux venus sont logés au plus près de leur lieu de travail. Chaque jour, quelques foyers trop éloignés déménagent pour se rapprocher. Un trajet court rend plus heureux, un long trajet pèse sur le moral. La fiche du villageois indique son trajet.
+
 ## Version 0.14 — cerveau à la WorldBox, graphiques et saisons
 
 - **Ambitions** : chaque adulte poursuit un but (chef de clan, maison à étage, maître de métier, trois enfants, gloire, savoir ou Église). L'atteindre le rend heureux ; ne pas y arriver le rend amer.
