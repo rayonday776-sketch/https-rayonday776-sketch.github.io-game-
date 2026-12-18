@@ -3,6 +3,20 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.13 — la recherche
+
+- **Arbre des savoirs** (le livre en haut de l'écran) : 18 découvertes réparties en 4 âges (Fondations, Essor, Maîtrise, Grandeur), avec des prérequis.
+  - Elles débloquent des bâtiments : moulin, taverne, élevage, mine, caserne, commerce, port, église, manoir, château…
+  - Ou elles donnent des bonus : charpenterie (+20 % de vitesse de construction), assolement (+20 % de blé), irrigation (+30 % près de l'eau), médecine (moitié moins de morts), droit (+25 % d'impôts), outillage, studium.
+- **Savoir** :
+  - les anciens du village en produisent un peu chaque jour ;
+  - les scribes du **scriptorium** en produisent davantage, surtout s'ils sont expérimentés ;
+  - moines et curés y contribuent aussi, ainsi que la charte royale ;
+  - parfois, un villageois habile a une idée lumineuse.
+
+  Sans recherche choisie, le savoir s'accumule.
+- Les bâtiments de base restent libres pour survivre. Les anciennes parties gardent les découvertes correspondant aux bâtiments déjà construits.
+
 ## Version 0.12 — types de carte et quartiers
 
 - **6 types de carte**, choisis dans le panneau de fondation en plus du climat :
