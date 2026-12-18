@@ -3,6 +3,40 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.20 — trésor, administration et graphismes
+
+- **Économie de l'or revue** : on ne devient plus riche dès les premiers jours.
+  - L'impôt doit être **collecté**. Le centre ne perçoit que les maisons proches (12 cases), et seulement 60 % de ce qui est dû. Les maisons éloignées ne paient rien sans percepteur.
+  - Chaque jour, les bâtiments coûtent un **entretien** : caserne, tour, château, église, hospice, port, marché, bâtiments administratifs… Si le trésor est vide, les gages ne sont plus payés : la loyauté baisse et les factions grondent.
+  - Les caravanes et les navires ont une bourse plus maigre. Les primes des mandats du roi sont divisées par deux.
+  - Les grands bâtiments coûtent aussi de l'**or** à la pose : château, manoir, église, port, marché, lice, hospice et bâtiments administratifs.
+  - Le budget d'hier détaille toutes les lignes : impôts, amendes, cotisations, commerce, entretien, solde, mandats, emprunt.
+- **Nouvel onglet Administration** :
+  - **Hôtel de ville** : le centre perçoit jusqu'à 20 cases, à 85 %. Il permet une taxe extraordinaire (2 or par adulte, une fois tous les 10 jours, le peuple gronde). Attractivité +4.
+  - **Bureau du percepteur** : ses percepteurs passent de maison en maison avec leur bourse et rapportent l'impôt des maisons éloignées.
+  - **Tribunal** : amendes quotidiennes, complots découverts plus tôt, querelles plus rares, loyauté +3.
+  - **Trésorerie** : les brigands ne volent plus l'or, la collecte gagne 10 %, et l'on peut emprunter aux banquiers lombards (150 or, 185 à rendre en 20 jours, sinon saisie des marchandises).
+  - **Greffe et archives** : +2 savoir par jour, et les gouverneurs détournent deux fois moins.
+  - **Maison des guildes** : artisans et marchands plus satisfaits, et ils acceptent les **cotisations** (1 or tous les 2 jours par artisan ou marchand, à lever dans le panneau Administration).
+  - Nouvelle faction : les **Officiers du roi** (bailli, officiers, clercs).
+- **Vitesses ×5 et ×10** (touches 3 et 4).
+- **Liste des chantiers** (bouton Chantiers ou touche C) : avancement, matériaux livrés et manquants, bâtisseurs au travail, priorité, et un bouton pour aller voir le chantier.
+- **Terrain retravaillé** :
+  - Écume animée sur les rivages, hauts-fonds turquoise, vagues au large.
+  - Sable mouillé au bord de l'eau, rides et coquillages sur les plages.
+  - Roseaux le long des rivières, nénuphars sur les lacs.
+  - Falaises avec fissures, neige qui déborde des sommets, herbe au bord des plateaux bas, éboulis au pied des montagnes.
+  - Lagune : les îlots sont plus gros, avec un cœur d'herbe et des arbres.
+- **Quartiers vivants** :
+  - **Ruelles pavées** entre les maisons serrées (en terre battue pour les cultures bantoue et ouest-africaine), avec du linge tendu entre les façades, des tonneaux et des caisses.
+  - **Cinq nouveaux modèles de maisons** : chaumière en pierre, longère, maison en L, maison de ville haute et maison à tourelle. Un quartier garde souvent le même style. Toutes les cultures ont leurs variantes.
+- **Navires** :
+  - Trois tailles : cogue, caravelle et caraque à trois mâts, avec voiles à croix, château arrière et sillage.
+  - Ils arrivent du large en naviguant jusqu'au port, puis repartent. Une caraque apporte plus de marchandises et une plus grosse bourse.
+  - Des barques de pêche apparaissent devant les cabanes de pêcheur.
+- **Schéma des chaînes de production** en grand : bâtiments illustrés, ressources avec stock et bilan, traits épais selon la production d'hier, flux animés, goulots en orange.
+- **Hiérarchie en organigramme** : médaillons reliés (couronne, capitale, gouverneurs, chefs de faction avec leur satisfaction en anneau), jauges circulaires et pyramides des rangs pour chaque faction.
+
 ## Version 0.19 — gouverneurs, factions et intendant
 
 - **Gouverneurs** : dans le panneau Monde, chaque colonie peut recevoir un gouverneur choisi parmi vos habitants (compétence de 1 à 5 étoiles).
