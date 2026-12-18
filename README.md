@@ -3,6 +3,19 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.20.1 — routes pavées peu à peu
+
+- Un chemin tracé n'est plus pavé d'un coup. Il passe par trois stades :
+  - **terre battue** : vitesse ×1,25 ;
+  - **empierré** : 1 pierre, vitesse ×1,4 ;
+  - **pavé** : 2 pierres, dès le stade de village, vitesse ×1,6.
+- Les bâtisseurs font ce travail case par case quand ils n'ont pas de chantier.
+  - Ils commencent par les tronçons les plus fréquentés.
+  - La moitié d'entre eux au plus s'y consacre.
+  - Ils gardent toujours 10 pierres en réserve pour les chantiers.
+- Le panneau Chantiers indique combien de cases restent à empierrer et à paver.
+- Les routes des anciennes sauvegardes restent pavées.
+
 ## Version 0.20 — trésor, administration et graphismes
 
 - **Économie de l'or revue** : on ne devient plus riche dès les premiers jours.
