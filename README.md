@@ -3,6 +3,21 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.17 — religions du monde et villes multiples
+
+- **Sept religions jouables** : Catholicisme, Protestantisme, Islam, Judaïsme, Bouddhisme, Spiritualité bantoue et Traditions d'Afrique de l'Ouest. Celle de votre culture est marquée d'une étoile.
+  - **Symbole** sur les lieux de culte, les croix de chemin et les tombes : croix, croissant, étoile, roue du dharma, statuette d'ancêtre ou masque.
+  - **Lieux de culte renommés** : chapelle / mosquée de quartier / oratoire / pagode / case des ancêtres / autel du village ; église / grande mosquée / synagogue / grand temple / grand sanctuaire ; monastère / zaouïa / yeshiva / bois sacré.
+  - **Clergé** : curé, pasteur, imam, rabbin, bonze, nganga ou prêtre.
+  - **Jour de culte** : dimanche pour la messe, vendredi pour la grande prière, samedi pour le shabbat, jour de marché pour la cérémonie des masques…
+  - **Fêtes** : Pâques et Noël, Aïd el-Fitr et Aïd el-Kébir, Pessah et Hanoukka, Vesak et fête des lanternes, fêtes des semailles et des récoltes, sortie des masques.
+  - **Prélèvement religieux** : dîme, zakat, tsedaka, aumônes ou offrandes.
+- **Jouer une colonie** : sur la carte du monde, « Bâtir cette ville » transforme une colonie en vraie ville, avec sa propre carte générée selon le climat et le relief de la région. Ses colons deviennent ses habitants.
+  - On passe d'une ville à l'autre avec « Gouverner cette ville » et « Retourner à la capitale ».
+  - Le trésor, la recherche, la foi, la chronique et la carte du monde sont communs au royaume. Chaque ville garde sa carte, ses bâtiments, ses habitants et ses réserves.
+  - La ville que vous quittez est figée dans le temps. Les autres colonies continuent d'envoyer leurs convois à la ville où vous êtes.
+  - L'étoile ★ marque la ville où vous vous trouvez sur la carte du monde.
+
 ## Version 0.16.1 — correctif construction
 
 - **Bâtisseurs bloqués** : un chantier inaccessible (de l'autre côté d'une rivière sans pont, ou encerclé de bâtiments) arrêtait **tous** les chantiers, parce que les bâtisseurs le réessayaient sans fin. Ils passent maintenant au chantier suivant. Le conseiller signale le chantier inaccessible, et l'atelier affiche « Chantier inaccessible ».

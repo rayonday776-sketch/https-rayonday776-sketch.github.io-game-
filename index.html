@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Royaume — v0.16.1</title>
+<title>Royaume — v0.17</title>
 <meta name="claude:search" content="Royaume est un jeu de gestion et de construction de village médiéval dans le navigateur, en 2D isométrique façon pixel art avec rotation libre de la caméra. On choisit où fonder son village, on peint des zones résidentielles, on affecte bâtisseurs, bûcherons, pêcheurs, fermiers, meuniers et boulangers, on construit ponts, entrepôts et chaînes de production, et l'on traverse les saisons jusqu'à l'hiver enneigé. City-builder inspiré de Foundation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,7 +178,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 <div id="sys" hidden>
   <div class="panel">
     <h2>Royaume</h2>
-    <p>Chroniques d'un nouveau monde · version 0.16.1</p>
+    <p>Chroniques d'un nouveau monde · version 0.17</p>
     <button id="bResume">Reprendre</button>
     <button id="bSave">Sauvegarde rapide</button>
     <button id="bLoad">Sauvegardes…</button>
@@ -199,7 +199,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 {
 'use strict';
 /* ================================================================
-   ROYAUME v0.16.1 — city-builder médiéval, 2D isométrique pixel art
+   ROYAUME v0.17 — city-builder médiéval, 2D isométrique pixel art
    G = état d'UNE ville (prévu pour plusieurs villes reliées plus tard).
    Ressources stockées physiquement dans les bâtiments de stockage.
    ================================================================ */
@@ -595,7 +595,7 @@ function newGame(seed,clim,mapT,cult){
     if(g.ter[i]===0&&fo>.42&&fo<.6&&rnd()<.07){g.berry[i]=1;g.berryG[i]=1}}
   g.quests=QUESTS.map(()=>0);
   cam.x=N/2;cam.y=N/2;cam.Z=cam.ZT=15;
-  initTex();initAnimals();computeRegions();
+  initTex();initAnimals();computeRegions();applyRelig();
 }
 function found(x,y){setTimeout(()=>chron(`Fondation de ${G.name} par ${G.villagers.length} colons.`,'flag'),0);
   for(let dy=-3;dy<=6;dy++)for(let dx=-3;dx<=9;dx++)if(inMap(x+dx,y+dy))G.hgt[idx(x+dx,y+dy)]=0;
@@ -659,7 +659,7 @@ const ready=s=>Object.keys(s.need).every(r=>(s.got[r]||0)>=s.need[r]);
 /* ---------------- villageois ---------------- */
 const TRAITS={travailleur:{n:'Travailleur',d:'Travaille 25 % plus vite',x:'paresseux'},paresseux:{n:'Paresseux',d:'Travaille 20 % moins vite',x:'travailleur'},
  jovial:{n:'Jovial',d:'+8 de bonheur',x:'grincheux'},grincheux:{n:'Grincheux',d:'−8 de bonheur',x:'jovial'},robuste:{n:'Robuste',d:'Tombe rarement malade',x:'fragile'},
- fragile:{n:'Fragile',d:'Tombe souvent malade',x:'robuste'},pieux:{n:'Pieux',d:'La messe le comble de joie'},sociable:{n:'Sociable',d:'Se lie vite d’amitié'},
+ fragile:{n:'Fragile',d:'Tombe souvent malade',x:'robuste'},pieux:{n:'Pieux',d:'Le culte le comble de joie'},sociable:{n:'Sociable',d:'Se lie vite d’amitié'},
  romantique:{n:'Romantique',d:'Cherche l’amour'},brave:{n:'Brave',d:'Se bat sans peur, frappe plus fort',x:'peureux'},peureux:{n:'Peureux',d:'Fuit le danger',x:'brave'},buveur:{n:'Bon vivant',d:'Adore la taverne'},habile:{n:'Habile',d:'Apprend son métier deux fois plus vite'},gourmand:{n:'Gourmand',d:'Malheureux sans variété à table'},
  ambitieux:{n:'Ambitieux',d:'Rêve de grandeur ; déçu, il complote'},loyal:{n:'Loyal',d:'Fidèle au pouvoir quoi qu’il arrive',x:'rancunier'},rancunier:{n:'Rancunier',d:'N’oublie jamais une offense',x:'loyal'},cupide:{n:'Cupide',d:'Supporte mal les impôts'},sage:{n:'Sage',d:'Apporte du savoir et apaise les esprits'}};
 const has=(v,t)=>!!(v.traits&&v.traits.includes(t));
@@ -1085,7 +1085,7 @@ function think(v){
   if(G.tourney&&!v.sick&&!v.leaving&&v.age>=4&&!v.carry){const L=getB(G.tourney.b);if(L){const a=around(L);if(a.includes(tileOf(v)))wait(v,3,'cheer');else if(!goTo(v,a.length?pick(a):entry(L),()=>wait(v,3,'cheer')))wait(v,2,'cheer');return}}
   if(v.fireB){const b=getB(v.fireB);if(!b||!b.fire)v.fireB=0;else{const a=around(b);if(a.includes(tileOf(v)))wait(v,2.5,'water');else if(!goTo(v,a.length?pick(a):entry(b),()=>wait(v,2.5,'water')))wait(v,2,'water');return}}
   if(v.mass){const b=getB(v.mass);if(!b||!G.mass||G.time>.5){v.mass=0;v.inside=false}
-    else{const go=()=>{if(!G.mass){v.mass=0;return}v.inside=true;if(v.att!==G.day){v.att=G.day;G.mass.n++;remember(v,'messe','A assisté à la messe',has(v,'pieux')?10:4,3)}wait(v,Math.max(1,(.5-G.time)*DAY),'pray',()=>{v.inside=false;v.mass=0})};
+    else{const go=()=>{if(!G.mass){v.mass=0;return}v.inside=true;if(v.att!==G.day){v.att=G.day;G.mass.n++;remember(v,'messe',`A assisté à ${RL().svc}`,has(v,'pieux')?10:4,3)}wait(v,Math.max(1,(.5-G.time)*DAY),'pray',()=>{v.inside=false;v.mass=0})};
       const e=entry(b);if(tileOf(v)===e)go();else if(!goTo(v,e,go))v.mass=0;return}}
   if(v.carry){deliver(v);return}
   const home=getB(v.home)||center;
@@ -1326,15 +1326,25 @@ function drawBuilding(c,b){
 function scaffold(c,p,h){const col='#c8a070';const cs=[[p.x0-.05,p.y0-.05],[p.x1+.05,p.y0-.05],[p.x1+.05,p.y1+.05],[p.x0-.05,p.y1+.05]];
   for(const [x,y] of cs)seg(c,P(x,y,0),P(x,y,h),col);for(let z=.25;z<=h;z+=.3)for(let k=0;k<4;k++){const a=cs[k],bb=cs[(k+1)%4];const nx=bb[1]-a[1],ny=a[0]-bb[0];if(-(nx*SS+ny*CC)<0)continue;seg(c,P(a[0],a[1],z),P(bb[0],bb[1],z),col)}}
 function spr(c,img,x,y,z,sc){const [sx,sy]=P(x,y,z||0);const s=cam.Z/ZREF*(sc||1),w=Math.round(img.width*s),h=Math.round(img.height*s);c.drawImage(img,Math.round(sx-w/2),Math.round(sy-h+s),w,h)}
+function drawSym(c,sym,sx,sy,u){const G1='#e8c063',pat=(rows,ox,oy,cm)=>{for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){const ch=rows[j][i];if(ch==='.')continue;c.fillStyle=cm[ch];c.fillRect(Math.round(sx+(ox+i)*u),Math.round(sy+(oy+j)*u),u,u)}};
+  if(sym==='ancestor'){pat(['.hhh.','hwhwh','.hhh.','..p..','.ppp.','..p..','..p..','..p..'],-2.5,-8,{h:'#8a5a33',w:'#f2eee4',p:'#5a3a20'});return}
+  if(sym==='mask'){pat(['.mmm.','mwmwm','mmmmm','mrmrm','.mmm.','..p..','..p..','..p..'],-2.5,-8,{m:'#6a3a1e',w:'#f2eee4',r:'#c0533a',p:'#4a2e18'});return}
+  c.fillStyle='#4a3020';c.fillRect(Math.round(sx-u/2),Math.round(sy-3*u),u,3*u);
+  if(sym==='crescent')pat(['.gg..','g....','g...g','g....','.gg..'],-2.5,-8,{g:G1});
+  else if(sym==='star')pat(['..g..','ggggg','.g.g.','ggggg','..g..'],-2.5,-8,{g:G1});
+  else if(sym==='wheel')pat(['.ggg.','g.g.g','ggggg','g.g.g','.ggg.'],-2.5,-8,{g:G1})}
 function drawExtra(c,k,x,y,z,n){const s=cam.Z/ZREF;
   if(k==='flag'){const [bx,by]=P(x,y,0),[tx,ty]=P(x,y,1.5);seg(c,[bx,by],[tx,ty],'#3a2616');const w=Math.round(7*s),h=Math.round(5*s),wv=Math.sin(animT*4)>0?1:0;
     c.fillStyle='#b8432f';c.fillRect(Math.round(tx),Math.round(ty),w,h);c.fillStyle='#e8c063';c.fillRect(Math.round(tx+w*.35),Math.round(ty+h*.3+wv),Math.max(1,Math.round(2*s)),Math.max(1,Math.round(2*s)));return}
   if(k==='fire'){const [sx,sy]=P(x,y,0);const u=Math.max(1,Math.round(s));c.fillStyle='#4a3020';c.fillRect(sx-3*u,sy-u,6*u,u);
     const fl=['#ffd36a','#ff9a3a','#e8562a'];for(let i=0;i<5;i++){c.fillStyle=fl[(i+((animT*10)|0))%3];c.fillRect(sx-2*u+i*u,sy-u-(1+((hash2(i,(animT*8)|0,1)*3)|0))*u,u,u*2)}
     if(night()>.2)LIGHTS.push({glow:[sx,sy-2*u],r:24*s});return}
+  if(k==='cross'&&G.relig&&RL().sym!=='cross'){const [sx,sy]=P(x,y,z);drawSym(c,RL().sym,sx,sy,Math.max(1,Math.round(s)));return}
   if(k==='cross'){const [sx,sy]=P(x,y,z);const u=Math.max(1,Math.round(s));c.fillStyle='#e8c063';c.fillRect(sx-u/2,sy-5*u,u,5*u);c.fillRect(sx-1.5*u,sy-4*u,3*u,u);return}
+  if(k==='grave'&&G.relig&&RL().sym!=='cross'){const [bx,by]=P(x,y,0);const u=Math.max(1,Math.round(s));c.fillStyle='#6a5034';c.fillRect(Math.round(bx-2*u),Math.round(by-u),4*u,u);c.fillStyle='#8f8a80';c.fillRect(Math.round(bx-u),Math.round(by-4*u),2*u,3*u);c.fillRect(Math.round(bx-u/2),Math.round(by-4.5*u),u,u);return}
   if(k==='grave'){const [bx,by]=P(x,y,0);const u=Math.max(1,Math.round(s));c.fillStyle='#6a5034';c.fillRect(Math.round(bx-2*u),Math.round(by-u),4*u,u);
     c.fillStyle='#8f8a80';c.fillRect(Math.round(bx-u/2),Math.round(by-5*u),u,4*u);c.fillRect(Math.round(bx-1.5*u),Math.round(by-4*u),3*u,u);return}
+  if(k==='calv'&&G.relig&&RL().sym!=='cross'){const [bx,by]=P(x,y,z);const u=Math.max(1,Math.round(s));c.fillStyle='#8f8a80';c.fillRect(Math.round(bx-2*u),Math.round(by-2*u),4*u,2*u);c.fillStyle='#6a6660';c.fillRect(Math.round(bx-2*u),Math.round(by-u),4*u,u);drawSym(c,RL().sym,bx,by-2*u,u*2);return}
   if(k==='calv'){const [bx,by]=P(x,y,z),[tx,ty]=P(x,y,z+1.15),[ax,ay]=P(x,y,z+.82);const u=Math.max(1,Math.round(s)),w=2*u;
     c.fillStyle='#5a3a20';c.fillRect(Math.round(bx-u),Math.round(ty),w,Math.round(by-ty));c.fillRect(Math.round(ax-4*u),Math.round(ay),8*u,w);c.fillStyle='#8a5a33';c.fillRect(Math.round(bx-u),Math.round(ty),u,Math.round(by-ty));return}
   if(k==='fence'){const [a,b]=n,col='#5a3a20';seg(c,P(a[0],a[1],0),P(a[0],a[1],.34),col);seg(c,P(b[0],b[1],0),P(b[0],b[1],.34),col);seg(c,P(a[0],a[1],.3),P(b[0],b[1],.3),'#8a6438');seg(c,P(a[0],a[1],.15),P(b[0],b[1],.15),'#8a6438');return}
@@ -1388,7 +1398,7 @@ let VIS=[];
 function computeVIS(){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [sx,sy] of[[0,0],[W,0],[0,H],[W,H]]){const [x,y]=S2W(sx,sy);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   x0=Math.max(0,Math.floor(x0)-4);y0=Math.max(0,Math.floor(y0)-4);x1=Math.min(N-1,Math.ceil(x1)+4);y1=Math.min(N-1,Math.ceil(y1)+4);VIS=[];
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)VIS.push(y*N+x)}
-function alertOf(b){const d=DEF[b.type];if(b.fire)return['x','Incendie !'];if(b.ring&&G.mass)return['bell','Messe'];if(b.built<1){if(!ready(b)&&b.got&&Object.keys(b.need).length)return['crate','En attente de matériaux'];return null}
+function alertOf(b){const d=DEF[b.type];if(b.fire)return['x','Incendie !'];if(b.ring&&G.mass)return['bell',RL().Svc];if(b.built<1){if(!ready(b)&&b.got&&Object.keys(b.need).length)return['crate','En attente de matériaux'];return null}
   if(d.workers&&b.want>0&&!b.workers.length)return['pop','Aucun travailleur'];if(d.workers&&b.status)return['x',b.status];return null}
 function drawAlerts(c){const u=Math.max(1,Math.round(cam.Z/16));for(const b of G.buildings){const a=alertOf(b);if(!a)continue;const [cx,cy]=bc(b);const [sx,sy]=P(cx,cy,2.6);
     if(sx<-20||sx>W+20||sy<-20||sy>H+20)continue;const im=ICONIMG[a[0]];const sz=10*u,x=Math.round(sx-sz/2-u),y=Math.round(sy-sz-3*u+Math.sin(animT*3+b.id)*u);
@@ -1495,7 +1505,7 @@ function simStep(dt){
   const cross=m=>t0<m&&G.time>=m;
   updateAnimals(dt);updateFires(dt);updateFoes(dt);updateCaravans(dt);accC+=dt;if(accC>=.25){accC=0;combatTick()}if(cross(.55))for(const cp of G.camps.slice())if(cp.raidQ)launchRaid(cp);updatePens(dt);if(cross(.4))tourneyDay();if(cross(.62)&&!(G.opt&&G.opt.events===0))randEvent();if(cross(.87))tavernNight();if(G.tourney&&clock()>G.tourney.until)endTourney();for(const v of G.villagers)if(v.bub){v.bub.t-=dt;if(v.bub.t<=0)v.bub=null}accB+=dt;if(accB>20){accB=rnd()*8;spawnFlock()}for(const b of BIRDS){b.x+=b.vx*dt;b.y+=b.vy*dt;b.t+=dt}if(BIRDS.length)BIRDS=BIRDS.filter(b=>b.t<30);
   if(cross(.25))dawn();
-  if(cross(.36)&&G.day%7===0)startMass();if(cross(.5)&&G.mass)endMass();
+  if(cross(.36)&&G.day%7===RL().wd)startMass();if(cross(.5)&&G.mass)endMass();
   if(cross(.5)){let tax=0;for(const b of G.buildings)if(b.type==='house')tax+=b.residents.length*(b.level>1?.9:.5)*b.happy/100;tax=Math.floor(tax*TAXM[G.tax??2]*(hasT('droit')?1.25:1));G.gold+=tax;led('tax',tax)}
   for(const v of G.villagers.slice())updateVillager(v,dt);
   for(const p of SMOKE)p.t+=dt;SMOKE=SMOKE.filter(p=>p.t<3);for(const p of SPLASH)p.t+=dt;SPLASH=SPLASH.filter(p=>p.t<1.2);
@@ -1531,9 +1541,25 @@ function drawAnimal(c,a){const im=a.ant?(a.fx>0?SPR.stagR:SPR.stagL):(a.fx>0?SPR
   c.drawImage(im,Math.round(sx-w/2),Math.round(sy-h-bob),w,h)}
 function drawBirds(c){const u=Math.max(1,Math.round(cam.Z/22));for(const b of BIRDS){const [sx,sy]=P(b.x,b.y,b.z);if(sx<-10||sx>W+10||sy<-10||sy>H+10)continue;const up=Math.sin(animT*11+b.p)>0,x=Math.round(sx),y=Math.round(sy);
   c.fillStyle='#2a2420';c.fillRect(x,y,u,u);c.fillRect(x-u,y-(up?u:0),u,u);c.fillRect(x+u,y-(up?u:0),u,u);c.fillRect(x-2*u,y-(up?2*u:-u),u,u);c.fillRect(x+2*u,y-(up?2*u:-u),u,u)}}
-const RELIGIONS=[['catho','Catholicisme','Messe du dimanche, Noël et Pâques, dîme, curés et monastères.',1],['protestant','Protestantisme','',0],['islam','Islam','',0],['judaisme','Judaïsme','',0],['bantou','Spiritualité bantoue','',0]];
-function chooseReligion(){if(G.relig)return;askEvent('La foi du royaume','Ce choix guide vos bâtiments religieux, vos fêtes et votre clergé. Les autres confessions arriveront dans de prochaines versions.',
-  RELIGIONS.map(([k,n,d,ok])=>({l:n+(ok?'':' — bientôt'),d:ok?d:'Arrive dans une prochaine version.',dis:!ok,f:()=>{G.relig=k;G.piety=30;toast(`${n} : le royaume a choisi sa foi. Les bâtiments religieux sont disponibles.`)}})).concat([{l:'Plus tard',d:'',f:()=>{}}]))}
+const RELS={
+ catho:{n:'Catholicisme',cu:'europe',sym:'cross',d:'Messe du dimanche, Noël et Pâques, dîme, curés et monastères.',wd:0,day:'dimanche',svc:'la messe',Svc:'Messe',call:'les cloches sonnent',cl:'Curé',cls:'Curés',mk:'Moine',mks:'Moines',chapel:'Chapelle',church:'Église',mon:'Monastère',calv:'Croix de chemin',tithe:'la dîme',f1:['Pâques','Les cloches sonnent à toute volée : c’est Pâques. Le curé propose une procession et un repas de fête.'],f2:['Noël','La nuit de Noël approche. Le curé propose une messe de minuit suivie d’un banquet sur la place.']},
+ protestant:{n:'Protestantisme',cu:'europe',sym:'cross',d:'Culte du dimanche, lecture de la Bible, temples sobres et pasteurs.',wd:0,day:'dimanche',svc:'le culte',Svc:'Culte',call:'la cloche du temple sonne',cl:'Pasteur',cls:'Pasteurs',mk:'Diacre',mks:'Diacres',chapel:'Temple',church:'Grand temple',mon:'Diaconie',calv:'Croix de chemin',tithe:'la collecte',f1:['Pâques','C’est Pâques. Le pasteur propose un culte solennel et un repas partagé.'],f2:['Noël','Noël approche. Le pasteur propose une veillée de chants et un banquet.']},
+ islam:{n:'Islam',cu:'arabe',sym:'crescent',d:'Grande prière du vendredi, Aïd el-Fitr et Aïd el-Kébir, zakat, imams et confréries soufies.',wd:5,day:'vendredi',svc:'la grande prière',Svc:'Grande prière',call:'l’appel à la prière retentit',cl:'Imam',cls:'Imams',mk:'Soufi',mks:'Soufis',chapel:'Mosquée de quartier',church:'Grande mosquée',mon:'Zaouïa',calv:'Stèle',tithe:'la zakat',f1:['Aïd el-Fitr','Le ramadan s’achève. L’imam propose la prière de l’Aïd et un grand repas partagé sur la place.'],f2:['Aïd el-Kébir','C’est la fête du sacrifice. L’imam propose la prière de l’Aïd et un festin avec les familles.']},
+ judaisme:{n:'Judaïsme',cu:'',sym:'star',d:'Office du shabbat, Pessah et Hanoukka, tsedaka, rabbins et maisons d’étude.',wd:6,day:'samedi',svc:'l’office du shabbat',Svc:'Office du shabbat',call:'la communauté se rassemble',cl:'Rabbin',cls:'Rabbins',mk:'Étudiant',mks:'Étudiants',chapel:'Oratoire',church:'Synagogue',mon:'Yeshiva',calv:'Stèle',tithe:'la tsedaka',f1:['Pessah','C’est Pessah. Le rabbin propose le repas du séder pour tout le village.'],f2:['Hanoukka','Les lumières de Hanoukka s’allument. Le rabbin propose huit soirs de fête et un banquet.']},
+ bouddhisme:{n:'Bouddhisme',cu:'asie',sym:'wheel',d:'Méditation au temple, Vesak et fête des lanternes, aumônes, bonzes et monastères.',wd:0,day:'jour saint',svc:'la méditation au temple',Svc:'Méditation',call:'le gong résonne',cl:'Bonze',cls:'Bonzes',mk:'Moine',mks:'Moines',chapel:'Pagode',church:'Grand temple',mon:'Monastère',calv:'Petit stupa',tithe:'les aumônes',f1:['Vesak','C’est Vesak. Les bonzes proposent une procession et un repas offert à tous.'],f2:['Fête des lanternes','Les lanternes s’allument dans la nuit d’hiver. Les bonzes proposent une veillée et un banquet.']},
+ bantou:{n:'Spiritualité bantoue',cu:'bantou',sym:'ancestor',d:'Culte des ancêtres et de Nzambi, veillées, nganga guérisseurs, bois sacrés.',wd:0,day:'jour des ancêtres',svc:'la veillée des ancêtres',Svc:'Veillée des ancêtres',call:'les tambours résonnent',cl:'Nganga',cls:'Nganga',mk:'Initié',mks:'Initiés',chapel:'Case des ancêtres',church:'Grand sanctuaire',mon:'Bois sacré',calv:'Statue nkisi',tithe:'les offrandes',f1:['Fête des semailles','Les pluies arrivent. Le nganga propose de bénir les semences et d’offrir un grand repas aux ancêtres.'],f2:['Fête des récoltes','Les greniers sont pleins. Le nganga propose des danses et un banquet en l’honneur des ancêtres.']},
+ ouest:{n:'Traditions d’Afrique de l’Ouest',cu:'ouest',sym:'mask',d:'Sociétés des masques, culte des ancêtres, autels et bois sacrés.',wd:3,day:'jour de marché',svc:'la cérémonie des masques',Svc:'Cérémonie des masques',call:'les tambours résonnent',cl:'Prêtre',cls:'Prêtres',mk:'Initié',mks:'Initiés',chapel:'Autel du village',church:'Sanctuaire',mon:'Bois sacré',calv:'Autel',tithe:'les offrandes',f1:['Sortie des masques','Les masques sortent du bois sacré. Les prêtres proposent des danses et un repas sur la place.'],f2:['Fête des récoltes','Les greniers sont pleins. Les prêtres proposent de remercier les ancêtres par un grand banquet.']}};
+const RL=()=>RELS[G&&G.relig]||RELS.catho;
+const RELIGIONS=Object.entries(RELS).map(([k,r])=>[k,r.n,r.d,1]);
+const DEF0={chapel:DEF.chapel.desc,church:DEF.church.desc,mon:DEF.monastery.desc};
+function applyRelig(){const r=RL();DEF.chapel.name=r.chapel;DEF.church.name=r.church;DEF.monastery.name=r.mon;DEF.calvary.name=r.calv;JOB.chapel=JOB.church=r.cl;JOB.monastery=r.mk;
+  if(!G||!G.relig||G.relig==='catho'){DEF.chapel.desc=DEF0.chapel;DEF.church.desc=DEF0.church;DEF.monastery.desc=DEF0.mon;return}
+  DEF.chapel.desc=`Petit lieu de culte de quartier : apporte la foi aux maisons proches. ${r.cl==='Nganga'?'Le nganga':'Le '+r.cl.toLowerCase()} y conduit ${r.svc} du ${r.day} (20 places).`;
+  DEF.church.desc=`Grand lieu de culte : ${r.call} pour ${r.svc} du ${r.day} (60 places). Deux membres du clergé. Grand rayon de foi.`;
+  DEF.monastery.desc=`${r.mks} y prient et y brassent une boisson de céréales avec le blé. Elle réjouit les maisons, et la prière nourrit la ferveur.`}
+function chooseReligion(){if(G.relig)return;const mine=Object.keys(RELS).filter(k=>RELS[k].cu===(G.cult||'europe'));
+  askEvent('La foi du royaume','Ce choix guide vos lieux de culte, leurs symboles, le jour de culte, les fêtes et le clergé.',
+  Object.keys(RELS).sort((a,b)=>(mine.includes(b)?1:0)-(mine.includes(a)?1:0)).map(k=>{const r=RELS[k];return{l:r.n+(mine.includes(k)?' ★':''),d:r.d+(mine.includes(k)?' — tradition de votre culture':''),f:()=>{G.relig=k;G.piety=30;applyRelig();thumbsReset();toast(`${r.n} : le royaume a choisi sa foi. Les lieux de culte sont disponibles.`)}}}).concat([{l:'Plus tard',d:'',f:()=>{}}]))}
 function churches(){return G.buildings.filter(b=>(b.type==='chapel'||b.type==='church')&&b.built>=1&&b.workers.length)}
 function startMass(){const cs=churches();if(!cs.length||!G.relig)return;G.mass={n:0,day:G.day};const taken=new Set();
   for(const b of cs.sort((a,c)=>DEF[c.type].cap-DEF[a.type].cap)){const [cx,cy]=bc(b),Rd=DEF[b.type].radius;
@@ -1541,18 +1567,18 @@ function startMass(){const cs=churches();if(!cs.length||!G.relig)return;G.mass={
     for(const [v] of cand){taken.add(v.id);if(v.rt>=0)G.resv[v.rt]=0;v.rt=-1;if(v.pend){const st=getB(v.pend.s);if(st)st.inb[v.pend.r]=Math.max(0,(st.inb[v.pend.r]||0)-v.pend.n);v.pend=null}
       v.path=null;v.timer=0;v.onArrive=v.onDone=null;v.inside=false;v.site=0;v.mass=b.id}
     b.ring=1}
-  toast(taken.size?`Dimanche : les cloches sonnent, ${taken.size} fidèles se rendent à la messe.`:'Dimanche : les cloches sonnent, mais personne n’habite assez près.')}
+  toast(taken.size?`${capF(RL().day)} : ${RL().call}, ${taken.size} fidèles se rendent à ${RL().svc}.`:`${capF(RL().day)} : ${RL().call}, mais personne n’habite assez près.`)}
 function endMass(){const m=G.mass;G.mass=null;for(const b of G.buildings)b.ring=0;if(!m)return;const p=Math.max(1,pop()),gain=Math.round(m.n/p*12);G.piety=clamp(G.piety+gain,0,100);
-  let t='';if(G.tithe&&m.n){G.gold+=m.n;led('dime',m.n);t=` · dîme : ${m.n} or`}G.lastMass={day:m.day,n:m.n,pop:pop()};toast(`Fin de la messe : ${m.n} fidèles sur ${pop()} (ferveur +${gain})${t}.`)}
+  let t='';if(G.tithe&&m.n){G.gold+=m.n;led('dime',m.n);t=` · ${RL().tithe} : ${m.n} or`}G.lastMass={day:m.day,n:m.n,pop:pop()};toast(`Fin de ${RL().svc} : ${m.n} fidèles sur ${pop()} (ferveur +${gain})${t}.`)}
 function pietyDay(){if(!G.relig)return;const hs=G.buildings.filter(b=>b.type==='house'&&b.built>=1),f=hs.length?hs.filter(b=>b.needs&&b.needs.faith).length/hs.length:0;
   const cal=Math.min(10,G.buildings.filter(b=>b.type==='calvary'&&b.built>=1).length*3),mon=G.buildings.some(b=>b.type==='monastery'&&b.built>=1&&b.workers.length)?8:0;
   G.piety=clamp(G.piety+(10+f*45+cal+mon-G.piety)*.12,0,100)}
 function eatFood(n){let got=0;for(let k=0;k<n;k++){let best=null,bv=0;for(const r of FOOD){const t=total(r);if(t>bv){bv=t;best=r}}if(!best)break;got+=take(best,1)}return got}
 function feasts(){if(!G.relig||!churches().length||G.day<SD)return;const sI=seasonIdx();if((G.day-1)%SD!==2||(sI!==0&&sI!==3))return;
   const noel=sI===3,p=pop(),beer=Math.min(Math.floor(total('beer')),Math.ceil(p/2)),food=Math.ceil(p*.5);
-  askEvent(noel?'Noël':'Pâques',noel?'La nuit de Noël approche. Le curé propose une messe de minuit suivie d’un banquet sur la place.':'Les cloches sonnent à toute volée : c’est Pâques. Le curé propose une procession et un repas de fête.',[
+  const F=noel?RL().f2:RL().f1;askEvent(F[0],F[1],[
     {l:`Grande fête (−${food} nourriture${beer?`, −${beer} bière`:''})`,d:`Ferveur +${beer?25:20} · bonheur +10 pendant 3 jours`,ok:foodTotal()>=food,f:()=>{eatFood(food);if(beer)take('beer',beer);G.piety=clamp(G.piety+20+(beer?5:0),0,100);G.fest=G.day+2;toast('Le village chante et festoie !')}},
-    {l:'Simple messe',d:'Ferveur +6 · gratuit',f:()=>{G.piety=clamp(G.piety+6,0,100)}}])}
+    {l:'Simple '+RL().Svc.toLowerCase(),d:'Ferveur +6 · gratuit',f:()=>{G.piety=clamp(G.piety+6,0,100)}}])}
 let evQ=[],evPrev=null;
 function askEvent(t,d,ch){evQ.push({t,d,ch});if(evQ.length===1)showEv()}
 function showEv(){const e=evQ[0];if(!e){$('ev').hidden=true;if(evPrev!==null){setSpeed(evPrev||1);evPrev=null}return}if(evPrev===null){evPrev=speed;setSpeed(0)}
@@ -1742,7 +1768,7 @@ const techLock=b=>TLOCK[b]&&!hasT(TLOCK[b])?TLOCK[b]:null;
 const techOpen=k=>!hasT(k)&&(TECH[k].p||[]).every(hasT);
 function knowParts(){const sc=G.buildings.filter(b=>b.type==='school'&&b.built>=1).flatMap(b=>b.workers).map(vById).filter(v=>v&&!v.sick),
   mk=t=>G.buildings.filter(b=>b.type===t&&b.built>=1).reduce((a,b)=>a+b.workers.length,0);
-  return[['Les anciens du village',2+Math.floor(G.villagers.length/12)],['Scribes',Math.round(sc.reduce((a,v)=>a+3+skLvl(v)+(hasT('universite')?2:0),0))],['Moines',mk('monastery')],['Curés',mk('chapel')+mk('church')],['Charte royale',G.charter?2:0],['Sages',G.villagers.filter(v=>has(v,'sage')&&v.age>=30).length]]}
+  return[['Les anciens du village',2+Math.floor(G.villagers.length/12)],['Scribes',Math.round(sc.reduce((a,v)=>a+3+skLvl(v)+(hasT('universite')?2:0),0))],[RL().mks,mk('monastery')],[RL().cls,mk('chapel')+mk('church')],['Charte royale',G.charter?2:0],['Sages',G.villagers.filter(v=>has(v,'sage')&&v.age>=30).length]]}
 const knowRate=()=>knowParts().reduce((a,x)=>a+x[1],0);
 function researchDay(){G.tech=G.tech||{};G.tprog=G.tprog||{};let pts=knowRate();
   for(const v of G.villagers)if(jobType(v)==='school'&&!v.sick)gainXp(v,2);
@@ -1794,7 +1820,7 @@ function chainHTML(){let rows='';const iss=[];for(const [n,...st] of CHAINS){let
 /* ---------------- cerveau : ambitions, loyauté, clans, complots ---------------- */
 const AMB={chef:{t:'Devenir chef de son clan',ok:v=>(G.clans||[]).some(c=>c.chief===v.id)},riche:{t:'Vivre dans une maison à étage',ok:v=>{const h=getB(v.home);return!!h&&h.level>1}},
  maitre:{t:'Devenir maître dans son métier',ok:v=>!!v.job&&skLvl(v)>=3},famille:{t:'Avoir trois enfants',ok:v=>(v.kids||[]).length>=3},gloire:{t:'Gagner la gloire au tournoi ou à la guerre',ok:v=>!!v.champ||(isSoldier(v)&&skLvl(v)>=2)},
- savoir:{t:'Servir le savoir ou l’Église',ok:v=>['school','chapel','church','monastery'].includes(jobType(v))}};
+ savoir:{t:'Servir le savoir ou la foi',ok:v=>['school','chapel','church','monastery'].includes(jobType(v))}};
 function rollAmb(v){const o=[];if(has(v,'ambitieux'))o.push('chef','riche','chef');if(has(v,'habile')||has(v,'travailleur'))o.push('maitre');if(has(v,'romantique'))o.push('famille');if(has(v,'brave'))o.push('gloire');if(has(v,'sage')||has(v,'pieux'))o.push('savoir');
   const f=o.filter(k=>k!==v.ambX);return pick(f.length&&rnd()<.75?f:Object.keys(AMB).filter(k=>k!==v.ambX))}
 const surname=v=>v.name.split(' ').slice(1).join(' ');
@@ -1878,7 +1904,7 @@ function colYield(c){const f=c.col.length/6,crop=CLIM[c.clim].crop[seasonIdx()],
   if(crop)y.wheat=c.res.fert*2.5*f;if(c.sp)y[c.sp]=(c.sp==='gold'?4:c.sp==='wine'?1.5:1)*f;return y}
 function worldDay(){const W=G.world;if(!W)return;const rv=W.rival,cv={};
   for(const c of W.cells){if(c.scout&&G.day>=c.scout){c.scout=0;c.exp=1;chron(`Nos éclaireurs reviennent de ${c.n} : ${CLIM[c.clim].n.toLowerCase()}, ${MAPS[c.mt].n.toLowerCase()}${c.sp?', '+SPN[c.sp]:''}.`,'flag')}
-    if(c.own==='p'&&!c.home&&c.col.length){for(const [r,n] of Object.entries(colYield(c))){const q=Math.floor(n+rnd());if(q<=0)continue;if(r==='gold'){G.gold+=q;led('trade',q)}else{addAny(r,q);stat('p',r,q)}cv[r]=(cv[r]||0)+q}}
+    if(c.own==='p'&&!c.home&&c.col.length&&c.i!==curCell()){for(const [r,n] of Object.entries(colYield(c))){const q=Math.floor(n+rnd());if(q<=0)continue;if(r==='gold'){G.gold+=q;led('trade',q)}else{addAny(r,q);stat('p',r,q)}cv[r]=(cv[r]||0)+q}}
     if(c.own==='d'){c.att=Math.min(40,(c.att||0)+.3)}}
   W.conv=cv;if(rv.dead)return;
   const rc=W.cells.filter(c=>c.own==='r');rv.str+=.4+rc.length*.15;const border=W.cells.filter(c=>c.own==='p'&&wOwnedAdj(c.i,'r')).length;
@@ -1890,9 +1916,9 @@ function worldDay(){const W=G.world;if(!W)return;const rv=W.rival,cv={};
   if(rv.war&&war&&G.day>=rv.atk){rv.atk=G.day+4+(rnd()*3|0);rivalAttack()}
   if(rv.war&&G.day-rv.wd>=15&&rv.str<pStr()*1.1&&rnd()<.25)askEvent('Offre de paix',`${rv.ruler} propose de faire la paix. Sa guerre ne lui rapporte rien.`,[{l:'Accepter la paix',d:'La guerre prend fin',f:()=>{rv.war=0;rv.att=-20;chron(`Paix signée avec ${rv.n}.`,'heart')}},{l:'Continuer la guerre',d:'',f:()=>{}}]);
   if(G.day>=rv.emb){rv.emb=G.day+8+(rnd()*5|0);if(!rv.war)embassy()}}
-function rivalAttack(){const W=G.world,rv=W.rival,tg=W.cells.filter(c=>c.own==='p'&&!c.home&&wOwnedAdj(c.i,'r'));
+function rivalAttack(){const W=G.world,rv=W.rival,tg=W.cells.filter(c=>c.own==='p'&&!c.home&&c.i!==curCell()&&wOwnedAdj(c.i,'r'));
   if(tg.length&&rnd()<.6){const c=pick(tg),def=c.col.length*1.2+(c.fort?6:0),atk=rv.str*.35*(.7+rnd()*.6);
-    if(atk>def){const back=c.col.filter(()=>rnd()<.5);c.own='r';c.col=[];for(const pp of back)returnColonist(pp);chron(`${capF(rv.n)} prend notre colonie de ${c.n} ! ${back.length} colons rentrent au village.`,'sword');toast(`Notre colonie de ${c.n} est tombée !`,1)}
+    if(atk>def){const back=c.col.filter(()=>rnd()<.5);c.own='r';c.col=[];c.city=null;c.add=[];for(const pp of back)returnColonist(pp);chron(`${capF(rv.n)} prend notre colonie de ${c.n} ! ${back.length} colons rentrent au village.`,'sword');toast(`Notre colonie de ${c.n} est tombée !`,1)}
     else{rv.str=Math.max(5,rv.str-3);chron(`Nos colons de ${c.n} repoussent une attaque ${rvDu(rv.n)}.`,'shield');toast(`${c.n} a repoussé l’ennemi !`)}return}
   const n=clamp(Math.round(rv.str/6),3,10);for(let k=0;k<n;k++)spawnFoe('bandit',edgeTile(),{st:'march',t:rnd()*2,rv:1});chron(`${n} soldats ${rvDu(rv.n)} marchent sur ${G.name} !`,'sword');toast(`L’armée ${rvDu(rv.n)} attaque le village : ${n} soldats !`,1)}
 function embassy(){const W=G.world,rv=W.rival,ps=pStr(),L=G.lord&&vById(G.lord),E=(t,x,ch)=>askEvent(t,x,ch);
@@ -1908,10 +1934,11 @@ function worldAct(a){const W=G.world,c=W.cells[W.sel],rv=W.rival;if(a==='close')
   else if(a==='colon'||a==='more'){const n=a==='colon'?6:2,vs=G.villagers.filter(v=>v.age>=16&&!v.noble&&!v.leaving&&!isSoldier(v)&&!v.sick).sort((x,y)=>(x.job?1:0)-(y.job?1:0)||(jobType(x)==='workshop'?1:0)-(jobType(y)==='workshop'?1:0)||y.age-x.age).slice(0,n);
     const cost=a==='colon'?{wood:40,planks:20,bread:0}:{};if(vs.length<n)return toast(`Il faut ${n} adultes disponibles.`,1);
     if(a==='colon'){if(total('wood')<40||total('planks')<20||foodTotal()<30||G.gold<20)return toast('Il faut 40 bois, 20 planches, 30 nourriture et 20 or.',1);take('wood',40);take('planks',20);eatFood(30);G.gold-=20;c.own='p';c.exp=1;c.d=G.day}
-    for(const v of vs){c.col.push({name:v.name,male:v.male,age:v.age,traits:v.traits});fire(v);const h=getB(v.home);if(h)h.residents=h.residents.filter(id=>id!==v.id);G.villagers=G.villagers.filter(o=>o!==v)}
+    for(const v of vs){c.col.push({name:v.name,male:v.male,age:v.age,traits:v.traits});if(c.city)(c.add=c.add||[]).push(asPerson(v));fire(v);const h=getB(v.home);if(h)h.residents=h.residents.filter(id=>id!==v.id);G.villagers=G.villagers.filter(o=>o!==v)}
     chron(a==='colon'?`${n} colons partent fonder une colonie à ${c.n}.`:`${n} colons rejoignent ${c.n}.`,'flag');toast(a==='colon'?`Nouvelle colonie : ${c.n} !`:`${n} colons de plus pour ${c.n}.`)}
   else if(a==='fort'){if(total('stone')<30||total('planks')<15)return toast('Il faut 30 pierre et 15 planches.',1);take('stone',30);take('planks',15);c.fort=1;toast(`${c.n} est fortifiée.`)}
-  else if(a==='recall'){for(const pp of c.col)returnColonist(pp);chron(`Les colons de ${c.n} rentrent au village.`,'flag');c.col=[];c.own=null}
+  else if(a==='go'){goCity(c.i);return}
+  else if(a==='recall'){if(c.i===curCell())return toast('Vous gouvernez cette ville : retournez d’abord ailleurs.',1);c.city=null;c.add=[];for(const pp of c.col)returnColonist(pp);chron(`Les colons de ${c.n} rentrent au village.`,'flag');c.col=[];c.own=null}
   else if(a==='gift'){if(G.gold<30)return toast('Il faut 30 or.',1);G.gold-=30;led('trade',-30);rv.att=Math.min(100,rv.att+15);toast(`${capF(rv.n)} apprécie vos présents.`)}
   else if(a==='treaty'){rv.treaty=1;chron(`Traité de commerce signé avec ${rv.n}.`,'gold')}
   else if(a==='war'){rv.war=1;rv.wd=G.day;rv.atk=G.day+4;rv.treaty=0;rv.att=Math.min(rv.att,-60);chron(`Nous déclarons la guerre ${rvAu(rv.n)} !`,'sword')}
@@ -1980,21 +2007,22 @@ function drawWorldMap(cv){const W=G.world,g=wGeo(),cx=cv.getContext('2d'),sd=(G.
   const CASTLE='x.x.x/xoxox/xooox/xoxox/xxxxx',TOWER='.x.../.xoo./.xox./.x.../xxx..',HOUSE='..x../.xox./xooox/xowox/xxxxx',FLAG='xoo./xooo/xoo./x.../x...';
   for(const c of W.cells){const[mx,my]=g.ctr[c.i],X=mx*S,Y=my*S;if(!vis[c.i]){if(c.scout)label('…',X,Y,16,'#b9a888');continue}
     const col=c.own?OWC[c.own]:'#f3e6c4';
-    if(c.home){glyph(CASTLE,X,Y-22,OWC.p);label(G.name,X,Y+2,19,'#ffe9a8')}
+    if(c.home){glyph(CASTLE,X,Y-22,OWC.p);label((c.i===curCell()?'★ ':'')+capName(),X,Y+2,19,'#ffe9a8')}
     else{if(c.own==='r')glyph(c.cap?CASTLE:FLAG,X,Y-20,OWC.r);else if(c.own==='p')glyph(HOUSE,X,Y-20,OWC.p);else if(c.own==='d')glyph(FLAG,X,Y-20,OWC.d);
-      label(c.own==='d'?c.dn:wShort(c.n),X,Y,15,c.exp?'#f3e6c4':'#cbbd9c');if(c.sp&&c.exp)label({wine:'vignes',spices:'épices',gold:'or'}[c.sp],X,Y+12,12,'#f0c860')}}
+      label(c.own==='d'?c.dn:(c.i===curCell()?'★ ':'')+wShort(c.n),X,Y,15,c.i===curCell()?'#ffe9a8':c.exp?'#f3e6c4':'#cbbd9c');if(c.sp&&c.exp)label({wine:'vignes',spices:'épices',gold:'or'}[c.sp],X,Y+12,12,'#f0c860')}}
   cx.save();cx.translate(2.6*S,WM*S*.62);cx.rotate(-Math.PI/2);cx.font="italic 15px 'Alegreya Sans',serif";cx.fillStyle='rgba(220,232,245,.55)';cx.fillText('Mer occidentale',0,0);cx.restore();
   // rose des vents
   const rx=WM*S-26,ry=24;cx.fillStyle='rgba(26,16,8,.6)';cx.beginPath();cx.arc(rx,ry,16,0,7);cx.fill();cx.fillStyle='#f0c860';cx.beginPath();cx.moveTo(rx,ry-14);cx.lineTo(rx+4,ry);cx.lineTo(rx,ry+14);cx.lineTo(rx-4,ry);cx.fill();label('N',rx,ry-22+30,12,'#f3e6c4')}
 function wPick(cv,e){const g=wGeo(),r=cv.getBoundingClientRect(),x=clamp(((e.clientX-r.left)/r.width*WM)|0,0,WM-1),y=clamp(((e.clientY-r.top)/r.height*WM)|0,0,WM-1);return g.reg[y*WM+x]}
 const dots=n=>'●'.repeat(n)+'○'.repeat(3-n);
 function renderWorld(){const W=G.world,el=$('world');if(!W||el.hidden)return;const c=W.cells[W.sel],rv=W.rival,v=wVis(c),ps=pStr(),cols=W.cells.filter(o=>o.own==='p'&&!o.home);
-  let d=`<h3 style="margin:0">${v?(c.home?G.name+' — notre village':c.own==='d'?c.dn+' ('+c.n+')':c.n):'Terres inconnues'}</h3>`;
-  if(v){d+=`<p class="st">${c.own==='p'?(c.home?'Capitale':'Notre colonie'):c.own==='r'?'Terres '+rvDu(rv.n)+(c.cap?' — capitale':''):c.own==='d'?'Village dissident mené par '+c.leader:'Terres libres'} · ${CLIM[c.clim].n} · ${MAPS[c.mt].n}</p>`;
+  let d=`<h3 style="margin:0">${v?(c.home?capName()+' — capitale':c.own==='d'?c.dn+' ('+c.n+')':c.n):'Terres inconnues'}</h3>`;
+  if(v){if(c.home&&!atHome())d+=`<div>${A('go','Retourner à la capitale')}</div>`;d+=`<p class="st">${c.own==='p'?(c.home?'Capitale':'Notre colonie'):c.own==='r'?'Terres '+rvDu(rv.n)+(c.cap?' — capitale':''):c.own==='d'?'Village dissident mené par '+c.leader:'Terres libres'} · ${CLIM[c.clim].n} · ${MAPS[c.mt].n}</p>`;
     d+=c.exp?`<div class="need"><span>${ic('wheat')} Terres arables</span><span class="dots">${dots(c.res.fert)}</span></div><div class="need"><span>${ic('wood')} Forêts</span><span class="dots">${dots(c.res.wood)}</span></div><div class="need"><span>${ic('mtn')} Minerai</span><span class="dots">${dots(c.res.ore)}</span></div><div class="need"><span>${ic('meat')} Gibier</span><span class="dots">${dots(c.res.game)}</span></div><div class="need"><span>${ic('fish')} Pêche</span><span class="dots">${dots(c.res.fish)}</span></div>${c.sp?`<p>Richesse : <b>${SPN[c.sp]}</b></p>`:''}`:`<p class="names">Région inexplorée.${c.scout?' Éclaireurs en route (retour jour '+c.scout+').':''}</p>`}
   else d+=`<p class="names">Personne ne sait ce qu’il y a là-bas. Étendez vos terres pour la découvrir.</p>`;
   const A=(k,t,ok=true)=>`<button data-wa="${k}" ${ok?'':'disabled'}>${t}</button>`;
-  if(c.own==='p'&&!c.home){const y=colYield(c);d+=`<p>${c.col.length} colons${c.fort?' · fortifiée':''} · ${c.d?'fondée le jour '+c.d:'rattachée à nous'}</p><p class="names">Chaque jour : ${Object.entries(y).filter(([,n])=>n>=.3).map(([r,n])=>`${n.toFixed(1)} ${r==='gold'?'or':rn(r)}`).join(', ')||'rien'}.</p><div>${A('more','+2 colons')}${c.fort?'':A('fort','Fortifier (30 pierre, 15 planches)')}${A('recall','Rappeler les colons')}</div>`}
+  if(c.own==='p'&&!c.home&&c.i===curCell()){d+=`<p><b>Vous gouvernez cette ville.</b> ${pop()} habitants${c.fort?' · fortifiée':''}.</p><div>${''}${c.fort?'':A('fort','Fortifier (30 pierre, 15 planches)')}</div><p class="names">Elle n’envoie pas de convoi : ce qu’elle produit reste ici. La capitale ${capName()} attend votre retour, figée dans le temps.</p>`}
+  else if(c.own==='p'&&!c.home){const y=colYield(c);d+=`<p>${c.col.length} colons${c.fort?' · fortifiée':''} · ${c.d?'fondée le jour '+c.d:'rattachée à nous'}${c.city?' · ville bâtie':''}</p><div>${A('go',c.city?'Gouverner cette ville':'Bâtir cette ville',c.city||c.col.length>=2)}</div><p class="names">Chaque jour : ${Object.entries(y).filter(([,n])=>n>=.3).map(([r,n])=>`${n.toFixed(1)} ${r==='gold'?'or':rn(r)}`).join(', ')||'rien'}.</p><div>${A('more','+2 colons')}${c.fort?'':A('fort','Fortifier (30 pierre, 15 planches)')}${A('recall','Rappeler les colons')}</div>`}
   else if(!c.own&&v){const adj=wOwnedAdj(c.i,'p');d+=`<div>${c.exp?'':A('scout','Envoyer des éclaireurs (5 or)',!c.scout)}${A('colon','Fonder une colonie',adj&&c.exp)}</div><p class="names">${adj?'Une colonie demande 6 colons adultes, 40 bois, 20 planches, 30 nourriture et 20 or. Elle envoie chaque jour ce que produit sa région.':'Trop loin : il faut une région voisine à nous.'}${c.exp?'':' Explorez d’abord la région.'}</p>`}
   else if(c.own==='r'){const adj=wOwnedAdj(c.i,'p');d+=`<div>${A('attack',`Attaquer avec ${soldiers().length} soldats`,adj&&soldiers().length>0)}</div><p class="names">${adj?`Défense estimée ${Math.round(rv.str*.25+(c.cap?12:0))} · notre armée ${Math.round(soldiers().reduce((a,v)=>a+(v.armed?4.5:3)*(1+.2*skLvl(v)),0))}. Attaquer déclare la guerre.`:'Il faut une région voisine pour attaquer.'}</p>`}
   else if(c.own==='d'){d+=`<p class="names">${c.col.length} dissidents · rancœur ${Math.round(-(c.att||0))}</p><div>${A('reconcile','Réconcilier (25 or)')}${A('attack','Annexer par la force',wOwnedAdj(c.i,'p')&&soldiers().length>0)}</div>`}
@@ -2004,7 +2032,7 @@ function renderWorld(){const W=G.world,el=$('world');if(!W||el.hidden)return;con
   const cv=Object.entries(W.conv||{});
   el.innerHTML=`<button class="x" data-wa="close" title="Fermer" style="float:right">✕</button><h3>Le monde</h3><div class="wl"><div><canvas id="wmap" width="${WM*WSC}" height="${WM*WSC}"></canvas>
    <p class="names" style="width:480px;max-width:100%"><span style="color:${OWC.p}">■</span> nous · <span style="color:${OWC.r}">■</span> ${capF(rv.n)} · <span style="color:${OWC.d}">■</span> dissidents. ${cols.length} colonie${cols.length>1?'s':''}${cv.length?' · convoi d’hier : '+cv.map(([r,n])=>n+' '+(r==='gold'?'or':rn(r))).join(', '):''}.</p></div><div class="wd">${d}</div></div>`;
-  const mc=$('wmap');drawWorldMap(mc);mc.onclick=e=>{W.sel=wPick(mc,e);renderWorld()};mc.onmousemove=e=>{const c=W.cells[wPick(mc,e)];mc.title=wVis(c)?(c.home?G.name:c.n):'Terres inconnues'}}
+  const mc=$('wmap');drawWorldMap(mc);mc.onclick=e=>{W.sel=wPick(mc,e);renderWorld()};mc.onmousemove=e=>{const c=W.cells[wPick(mc,e)];mc.title=wVis(c)?(c.home?capName():c.n):'Terres inconnues'}}
 function toggleWorld(){const el=$('world');el.hidden=!el.hidden;if(!el.hidden){if(!G.world)initWorld();renderWorld()}}
 function wagesDay(){const sol=G.villagers.filter(v=>isSoldier(v)||['tower','castle'].includes(jobType(v))).length;if(!sol)return;const pay=Math.min(Math.floor(G.gold),sol);G.gold-=pay;led('solde',-pay);if(pay<sol){for(const v of G.villagers)if(isSoldier(v))remember(v,'solde','Solde impayée',-10,2);toast('Le trésor est vide : la solde des soldats n’est pas payée !',1)}}
 function foodProd(){const y=G.hist&&G.hist[0];return y?FOOD.reduce((a,r)=>a+(y.p[r]||0),0):999}
@@ -2014,7 +2042,7 @@ function migration(){const free=housing()-occ(),hap=avgHappy();
 
 /* ---------------- mandats ---------------- */
 const QUESTS_ADD=[
- {t:'Le clocher',d:'Bâtissez une église et réunissez au moins 10 fidèles à la messe du dimanche.',c:()=>cnt('church')>=1&&G.lastMass&&G.lastMass.n>=10,r:{gold:60}},
+ {t:'Le grand lieu de culte',get d(){return`Bâtissez : ${DEF.church.name.toLowerCase()}, et réunissez au moins 10 fidèles pour ${RL().svc} du ${RL().day}.`},c:()=>cnt('church')>=1&&G.lastMass&&G.lastMass.n>=10,r:{gold:60}},
  {t:'La chasse',d:'Construisez un pavillon de chasse et un pelletier : viande et fourrures pour l’hiver.',c:()=>cnt('hunter')>=1&&cnt('furrier')>=1,r:{gold:40}},
  {t:'Une famille',d:'Qu’un enfant naisse au village (il faut des couples et de la place dans les maisons).',c:()=>G.villagers.some(v=>v.parents&&v.parents.length),r:{gold:30}},
  {t:'Les soins',d:'Construisez un herboriste pour soigner les malades.',c:()=>cnt('herbalist')>=1,r:{gold:30}},
@@ -2036,7 +2064,7 @@ const QUESTS=[
  {t:'Un vrai hameau',d:'Atteignez 15 habitants.',c:()=>pop()>=15,r:{gold:50}},
  {t:'Le pain quotidien',d:'Bâtissez un moulin et une boulangerie : blé → farine → pain.',c:()=>cnt('mill')>=1&&cnt('bakery')>=1,r:{gold:40}},
  {t:'Jour de marché',d:'Construisez un marché au cœur des maisons.',c:()=>cnt('market')>=1,r:{gold:40}},
- {t:'La foi',d:'Choisissez la foi du royaume (onglet Religion), puis bâtissez une chapelle avec son curé.',c:()=>G.buildings.some(b=>b.type==='chapel'&&b.built>=1&&b.workers.length),r:{gold:40}},
+ {t:'La foi',get d(){return G.relig?`Bâtissez : ${DEF.chapel.name.toLowerCase()}, avec ${RL().cl.toLowerCase()}.`:'Choisissez la foi du royaume (onglet Religion), puis bâtissez votre premier lieu de culte.'},c:()=>G.buildings.some(b=>b.type==='chapel'&&b.built>=1&&b.workers.length),r:{gold:40}},
  {t:'Survivre à l’hiver',d:'Atteignez le printemps de l’an 2 avec au moins 15 habitants.',c:()=>G.day>4*SD&&pop()>=15,r:{gold:80}},
  {t:'Le village',d:'Atteignez 35 habitants avec un bonheur moyen d’au moins 60 %.',c:()=>pop()>=35&&avgHappy()>=60,r:{gold:100}},
 ];
@@ -2062,7 +2090,7 @@ function updateHUD(){
   const hh=Math.floor(G.time*24),mm=Math.floor(G.time*24*60)%60;
   $('date').innerHTML=`Jour ${G.day} (${['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'][(G.day-1)%7]}) · ${season()}${winter()?' '+ic('snow'):''}<small>An ${Math.floor((G.day-1)/(4*SD))+1} · ${String(hh).padStart(2,'0')}h${String(mm).padStart(2,'0')}</small>`;
   $('sun').firstChild.style.width=(G.time*100)+'%';
-  $('vname').textContent=G.name;$('tier').textContent=`${TIERS[G.tier][0]} · ${G.villagers.filter(v=>!v.job&&v.age>=14&&!v.noble).length} sans emploi`;
+  $('vname').textContent=G.name;$('tier').textContent=`${atHome()?'':'Colonie · '}${TIERS[G.tier][0]} · ${G.villagers.filter(v=>!v.job&&v.age>=14&&!v.noble).length} sans emploi`;
   const act=QUESTS.map((q,k)=>[q,k]).filter(([q,k])=>!G.quests[k]).slice(0,3);
   $('qlist').innerHTML=act.length?act.map(([q])=>`<div class="q"><b>${q.t}</b><p>${q.d}</p><span class="rw">Récompense : ${Object.entries(q.r).map(([r,n])=>n+' '+rn(r)).join(', ')}</span></div>`).join(''):'<p class="q">Tous les mandats sont accomplis.</p>';
   $('advice').textContent=advice();
@@ -2122,17 +2150,17 @@ function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x"
   else if(sel.clergy){const BS="style=\"width:auto;padding:0 10px;font:18px 'Jersey 10',monospace\"",Rl=RELIGIONS.find(r=>r[0]===G.relig),cs=churches();
     h+=`<h3>Clergé</h3>`;
     if(!Rl)h+=`<p>Le royaume n’a pas encore choisi sa foi.</p><div class="row"><button data-a="relig" ${BS}>Choisir la foi</button></div>`;
-    else{let wd=(7-G.day%7)%7;if(wd===0&&!G.mass&&(G.time>.5||(G.lastMass&&G.lastMass.day===G.day)))wd=7;const pb=Math.round((G.piety-40)/8),cu=G.buildings.filter(b=>b.type==='chapel'||b.type==='church').reduce((a,b)=>a+b.workers.length,0),mo=G.buildings.filter(b=>b.type==='monastery').reduce((a,b)=>a+b.workers.length,0);
+    else{const r=RL();let wd=(r.wd-G.day%7+7)%7;if(wd===0&&!G.mass&&(G.time>.5||(G.lastMass&&G.lastMass.day===G.day)))wd=7;const pb=Math.round((G.piety-40)/8),cu=G.buildings.filter(b=>b.type==='chapel'||b.type==='church').reduce((a,b)=>a+b.workers.length,0),mo=G.buildings.filter(b=>b.type==='monastery').reduce((a,b)=>a+b.workers.length,0);
       h+=`<p class="st">${Rl[1]}</p><div class="need"><span>${ic('cross')} Ferveur</span><span class="px">${Math.round(G.piety)} / 100</span></div><div class="bar"><i style="width:${G.piety}%;background:#b89ad8"></i></div>
-      <p class="names">Bonheur des maisons ${pb>=0?'+':''}${pb} · attractivité +${Math.round(G.piety/10)}. La ferveur monte avec la messe, les chapelles proches des maisons, les croix de chemin et les moines.</p>
-      <p>Messe du dimanche : <b>${G.mass?'en cours':wd===0?'aujourd’hui':'dans '+wd+' jour'+(wd>1?'s':'')}</b></p>
-      ${G.lastMass?`<p class="names">Dernière messe (jour ${G.lastMass.day}) : ${G.lastMass.n} fidèles sur ${G.lastMass.pop}</p>`:''}
-      ${cs.length?'':'<p class="names" style="color:#e8a070">Aucune chapelle ni église avec un curé : pas de messe.</p>'}
-      <p>Fêtes : Pâques (printemps, jour 3) · Noël (hiver, jour 3)</p>
-      <div class="row"><button data-a="tithe" ${BS}>${G.tithe?'Abolir la dîme':'Lever la dîme'}</button><span class="names">${G.tithe?'1 or par fidèle à la messe · bonheur −3':'Aucune dîme'}</span></div>
-      <div class="need"><span><i class="sw" style="background:${SHIRT.church}"></i>Curés</span><span class="px">${cu}</span></div><div class="need"><span><i class="sw" style="background:${SHIRT.monastery}"></i>Moines</span><span class="px">${mo}</span></div>`}}
+      <p class="names">Bonheur des maisons ${pb>=0?'+':''}${pb} · attractivité +${Math.round(G.piety/10)}. La ferveur monte avec ${r.svc}, les lieux de culte proches des maisons, ${r.calv.toLowerCase()==='croix de chemin'?'les croix de chemin':'les '+r.calv.toLowerCase()+'s'} et les ${r.mks.toLowerCase()}.</p>
+      <p>${r.Svc} du ${r.day} : <b>${G.mass?'en cours':wd===0?'aujourd’hui':'dans '+wd+' jour'+(wd>1?'s':'')}</b></p>
+      ${G.lastMass?`<p class="names">${r.Svc}, dernière fois (jour ${G.lastMass.day}) : ${G.lastMass.n} fidèles sur ${G.lastMass.pop}</p>`:''}
+      ${cs.length?'':`<p class="names" style="color:#e8a070">Aucun lieu de culte avec son clergé : pas de ${r.Svc.toLowerCase()}.</p>`}
+      <p>Fêtes : ${r.f1[0]} (printemps, jour 3) · ${r.f2[0]} (hiver, jour 3)</p>
+      <div class="row"><button data-a="tithe" ${BS}>${G.tithe?'Abolir '+r.tithe:'Lever '+r.tithe}</button><span class="names">${G.tithe?'1 or par fidèle à chaque '+r.Svc.toLowerCase()+' · bonheur −3':'Rien n’est prélevé'}</span></div>
+      <div class="need"><span><i class="sw" style="background:${SHIRT.church}"></i>${r.cls}</span><span class="px">${cu}</span></div><div class="need"><span><i class="sw" style="background:${SHIRT.monastery}"></i>${r.mks}</span><span class="px">${mo}</span></div>`}}
   else if(sel.v){const v=sel.v;if(!G.villagers.includes(v)){select(null);return}const home=getB(v.home);
-    const actN={walk:'Se déplace',chop:'Abat un arbre',mine:'Taille la pierre',pick:'Récolte',sow:'Sème',build:'Construit',sleep:'Dort',rest:'Se repose',serve:'Travaille',chat:'Flâne au marché',idle:'Attend',shoot:'Tire à l’arc',pray:'Assiste à la messe',tend:'Soigne les bêtes',recueil:'Se recueille',chat:'Bavarde',cheer:'Assiste au tournoi',fight:'Se bat',drill:'S’entraîne',hide:'Se met à l’abri',tavern:'À la taverne',fish:'Pêche',craft:'Travaille à l’atelier',stroll:'Se promène'}[v.act]||'Réfléchit';
+    const actN={walk:'Se déplace',chop:'Abat un arbre',mine:'Taille la pierre',pick:'Récolte',sow:'Sème',build:'Construit',sleep:'Dort',rest:'Se repose',serve:'Travaille',chat:'Flâne au marché',idle:'Attend',shoot:'Tire à l’arc',get pray(){return'Assiste à '+RL().svc},tend:'Soigne les bêtes',recueil:'Se recueille',chat:'Bavarde',cheer:'Assiste au tournoi',fight:'Se bat',drill:'S’entraîne',hide:'Se met à l’abri',tavern:'À la taverne',fish:'Pêche',craft:'Travaille à l’atelier',stroll:'Se promène'}[v.act]||'Réfléchit';
     ensureBrain(v);const lk=id=>{const o=vById(id);return o?`<a href="#" data-a="vsel" data-id="${o.id}">${o.name}</a>`:''};
     const role=v.noble?nobleTitle(v):v.age<14?(v.age<4?'Nourrisson':'Enfant'):(JOB[jobType(v)]||'Sans emploi');
     const fr=Object.entries(v.fr).filter(([id,n])=>n>=30&&vById(+id)&&+id!==v.spouse).sort((a,b)=>b[1]-a[1]).slice(0,3);
@@ -2168,7 +2196,7 @@ function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x"
       `<p class="names">Les bâtisseurs de l’atelier apportent les matériaux depuis les réserves.</p>`}
     else if(b.upg)h+=`<p class="st">Agrandissement — ${Math.floor(b.upg*100)} %</p>`;
     h+=`<p>${d.desc}</p>`;
-    if(DEF[b.type].cap&&b.built>=1)h+=`<p class="st">${G.relig?(G.mass&&b.ring?'La messe est en cours':'Messe chaque dimanche · '+DEF[b.type].cap+' places'):'Choisissez d’abord la foi du royaume'}</p>`;
+    if(DEF[b.type].cap&&b.built>=1)h+=`<p class="st">${G.relig?(G.mass&&b.ring?capF(RL().svc)+' est en cours':RL().Svc+' chaque '+RL().day+' · '+DEF[b.type].cap+' places'):'Choisissez d’abord la foi du royaume'}</p>`;
     if(d.conv)h+=`<p class="st">${ic(RM[d.conv.i][1])} ${d.conv.n} ${rn(d.conv.i)} → ${ic(RM[d.conv.o][1])} ${d.conv.n*d.conv.r} ${rn(d.conv.o)}</p>`;
     if(d.herd&&b.built>=1){const n=(b.herd||[]).length;h+=`<p class="st">${ic(d.herd.ic)} Troupeau : ${n} / ${d.herd.cap} ${d.herd.nm}${b.hungry?' · <span style="color:#e8a070">affamé</span>':''}</p><p class="names">${d.herd.f?`En hiver : ${Math.ceil(n*d.herd.f)} blé par jour.`:'Aucun fourrage nécessaire.'} Le troupeau grandit seul au printemps et en été.</p>`}
     if(b.type==='tavern'&&b.built>=1)h+=`<p class="names">${total('beer')>=1?'Bière en réserve : '+Math.floor(total('beer')):'Pas de bière : les soirées sont moins gaies.'}</p>`;
@@ -2211,7 +2239,7 @@ $('info').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!
   else if(k==='tax'){G.tax=+a.dataset.r;toast(TAXN[G.tax]+'.')}
   else if(k==='prime'){G.prime=!G.prime}
   else if(k==='relig')chooseReligion();
-  else if(k==='tithe'){G.tithe=G.tithe?0:1;toast(G.tithe?'La dîme est levée : l’Église prélève sa part à chaque messe.':'La dîme est abolie.')}
+  else if(k==='tithe'){G.tithe=G.tithe?0:1;toast(G.tithe?`${capF(RL().tithe)} : le clergé prélève sa part à chaque ${RL().Svc.toLowerCase()}.`:`${capF(RL().tithe)} : rien n’est plus prélevé.`)}
   else if(k==='immig'){G.immig=G.immig?0:1;toast(G.immig?'Les portes sont ouvertes aux nouveaux colons.':'Les portes sont fermées : plus aucun colon n’arrivera.')}
   else if(k==='jm'||k==='jp')jobAdjust(a.dataset.t,k==='jp'?1:-1);
   else if(k==='diet'){const r=a.dataset.r;if(G.diet[r]&&FOOD.filter(f=>G.diet[f]).length<2)toast('Il faut garder au moins un aliment.',1);else G.diet[r]=G.diet[r]?0:1}
@@ -2233,7 +2261,7 @@ $('resbar').addEventListener('click',e=>{if(e.target.closest('[data-rs]'))select
 let openCat=null;
 function buildTabs(){$('tabs').innerHTML=G&&G.founded?CATS.map(c=>`<button data-c="${c.id}" class="${openCat===c.id?'on':''}"><img src="${ICON[c.icon]}" alt="">${c.name}</button>`).join(''):'<span class="px" style="padding:8px 14px;color:#c7b48e">Fondez d’abord votre village</span>'}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;openCat=openCat===b.dataset.c?null:b.dataset.c;buildTabs();refreshMenu();if(openCat==='relig'&&!G.relig)chooseReligion()});
-const thumbs={};
+const thumbs={};const thumbsReset=()=>{for(const k in thumbs)delete thumbs[k]};
 function thumb(type){const tk=type+':'+(G.cult||'europe');if(thumbs[tk])return thumbs[tk];const c=document.createElement('canvas');c.width=69;c.height=42;const x=c.getContext('2d');
   const sv={...cam},sw=[VW,VH,CC,SS],sL=LIGHTS;const d=DEF[type];cam.th=Math.PI/4;CC=SS=Math.SQRT1_2;cam.Z=Math.min(17,46/Math.max(d.w,d.h,1.6));cam.x=d.w/2;cam.y=d.h/2+(type==='mill'?-.6:0);VW=34;VH=24;
   const fake={id:-1,type,x:0,y:0,w:d.w,h:d.h,rot:0,built:1,residents:[],level:1,upg:0,stock:{},got:{},busy:0};
@@ -2336,12 +2364,41 @@ function unpackA(k,str,ctor){const bin=atob(str.slice(1)),B=new Uint8Array(bin.l
 function save(key){if(!G.founded)return false;try{const o={...G};o.pk=1;for(const k of TA)o[k]=packA(k,G[k]);delete o.resv;
   o.villagers=G.villagers.map(v=>({...v,path:null,onArrive:null,onDone:null,timer:0,inside:false,rt:-1,site:0,pend:null,act:'',aim:null,fireB:0,mass:0,bub:null,foe:0}));o.foes=G.foes.map(f=>({...f,path:null}));
   o.cam={x:cam.x,y:cam.y,th:cam.thT,Z:cam.Z};localStorage.setItem(key,JSON.stringify(o));localStorage.setItem(key+'_m',JSON.stringify({n:G.name,d:G.day,p:pop(),c:CL().n}));return true}catch(e){return false}}
-function load(key){try{const s=localStorage.getItem(key);if(!s)return false;const o=JSON.parse(s);if(!(o.v>=5)||!o.founded)return false;
+function load(key){try{const s=localStorage.getItem(key);if(!s)return false;const o=JSON.parse(s);if(!(o.v>=5)||!o.founded)return false;return restoreG(o)}catch(e){console.warn(e);return false}}
+function restoreG(o){
   const ctor={hgt:Uint8Array,ter:Uint8Array,wdep:Uint8Array,treeK:Uint8Array,rock:Uint8Array,berry:Uint8Array,road:Uint8Array,zone:Uint8Array,bld:Int32Array,bridge:Uint8Array};
   for(const k of TA)o[k]=o.pk&&typeof o[k]==='string'?unpackA(k,o[k],ctor[k]||Float32Array):new (ctor[k]||Float32Array)(o[k]||N*N);for(const b of o.buildings){b.busy=0;b.inb={}}
   for(const v of o.villagers)if(v.carry&&v.dest){const t=o.buildings.find(b=>b.id===v.dest);if(t&&DEF[t.type].conv&&DEF[t.type].conv.o===v.carry)v.dest=0}
-  G=o;if(!G.cult)G.cult='europe';setCult(G.cult);rnd=mulberry(o.seed+o.day);if(!G.animals||!G.animals.length)initAnimals();if(!G.regions)computeRegions();G.chron=G.chron||[];G.foes=(G.foes||[]).map(f=>({...f,path:null}));G.camps=G.camps||[];G.car=(G.car||[]).map(c=>({...c,path:null}));G.diff=G.diff||{lvl:2,freq:1};G.clim=G.clim||'tempere';G.mapT=G.mapT||'classique';techInit();G.opt=G.opt||{revolt:1,feud:1,war:1,events:1};if(G.founded&&!G.world)setTimeout(initWorld,0);if(!G.quarters)computeQuarters();for(const r of FOOD)if(G.diet[r]===undefined)G.diet[r]=1;G.tourney=null;for(const v of G.villagers)ensureBrain(v);for(const a of G.animals)a.hunted=0;if(G.diet&&G.diet.meat===undefined)G.diet.meat=1;if(G.v<6){G.v=6;G.relig=null;G.piety=0;G.tithe=0;G.mass=null;G.lastMass=null;G.fest=0;G.beerOK=false}
-  if(o.cam){cam.x=o.cam.x;cam.y=o.cam.y;cam.th=cam.thT=o.cam.th;cam.Z=cam.ZT=o.cam.Z}initTex();tool=null;$('found').hidden=true;select(null);buildTabs();refreshMenu();updateHint();return true}catch(e){console.warn(e);return false}}
+  G=o;if(!G.cult)G.cult='europe';setCult(G.cult);applyRelig();thumbsReset();rnd=mulberry(o.seed+o.day);if(!G.animals||!G.animals.length)initAnimals();if(!G.regions)computeRegions();G.chron=G.chron||[];G.foes=(G.foes||[]).map(f=>({...f,path:null}));G.camps=G.camps||[];G.car=(G.car||[]).map(c=>({...c,path:null}));G.diff=G.diff||{lvl:2,freq:1};G.clim=G.clim||'tempere';G.mapT=G.mapT||'classique';techInit();G.opt=G.opt||{revolt:1,feud:1,war:1,events:1};if(G.founded&&!G.world)setTimeout(initWorld,0);if(!G.quarters)computeQuarters();for(const r of FOOD)if(G.diet[r]===undefined)G.diet[r]=1;G.tourney=null;for(const v of G.villagers)ensureBrain(v);for(const a of G.animals)a.hunted=0;if(G.diet&&G.diet.meat===undefined)G.diet.meat=1;if(G.v<6){G.v=6;G.relig=null;G.piety=0;G.tithe=0;G.mass=null;G.lastMass=null;G.fest=0;G.beerOK=false}
+  if(o.cam){cam.x=o.cam.x;cam.y=o.cam.y;cam.th=cam.thT=o.cam.th;cam.Z=cam.ZT=o.cam.Z}initTex();tool=null;$('found').hidden=true;select(null);buildTabs();refreshMenu();updateHint();return true}
+
+/* ---------------- plusieurs villes ---------------- */
+const GLOB=['v','world','gold','tech','tprog','know','res','opt','diff','cult','relig','day','time','nid','chron','cur'];
+const curCell=()=>G.world?(G.cur??G.world.home):null,atHome=()=>!G.world||curCell()===G.world.home;
+const capName=()=>atHome()?G.name:G.world.cells[G.world.home].n;
+const asPerson=v=>({name:v.name,male:v.male,age:v.age,traits:v.traits});
+function packCity(){const o={};for(const k in G)if(!GLOB.includes(k))o[k]=G[k];o.pk=1;for(const k of TA)o[k]=packA(k,G[k]);delete o.resv;
+  o.villagers=G.villagers.map(v=>({...v,path:null,onArrive:null,onDone:null,timer:0,inside:false,rt:-1,site:0,pend:null,act:'',aim:null,fireB:0,mass:0,bub:null,foe:0}));o.foes=G.foes.map(f=>({...f,path:null}));
+  o.cam={x:cam.x,y:cam.y,th:cam.thT,Z:cam.Z};return JSON.parse(JSON.stringify(o))}
+function spawnPersons(list,x,y){for(const pp of list){const v=spawnVillager(x+(rnd()-.5)*2,y+(rnd()-.5)*2);Object.assign(v,{name:pp.name,male:pp.male,age:pp.age,traits:pp.traits||v.traits})}}
+function newCityFrom(tc,glob){tc.seed=tc.seed||((Math.random()*1e9)|0);
+  newGame(tc.seed,CLIM[tc.clim]?tc.clim:'tempere',MAPS[tc.mt]?tc.mt:'classique',glob.cult);G.nid=glob.nid;G.name=wShort(tc.n)||tc.n;
+  let spot=null;const cx=N/2|0,cy=N/2|0;
+  for(let r=0;r<70&&!spot;r+=2){const n=Math.max(8,r*3);for(let k=0;k<n&&!spot;k++){const a=k/n*Math.PI*2,x=Math.round(cx+Math.cos(a)*r),y=Math.round(cy+Math.sin(a)*r);let ok=true;
+    for(let j=y-3;j<y+8&&ok;j++)for(let i=x-4;i<x+10;i++){if(!inMap(i,j)){ok=false;break}const t=idx(i,j);if(G.ter[t]===1||G.hgt[t]||G.rock[t]){ok=false;break}}if(ok)spot=[x,y]}}
+  if(!spot)spot=[cx,cy];found(spot[0],spot[1]);
+  const v0=G.villagers[0],px=v0?v0.x:spot[0]+1,py=v0?v0.y:spot[1]+4;G.villagers=[];spawnPersons([...tc.col,...(tc.add||[])],px,py);tc.add=[];
+  const nid=G.nid;Object.assign(G,glob);G.nid=Math.max(nid,glob.nid);cam.x=spot[0]+3;cam.y=spot[1]+2;applyRelig();thumbsReset()}
+function goCity(i){const W=G.world,cur=curCell();if(i===cur)return;const tc=W.cells[i];if(!tc||tc.own!=='p')return;
+  if(G.alarm)return toast('Impossible de partir pendant une attaque.',1);
+  if(!tc.home&&!tc.city&&tc.col.length<2)return toast('Il faut au moins 2 colons pour bâtir une ville.',1);
+  const from=W.cells[cur];if(from.home)from.n=G.name;else from.col=G.villagers.filter(v=>!v.leaving).map(asPerson);
+  from.city=packCity();const glob={};for(const k of GLOB)glob[k]=G[k];glob.cur=i;const first=!tc.city&&!tc.home;
+  if(tc.city){const o={...tc.city,...glob},add=tc.add||[];tc.city=null;tc.add=[];restoreG(o);if(add.length){const c0=G.buildings[0],e=arrivalTile(entry(c0),9);spawnPersons(add,e%N+.5,((e/N)|0)+.5)}}
+  else newCityFrom(tc,glob);
+  $('world').hidden=true;select(null);updateHUD();
+  chron(first?`${G.name} devient une vraie ville : ses ${G.villagers.length} colons posent les premières pierres.`:`Le souverain se rend à ${G.name}.`,'flag');
+  toast(first?`Vous fondez la ville de ${G.name} !`:`Vous gouvernez maintenant ${G.name}.`)}
 function autosave(){save('royaume_v05_auto')}
 
 /* ---------------- boucle ---------------- */
@@ -2361,7 +2418,7 @@ function frame(now){const rdt=Math.min(.1,(now-last)/1000);last=now;animT+=rdt;
 resize();buildSprites();buildIcons();
 if(!load('royaume_v05_auto'))startNew();else toast(`Bon retour à ${G.name}.`);
 buildTabs();setSpeed(1);updateHint();updateHUD();
-window.__R={get G(){return G},jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
+window.__R={get G(){return G},goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
 requestAnimationFrame(frame);
 }
 </script>
