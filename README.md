@@ -3,6 +3,33 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.19 — gouverneurs, factions et intendant
+
+- **Gouverneurs** : dans le panneau Monde, chaque colonie peut recevoir un gouverneur choisi parmi vos habitants (compétence de 1 à 5 étoiles).
+  - Il quitte la capitale pour s'y installer.
+  - Il fixe quatre politiques : impôts, réceptions, divertissements et santé. Il décide selon son caractère (un cupide taxe lourdement, un jovial multiplie les fêtes, un sage soigne), ou c'est vous qui décidez.
+  - La colonie a son bonheur et ses maladies. Heureuse, elle grandit et produit plus ; malade, elle perd des habitants.
+  - Le gouverneur a sa loyauté. Un cupide détourne l'impôt, et un ambitieux déloyal peut tenter la sécession : vous envoyez la troupe, vous achetez sa fidélité, ou vous le laissez faire.
+- **Factions et hiérarchie** : six factions se forment selon les métiers (Paysannerie, Guildes d'artisans, Marchands, Armée, Clergé, Noblesse).
+  - Chacune a un chef, ses lieutenants et ses membres, avec des rangs propres : syndic, maître des guildes, prévôt, capitaine, évêque ou imam selon la foi.
+  - Chacune a aussi sa satisfaction et son influence. La satisfaction pèse sur la loyauté des membres ; mécontente, la faction envoie son chef présenter une requête.
+  - Le panneau **Hiérarchie du royaume** (touche H) montre la pyramide : vous, le seigneur, les gouverneurs et les chefs de faction.
+- **Arbre généalogique dessiné** : boîtes et traits sur cinq générations, couples reliés, défunts en pointillés, nobles en doré. Un clic recentre l'arbre sur une personne.
+- **Suivre une unité** comme dans WorldBox : le bouton « Suivre » de la fiche d'un villageois verrouille la caméra sur lui, avec un bandeau qui montre ce qu'il fait. Glisser ou Échap arrête le suivi.
+- **Intendant** (touche I), réglable domaine par domaine : désactivé, conseils ou automatique.
+  - Vivres : il envoie des colons aux champs sous le seuil de jours de réserves, puis les rend à leur métier.
+  - Défense : il remplit la caserne et les tours face aux brigands, aux loups ou à la guerre.
+  - Nouveaux bâtiments : il les pourvoit en travailleurs.
+  - Bois d'hiver : il renforce les bûcherons.
+  - Il prend d'abord aux métiers les moins utiles (scribes, taverniers…) et tient un journal de ses décisions.
+- **Militaire** :
+  - Forge d'armures (fer → armures : 40 % de dégâts en moins), terrain d'entraînement (les soldats y gagnent de l'expérience).
+  - Améliorations : caserne fortifiée (10 soldats, +20 PV), tour de pierre (portée 16, deux archers), grande armurerie.
+  - **Commerce militaire** : le marchand d'armes vend armes et armures aux caravanes 60 % plus cher, et engage des compagnies de 3 mercenaires pour 12 jours (45 or).
+- **Santé** :
+  - Maladies nommées : rhume, fièvre, dysenterie (eau manquante), grippe (hiver) et peste (rare, apportée par les marchands, très contagieuse).
+  - Nouveaux bâtiments : apothicaire (baies → remèdes), barbier-chirurgien (blessures), bains publics (deux fois moins de maladies, +4 bonheur), hospice (8 malades isolés, trois fois moins de morts).
+
 ## Version 0.18.2 — on habite près de son travail
 
 - **Les maisons poussent là où l'on travaille** : les bâtisseurs ne remplissent plus d'abord la zone résidentielle la plus proche du centre.
