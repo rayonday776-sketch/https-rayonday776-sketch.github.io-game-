@@ -3,6 +3,19 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.18 — villes vivantes
+
+- **Les villes vivent sans vous** : une ville que vous quittez (la capitale, ou une colonie bâtie) continue chaque jour au rythme de ses derniers jours avec vous.
+  - Elle produit ce que produisaient ses ateliers, mange sa nourriture et brûle son bois en hiver.
+  - Les chantiers attendent votre retour.
+  - S'il y a assez de nourriture et de logements, des colons s'y installent. Si la nourriture manque deux jours de suite, des habitants partent.
+  - Le panneau Monde affiche sa population, ses réserves et ce qu'elle a gagné ou perdu la veille.
+- **Routes commerciales** : depuis le panneau Monde, choisissez une ressource et une quantité (5, 10 ou 20 par jour), puis « Envoyer d'ici vers… » ou « Faire venir de… ».
+  - Chaque matin, les charrettes déplacent ce qui est disponible.
+  - Les routes marchent aussi entre deux villes où vous n'êtes pas (8 routes au plus). On les supprime avec ✕.
+- Une colonie devenue vraie ville n'envoie plus de convoi automatique : ses ressources restent chez elle, et ce sont les routes qui les font circuler.
+- **Correctif** : le panneau Monde plantait quand on sélectionnait la capitale depuis une colonie.
+
 ## Version 0.17 — religions du monde et villes multiples
 
 - **Sept religions jouables** : Catholicisme, Protestantisme, Islam, Judaïsme, Bouddhisme, Spiritualité bantoue et Traditions d'Afrique de l'Ouest. Celle de votre culture est marquée d'une étoile.
