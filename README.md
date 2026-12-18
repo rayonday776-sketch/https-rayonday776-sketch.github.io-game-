@@ -3,6 +3,16 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.18.2 — on habite près de son travail
+
+- **Les maisons poussent là où l'on travaille** : les bâtisseurs ne remplissent plus d'abord la zone résidentielle la plus proche du centre.
+  - Ils choisissent l'emplacement le plus proche des travailleurs qui habitent loin (plus de 16 cases) ou qui dorment dehors.
+  - Une zone peinte près de la plage, d'une ferme ou d'une scierie se remplit donc dès que des pêcheurs, fermiers ou scieurs y travaillent.
+  - Une maison peut être lancée exprès pour eux même s'il reste un peu de place au centre.
+- **Hameaux spontanés** : si au moins 3 travailleurs d'un même coin marchent loin et qu'aucune zone résidentielle n'existe à moins de 12 cases, ils y tracent eux-mêmes une petite zone le lendemain.
+  - La chronique l'annonce, et le conseiller vous prévient la veille pour que vous puissiez la peindre vous-même.
+- Les foyers déménagent ensuite vers ces nouvelles maisons, et un nouveau quartier se forme.
+
 ## Version 0.18.1 — quartiers organiques
 
 - **Un quartier n'avale plus toute la ville** : un quartier compte désormais une dizaine de maisons au plus.

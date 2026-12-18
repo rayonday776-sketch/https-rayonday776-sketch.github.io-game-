@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Royaume — v0.18.1</title>
+<title>Royaume — v0.18.2</title>
 <meta name="claude:search" content="Royaume est un jeu de gestion et de construction de village médiéval dans le navigateur, en 2D isométrique façon pixel art avec rotation libre de la caméra. On choisit où fonder son village, on peint des zones résidentielles, on affecte bâtisseurs, bûcherons, pêcheurs, fermiers, meuniers et boulangers, on construit ponts, entrepôts et chaînes de production, et l'on traverse les saisons jusqu'à l'hiver enneigé. City-builder inspiré de Foundation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,7 +178,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 <div id="sys" hidden>
   <div class="panel">
     <h2>Royaume</h2>
-    <p>Chroniques d'un nouveau monde · version 0.18.1</p>
+    <p>Chroniques d'un nouveau monde · version 0.18.2</p>
     <button id="bResume">Reprendre</button>
     <button id="bSave">Sauvegarde rapide</button>
     <button id="bLoad">Sauvegardes…</button>
@@ -199,7 +199,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 {
 'use strict';
 /* ================================================================
-   ROYAUME v0.18.1 — city-builder médiéval, 2D isométrique pixel art
+   ROYAUME v0.18.2 — city-builder médiéval, 2D isométrique pixel art
    G = état d'UNE ville (prévu pour plusieurs villes reliées plus tard).
    Ressources stockées physiquement dans les bâtiments de stockage.
    ================================================================ */
@@ -1520,7 +1520,7 @@ function dawn(){const p=pop();const AF=FOOD.filter(r=>G.diet[r]);const types=AF.
   if(winter()&&CL().heat){const fn=Math.ceil(p/8*Math.max(1,CL().heat)),fg=take('furs',fn)+(total('furs')<fn?take('cloth',Math.max(0,fn-Math.floor(total('furs')))):0);G.furOK=fg>0&&fg>=fn*.5}else G.furOK=false;
   if(cnt('monastery')||total('beer')>0){const need=Math.ceil(p/5),got=take('beer',need);G.beerOK=got>0&&got>=need*.5}else G.beerOK=false;
   {const w=G.villagers.filter(v=>v.job).length,need=Math.ceil(w/12);G.toolsOK=need>0&&take('tools',need)>=need}
-  wagesDay();healDay();researchDay();nobleDay();tradeDay();computeQuarters();quarterDay();brainDay();worldDay();livingDay();relocateDay();
+  wagesDay();healDay();researchDay();nobleDay();tradeDay();computeQuarters();quarterDay();brainDay();worldDay();livingDay();hamletDay();relocateDay();
   pietyDay();feasts();lifeDay();threatDay();herdDay();for(const v of G.villagers)if(!v.leaving)wishDay(v)}
 function forestAt(x,y){let n=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)if(inMap(x+i,y+j)&&G.treeK[idx(x+i,y+j)])n++;return n>=5}
 const deerCap=()=>Math.round(N*N/220);
@@ -1616,13 +1616,32 @@ function slowTick(){for(const a of G.animals)if(a.hunted){const v=G.villagers.fi
   const p=pop();let t=0;TIERS.forEach((x,k)=>{if(p>=x[1])t=k});if(t>G.tier){G.tier=t;toast(`Votre colonie devient : ${TIERS[t][0]} !`);refreshMenu()}
   checkQuests()}
 function avgHappy(){const v=G.villagers;return v.length?v.reduce((s,o)=>s+o.happy,0)/v.length:0}
+// demande de logement : lieux de travail de ceux qui habitent loin (ou dorment dehors)
+function houseDemand(){const pts=[];for(const v of G.villagers){if(v.noble||v.leaving||v.age<16)continue;const jb=getB(v.job);if(!jb||jb.type==='house'||jb===G.buildings[0])continue;const cm=commute(v);if(cm===null?!v.home:cm>=16){const[x,y]=bc(jb);pts.push([x,y,jb.type])}}return pts}
+function demandClusters(pts){const cl=[];for(const p of pts){const c=cl.find(c=>Math.hypot(c.x-p[0],c.y-p[1])<=10);if(c){c.n++;c.x+=(p[0]-c.x)/c.n;c.y+=(p[1]-c.y)/c.n;c.t[p[2]]=(c.t[p[2]]||0)+1}else cl.push({x:p[0],y:p[1],n:1,t:{[p[2]]:1}})}return cl.sort((a,b)=>b.n-a.n)}
+const zoneNear=(x,y,r)=>{for(let j=Math.max(0,Math.floor(y-r));j<=Math.min(N-1,Math.ceil(y+r));j++)for(let i=Math.max(0,Math.floor(x-r));i<=Math.min(N-1,Math.ceil(x+r));i++)if(G.zone[idx(i,j)]===1&&Math.hypot(i-x,j-y)<=r)return true;return false};
 function spawnHouse(){const pending=G.buildings.filter(b=>b.type==='house'&&b.built<1).length;if(pending>=2)return;
-  const free=housing()-occ()+pending*4;if(free>=2||total('wood')<12)return;
+  if(total('wood')<12)return;const free=housing()-occ()+pending*4,pts=houseDemand();
+  // logement libre près de ceux qui marchent loin ?
+  const nearFree=pts.length&&freeHouses().some(h=>h.residents.length<hcap(h)&&pts.some(([x,y])=>{const[a,b]=bc(h);return Math.hypot(a-x,b-y)<=10}));
+  const forDemand=free>=2&&pts.length>=2&&free<10&&!nearFree&&!G.buildings.some(b=>b.type==='house'&&b.built<1&&pts.some(([x,y])=>{const[a,c]=bc(b);return Math.hypot(a-x,c-y)<=10}));
+  if(free>=2&&!forDemand)return;
   const [cx,cy]=bc(G.buildings[0]);let best=null,bd=1e9;
   for(let y=1;y<N-2;y++)for(let x=1;x<N-2;x++){const ok=[0,1,N,N+1].every(o=>{const i=idx(x,y)+o;return G.zone[i]===1&&!G.bld[i]&&!G.rock[i]&&G.ter[i]!==1});if(!ok)continue;
-    const d=Math.hypot(x+1-cx,y+1-cy);if(d>=bd)continue;let r=-1,rd=1e9;for(let q=0;q<4;q++){if(!canPlace('house',x,y,q))continue;const [dx,dy]=doorOf('house',x,y,q);const dd=Math.hypot(dx-cx,dy-cy)-(G.road[idx(dx,dy)]?3:0);if(dd<rd){rd=dd;r=q}}
+    const dC=Math.hypot(x+1-cx,y+1-cy);let d=dC;
+    if(pts.length){let dD=1e9,nb=0;for(const[a,b]of pts){const e=Math.hypot(x+1-a,y+1-b);if(e<dD)dD=e;if(e<=10)nb++}if(forDemand&&dD>12)continue;d=dD-Math.min(4,nb)+dC*.15}
+    if(d>=bd)continue;let r=-1,rd=1e9;for(let q=0;q<4;q++){if(!canPlace('house',x,y,q))continue;const [dx,dy]=doorOf('house',x,y,q);const dd=Math.hypot(dx-cx,dy-cy)-(G.road[idx(dx,dy)]?3:0);if(dd<rd){rd=dd;r=q}}
     if(r>=0){bd=d;best=[x,y,r]}}
   if(best)place('house',...best,false)}
+// hameau spontané : des travailleurs qui marchent loin finissent par bâtir près de leur ouvrage
+function hamletDay(){const cl=demandClusters(houseDemand()).filter(c=>c.n>=3&&!zoneNear(c.x,c.y,12));G.hamD=G.hamD||{};const seen={};
+  for(const c of cl){const k=Math.round(c.x/8)+','+Math.round(c.y/8);seen[k]=(G.hamD[k]||0)+1;if(seen[k]<2)continue;
+    const cand=[];for(let y=Math.max(2,Math.floor(c.y-12));y<=Math.min(N-3,c.y+12);y++)for(let x=Math.max(2,Math.floor(c.x-12));x<=Math.min(N-3,c.x+12);x++){const i=idx(x,y),d=Math.hypot(x-c.x,y-c.y);if(d<3||d>12||G.ter[i]===1||G.bld[i]||G.rock[i]||G.road[i]||G.zone[i]||G.bridge[i]||G.hgt[i]>1)continue;cand.push([d+(G.treeK[i]?2:0),i])}
+    cand.sort((a,b)=>a[0]-b[0]);const pick=cand.slice(0,24);if(pick.length<8)continue;
+    for(const[,i]of pick){G.zone[i]=1;G.crop[i]=-1;dirty.add(i)}delete seen[k];
+    const tp=Object.entries(c.t).sort((a,b)=>b[1]-a[1])[0][0],nm=DEF[tp].name.toLowerCase();
+    chron(`${c.n} travailleurs las de marcher jusqu’au bâtiment « ${nm} » tracent un hameau à côté : une zone résidentielle y naît.`,'house');toast('Un hameau naît près de vos travailleurs éloignés.');break}
+  G.hamD=seen}
 function tryUpgrade(){if(G.tier<1||G.buildings.some(b=>b.upg))return;const h=G.buildings.find(b=>b.type==='house'&&b.built>=1&&b.level===1&&b.happy>=70);
   if(h&&total('planks')>=8&&total('stone')>=8){take('planks',8);take('stone',8);h.upg=.0001}}
 function attractParts(){const free=Math.max(0,housing()-pop()),p=Math.max(1,pop()),df=foodDays(),svc=['well','market','chapel','church'].filter(t=>G.buildings.some(b=>b.type===t&&b.built>=1)).length;
@@ -2122,6 +2141,7 @@ function advice(){const p=pop(),homeless=G.villagers.filter(v=>!v.home).length,s
   if(sites.some(s=>{const r=missing(s);return r&&total(r)<1}))return`Conseiller : un chantier attend des matériaux absents des réserves (${rn(sites.map(missing).find(r=>r&&total(r)<1))}).`;
   if(seasonIdx()===2&&total('wood')<housing()/2)return'Conseiller : l’hiver approche, chaque maison brûlera 1 bois par jour.';
   if(foodTotal()<p*2)return'Conseiller : la nourriture devient rare.';
+  {const c=demandClusters(houseDemand()).find(c=>c.n>=2&&!zoneNear(c.x,c.y,12));if(c){const tp=Object.entries(c.t).sort((a,b)=>b[1]-a[1])[0][0];return`Conseiller : ${c.n} travailleurs du bâtiment « ${DEF[tp].name} » habitent loin. Peignez une zone résidentielle à côté (sinon ils y fonderont un hameau d’eux-mêmes).`}}
   if(G.plot&&G.plot.known&&vById(G.plot.leader))return`Conseiller : un complot se trame autour ${deN(vById(G.plot.leader).name)}. Baissez les impôts, donnez un banquet, ou préparez vos soldats.`;
   if(G.world&&G.world.rival.war)return`Conseiller : nous sommes en guerre contre ${G.world.rival.n}. Formez des soldats, ou proposez la paix (bouton Monde).`;
   if(!G.res&&Object.keys(TECH).some(techOpen)&&G.day>=2)return'Conseiller : aucune recherche en cours. Cliquez sur le livre en haut pour choisir quoi étudier.';
@@ -2464,7 +2484,7 @@ function frame(now){const rdt=Math.min(.1,(now-last)/1000);last=now;animT+=rdt;
 resize();buildSprites();buildIcons();
 if(!load('royaume_v05_auto'))startNew();else toast(`Bon retour à ${G.name}.`);
 buildTabs();setSpeed(1);updateHint();updateHUD();
-window.__R={get G(){return G},computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
+window.__R={get G(){return G},spawnHouse,hamletDay,houseDemand,advice,computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
 requestAnimationFrame(frame);
 }
 </script>
