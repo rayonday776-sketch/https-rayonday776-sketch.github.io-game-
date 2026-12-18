@@ -3,6 +3,24 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.12 — types de carte et quartiers
+
+- **6 types de carte**, choisis dans le panneau de fondation en plus du climat :
+  - Rivière : la carte classique ;
+  - Côte : mer, longues plages, port ;
+  - Vallée : une rivière fertile entre deux chaînes ;
+  - Source : un ruisseau, des abords fertiles, et la source donne l'eau aux maisons à moins de 12 cases ;
+  - Chaînes de montagnes : longues crêtes, beaucoup de roche ;
+  - Lagune : cordon de sable, îlots, poissons en abondance.
+
+  Mer, lagune, plages et source sont nommées par les villageois.
+- **Quartiers** : 3 maisons proches forment un quartier, nommé par ses habitants (Quartier Saint-Martin, du Marché, Rue des Pêcheurs, Bourg-Neuf…). On peut le renommer.
+  - Le panneau du quartier donne la population, le bonheur, les services (eau, marché, foi, taverne) et la richesse (pauvre, modeste, aisé).
+  - Vie de quartier : avec 4 maisons et un lieu de rencontre proche, les maisons gagnent +3 bonheur.
+  - Les voisins se lient d'amitié et le quartier fête son champion de tournoi.
+  - Un quartier pauvre pèse sur le moral de ses habitants ; un beau quartier les rend fiers.
+  - Les noms s'affichent sur la carte.
+
 ## Version 0.11 — noblesse, marchands et administration
 
 - **Plusieurs sauvegardes** : 5 emplacements nommés (Sauver / Charger / effacer) plus la sauvegarde automatique ; les cartes sont compressées pour tenir dans le navigateur.
