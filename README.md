@@ -3,6 +3,18 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.14 — cerveau à la WorldBox, graphiques et saisons
+
+- **Ambitions** : chaque adulte poursuit un but (chef de clan, maison à étage, maître de métier, trois enfants, gloire, savoir ou Église). L'atteindre le rend heureux ; ne pas y arriver le rend amer.
+- **Nouveaux traits** : ambitieux, loyal, rancunier, cupide, sage.
+- **Loyauté** envers vous (ou le seigneur). Elle suit le bonheur, les impôts, le prestige, la solde, la richesse du quartier et l'avis du chef de clan.
+- **Clans** : 3 membres d'une même famille forment un clan, avec un chef et un renom. Les rancunes (bagarres) déclenchent des querelles de clans, que vous pouvez arbitrer, trancher ou laisser dégénérer.
+- **Complots et révoltes** : quand les mécontents sont nombreux, un meneur complote. Les tours de guet aident à l'apprendre. Face à la révolte, vous pouvez céder, réprimer avec les soldats (sinon c'est l'émeute), ou laisser partir les dissidents fonder leur propre village, en vue de la ville rivale.
+- **Économie** :
+  - onglet **Graphiques** : stocks sur 30 jours par famille de ressources, population et trésor, avec les valeurs au survol ;
+  - onglet **Chaînes** : schéma de chaque chaîne de production (ferme → blé → moulin → farine → boulangerie → pain…), avec l'état de chaque maillon et les goulots d'étranglement.
+- **Saisons progressives** : le dernier jour et demi de chaque saison, la neige, les feuilles d'automne et le dégel gagnent la carte tuile par tuile. Les chutes de neige s'intensifient peu à peu.
+
 ## Version 0.13 — la recherche
 
 - **Arbre des savoirs** (le livre en haut de l'écran) : 18 découvertes réparties en 4 âges (Fondations, Essor, Maîtrise, Grandeur), avec des prérequis.
