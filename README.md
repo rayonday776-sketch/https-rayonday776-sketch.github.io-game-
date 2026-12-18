@@ -3,6 +3,17 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.11 — noblesse, marchands et administration
+
+- **Plusieurs sauvegardes** : 5 emplacements nommés (Sauver / Charger / effacer) plus la sauvegarde automatique ; les cartes sont compressées pour tenir dans le navigateur.
+- **Immigration corrigée** : les enfants comptent pour une demi-place et le panneau Population dit pourquoi personne n'arrive (logement, nourriture, portes fermées…).
+- **Administration** (clic sur l'or) : impôt aucun / léger / normal / lourd (recettes, bonheur, attractivité), prime d'installation, budget de la veille, solde des soldats.
+- **Arbre généalogique** : grands-parents, parents, frères et sœurs, enfants, petits-enfants, défunts compris.
+- **Habitudes** : se recueillir au cimetière, prier au calvaire, bavarder au puits, taverne, marché… Les endeuillés vont se recueillir sur la tombe.
+- **Blessures par partie du corps** : tête, torse, bras, jambes ; légères à graves, alitement, séquelles permanentes (boiteux, borgne…), cicatrices. Les jambes ralentissent, les bras affaiblissent.
+- **Noblesse** (onglet Noblesse) : le manoir accueille un couple noble qui consomme des produits de luxe. Le prestige donne de l'attractivité et le cens remplit le trésor. On peut donner des banquets, et à 60 de prestige le roi peut venir en visite et accorder une charte royale. La lignée a des héritiers et des successions. Aussi : château (gardes archers, prestige) et jardin d'agrément (+5 bonheur).
+- **Marchands** (onglet Commerce) : le comptoir reçoit des caravanes par la route, le port des navires (vin, épices). On achète et on vend par lots de 10, les prix varient, et les marchands repartent quand leur bourse est vide. L'écurie rend les caravanes plus fréquentes. Nouvelles ressources : vin et épices.
+
 ## Version 0.10 — relief et climats
 - **Montagnes en gradins** (jusqu'à 4 niveaux), falaises, sommets enneigés et quelques pins sur les pentes ; infranchissables et non constructibles
 - **4 climats** à choisir avant de fonder :
