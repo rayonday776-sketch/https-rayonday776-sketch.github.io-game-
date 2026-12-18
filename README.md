@@ -3,6 +3,18 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.16 — cultures du monde
+
+- **Cinq cultures** au choix à la fondation (écran de départ, ligne « Culture ») :
+  - **Européenne** : colombages, chaume et tuiles, clochers d'ardoise.
+  - **Bantoue** : cases rondes en terre coiffées de chaume conique, enclos familiaux, murs de pierre sèche pour les puissants.
+  - **Ouest-africaine** : architecture soudano-sahélienne en banco, toits plats crénelés, torons de bois, tours de terre et greniers ronds.
+  - **Asiatique** : charpentes laquées, toits de tuiles aux bords relevés, pagodes à étages.
+  - **Arabe** : murs blanchis à la chaux, toits-terrasses, coupoles vertes ou blanches, minarets.
+- Chaque culture a ses **prénoms, noms de famille et noms de villes**, ses **teintes de peau**, ses **coiffures** et ses **vêtements** (pagnes colorés, boubous et foulards, turbans et voiles, robes croisées).
+- Le **royaume rival** est d'une autre culture que la vôtre (par exemple le Royaume de Loango, l'Empire du Wagadou ou le Sultanat d'Al-Andar), avec un souverain qui porte un nom de sa culture.
+- Les anciennes sauvegardes restent en culture européenne.
+
 ## Version 0.15 — l'échiquier du monde
 
 - **Carte du monde** (bouton « Monde » ou touche M) : une grande carte continue de 6 × 6 régions aux frontières irrégulières, avec la mer à l'ouest, les plages et les lagunes, les rivières, les montagnes, les forêts et les climats (montagnes au nord, terres arides et tropicales au sud). Les régions inconnues restent dans le brouillard.
