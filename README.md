@@ -3,6 +3,15 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.18.1 — quartiers organiques
+
+- **Un quartier n'avale plus toute la ville** : un quartier compte désormais une dizaine de maisons au plus.
+  - Une ville continue est découpée en quartiers voisins de taille comparable (La Butte, Le Faubourg, Bourg-Neuf…).
+  - Les découpages restent stables d'un jour à l'autre : un quartier garde son nom et sa réputation.
+- **Les nouveaux hameaux naissent d'eux-mêmes** : un groupe de maisons construit un peu à l'écart forme son propre quartier au lieu d'être rattaché au centre.
+  - Avant, les maisons s'enchaînaient de proche en proche (7 cases) et tout petit groupe à moins de 16 cases était absorbé.
+- Les parties en cours sont redécoupées automatiquement au prochain recalcul quotidien.
+
 ## Version 0.18 — villes vivantes
 
 - **Les villes vivent sans vous** : une ville que vous quittez (la capitale, ou une colonie bâtie) continue chaque jour au rythme de ses derniers jours avec vous.

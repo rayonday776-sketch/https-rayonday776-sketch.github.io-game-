@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Royaume — v0.18</title>
+<title>Royaume — v0.18.1</title>
 <meta name="claude:search" content="Royaume est un jeu de gestion et de construction de village médiéval dans le navigateur, en 2D isométrique façon pixel art avec rotation libre de la caméra. On choisit où fonder son village, on peint des zones résidentielles, on affecte bâtisseurs, bûcherons, pêcheurs, fermiers, meuniers et boulangers, on construit ponts, entrepôts et chaînes de production, et l'on traverse les saisons jusqu'à l'hiver enneigé. City-builder inspiré de Foundation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,7 +178,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 <div id="sys" hidden>
   <div class="panel">
     <h2>Royaume</h2>
-    <p>Chroniques d'un nouveau monde · version 0.18</p>
+    <p>Chroniques d'un nouveau monde · version 0.18.1</p>
     <button id="bResume">Reprendre</button>
     <button id="bSave">Sauvegarde rapide</button>
     <button id="bLoad">Sauvegardes…</button>
@@ -199,7 +199,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 {
 'use strict';
 /* ================================================================
-   ROYAUME v0.18 — city-builder médiéval, 2D isométrique pixel art
+   ROYAUME v0.18.1 — city-builder médiéval, 2D isométrique pixel art
    G = état d'UNE ville (prévu pour plusieurs villes reliées plus tard).
    Ressources stockées physiquement dans les bâtiments de stockage.
    ================================================================ */
@@ -1720,10 +1720,20 @@ function qName(q,others){const used=new Set(others.map(o=>o.name).filter(Boolean
   if(nearWater(Math.floor(q.x)-3,Math.floor(q.y)-3,6,6,2))c.push(G.mapT==='plage'||G.mapT==='lagune'?'Quartier des Marins':'Bord-de-l’Eau');
   const jc={};for(const id of q.h){const h=getB(id);if(h)for(const r of h.residents){const t=jobType(vById(r)||{});if(t!=='none'&&JOB[t])jc[t]=(jc[t]||0)+1}}const top=Object.entries(jc).sort((a,b)=>b[1]-a[1])[0];if(top&&top[1]>=2)c.push('Rue des '+JOB[top[0]]+'s');
   for(const n of c.concat(QFALL.slice().sort(()=>rnd()-.5)))if(!used.has(n))return n;return'Quartier '+(others.length+1)}
+const QMAX=10;
 function computeQuarters(){const hs=G.buildings.filter(b=>b.type==='house'&&b.built>=1),par=hs.map((_,i)=>i),f=i=>par[i]===i?i:(par[i]=f(par[i]));
-  for(let i=0;i<hs.length;i++)for(let j=i+1;j<hs.length;j++){const a=bc(hs[i]),c=bc(hs[j]);if(Math.hypot(a[0]-c[0],a[1]-c[1])<=7)par[f(i)]=f(j)}
-  const gr={};hs.forEach((b,i)=>(gr[f(i)]=gr[f(i)]||[]).push(b));const cl=Object.values(gr),big=cl.filter(g=>g.length>=3);
-  for(const g of cl.filter(g=>g.length<3)){let best=null,bd=16;for(const B of big)for(const b of B)for(const o of g){const d=Math.hypot(bc(b)[0]-bc(o)[0],bc(b)[1]-bc(o)[1]);if(d<bd){bd=d;best=B}}if(best)best.push(...g)}
+  for(let i=0;i<hs.length;i++)for(let j=i+1;j<hs.length;j++){const a=bc(hs[i]),c=bc(hs[j]);if(Math.hypot(a[0]-c[0],a[1]-c[1])<=6)par[f(i)]=f(j)}
+  const gr={};hs.forEach((b,i)=>(gr[f(i)]=gr[f(i)]||[]).push(b));let cl=Object.values(gr);
+  // découpe des grands ensembles : ~10 maisons par quartier, centres stables d'un jour à l'autre
+  const P=b=>bc(b),split=[];for(const g of cl){const n=g.length,cx=g.reduce((s,b)=>s+P(b)[0],0)/n,cy=g.reduce((s,b)=>s+P(b)[1],0)/n,ext=Math.max(...g.map(b=>Math.hypot(P(b)[0]-cx,P(b)[1]-cy)));
+    let k=Math.max(Math.ceil(n/QMAX),ext>13&&n>=6?2:1);if(k<=1){split.push(g);continue}
+    const ids=new Set(g.map(b=>b.id)),seeds=(G.quarters||[]).map(q=>[q,q.h.filter(id=>ids.has(id)).length]).filter(a=>a[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,k).map(([q])=>[q.x,q.y]);
+    while(seeds.length<k){let far=null,fd=-1;for(const b of g){const d=seeds.length?Math.min(...seeds.map(c=>Math.hypot(P(b)[0]-c[0],P(b)[1]-c[1]))):Math.hypot(P(b)[0]-cx,P(b)[1]-cy);if(d>fd){fd=d;far=b}}seeds.push([...P(far)])}
+    let asg=[];for(let it=0;it<8;it++){asg=seeds.map(()=>[]);for(const b of g){let bi=0,bd=1e9;seeds.forEach((c,i)=>{const d=Math.hypot(P(b)[0]-c[0],P(b)[1]-c[1]);if(d<bd){bd=d;bi=i}});asg[bi].push(b)}
+      asg.forEach((m,i)=>{if(m.length)seeds[i]=[m.reduce((s,b)=>s+P(b)[0],0)/m.length,m.reduce((s,b)=>s+P(b)[1],0)/m.length]})}
+    for(const m of asg)if(m.length)split.push(m)}
+  cl=split;const big=cl.filter(g=>g.length>=3);
+  for(const g of cl.filter(g=>g.length<3)){let best=null,bd=8;for(const B of big)for(const b of B)for(const o of g){const d=Math.hypot(bc(b)[0]-bc(o)[0],bc(b)[1]-bc(o)[1]);if(d<bd){bd=d;best=B}}if(best&&best.length<QMAX+3)best.push(...g)}
   const old=G.quarters||[],used=new Set(),out=[];for(const b of hs)b.qid=0;
   for(const g of big.sort((a,b)=>b.length-a.length)){const ids=g.map(b=>b.id);let m=null,mo=0;for(const q of old){if(used.has(q.id))continue;const o=q.h.filter(id=>ids.includes(id)).length;if(o>mo){mo=o;m=q}}
     const x=g.reduce((s,b)=>s+bc(b)[0],0)/g.length,y=g.reduce((s,b)=>s+bc(b)[1],0)/g.length;let q;
@@ -2454,7 +2464,7 @@ function frame(now){const rdt=Math.min(.1,(now-last)/1000);last=now;animT+=rdt;
 resize();buildSprites();buildIcons();
 if(!load('royaume_v05_auto'))startNew();else toast(`Bon retour à ${G.name}.`);
 buildTabs();setSpeed(1);updateHint();updateHUD();
-window.__R={get G(){return G},livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
+window.__R={get G(){return G},computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
 requestAnimationFrame(frame);
 }
 </script>
