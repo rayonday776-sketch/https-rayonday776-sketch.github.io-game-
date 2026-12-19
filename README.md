@@ -3,6 +3,20 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.20.2 — panneau Affichage
+
+- Nouveau panneau **Affichage** (bouton à droite ou touche V). Les réglages sont gardés d'une partie à l'autre.
+- **Noms des habitants** :
+  - **Tous** : comme avant.
+  - **Aucun** : seul l'habitant sélectionné garde son nom.
+  - Ou seulement une catégorie : **notables**, **soldats**, **malades**, **sans emploi**, **enfants**, ou la **famille** de l'habitant sélectionné.
+  - Les habitants choisis sont entourés d'un anneau de couleur. Leur nom se lit même à zoom moyen.
+- **Étiquettes de la carte** : afficher ou masquer les noms des lieux, des quartiers et de la ville, les camps de brigands, les bulles des habitants et les panneaux d'alerte.
+- **Surligner des bâtiments** :
+  - par catégorie : nourriture, production, stockage, services, religion, militaire, élevage, noblesse, commerce, administration ;
+  - ou par état : ceux **en difficulté** ou **sans ouvrier**.
+  - Les bâtiments choisis sont encadrés au sol et leur nom s'affiche.
+
 ## Version 0.20.1 — routes pavées peu à peu
 
 - Un chemin tracé n'est plus pavé d'un coup. Il passe par trois stades :

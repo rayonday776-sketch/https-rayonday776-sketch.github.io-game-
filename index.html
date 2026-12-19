@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Royaume — v0.20.1</title>
+<title>Royaume — v0.20.2</title>
 <meta name="claude:search" content="Royaume est un jeu de gestion et de construction de village médiéval dans le navigateur, en 2D isométrique façon pixel art avec rotation libre de la caméra. On choisit où fonder son village, on peint des zones résidentielles, on affecte bâtisseurs, bûcherons, pêcheurs, fermiers, meuniers et boulangers, on construit ponts, entrepôts et chaînes de production, et l'on traverse les saisons jusqu'à l'hiver enneigé. City-builder inspiré de Foundation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,6 +97,8 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 #info .tech{background:rgba(0,0,0,.18);border-radius:4px;padding:3px 6px;margin:3px 0}#info .tech.done{opacity:.55}#info .tech.cur{outline:1px solid #7aa8d8}#info .tech.lockd{opacity:.7}#info .tech small{display:block;opacity:.8}
 #info .lg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px}#info .lg i{display:inline-block;width:12px;height:3px;margin-right:4px;vertical-align:middle;border-radius:2px}#info .chain>p{margin:7px 0 2px;font-size:13px}#info .cr{display:flex;flex-wrap:wrap;align-items:center;gap:3px}#info .cn{display:inline-flex;flex-direction:column;padding:2px 5px;border-radius:4px;font-size:12px;line-height:1.15;background:rgba(0,0,0,.22)}#info .cn small{font-size:10px;opacity:.85}#info .cn.b{border:1px solid #7fae4a}#info .cn.b.warn{border-color:#e8a070}#info .cn.b.off{border-color:#6a5a4a;opacity:.6}#info .ar{opacity:.6}
 #bSites{position:fixed;right:8px;bottom:140px;width:auto;padding:4px 10px;font:18px 'Jersey 10',monospace;color:#e8d8b0;cursor:pointer}#bSites b{color:#f0c860}
+#bView{position:fixed;right:8px;bottom:176px;width:auto;padding:4px 10px;font:18px 'Jersey 10',monospace;color:#e8d8b0;cursor:pointer}
+#viewP{position:fixed;right:8px;bottom:212px;width:300px;padding:10px 12px;max-height:calc(100vh - 330px);overflow:auto;z-index:4}#viewP h4{margin:6px 0 3px;color:#f0c860}#viewP .row{flex-wrap:wrap;gap:3px}#viewP button{width:auto;padding:0 7px;font:16px 'Jersey 10',monospace;height:24px;line-height:22px}#viewP button.on{background:#6a5426;color:#ffe28a;border-color:#ffe28a}
 #bWorld{position:fixed;right:8px;bottom:104px;width:auto;padding:4px 14px;font:20px 'Jersey 10',monospace;color:#f0c860;cursor:pointer}
 #world{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,96vw);max-height:92vh;overflow:auto;padding:12px 16px;z-index:4}
 #world .wl{display:flex;gap:16px;flex-wrap:wrap}#world .wg{display:grid;grid-template-columns:repeat(6,62px);gap:3px;flex:none}
@@ -166,6 +168,8 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 <div id="info" class="panel" hidden></div>
 <button id="bWorld" class="panel" title="Carte du monde (touche M)">Monde</button>
 <button id="bSites" class="panel" title="Liste des chantiers (touche C)">Chantiers</button>
+<button id="bView" class="panel" title="Affichage : noms et surlignage (touche V)">Affichage</button>
+<div id="viewP" class="panel" hidden></div>
 <div id="world" class="panel" hidden></div>
 
 <div id="bottom">
@@ -193,7 +197,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 <div id="sys" hidden>
   <div class="panel">
     <h2>Royaume</h2>
-    <p>Chroniques d'un nouveau monde · version 0.20.1</p>
+    <p>Chroniques d'un nouveau monde · version 0.20.2</p>
     <button id="bResume">Reprendre</button>
     <button id="bSave">Sauvegarde rapide</button>
     <button id="bLoad">Sauvegardes…</button>
@@ -214,7 +218,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 {
 'use strict';
 /* ================================================================
-   ROYAUME v0.20.1 — city-builder médiéval, 2D isométrique pixel art
+   ROYAUME v0.20.2 — city-builder médiéval, 2D isométrique pixel art
    G = état d'UNE ville (prévu pour plusieurs villes reliées plus tard).
    Ressources stockées physiquement dans les bâtiments de stockage.
    ================================================================ */
@@ -852,16 +856,38 @@ function discover(){if(!G.regions||rnd()>.2)return;for(const r of G.regions){if(
   const v=G.villagers.find(v=>!v.leaving&&v.age>=10&&r.s.some(k=>Math.abs(k%N+.5-v.x)<rad&&Math.abs(((k/N)|0)+.5-v.y)<rad));if(!v)continue;
   const used=G.regions.map(o=>o.name).filter(Boolean);let nm='';for(let t=0;t<20;t++){nm=pick(PLN[r.k]).replace('de {n}',deN(first(v))).replace('{n}',first(v));if(!used.includes(nm))break}if(used.includes(nm))nm+=' '+['le Grand','le Petit','du Nord','du Sud'][used.filter(u=>u.startsWith(nm)).length%4];
   r.name=nm;r.by=v.name;chron(`${v.name} baptise un lieu : « ${nm} ».`,r.k==='forest'?'wood':r.k==='rocks'?'stone':r.k==='mtn'?'mtn':r.k==='beach'?'flag':'fish');toast(`${first(v)} a baptisé « ${nm} ».`);return}}
+
+/* ---------------- affichage : masquer les noms, surligner une sélection ---------------- */
+const VIEW=Object.assign({vn:'all',rn:1,qn:1,tn:1,camps:1,bub:1,al:1,hb:''},(()=>{try{return JSON.parse(localStorage.getItem('royaume_view')||'{}')}catch(e){return{}}})());
+const VN={all:['Tous','#f3e6c4','Noms visibles de près, comme d’habitude.'],none:['Aucun','#f3e6c4','Seul l’habitant sélectionné garde son nom.'],imp:['Notables','#ffe28a','Nobles, chefs de faction et de clan, champions.'],
+ sold:['Soldats','#f07a5a','Soldats et mercenaires.'],sick:['Malades','#a8e070','Ceux qui sont malades en ce moment.'],idle:['Sans emploi','#8ac0f0','Adultes sans métier.'],kids:['Enfants','#f0b0d0','Les moins de 14 ans.'],fam:['Famille','#d8a0ff','La famille de l’habitant sélectionné : conjoint, parents, enfants, frères et sœurs.']};
+const HB={food:'Nourriture',prod:'Production',store:'Stockage',serv:'Services',relig:'Religion',mil:'Militaire',elev:'Élevage',nob:'Noblesse',com:'Commerce',adm:'Administration',trouble:'En difficulté',noworker:'Sans ouvrier'};
+function saveView(){try{localStorage.setItem('royaume_view',JSON.stringify(VIEW))}catch(e){}}
+function vMatch(v){const k=VIEW.vn;if(k==='all'||k==='none')return false;if(k==='imp'){if(v.noble||v.champ)return true;if((G.clans||[]).some(c=>c.chief===v.id))return true;return Object.values(G.facs||{}).some(o=>o&&o.lead===v.id)}
+  if(k==='sold')return isSoldier(v)||!!v.merc;if(k==='sick')return!!v.sick;if(k==='idle')return!v.job&&v.age>=14&&!v.noble;if(k==='kids')return v.age<14;
+  if(k==='fam'){const s=sel&&sel.v;if(!s||s===v)return false;return s.spouse===v.id||(s.kids||[]).includes(v.id)||(s.parents||[]).includes(v.id)||(v.parents||[]).some(p=>(s.parents||[]).includes(p))}return false}
+function hbMatch(b){const k=VIEW.hb;if(!k||b.type==='center')return false;const d=DEF[b.type];if(k==='trouble')return b.built>=1&&!!alertOf(b);if(k==='noworker')return b.built>=1&&(d.workers||0)>0&&!b.workers.length;return d.cat===k}
+function viewHTML(){const B=(a,v,cur,t)=>`<button data-va="${a}" data-vv="${v}" class="${cur?'on':''}">${t}</button>`,T=(k,t)=>B('t',k,VIEW[k],(VIEW[k]?'✓ ':'')+t);
+  const n=VIEW.vn==='all'||VIEW.vn==='none'?0:G.villagers.filter(v=>!v.inside&&vMatch(v)).length,hn=VIEW.hb?G.buildings.filter(hbMatch).length:0;
+  return`<div class="th" style="display:flex;align-items:center"><h3 style="margin:0">Affichage</h3><button data-va="close" style="margin-left:auto">✕</button></div>
+  <h4>Noms des habitants</h4><div class="row">${Object.entries(VN).map(([k,[t]])=>B('vn',k,VIEW.vn===k,t)).join('')}</div><p class="names">${VN[VIEW.vn][2]}${n?` · <b style="color:${VN[VIEW.vn][1]}">${n}</b> sur la carte, marqués d’un anneau.`:VIEW.vn==='fam'&&!(sel&&sel.v)?' Sélectionnez d’abord un habitant.':''}</p>
+  <h4>Étiquettes de la carte</h4><div class="row">${T('rn','Lieux')}${T('qn','Quartiers')}${T('tn','Ville')}${T('camps','Camps')}${T('bub','Bulles')}${T('al','Alertes')}</div>
+  <h4>Surligner des bâtiments</h4><div class="row">${B('hb','',!VIEW.hb,'Aucun')}${Object.entries(HB).map(([k,t])=>B('hb',k,VIEW.hb===k,t)).join('')}</div>${VIEW.hb?`<p class="names">${hn} bâtiment${hn>1?'s':''} surligné${hn>1?'s':''}, avec leur nom.</p>`:''}
+  <p class="names">Touche V pour ouvrir ou fermer ce panneau. Vos réglages sont gardés.</p>`}
+function renderView(){const e=$('viewP');if(!e.hidden)e.innerHTML=viewHTML()}
+function toggleView(){const e=$('viewP');e.hidden=!e.hidden;renderView()}
 function drawLabels(c){c.textAlign='center';c.textBaseline='bottom';c.lineJoin='round';
   const txt=(t,x,y,sz,col)=>{c.font=`${sz}px "Jersey 10", monospace`;c.lineWidth=3;c.strokeStyle='rgba(26,18,12,.9)';c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y)};
-  if(cam.Z<18&&G.regions){c.globalAlpha=clamp((18-cam.Z)/5,0,1);for(const r of G.regions){if(!r.name)continue;const [sx,sy]=P(r.x,r.y,0);if(sx<-80||sx>W+80||sy<-20||sy>H+20)continue;
+  if(VIEW.rn&&cam.Z<18&&G.regions){c.globalAlpha=clamp((18-cam.Z)/5,0,1);for(const r of G.regions){if(!r.name)continue;const [sx,sy]=P(r.x,r.y,0);if(sx<-80||sx>W+80||sy<-20||sy>H+20)continue;
       txt(r.name,Math.round(sx),Math.round(sy),r.size>200||cam.Z<8?12:10,r.k==='forest'?'#cfe3a6':r.k==='rocks'||r.k==='mtn'?'#e2dccd':r.k==='beach'?'#f0e0a8':'#bfe0f2')}c.globalAlpha=1}
-  if(cam.Z>=9&&cam.Z<26&&G.quarters){c.globalAlpha=clamp(Math.min(cam.Z-9,26-cam.Z)/3,0,1);for(const q of G.quarters){const [sx,sy]=P(q.x,q.y,1.6);if(sx<-80||sx>W+80||sy<-20||sy>H+20)continue;txt(q.name,Math.round(sx),Math.round(sy),11,'#f3c98a')}c.globalAlpha=1}
-  if(cam.Z<20)for(const cp of G.camps){const [sx,sy]=P(cp.x,cp.y,cam.Z<12?0:1.2);txt('Camp '+deN(cp.chief),Math.round(sx),Math.round(sy)-(cam.Z<12?8:2),10,'#f0907a')}
-  if(cam.Z<14&&G.buildings[0]){const [sx,sy]=P(...bc(G.buildings[0]),2.2);txt(G.name,Math.round(sx),Math.round(sy),cam.Z<8?16:14,'#f0c860')}
-  if(cam.Z>=30||sel&&sel.v)for(const v of G.villagers){if(v.inside||(cam.Z<30&&!(sel&&sel.v===v)))continue;const [sx,sy]=P(v.x,v.y,0);if(sx<-40||sx>W+40||sy<0||sy>H+40)continue;
-    txt(first(v),Math.round(sx),Math.round(sy-(v.age<14?8:13)*Math.max(1,Math.round(cam.Z/16))-2),9,v.sick?'#d0e8a0':'#f3e6c4')}}
-function drawBubbles(c){if(cam.Z<12)return;const k=Math.max(1,Math.round(cam.Z/16));for(const v of G.villagers){if(!v.bub||v.inside)continue;const im=ICONIMG[v.bub.i];if(!im||!im.complete)continue;
+  if(VIEW.qn&&cam.Z>=9&&cam.Z<26&&G.quarters){c.globalAlpha=clamp(Math.min(cam.Z-9,26-cam.Z)/3,0,1);for(const q of G.quarters){const [sx,sy]=P(q.x,q.y,1.6);if(sx<-80||sx>W+80||sy<-20||sy>H+20)continue;txt(q.name,Math.round(sx),Math.round(sy),11,'#f3c98a')}c.globalAlpha=1}
+  if(VIEW.camps&&cam.Z<20)for(const cp of G.camps){const [sx,sy]=P(cp.x,cp.y,cam.Z<12?0:1.2);txt('Camp '+deN(cp.chief),Math.round(sx),Math.round(sy)-(cam.Z<12?8:2),10,'#f0907a')}
+  if(VIEW.tn&&cam.Z<14&&G.buildings[0]){const [sx,sy]=P(...bc(G.buildings[0]),2.2);txt(G.name,Math.round(sx),Math.round(sy),cam.Z<8?16:14,'#f0c860')}
+  if(VIEW.hb&&cam.Z>=10)for(const b of G.buildings){if(!hbMatch(b))continue;const [sx,sy]=P(...bc(b),(modelOf(b).parts||[]).reduce((m,p)=>Math.max(m,(p.z||0)+p.h+(p.rh||0)),.8)+.3);if(sx<-60||sx>W+60||sy<0||sy>H+40)continue;txt(DEF[b.type].name,Math.round(sx),Math.round(sy),10,VIEW.hb==='trouble'?'#f0a070':VIEW.hb==='noworker'?'#e8c070':'#bfe0f2')}
+  const fil=VIEW.vn!=='all'&&VIEW.vn!=='none',vc=VN[VIEW.vn][1];
+  if(cam.Z>=30||sel&&sel.v||fil)for(const v of G.villagers){if(v.inside)continue;const isSel=sel&&sel.v===v,m=fil&&vMatch(v);if(!isSel&&!m&&(VIEW.vn!=='all'||cam.Z<30))continue;if(m&&cam.Z<12)continue;const [sx,sy]=P(v.x,v.y,0);if(sx<-40||sx>W+40||sy<0||sy>H+40)continue;
+    txt(first(v),Math.round(sx),Math.round(sy-(v.age<14?8:13)*Math.max(1,Math.round(cam.Z/16))-2),9,m?vc:v.sick?'#d0e8a0':'#f3e6c4')}}
+function drawBubbles(c){if(cam.Z<12||!VIEW.bub)return;const k=Math.max(1,Math.round(cam.Z/16));for(const v of G.villagers){if(!v.bub||v.inside)continue;const im=ICONIMG[v.bub.i];if(!im||!im.complete)continue;
   const [sx,sy]=P(v.x,v.y,0),sz=8*k,x=Math.round(sx-sz/2),y=Math.round(sy-(v.age<14?9:14)*k-sz-2*k);c.fillStyle='#f3e6c4';c.fillRect(x-k,y-k,sz+2*k,sz+2*k);c.fillStyle='#2b1f14';c.fillRect(Math.round(sx),y+sz+k,k,k);c.drawImage(im,x,y,sz,sz)}}
 /* ---------------- habitudes, corps et blessures, arbre ---------------- */
 const HAB={recueil:{n:'Se recueillir au cimetière',b:'cemetery',a:'recueil'},calvaire:{n:'Prier au calvaire',b:'calvary',a:'recueil'},eau:{n:'Flâner au bord de l’eau',w:1,a:'idle'},puits:{n:'Bavarder au puits',b:'well',a:'chat'},
@@ -1585,6 +1611,8 @@ function render(){
     if(showFert&&G.ter[i]!==1&&!G.bld[i]){const f=G.fert[i];c.fillStyle=`rgba(${f<.5?220:80+(1-f)*200|0},${f>.5?200:90+f*200|0},60,.28)`;c.fillRect(i%N,(i/N)|0,1,1)}}
   drawToolGround(c);
   if(sel&&sel.camp)ring(c,sel.camp.x,sel.camp.y,3.5,'255,120,100');
+  if(VIEW.hb){const col=VIEW.hb==='trouble'?'240,140,90':VIEW.hb==='noworker'?'232,192,112':'150,210,250';for(const b of G.buildings)if(hbMatch(b)){c.fillStyle=`rgba(${col},.3)`;c.fillRect(b.x-.15,b.y-.15,b.w+.3,b.h+.3);c.strokeStyle=`rgba(${col},.95)`;c.lineWidth=.1;c.strokeRect(b.x-.15,b.y-.15,b.w+.3,b.h+.3)}}
+  if(VIEW.vn!=='all'&&VIEW.vn!=='none'){c.strokeStyle=VN[VIEW.vn][1];c.lineWidth=.09;for(const v of G.villagers)if(!v.inside&&vMatch(v)){c.beginPath();c.arc(v.x,v.y,.42,0,Math.PI*2);c.stroke()}}
   if(sel&&sel.b){const b=sel.b,d=DEF[b.type];c.strokeStyle='#ffe28a';c.lineWidth=.08;c.strokeRect(b.x,b.y,b.w,b.h);if(d.radius)ring(c,...bc(b),d.radius,'255,226,138')}
   c.setTransform(1,0,0,1,0,0);
   const s=cam.Z/ZREF,u=Math.max(1,Math.round(s));
@@ -1621,7 +1649,7 @@ function render(){
   for(const o of O){if(o[1]===0)spr(c,o[2],o[3],o[4],0,o[5]);else if(o[1]===1)drawBuilding(c,o[2]);else if(o[1]===2)drawVillager(c,o[2]);else if(o[1]===3)drawExtra(c,o[2],o[3],o[4],0,o[5]);else if(o[1]===5)drawAnimal(c,o[2]);else if(o[1]===6)drawFoe(c,o[2]);else if(o[1]===10)drawCar(c,o[2]);else if(o[1]===11)drawLaundry(c,o[3],o[4],o[5]);else if(o[1]===12)drawShip(c,o[3],o[4],o[5]*1.3+1.57,0,0,o[2].id);else if(o[1]===7)drawCamp(c,o[2]);else if(o[1]===8)drawHerd(c,o[2]);else if(o[1]===9)drawMtn(c,o[2],tileSI(o[2]));else drawGhost(c)}
   drawArrows(c);
   drawFires(c);drawBubbles(c);drawBirds(c);drawLabels(c);
-  if(G.founded&&cam.Z>8)drawAlerts(c);
+  if(G.founded&&cam.Z>8&&VIEW.al)drawAlerts(c);
   for(const p of SMOKE){const [sx,sy]=P(p.x,p.y,p.z+p.t*.6);c.fillStyle=`rgba(220,220,215,${.5*(1-p.t/3)})`;const w=Math.max(1,Math.round((1+p.t)*s));c.fillRect(Math.round(sx+Math.sin(p.t*2)*2*s),Math.round(sy),w,w)}
   for(const p of SPLASH){const [sx,sy]=P(p.x,p.y,Math.sin(Math.min(1,p.t/.6)*Math.PI)*.35);if(p.t<.6){c.fillStyle='#d8e4ea';c.fillRect(Math.round(sx),Math.round(sy),2*u,u)}
     const [rx,ry]=P(p.x,p.y,0);c.strokeStyle=`rgba(230,240,245,${.6*(1-p.t/1.2)})`;c.lineWidth=1;c.beginPath();c.ellipse(rx,ry,(1+p.t*4)*s,(.5+p.t*2)*s,0,0,Math.PI*2);c.stroke()}
@@ -2545,7 +2573,7 @@ function toast(msg,bad){const d=document.createElement('div');d.className='toast
 function capTotal(){return stores().reduce((s,b)=>s+capOf(b),0)}
 function updateHUD(){
   {const q=$('quests'),r=$('clock').getBoundingClientRect();if(q&&r.bottom>0&&!q.dataset.moved)q.style.top=Math.max(92,Math.round(r.bottom+8))+'px'}
-  {const n=G&&G.founded?G.buildings.filter(b=>b.built<1||b.upg).length:0,e=$('bSites');e.hidden=!(G&&G.founded);e.innerHTML=`Chantiers${n?` <b>${n}</b>`:''}`}
+  {$('bView').hidden=!(G&&G.founded);if(G&&G.founded&&!$('viewP').hidden&&(VIEW.vn!=='all'||VIEW.hb))renderView();const n=G&&G.founded?G.buildings.filter(b=>b.built<1||b.upg).length:0,e=$('bSites');e.hidden=!(G&&G.founded);e.innerHTML=`Chantiers${n?` <b>${n}</b>`:''}`}
   const it=(k,v,sub,title,cls,eco)=>`<div class="res ${cls||''}${eco?' click':''}" title="${title}"${cls&&cls.includes('click')?' data-p="1"':''}${eco?` data-e="${eco}"`:''}>${ic(k)}<b>${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
   const y=(G.hist&&G.hist[0])||{p:{},c:{}},net=rs=>rs.reduce((a,r)=>a+(y.p[r]||0)-(y.c[r]||0),0),tr=rs=>{if(!G.hist||!G.hist.length)return'';const n=Math.round(net(rs));return n>0?'+'+n:n<0?''+n:'='};
   if(!G.founded){$('resbar').innerHTML='<div class="res"><small>Choisissez un emplacement pour fonder votre village</small></div>';$('date').innerHTML=`${season()}<small>Avant la fondation</small>`;
@@ -2748,6 +2776,9 @@ $('info').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!
     $('qhead').addEventListener('pointermove',mv);$('qhead').addEventListener('pointerup',up)});
   addEventListener('resize',place)}
 $('bWorld').addEventListener('click',()=>{if(G.founded)toggleWorld()});
+$('bView').addEventListener('click',()=>{if(G.founded)toggleView()});
+$('viewP').addEventListener('click',e=>{const b=e.target.closest('[data-va]');if(!b)return;const a=b.dataset.va,v=b.dataset.vv;if(a==='close'){$('viewP').hidden=true;return}
+  if(a==='vn')VIEW.vn=v;else if(a==='hb')VIEW.hb=v;else if(a==='t')VIEW[v]=VIEW[v]?0:1;saveView();renderView()});
 $('bSites').addEventListener('click',()=>{if(G.founded)select(sel&&sel.sites?null:{sites:1})});
 $('world').addEventListener('click',e=>{const c=e.target.closest('[data-w]');if(c){G.world.sel=+c.dataset.w;renderWorld();return}const a=e.target.closest('[data-wa]');if(a&&!a.disabled){worldAct(a.dataset.wa);renderWorld();updateHUD()}});
 $('crest').addEventListener('click',()=>{if(G.founded)select(sel&&sel.chron?null:{chron:1})});
@@ -2782,7 +2813,7 @@ function updateHint(){let h='';
   else if(tool&&tool.b)h=`<b>${DEF[tool.b].name}</b> — clic : poser le chantier · <b>R</b> : orienter · clic droit / Échap : annuler${DEF[tool.b].water?' · doit toucher l’eau':''}`;
   else if(tool&&tool.z==='demolish')h='<b>Démolir</b> — cliquez un bâtiment · Échap : annuler';
   else if(tool)h=`<b>${ZT[tool.z].name}</b> — cliquez-glissez pour peindre · Échap : annuler`;
-  else h='<b>Glisser</b> : déplacer · <b>clic droit glissé</b> : pivoter · <b>molette</b> : zoom · <b>ZQSD</b> : déplacer · <b>A/E</b> : rotation 90° · <b>Espace</b> : pause · <b>M</b> : monde · <b>I</b> : intendant · <b>H</b> : hiérarchie · <b>C</b> : chantiers · <b>1-4</b> : vitesse';
+  else h='<b>Glisser</b> : déplacer · <b>clic droit glissé</b> : pivoter · <b>molette</b> : zoom · <b>ZQSD</b> : déplacer · <b>A/E</b> : rotation 90° · <b>Espace</b> : pause · <b>M</b> : monde · <b>I</b> : intendant · <b>H</b> : hiérarchie · <b>C</b> : chantiers · <b>V</b> : affichage · <b>1-4</b> : vitesse';
   const mn=!tool&&hintMin;$('hint').classList.toggle('min',mn);if(mn)h='<b>?</b> Commandes';else if(!tool)h+=' · <span style="opacity:.7">(clic pour réduire)</span>';$('hint').innerHTML=h}
 
 /* ---------------- entrées ---------------- */
@@ -2825,10 +2856,10 @@ function setFollow(id){follow=id;const el=$('follow');if(!id){el.hidden=true;ret
 function followHUD(){const el=$('follow');if(!follow){el.hidden=true;return}const v=vById(follow);if(!v){setFollow(0);return}
   const role=v.noble?nobleTitle(v):v.age<14?(v.age<4?'Nourrisson':'Enfant'):(JOB[jobType(v)]||'Sans emploi'),log=(G.chron||[]).filter(e=>e.t.includes(v.name)).slice(0,2);
   el.innerHTML=`<div class="fh"><b>Vous suivez ${v.name}</b><span>${v.age} ans · ${role}</span></div><div>${actOf(v)}${v.carry?' · porte '+v.camt+' '+rn(v.carry):''} · humeur ${v.happy|0} %${v.sick?' · malade':''}</div>${log.length?`<div class="names">${log.map(e=>`Jour ${e.d} : ${e.t}`).join('<br>')}</div>`:''}<div class="row"><button data-fa="sel">Fiche</button><button data-fa="stop">Arrêter</button></div>`}
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=1;const k=e.key.toLowerCase();if(k==='m'&&G.founded){toggleWorld();return}if(k==='i'&&G.founded){select(sel&&sel.stew?null:{stew:1});return}if(k==='c'&&G.founded){select(sel&&sel.sites?null:{sites:1});return}if(k==='h'&&G.founded){if($('hier').hidden)openHier();else $('hier').hidden=true;return}
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=1;const k=e.key.toLowerCase();if(k==='m'&&G.founded){toggleWorld();return}if(k==='i'&&G.founded){select(sel&&sel.stew?null:{stew:1});return}if(k==='c'&&G.founded){select(sel&&sel.sites?null:{sites:1});return}if(k==='v'&&G.founded){toggleView();return}if(k==='h'&&G.founded){if($('hier').hidden)openHier();else $('hier').hidden=true;return}
   if(e.code==='KeyQ')rot90(-1);if(e.code==='KeyE')rot90(1);if(e.code==='KeyR'&&tool&&tool.b)tool.r=(tool.r+1)%4;
   if(k===' '){e.preventDefault();setSpeed(speed?0:1)}if(k==='1')setSpeed(1);if(k==='2')setSpeed(2);if(k==='3')setSpeed(5);if(k==='4')setSpeed(10);
-  if(k==='escape'){if(!$('treeM').hidden){$('treeM').hidden=true;return}if(!$('hier').hidden){$('hier').hidden=true;return}if(!$('chainM').hidden){$('chainM').hidden=true;return}if(follow){setFollow(0);return}if(tool&&!tool.found)setTool(null);else if(sel)select(null);else if(openCat){openCat=null;buildTabs();refreshMenu()}else toggleSys()}});
+  if(k==='escape'){if(!$('treeM').hidden){$('treeM').hidden=true;return}if(!$('hier').hidden){$('hier').hidden=true;return}if(!$('chainM').hidden){$('chainM').hidden=true;return}if(!$('viewP').hidden){$('viewP').hidden=true;return}if(follow){setFollow(0);return}if(tool&&!tool.found)setTool(null);else if(sel)select(null);else if(openCat){openCat=null;buildTabs();refreshMenu()}else toggleSys()}});
 addEventListener('keyup',e=>{keys[e.code]=0});
 function rot90(d){const q=Math.round((cam.thT-Math.PI/4)/(Math.PI/2));cam.thT=Math.PI/4+(q+d)*Math.PI/2}
 $('rotL').onclick=()=>rot90(-1);$('rotR').onclick=()=>rot90(1);
@@ -2959,7 +2990,7 @@ function frame(now){const rdt=Math.min(.1,(now-last)/1000);last=now;animT+=rdt;
 resize();buildSprites();buildIcons();
 if(!load('royaume_v05_auto'))startNew();else toast(`Bon retour à ${G.name}.`);
 buildTabs();setSpeed(1);updateHint();updateHUD();
-window.__R={get G(){return G},roadTodo,roadWork,openChains,mkCaravan,updateCaravans,waterPath,get ALLEY(){return ALLEY},alleyScan,redrawAll,taxDay,treasuryDay,takeLoan,repayLoan,extraTax,hasAdm,UPK,stew,stewardTick,stewNeeds,stewAdvice,jobPrio,FACT,factionsDay,facRequest,facOf,openHier,appointGov,govDay,govCands,fireGov,govHTML,DIS,infect,hospiceDay,hireMercs,militaryDay,wmax,healDay,lifeDay,openTree,treeLayout,setFollow,get follow(){return follow},actOf,spawnHouse,hamletDay,houseDemand,advice,computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
+window.__R={get G(){return G},VIEW,toggleView,vMatch,roadTodo,roadWork,openChains,mkCaravan,updateCaravans,waterPath,get ALLEY(){return ALLEY},alleyScan,redrawAll,taxDay,treasuryDay,takeLoan,repayLoan,extraTax,hasAdm,UPK,stew,stewardTick,stewNeeds,stewAdvice,jobPrio,FACT,factionsDay,facRequest,facOf,openHier,appointGov,govDay,govCands,fireGov,govHTML,DIS,infect,hospiceDay,hireMercs,militaryDay,wmax,healDay,lifeDay,openTree,treeLayout,setFollow,get follow(){return follow},actOf,spawnHouse,hamletDay,houseDemand,advice,computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
 requestAnimationFrame(frame);
 }
 </script>
