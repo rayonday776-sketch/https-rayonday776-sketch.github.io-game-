@@ -3,6 +3,20 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.22.1 — seuils de commerce et habitants retenus
+
+- **Seuils de commerce** (fiche du comptoir ou du port) : pour chaque ressource, vous fixez un seuil et un mode.
+  - **Vendre** : l'excédent au-dessus du seuil est vendu.
+  - **Acheter** : de quoi atteindre le seuil est acheté.
+  - **Les deux**.
+  - À l'arrivée de chaque caravane ou navire, l'intendant fait les échanges tout seul.
+  - Les marchands sont prévenus : ils viennent avec vos commandes et rachètent vos surplus, deux de chaque au plus par passage.
+  - Vous réglez les achats maximum par passage (25 à 500 or) et l'or toujours gardé au trésor (0 à 200).
+  - Les opérations apparaissent dans la chronique et dans le livre de comptes (« Seuils de commerce »).
+  - Chaque ville a ses propres seuils.
+- **Retenir les habitants mécontents** : une option du menu (Options de jeu), aussi réglable dans la fiche de chaque ville. Activée, personne ne quitte la ville par misère ou par faim : les gens restent, avec leur moral bas.
+- La file de recherche est commune à tout le royaume, comme la recherche en cours.
+
 ## Version 0.22 — recherche à l'établi et densité des maisons
 
 - **La recherche prend du temps** : plus de points accumulés qui débloquent une technologie d'un coup.
