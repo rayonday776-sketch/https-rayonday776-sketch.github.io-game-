@@ -3,6 +3,26 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.25 — nos propres caravanes
+
+- **Expéditions depuis l'écurie** : dans la fiche de l'écurie (avec son palefrenier), vous affrétez votre propre caravane.
+  - **Destination** au choix :
+    - trois marchés lointains : la Hanse des Rivières (3 jours), la Ligue des Ports du Ponant (4 jours), les Foires de Champrel (5 jours) ;
+    - la capitale du royaume rival : fermée en guerre ; sans traité de commerce, la douane prend 10 % ;
+    - les villages dissidents : ils paient cher les vivres, et leur en vendre adoucit leur rancœur ;
+    - nos autres villes : la caravane y livre son chargement et peut en rapporter des marchandises.
+  - **Chargement** : jusqu'à 40 marchandises. Chaque marché recherche certains produits et les paie bien au-dessus du cours. Plus le marché est loin, mieux il paie.
+  - **Escorte** : sans escorte, gardes engagés (12 or) ou escorte armée (28 or). Le risque de brigands s'affiche avant le départ.
+  - **Retour** : rapporter l'or seulement, ou en dépenser une partie en produits du lieu (épices et vin au Ponant, fer et outils de la Hanse…).
+- **Un voyage visible** : le chariot, à la bannière bleue, quitte l'écurie puis disparaît au bord de la carte. Sur la carte du monde, il avance le long de son itinéraire en pointillés. Au retour, on le voit rentrer jusqu'à l'écurie.
+- **Incidents de route**, avec un choix à faire :
+  - brigands : payer la rançon, abandonner un tiers du chargement ou résister ;
+  - péage seigneurial : payer, ou faire un détour par les bois ;
+  - affaire en chemin : un marchand brade un lot ;
+  - essieu brisé, neige en hiver.
+- **Bilan** : la fiche de l'écurie garde les 6 dernières expéditions, avec leur gain net. Les recettes et frais apparaissent dans le livre de comptes (« Expéditions »).
+- Une écurie envoie une caravane à la fois : bâtissez-en d'autres pour en faire partir plusieurs. Les expéditions continuent quand vous gouvernez une autre ville ; leurs marchandises rentrent dans la ville de départ.
+
 ## Version 0.24 — des bâtiments qui ne se ressemblent plus
 
 - **Une vingtaine de bâtiments redessinés** avec leur propre silhouette :

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Royaume — v0.24</title>
+<title>Royaume — v0.25</title>
 <meta name="claude:search" content="Royaume est un jeu de gestion et de construction de village médiéval dans le navigateur, en 2D isométrique façon pixel art avec rotation libre de la caméra. On choisit où fonder son village, on peint des zones résidentielles, on affecte bâtisseurs, bûcherons, pêcheurs, fermiers, meuniers et boulangers, on construit ponts, entrepôts et chaînes de production, et l'on traverse les saisons jusqu'à l'hiver enneigé. City-builder inspiré de Foundation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -203,7 +203,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 <div id="sys" hidden>
   <div class="panel">
     <h2>Royaume</h2>
-    <p>Chroniques d'un nouveau monde · version 0.24</p>
+    <p>Chroniques d'un nouveau monde · version 0.25</p>
     <button id="bResume">Reprendre</button>
     <button id="bSave">Sauvegarde rapide</button>
     <button id="bLoad">Sauvegardes…</button>
@@ -225,7 +225,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 {
 'use strict';
 /* ================================================================
-   ROYAUME v0.24 — city-builder médiéval, 2D isométrique pixel art
+   ROYAUME v0.25 — city-builder médiéval, 2D isométrique pixel art
    G = état d'UNE ville (prévu pour plusieurs villes reliées plus tard).
    Ressources stockées physiquement dans les bâtiments de stockage.
    ================================================================ */
@@ -458,7 +458,7 @@ const DEF={
  port:{name:'Port',cat:'com',w:3,h:3,cost:{planks:40,stone:20},gold:30,workers:2,bt:28,water:1,tier:1,desc:'À bâtir au bord de l’eau. Des navires marchands y accostent : plus de marchandises, toujours du vin ou des épices, et une bourse bien remplie pour acheter vos produits.'},
  tradehouse:{name:'Maison de négoce',cat:'com',w:3,h:2,cost:{planks:25,stone:20},gold:30,workers:2,bt:24,tier:1,desc:'Ses négociants signent des contrats avec les royaumes voisins et les ligues marchandes : livrez une commande avant l’échéance et touchez une belle somme. Affiche les cours du marché.'},
  toll:{name:'Péage',cat:'com',w:2,h:2,cost:{wood:15,stone:15},workers:1,bt:12,tier:0,desc:'Un péager taxe chaque caravane (4 à 13 or) et chaque pèlerin (1 or) qui entre en ville. Les marchands, agacés, viennent un jour plus tard.'},
- stable:{name:'Écurie',cat:'com',w:3,h:2,cost:{wood:25,planks:10},workers:1,bt:16,tier:0,desc:'Relais pour les attelages : les caravanes viennent plus souvent (tous les 3 à 5 jours) et apportent plus de marchandises.'},
+ stable:{name:'Écurie',cat:'com',w:3,h:2,cost:{wood:25,planks:10},workers:1,bt:16,tier:0,desc:'Relais pour les attelages : les caravanes viennent plus souvent (tous les 3 à 5 jours) et apportent plus de marchandises. Le palefrenier attelle aussi notre propre caravane, qui part vendre au loin.'},
 };
 const CATS=[{id:'zone',name:'Aménagement',icon:'flag'},{id:'food',name:'Nourriture',icon:'wheat'},{id:'prod',name:'Production',icon:'axe'},{id:'store',name:'Stockage',icon:'crate'},{id:'serv',name:'Services',icon:'bucket'},{id:'relig',name:'Religion',icon:'bell'},{id:'mil',name:'Militaire',icon:'shield'},{id:'elev',name:'Élevage',icon:'sheep'},{id:'nob',name:'Noblesse',icon:'crown'},{id:'com',name:'Commerce',icon:'gold'},{id:'adm',name:'Administration',icon:'scroll'}];
 const ZT={res:{name:'Zone résidentielle',icon:'house',desc:'Les colons y bâtissent leurs maisons.'},field:{name:'Champs',icon:'wheat',desc:'Cultivés par les fermes proches. Vert = terre fertile.'},
@@ -1833,7 +1833,7 @@ function simStep(dt){
   for(const p of SMOKE)p.t+=dt;SMOKE=SMOKE.filter(p=>p.t<3);for(const p of SPLASH)p.t+=dt;SPLASH=SPLASH.filter(p=>p.t<1.2);
   pilgTick(dt);accS+=dt;if(accS>1.2){accS=0;const w=pick(WATER);if(w!==undefined&&G.fish[w]>=2&&!G.bridge[w])SPLASH.push({x:w%N+.3+rnd()*.4,y:((w/N)|0)+.3+rnd()*.4,t:0})}
   acc1+=dt;if(acc1>=1){acc1-=1;slowTick()}
-  accH+=dt;if(accH>=3){accH=0;spawnHouse();tryUpgrade();stewardTick();ownerTick()}
+  accH+=dt;if(accH>=3){accH=0;spawnHouse();tryUpgrade();stewardTick();ownerTick();expTick()}
   accI+=dt;if(accI>=12){accI=0;migration()}}
 function dawn(){const p=pop();const AF=FOOD.filter(r=>G.diet[r]);const types=AF.filter(r=>total(r)>0).length;G.variety=types;let eaten=0;
   let need=p;for(const h of G.buildings){if(!h.pan||!h.residents.length)continue;for(let k=0;k<h.residents.length&&need>0;k++){let br=null,bn=0;for(const r in h.pan)if(G.diet[r]&&h.pan[r]>bn){bn=h.pan[r];br=r}if(!br||bn<1)break;h.pan[br]-=1;if(h.pan[br]<.001)delete h.pan[br];eaten++;need--;stat('c',br,1)}
@@ -2094,10 +2094,10 @@ function waterPath(w){const D=new Int32Array(N*N).fill(-1),par=new Int32Array(N*
 function sailStep(c,dt,list){if(c.wi>=list.length)return true;const [tx,ty]=ti(list[c.wi]),gx=tx+.5,gy=ty+.5,dx=gx-c.x,dy=gy-c.y,d=Math.hypot(dx,dy),sp=dt*(1.6+.3*(3-(c.sz||2)));
   if(d<=sp){c.x=gx;c.y=gy;c.wi++}else{c.x+=dx/d*sp;c.y+=dy/d*sp;const a=Math.atan2(dy,dx);c.hd=c.hd==null?a:c.hd+Math.atan2(Math.sin(a-c.hd),Math.cos(a-c.hd))*Math.min(1,dt*3)}c.mv=1;return c.wi>=list.length}
 function updateCaravans(dt){if(!G.car)G.car=[];for(const c of G.car.slice()){const b=getB(c.b),rm=()=>{G.car=G.car.filter(o=>o!==c)};c.mv=0;
-  if(!b&&c.st!=='go'){c.st='go';c.path=null}
+  if(c.own&&c.st==='come'&&!b){expArrived(c);rm();continue}if(!b&&c.st!=='go'){c.st='go';c.path=null}
   if(c.sea&&c.wp&&c.st==='come'){if(sailStep(c,dt,c.wp))carArrive(c,b);continue}
   if(c.sea&&c.wp&&c.st==='go'){if(sailStep(c,dt,c.back||(c.back=c.wp.slice().reverse(),c.wi=0,c.back)))rm();continue}
-  if(c.st==='come'){if(!c.path&&!foeGo(c,entry(b))){if(tileOf(c)===entry(b))carArrive(c,b);else rm();continue}if(foeStep(c,dt,1.5))carArrive(c,b)}
+  if(c.st==='come'){if(!c.path&&!foeGo(c,entry(b))){if(c.own){expArrived(c);rm()}else if(tileOf(c)===entry(b))carArrive(c,b);else rm();continue}if(foeStep(c,dt,1.5)){if(c.own){expArrived(c);rm()}else carArrive(c,b)}}
   else if(c.st==='stay'){if(clock()>c.until){if(c.sea&&!c.wp){rm();continue}c.st='go';c.path=null;c.back=null}}
   else{if(c.sea){rm();continue}if(c.exit==null)c.exit=edgeTile();if(!c.path&&!foeGo(c,c.exit)){rm();continue}if(foeStep(c,dt,1.5))rm()}}}
 /* ---- cours du marché, contrats, foire, péage ---- */
@@ -2141,6 +2141,116 @@ function tradeDay(){G.car=G.car||[];pxDay();contrDay();fairDay();const st=G.buil
   for(const b of G.buildings){if((b.type!=='post'&&b.type!=='port')||b.built<1||!b.workers.length)continue;
     if(b.nextC==null){b.nextC=G.day+1;continue}if(G.day<b.nextC||G.car.some(c=>c.b===b.id))continue;
     spawnCaravan(b,b.type==='port');b.nextC=G.day+(st?3:5)+(rnd()*3|0)+(cnt('toll')?1:0)}}
+/* ---- expéditions de l’écurie : nos propres caravanes partent vendre au loin ---- */
+const EXPCAP=40,EXPMK={
+ hanse:{n:'la Hanse des Rivières',d:3,want:['wheat','planks','wool','beer','stone'],sell:['cloth','iron','tools'],risk:.05,dir:[0,-1]},
+ ponant:{n:'la Ligue des Ports du Ponant',d:4,want:['cloth','cheese','beer','wood','meat'],sell:['spices','wine','fish'],risk:.06,dir:[-1,.3]},
+ champ:{n:'les Foires de Champrel',d:5,want:['furs','weapons','tools','armor','remedies','cloth'],sell:['iron','wine','spices'],risk:.08,dir:[1,.1]}};
+const EXESC=[{n:'Sans escorte',c:0,k:1},{n:'Gardes engagés',c:12,k:.5},{n:'Escorte armée',c:28,k:.2}];
+let EXF={dest:null,cargo:{},esc:1,ret:'gold'};
+const expS=()=>G.exp=G.exp||{list:[],log:[]};
+const wDist=(a,b)=>{const W=G.world;if(!W||a==null||b==null)return 3;const A=W.cells[a],B=W.cells[b];return Math.abs(A.x-B.x)+Math.abs(A.y-B.y)};
+function expDests(){const out=[],W=G.world,cur=curCell();
+  for(const k in EXPMK){const m=EXPMK[k];out.push({k,n:m.n,d:m.d,want:m.want,sell:m.sell,risk:m.risk,far:1,dir:m.dir})}
+  if(W){const rv=W.rival,cap=W.cells.find(c=>c.own==='r'&&c.cap)||W.cells.find(c=>c.own==='r');
+    if(cap&&!rv.dead){const r=mulberry((G.seed|0)+Math.floor(G.day/7)*13+7),pool=['wheat','cloth','beer','cheese','tools','furs','planks','meat','wool'],want=[];while(want.length<3){const x=pool[r()*pool.length|0];if(!want.includes(x))want.push(x)}
+      out.push({k:'rv',cell:cap.i,n:capF(rv.n),d:Math.max(2,wDist(cur,cap.i)),want,sell:['wine','iron','spices'],risk:.04,rv:1,shut:rv.war?'Fermé : nous sommes en guerre.':rv.att<-40?'Ils refusent nos marchands (attitude trop basse).':null})}
+    for(const c of W.cells){
+      if(c.own==='d'&&wVis(c))out.push({k:'d'+c.i,cell:c.i,n:c.dn,d:Math.max(1,wDist(cur,c.i)),want:['bread','meat','fish','wheat','tools','cheese'],sell:['furs','hides','wood'],risk:.05,dis:1});
+      if(c.own==='p'&&c.i!==cur&&c.city)out.push({k:'p'+c.i,cell:c.i,n:cityName(c.i),d:Math.max(1,wDist(cur,c.i)),want:[],sell:TRADABLE.filter(r=>sTotal(c.city,r)>=10).sort((a,b)=>sTotal(c.city,b)-sTotal(c.city,a)).slice(0,4),risk:.02,own:1})}}
+  return out}
+function expPx(D,r){if(D.own)return 0;const w=D.want.includes(r),rv=G.world&&G.world.rival;let p=pxOf(r)*(w?1.35:.95)*(1+.05*D.d);if(D.dis&&w)p*=1.15;if(D.rv&&!(rv&&rv.treaty))p*=.9;return p}
+function expSale(D,cargo,m=1){let g=0;for(const r in cargo){const n=cargo[r],p=expPx(D,r)*m,a=Math.min(n,25);g+=a*p+(n-a)*p*.7}return Math.round(g)}
+const expRisk=(D,esc)=>1-Math.pow(1-D.risk*EXESC[esc].k*(winter()?1.3:1),2*D.d);
+const expBusy=b=>(G.exp&&G.exp.list||[]).find(e=>e.b===b.id);
+const expLoad=()=>Object.values(EXF.cargo).reduce((a,n)=>a+n,0);
+function expSend(b){const E=expS(),D=expDests().find(x=>x.k===EXF.dest);if(!D)return toast('Choisissez une destination.',1);if(D.shut)return toast(D.shut,1);
+  if(!b.workers.length)return toast('Il faut un palefrenier à l’écurie.',1);if(expBusy(b))return toast('La caravane de cette écurie est déjà sur les routes.',1);
+  const cargo={};let n=0;for(const r in EXF.cargo){const q=Math.min(EXF.cargo[r],Math.floor(total(r)));if(q>0){cargo[r]=q;n+=q}}
+  if(!n&&!(D.own&&EXF.ret!=='gold'))return toast('La caravane est vide : chargez des marchandises.',1);
+  const es=EXESC[EXF.esc],fee=5+2*D.d+es.c;if(G.gold<fee)return toast(`Il faut ${fee} or pour les vivres et l’escorte.`,1);
+  for(const r in cargo)take(r,cargo[r]);G.gold-=fee;led('expe',-fee);
+  const t=clock(),inc=[],rk=D.risk*es.k*(winter()?1.3:1);
+  for(const leg of['out','back']){if(rnd()<1-Math.pow(1-rk,D.d))inc.push({leg,f:.2+rnd()*.6,k:'brig'});
+    else if(rnd()<.3)inc.push({leg,f:.15+rnd()*.7,k:pick(leg==='out'?['toll','wheel','deal']:['toll','wheel'].concat(winter()?['snow']:[]))})}
+  const e={id:G.nid++,b:b.id,o:curCell(),dest:D.k,cell:D.cell??null,dir:D.dir||null,dn:D.n,d:D.d,cargo,esc:EXF.esc,ret:D.own||D.sell.includes(EXF.ret)?EXF.ret:'gold',st:'out',t0:t,ta:t+D.d,name:pick(CARN),gold:0,got:{},fee,inc,note:[]};
+  E.list.push(e);EXF.cargo={};G.car=G.car||[];
+  const c={id:G.nid++,own:1,exp:e.id,sea:0,sz:0,b:b.id,name:e.name,off:{},want:{},purse:0,st:'go',x:0,y:0,path:null,pi:0,fx:1};const[x,y]=ti(entry(b));c.x=x+.5;c.y=y+.5;G.car.push(c);
+  const what=n?Object.entries(cargo).map(([r,q])=>q+' '+rn(r)).join(', '):'à vide';
+  chron(`La caravane de maître ${e.name} quitte ${G.name} pour ${D.n} (${what}${es.c?', '+es.n.toLowerCase():''}).`,'flag');toast(`La caravane part pour ${D.n} : retour vers le jour ${Math.ceil(t+2*D.d)}.`)}
+/* chargement : vivant (e.cargo à l’aller, e.got + e.gold au retour) */
+function expCut(e,f){const L=e.st==='back'?e.got:e.cargo;let lost=0;for(const r in L){const q=Math.round(L[r]*f);L[r]-=q;lost+=q;if(L[r]<=0)delete L[r]}if(e.st==='back'){const g=Math.round(e.gold*f);e.gold-=g;lost+=g}return lost}
+function expIncident(e,k){const W=e.st==='back'?'sur le chemin du retour':'en route vers '+e.dn,nm=`maître ${e.name}`;
+  if(k==='wheel'){const dl=.5+rnd()*.5;if(e.st==='back')e.tb+=dl;else e.ta+=dl;e.note.push('essieu brisé');chron(`La caravane de ${nm} casse un essieu ${W} : une demi-journée de perdue.`,'x');return}
+  if(k==='snow'){e.tb+=1;e.note.push('neige');chron(`La neige bloque la caravane de ${nm} ${W} : un jour de retard.`,'snow');return}
+  if(k==='toll'){const fee=6+e.d*2;askEvent('Péage seigneurial',`La caravane de ${nm}, ${W}, arrive à un pont gardé. Le sire du lieu réclame ${fee} or pour laisser passer les chariots.`,[
+      {l:`Payer le péage (−${fee} or)`,ok:G.gold>=fee,d:chip('passage immédiat','g'),f:()=>{G.gold-=fee;led('expe',-fee);e.note.push('péage payé')}},
+      {l:'Contourner par les bois',d:chip('+1 jour','n')+chip('risque de brigands','n'),f:()=>{if(e.st==='back')e.tb+=1;else e.ta+=1;e.note.push('détour');if(rnd()<.25*EXESC[e.esc].k*2)e.inc.push({leg:e.st,f:.97,k:'brig'})}}],{side:1});return}
+  if(k==='deal'){const r=pick(['spices','wine','furs','cloth','iron']),q=10+(rnd()*3|0)*5,pp=Math.max(1,Math.round(pxOf(r)*.55)),cost=q*pp;
+    askEvent('Une affaire en chemin',`Dans une auberge ${W}, ${nm} croise un marchand pressé qui brade ${q} ${rn(r)} à ${pp} or l’unité (le cours est à ${pxOf(r).toFixed(1)}). Il rapporterait le lot au retour.`,[
+      {l:`Acheter le lot (−${cost} or)`,ok:G.gold>=cost,d:chip(`+${q} ${rn(r)} au retour`,'g'),f:()=>{G.gold-=cost;led('expe',-cost);e.got[r]=(e.got[r]||0)+q;e.note.push(`${q} ${rn(r)} achetés en chemin`)}},
+      {l:'Passer son chemin',d:'',f:()=>{}}],{side:1});return}
+  if(k==='brig'){const es=e.esc;
+    if(es===2&&rnd()<.85){const loot=5+(rnd()*12|0);G.gold+=loot;led('expe',loot);e.note.push('brigands repoussés');chron(`Des brigands attaquent la caravane de ${nm} ${W} : l’escorte armée les met en fuite et ramasse ${loot} or abandonnés.`,'shield');toast(`L’escorte de la caravane repousse des brigands (+${loot} or).`);return}
+    const val=e.st==='back'?e.gold+Object.entries(e.got).reduce((a,[r,q])=>a+q*pxOf(r),0):Object.entries(e.cargo).reduce((a,[r,q])=>a+q*pxOf(r),0),ran=Math.max(10,Math.round(val*.25)),win=es===1?.55:es===2?.8:.25;
+    askEvent('Brigands sur la route !',`Une bande de brigands arrête la caravane de ${nm} ${W}. Ils exigent ${ran} or, ou une bonne part du chargement.${es?' Les gardes attendent vos ordres.':' Le convoyeur est seul avec ses chevaux.'}`,[
+      {l:`Payer la rançon (−${ran} or)`,ok:G.gold>=ran,d:chip('rien n’est perdu','g'),f:()=>{G.gold-=ran;led('expe',-ran);e.note.push('rançon payée');chron(`${capF(nm)} paie ${ran} or de rançon aux brigands.`,'x')}},
+      {l:'Leur abandonner un tiers',d:chip('−33 % du chargement','n'),f:()=>{expCut(e,.33);e.note.push('un tiers pillé');chron(`Les brigands emportent un tiers du chargement de ${nm}.`,'x')}},
+      {l:'Résister',d:chip(`chance de succès ${Math.round(win*100)} %`,'')+chip('échec : −70 %','n'),f:()=>{if(rnd()<win){e.note.push('brigands repoussés');chron(`${capF(nm)} et ses hommes repoussent les brigands !`,'shield');toast('Les brigands sont repoussés !')}else{expCut(e,.7);e.hurt=1;e.note.push('pillée');chron(`La caravane de ${nm} est pillée ${W} : presque tout est perdu.`,'x');toast('La caravane a été pillée.',1)}}}],{side:1})}}
+function expMarket(e){const D=expDests().find(x=>x.k===e.dest)||(e.dest[0]==='p'?{own:1,cell:e.cell,n:e.dn,d:e.d,want:[],sell:[]}:{n:e.dn,d:e.d,want:[],sell:[],risk:.05}),W=G.world,rv=W&&W.rival;
+  e.st='back';e.ts=clock();e.tb=e.ts+e.d;
+  if(D.rv&&rv&&rv.war){e.cargo={};e.note.push('saisie');chron(`Guerre ! Les gardes ${rvDu(rv.n)} saisissent le chargement de maître ${e.name}, qui rentre les mains vides.`,'sword');toast('Notre caravane a été saisie par l’ennemi.',1);return}
+  if(D.own){const cc=D.cell===curCell()?null:W.cells[D.cell].city;if(D.cell!==curCell()&&!cc){e.got={...e.cargo};e.cargo={};e.note.push('ville introuvable');return}
+    for(const r in e.cargo){if(cc)sAdd(cc,r,e.cargo[r]);else addAny(r,e.cargo[r])}const brought=Object.entries(e.cargo).map(([r,q])=>q+' '+rn(r)).join(', ');e.cargo={};
+    if(e.ret!=='gold'){const has=cc?sTotal(cc,e.ret):total(e.ret),q=Math.min(EXPCAP,Math.floor(has*.6));if(q>0){if(cc)sTake(cc,e.ret,q);else take(e.ret,q);e.got[e.ret]=(e.got[e.ret]||0)+q}}
+    chron(`Maître ${e.name} arrive à ${D.n}${brought?' et y livre '+brought:''}${e.got[e.ret]?' ; il repart avec '+e.got[e.ret]+' '+rn(e.ret):''}.`,'flag');return}
+  const m=.85+rnd()*.35,g=expSale(D,e.cargo,m),mood=m>1.1?'les cours sont excellents':m<.92?'le marché est morose':'les affaires sont correctes';e.sold=e.cargo;e.cargo={};e.gold=g;
+  if(D.dis&&W){const c=W.cells[D.cell];if(c)c.att=(c.att||0)+5}if(D.rv&&rv)rv.att=clamp(rv.att+3,-100,100);
+  let bt='';if(e.ret!=='gold'&&D.sell.includes(e.ret)){const pb=pxOf(e.ret)*.75*(D.rv&&rv&&rv.treaty?.9:1),q=Math.min(EXPCAP,Math.floor(e.gold*.6/pb));if(q>0){e.gold-=Math.round(q*pb);e.got[e.ret]=(e.got[e.ret]||0)+q;bt=` et achète ${q} ${rn(e.ret)}`}}
+  chron(`À ${D.n}, ${mood} : maître ${e.name} vend son chargement ${g} or${bt}.${D.dis?' Les dissidents apprécient nos vivres.':''}`,'gold');toast(`Caravane à ${D.n} : vendue ${g} or${bt}.`)}
+function expHome(e){const E=expS();if(!E.list.includes(e))return;E.list=E.list.filter(o=>o!==e);const away=G.world&&e.o!==curCell(),oc=away&&G.world.cells[e.o]&&G.world.cells[e.o].city;
+  G.gold+=e.gold;if(e.gold)led('expe',e.gold);for(const r in e.got){if(oc)sAdd(oc,r,e.got[r]);else addAny(r,e.got[r])}
+  const got=Object.entries(e.got).map(([r,q])=>q+' '+rn(r)),net=e.gold-e.fee,sum=[e.gold?e.gold+' or':null,...got].filter(Boolean).join(', ')||'rien';
+  E.log.unshift({d:G.day,dn:e.dn,name:e.name,t:sum,net,note:e.note.join(', ')});E.log.length=Math.min(E.log.length,6);
+  chron(`La caravane de maître ${e.name} rentre de ${e.dn}${away?' à '+cityName(e.o):''} : ${sum}${e.note.length?' ('+e.note.join(', ')+')':''}.`,'gold');toast(`Retour de la caravane de ${e.dn} : ${sum}.`)}
+function expTick(){const E=G.exp;if(!E||!E.list.length)return;const t=clock();
+  for(const e of E.list.slice()){
+    for(const i of e.inc){if(i.done||i.leg!==e.st)continue;const a=e.st==='out'?e.t0:e.ts,b=e.st==='out'?e.ta:e.tb;if(t>=a+(b-a)*i.f){i.done=1;expIncident(e,i.k)}}
+    if(e.st==='out'&&t>=e.ta)expMarket(e);
+    else if(e.st==='back'&&t>=e.tb){const b=getB(e.b);
+      if((!G.world||e.o===curCell())&&b&&b.built>=1){e.st='arr';e.tz=t;G.car=G.car||[];const c={id:G.nid++,own:1,exp:e.id,sea:0,sz:0,b:b.id,name:e.name,off:{},want:{},purse:0,st:'come',x:0,y:0,path:null,pi:0,fx:1},[x,y]=ti(edgeTile());c.x=x+.5;c.y=y+.5;
+        if(foeGo(c,entry(b))){G.car.push(c);toast(`La caravane de maître ${e.name} est en vue !`)}else expHome(e)}
+      else expHome(e)}
+    else if(e.st==='arr'&&t-e.tz>1.2)expHome(e)}}
+function expArrived(c){const e=(G.exp&&G.exp.list||[]).find(o=>o.id===c.exp);if(e&&e.st==='arr')expHome(e)}
+function expStatus(e){const t=clock();if(e.st==='out')return[`en route vers ${e.dn}`,clamp((t-e.t0)/(e.ta-e.t0),0,1)*.5,`arrivée jour ${Math.floor(e.ta)}`];
+  if(e.st==='back')return[`sur le retour de ${e.dn}`,.5+clamp((t-e.ts)/(e.tb-e.ts),0,1)*.5,`retour jour ${Math.floor(e.tb)}`];return['entre en ville',1,'']}
+/* position de la caravane sur la carte du monde, en cases de la carte (WM) */
+function expPos(e){const W=G.world;if(!W||e.o==null)return null;const g=wGeo(),A=g.ctr[e.o];let B;
+  if(e.cell!=null)B=g.ctr[e.cell];else{const d=e.dir||[1,0],k=Math.min(d[0]>0?(WM+6-A[0])/d[0]:d[0]<0?(-6-A[0])/d[0]:1e9,d[1]>0?(WM+6-A[1])/d[1]:d[1]<0?(-6-A[1])/d[1]:1e9);B=[A[0]+d[0]*k,A[1]+d[1]*k]}
+  const t=clock(),f=e.st==='out'?clamp((t-e.t0)/(e.ta-e.t0),0,1):e.st==='back'?1-clamp((t-e.ts)/(e.tb-e.ts),0,1):0;return{A,B,x:A[0]+(B[0]-A[0])*f,y:A[1]+(B[1]-A[1])*f}}
+function expHTML(b){const E=expS(),BX="style=\"width:auto;padding:0 6px;font:16px 'Jersey 10',monospace\"",on=(x)=>x?' style="width:auto;padding:0 6px;font:16px \'Jersey 10\',monospace;background:#6b4a2a;color:#ffe9a8"':' '+BX;
+  let h=`<h4>${ic('crate')} Expéditions</h4>`;
+  const act=E.list;if(act.length)h+=act.map(e=>{const[s,f,w]=expStatus(e);return`<p class="names">Maître <b>${e.name}</b> ${s} · ${w}${e.esc?' · '+EXESC[e.esc].n.toLowerCase():''}</p><div class="bar"><i style="width:${f*100}%;background:#d4a63c"></i></div>`}).join('');
+  const busy=expBusy(b);
+  if(!b.workers.length)return h+'<p class="st">Il faut un palefrenier pour atteler une caravane.</p>'+expLog();
+  if(busy)return h+'<p class="st">La caravane de cette écurie est sur les routes. Bâtissez une autre écurie pour en envoyer une deuxième.</p>'+expLog();
+  const Ds=expDests();if(!Ds.find(x=>x.k===EXF.dest&&!x.shut))EXF.dest=(Ds.find(x=>!x.shut)||{}).k;const D=Ds.find(x=>x.k===EXF.dest);
+  h+=`<p>Destination</p><div>${Ds.map(x=>`<button data-a="xpd" data-k="${x.k}" ${x.shut?'disabled title="'+x.shut+'"':''}${on(x.k===EXF.dest)}>${x.own?'⌂ ':x.rv?'⚑ ':x.dis?'⚐ ':''}${capF(x.n)} · ${x.d} j</button>`).join(' ')}</div>`;
+  if(!D)return h+expLog();
+  h+=`<p class="names">${D.own?`Notre ville : la caravane y livre son chargement${D.sell.length?' et peut rapporter ce qu’elle a en réserve':''}.`:`On y recherche : <b>${D.want.map(rn).join(', ')}</b> (payé ${Math.round((1.35*(1+.05*D.d)-1)*100)} % au-dessus du cours). On y vend : ${D.sell.map(rn).join(', ')||'—'}.`}${D.rv?(G.world.rival.treaty?' Traité de commerce : pas de taxe.':' Sans traité, leurs douanes prennent 10 %.'):''}${D.dis?' Leur vendre des vivres adoucit leur rancœur.':''}</p>`;
+  for(const r in EXF.cargo)if(EXF.cargo[r]>Math.floor(total(r)))EXF.cargo[r]=Math.floor(total(r));
+  const load=expLoad(),list=[...new Set([...D.want,...TRADABLE])].filter(r=>total(r)>=1||EXF.cargo[r]).slice(0,12);
+  h+=`<p>Chargement <small class="names">(${load} / ${EXPCAP})</small></p>`+(list.length?list.map(r=>{const q=EXF.cargo[r]||0,w=D.want.includes(r);return`<div class="row"><span style="flex:1">${ic(RM[r][1])} ${RM[r][0]}${w?' <small style="color:#9fd07a">recherché</small>':''} <small>(vous : ${Math.floor(total(r))})</small></span>${D.own?'':`<small class="px" style="margin-right:6px">${expPx(D,r).toFixed(1)} or</small>`}<button data-a="xpc" data-r="${r}" data-n="-10" ${BX} ${q?'':'disabled'}>−</button><b style="min-width:28px;text-align:center;display:inline-block">${q}</b><button data-a="xpc" data-r="${r}" data-n="10" ${BX} ${load<EXPCAP&&total(r)>q?'':'disabled'}>+</button></div>`}).join(''):'<p class="names">Rien à charger dans les réserves.</p>');
+  h+=`<p>Escorte</p><div>${EXESC.map((x,i)=>`<button data-a="xpe" data-i="${i}"${on(EXF.esc===i)}>${x.n}${x.c?' ('+x.c+' or)':''}</button>`).join(' ')}</div>`;
+  if(D.sell.length){if(EXF.ret!=='gold'&&!D.sell.includes(EXF.ret))EXF.ret='gold';h+=`<p>Au retour, rapporter</p><div><button data-a="xpr" data-r="gold"${on(EXF.ret==='gold')}>${D.own?'Rien':'L’or seulement'}</button> ${D.sell.map(r=>`<button data-a="xpr" data-r="${r}"${on(EXF.ret===r)}>${ic(RM[r][1])} ${rn(r)}</button>`).join(' ')}</div>${D.own?'':'<p class="names">Il y dépense jusqu’à 60 % de la vente, à 75 % du cours.</p>'}`}else EXF.ret='gold';
+  const fee=5+2*D.d+EXESC[EXF.esc].c,est=expSale(D,EXF.cargo),pr=expRisk(D,EXF.esc),rl=pr<.12?'faible':pr<.3?'moyen':'élevé';
+  h+=`<div class="need"><span>${D.own?'Livraison':'Vente estimée'}</span><span class="px">${D.own?load+' marchandises':'≈ '+est+' or'}</span></div><div class="need"><span>Frais (vivres, escorte)</span><span>${fee} or</span></div><div class="need"><span>Aller-retour</span><span>${2*D.d} jours</span></div><div class="need"><span>Risque de brigands</span><span style="color:${pr<.12?'#9fd07a':pr<.3?'#f0d9a0':'#e89a80'}">${rl} (${Math.round(pr*100)} %)</span></div>`;
+  h+=`<div class="row"><button data-a="xpgo" ${BX} ${(load||(D.own&&EXF.ret!=='gold'))&&G.gold>=fee?'':'disabled'}>Faire partir la caravane</button></div>`;
+  return h+expLog()}
+function expLog(){const L=(G.exp&&G.exp.log)||[];return L.length?`<p>Dernières expéditions</p>`+L.map(o=>`<p class="names">Jour ${o.d} · ${capF(o.dn)} : ${o.t} <b style="color:${o.net>=0?'#9fd07a':'#e89a80'}">(${o.net>=0?'+':''}${o.net} or net)</b>${o.note?' — '+o.note:''}</p>`).join(''):''}
+function expAct(k,a,b){if(k==='xpd'){EXF.dest=a.dataset.k}else if(k==='xpc'){const r=a.dataset.r,n=+a.dataset.n,cur=EXF.cargo[r]||0,room=EXPCAP-expLoad();let q=cur+(n>0?Math.min(n,room):n);q=clamp(q,0,Math.floor(total(r)));if(q)EXF.cargo[r]=q;else delete EXF.cargo[r]}
+  else if(k==='xpe')EXF.esc=+a.dataset.i;else if(k==='xpr')EXF.ret=a.dataset.r;else if(k==='xpgo')expSend(b)}
 /* ---- seuils de commerce : l’intendant vend l’excédent et rachète jusqu’au seuil ---- */
 const THRB=[25,50,100,200,500],THRK=[0,25,50,100,200];
 function thrS(){const T=G.thr=G.thr||{};for(const r in T){const t=T[r];if('n' in t){const m=t.m??2;T[r]={lo:m!==0?t.n:null,hi:m!==1?t.n:null}}}return T}
@@ -2207,7 +2317,7 @@ function drawCar(c,o){const [sx,sy]=P(o.x,o.y,0);
   const k=Math.max(1,Math.round(cam.Z/16)),f=o.fx||1,x=Math.round(sx),y=Math.round(sy),R=(cx,cy,w,h,col)=>{c.fillStyle=col;c.fillRect(x+(f>0?cx:-cx-w)*k,y-(cy+h)*k,w*k,h*k)},st=o.mv?((animT*6)|0)%2:0;
   c.fillStyle='rgba(20,15,10,.3)';c.fillRect(x-6*k,y-k,13*k,k);
   R(3+st,0,1,2,'#3a2416');R(6-st,0,1,2,'#3a2416');R(3,2,4,2,'#7a4a2a');R(6,4,2,2,'#7a4a2a');R(7,5,1,1,'#3a2416');R(2,3,1,1,'#3a2416');
-  R(-5,0,2,2,'#3a2a1a');R(-1,0,2,2,'#3a2a1a');R(-6,2,8,2,'#8a5a33');R(-6,4,7,3,'#efe3c8');R(-6,6,7,1,'#d4a63c');R(1,4,1,2,'#3a7a6a');R(1,6,1,1,'#e2b48a')}
+  R(-5,0,2,2,'#3a2a1a');R(-1,0,2,2,'#3a2a1a');R(-6,2,8,2,'#8a5a33');R(-6,4,7,3,'#efe3c8');R(-6,6,7,1,'#d4a63c');R(1,4,1,2,o.own?'#338ced':'#3a7a6a');R(1,6,1,1,'#e2b48a');if(o.own){R(-6,7,1,5,'#3a2416');R(-5,10,3,2,'#338ced');R(-5,9,3,1,'#f0c860')}}
 /* ---------------- quartiers ---------------- */
 const QSAINT=['Saint-Martin','Saint-Jacques','Sainte-Anne','Saint-Michel','Saint-Nicolas','Sainte-Marie','Saint-Pierre','Saint-Jean','Saint-Éloi','Sainte-Agnès'];
 const QFALL=['Bourg-Neuf','Haut-Bourg','Bas-Bourg','Le Faubourg','Les Tilleuls','Les Prés','La Croisée','Les Vergers','Le Clos','Les Ormes','La Butte','Les Lavandières'];
@@ -2440,7 +2550,7 @@ function politicsHTML(){const ad=G.villagers.filter(v=>v.age>=16&&!v.leaving&&!v
 /* ---------------- trésor : impôts, collecte, entretien, cotisations, emprunts ---------------- */
 const UPK={barracks:2,tower:1,castle:4,school:1,hospice:2,baths:1,market:1,chapel:1,church:2,lists:1,port:2,post:1,stable:1,townhall:3,taxoffice:1,court:2,treasury:2,archives:1,guildhall:1,armsdealer:1,drillyard:1,garden:1};
 const upkOf=b=>(UPK[b.type]||0)+(b.ul&&b.type==='barracks'?1:0);
-const LEDN={tax:'Impôts perçus',dime:'Dîme',trade:'Commerce',cens:'Cens seigneurial',gouv:'Gouverneurs (impôts − dépenses)',amende:'Amendes du tribunal',cotis:'Cotisations des guildes',quest:'Mandats du roi',taxex:'Taxe extraordinaire',loan:'Emprunt',solde:'Solde des soldats',upk:'Entretien des bâtiments',build:'Bâtiments (coût en or)',merc:'Mercenaires',fac:'Requêtes des factions',prime:'Primes d’installation',noble:'Train de vie de la noblesse',banquet:'Banquets',req:'Requêtes des habitants',dette:'Remboursement',aumone:'Aumônes des pèlerins',pilote:'Pilote automatique (achats)',seuil:'Seuils de commerce',contrat:'Contrats de commerce',foire:'Foire annuelle',peage:'Péage',relique:'Reliques'};
+const LEDN={tax:'Impôts perçus',dime:'Dîme',trade:'Commerce',cens:'Cens seigneurial',gouv:'Gouverneurs (impôts − dépenses)',amende:'Amendes du tribunal',cotis:'Cotisations des guildes',quest:'Mandats du roi',taxex:'Taxe extraordinaire',loan:'Emprunt',solde:'Solde des soldats',upk:'Entretien des bâtiments',build:'Bâtiments (coût en or)',merc:'Mercenaires',fac:'Requêtes des factions',prime:'Primes d’installation',noble:'Train de vie de la noblesse',banquet:'Banquets',req:'Requêtes des habitants',dette:'Remboursement',aumone:'Aumônes des pèlerins',pilote:'Pilote automatique (achats)',seuil:'Seuils de commerce',contrat:'Contrats de commerce',foire:'Foire annuelle',peage:'Péage',expe:'Expéditions (caravanes)',relique:'Reliques'};
 const hasAdm=t=>G.buildings.some(b=>b.type===t&&b.built>=1&&b.workers.length);
 function collectorFor(h){const[x,y]=bc(h);return G.buildings.find(o=>o.type==='taxoffice'&&o.built>=1&&o.workers.length&&Math.hypot(bc(o)[0]-x,bc(o)[1]-y)<=radOf(o))}
 function taxDay(){const tc=hasT('droit')?1.25:1,ctr=G.buildings[0],th=hasAdm('townhall'),R0=th?20:12,eff=(th?.85:.6)+(hasAdm('treasury')?.1:0);let due=0,got=0,lost=0,far=0;
@@ -2844,6 +2954,11 @@ function drawWorldMarks(c){if(!G.world||!G.founded||cam.Z>=6)return;const Wd=G.w
       if(o.sp&&o.exp&&cam.Z<2)lbl({wine:'vignes',spices:'épices',gold:'or'}[o.sp],x,y+16,11,'#f0c860')}}
   if(cam.Z<2.2){const rv=Wd.rival,rc=Wd.cells.filter(o=>o.own==='r'&&wVis(o));if(rc.length&&!rv.dead){let sx=0,sy=0;for(const o of rc){const[x,y]=pt(o.i);sx+=x;sy+=y}lbl(capF(rv.n),sx/rc.length,sy/rc.length+22,15,'#f0a070',1)}
     const[a,b]=P(ox+3*K,oy+WM*K*.5,0);lbl('Mer occidentale',a,b,15,'rgba(220,232,245,.7)',1)}
+  for(const e of(G.exp&&G.exp.list)||[]){const q=expPos(e);if(!q)continue;const Q=(x,y)=>P(ox+x*K,oy+y*K,0),[ax,ay]=Q(q.A[0],q.A[1]),[bx,by]=Q(q.B[0],q.B[1]),[x,y]=Q(q.x,q.y);
+    c.setLineDash([3,4]);c.lineWidth=2;c.strokeStyle='rgba(240,200,96,.8)';c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.stroke();c.setLineDash([]);
+    if(e.cell==null){const[lx,ly]=Q(q.A[0]+(q.B[0]-q.A[0])*.78,q.A[1]+(q.B[1]-q.A[1])*.78);lbl(capF(e.dn)+' →',lx,ly-12,13,'#f0c860',1)}
+    const s=u;c.fillStyle='#1a120c';c.fillRect(x-5*s,y-4*s,10*s,6*s);c.fillStyle='#efe3c8';c.fillRect(x-4*s,y-3*s,6*s,3*s);c.fillStyle='#338ced';c.fillRect(x+2*s,y-3*s,2*s,3*s);c.fillStyle='#3a2416';c.fillRect(x-4*s,y+s,2*s,s);c.fillRect(x+2*s,y+s,2*s,s);
+    if(cam.Z<3)lbl(`${e.name}${e.st==='back'?' (retour)':''}`,x,y-9*s,12,'#ffe9a8')}
   c.restore()}
 function worldView(on){const el=$('world');if(on===undefined)on=!wPrev;if(on){if(!G.world)initWorld();if(!G.world)return;if(!wPrev)wPrev={x:cam.x,y:cam.y,Z:cam.ZT};const b=camB();cam.xT=(b[0]+b[1])/2;cam.yT=(b[2]+b[3])/2;cam.ZT=clamp(Math.min(W/((b[1]-b[0])*1.42),H/((b[3]-b[2])*.71))*.95,ZMIN(),72);if(G.world.sel==null)G.world.sel=curCell();el.hidden=false;renderWorld()}
   else{if(wPrev){cam.xT=wPrev.x;cam.yT=wPrev.y;cam.ZT=wPrev.Z}wPrev=null;el.hidden=true}}
@@ -2902,7 +3017,7 @@ function renderWorld(){const W=G.world,el=$('world');if(!W||el.hidden)return;con
    <div>${A('gift','Présents (30 or)')}${rv.war?A('peace','Proposer la paix'):A('treaty','Traité de commerce',rv.att>=20&&!rv.treaty)+A('war','Déclarer la guerre')}</div>`;
   const cv=Object.entries(W.conv||{});
   el.innerHTML=`<button class="x" data-wa="close" title="Fermer" style="float:right">✕</button><h3>Le monde</h3><div><div>
-   <p class="names"><span style="color:${OWC.p}">■</span> nous · <span style="color:${OWC.r}">■</span> ${capF(rv.n)} · <span style="color:${OWC.d}">■</span> dissidents. ${cols.length} colonie${cols.length>1?'s':''}${cv.length?' · convoi d’hier : '+cv.map(([r,n])=>n+' '+(r==='gold'?'or':rn(r))).join(', '):''}.</p></div><div class="wd">${d}</div></div>`;
+   <p class="names"><span style="color:${OWC.p}">■</span> nous · <span style="color:${OWC.r}">■</span> ${capF(rv.n)} · <span style="color:${OWC.d}">■</span> dissidents. ${cols.length} colonie${cols.length>1?'s':''}${(G.exp&&G.exp.list.length)?' · '+G.exp.list.length+' caravane'+(G.exp.list.length>1?'s':'')+' sur les routes':''}${cv.length?' · convoi d’hier : '+cv.map(([r,n])=>n+' '+(r==='gold'?'or':rn(r))).join(', '):''}.</p></div><div class="wd">${d}</div></div>`;
   const mc=$('wmap');if(mc){drawWorldMap(mc);mc.onclick=e=>{W.sel=wPick(mc,e);renderWorld()};mc.onmousemove=e=>{const c=W.cells[wPick(mc,e)];mc.title=wVis(c)?(c.home?capName():c.n):'Terres inconnues'}}}
 function toggleWorld(){worldView()}
 function wagesDay(){const sol=G.villagers.filter(v=>isSoldier(v)||['tower','castle'].includes(jobType(v))).length;if(!sol)return;const pay=Math.min(Math.floor(G.gold),sol);G.gold-=pay;led('solde',-pay);if(pay<sol){for(const v of G.villagers)if(isSoldier(v))remember(v,'solde','Solde impayée',-10,2);toast('Le trésor est vide : la solde des soldats n’est pas payée !',1)}}
@@ -3072,7 +3187,7 @@ function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x"
     ${treasuryHTML()}`}
   else if(sel.chron){h+=`<h3>Chronique de ${G.name}</h3><p class="st">Les grands et petits événements du village</p>`+((G.chron||[]).slice(0,60).map(e=>`<div class="chr">${ic(e.i)}<span><small>Jour ${e.d}</small>${e.t}</span></div>`).join('')||'<p class="names">Rien encore. L’histoire commence…</p>')}
   else{const b=sel.b;if(!G.buildings.includes(b)){select(null);return}const d=DEF[b.type];
-    h+=`<h3>${b.nm||(b.type==='house'?HNAME[b.level||1]:d.name)}</h3>`;if(b.type==='market'&&b.built>=1){const fc=(G.car||[]).filter(o=>o.b===b.id&&o.st==='stay');if(fc.length)h+=`<h4>La foire</h4>`+fc.map(carHTML).join('');else if((G.car||[]).some(o=>o.b===b.id))h+=`<p class="st">Les marchands de la foire arrivent.</p>`;h+=mktHTML(b)}if(b.type==='tradehouse'&&b.built>=1)h+=(b.workers.length?contrHTML():'<p class="st">Il faut un négociant.</p>')+pxHTML();if((b.type==='post'||b.type==='port')&&b.built>=1)h+=thrHTML()+pxHTML();if(b.type==='toll'&&b.built>=1)h+=`<p class="names">Péages perçus : ${b.got2||0} or sur les caravanes${G.pilgN?', plus 1 or par pèlerin':''}.</p>`;if(DEF[b.type].relig&&b.built>=1&&G.relig&&['church','cathedral','hostel','chapel'].includes(b.type))h+=religHTML(b);if(b.type==='house'&&b.built>=1&&b.residents.length){const pt=Object.entries(b.pan||{}).filter(([,n])=>n>=1);h+=`<p class="names">Garde-manger : ${pt.length?pt.map(([r,n])=>`${Math.floor(n)} ${rn(r)}`).join(', '):'vide'}${b.shopD===G.day?' · courses faites aujourd’hui':''}.</p>`}if(b.owner){const o=vById(b.owner);h+=`<p class="names">${o?`Tenu par ${o.name}, qui l’a demandé au seigneur`:'Son fondateur n’est plus'} (jour ${b.od}).</p>`}
+    h+=`<h3>${b.nm||(b.type==='house'?HNAME[b.level||1]:d.name)}</h3>`;if(b.type==='market'&&b.built>=1){const fc=(G.car||[]).filter(o=>o.b===b.id&&o.st==='stay');if(fc.length)h+=`<h4>La foire</h4>`+fc.map(carHTML).join('');else if((G.car||[]).some(o=>o.b===b.id))h+=`<p class="st">Les marchands de la foire arrivent.</p>`;h+=mktHTML(b)}if(b.type==='tradehouse'&&b.built>=1)h+=(b.workers.length?contrHTML():'<p class="st">Il faut un négociant.</p>')+pxHTML();if((b.type==='post'||b.type==='port')&&b.built>=1)h+=thrHTML()+pxHTML();if(b.type==='stable'&&b.built>=1)h+=expHTML(b);if(b.type==='toll'&&b.built>=1)h+=`<p class="names">Péages perçus : ${b.got2||0} or sur les caravanes${G.pilgN?', plus 1 or par pèlerin':''}.</p>`;if(DEF[b.type].relig&&b.built>=1&&G.relig&&['church','cathedral','hostel','chapel'].includes(b.type))h+=religHTML(b);if(b.type==='house'&&b.built>=1&&b.residents.length){const pt=Object.entries(b.pan||{}).filter(([,n])=>n>=1);h+=`<p class="names">Garde-manger : ${pt.length?pt.map(([r,n])=>`${Math.floor(n)} ${rn(r)}`).join(', '):'vide'}${b.shopD===G.day?' · courses faites aujourd’hui':''}.</p>`}if(b.owner){const o=vById(b.owner);h+=`<p class="names">${o?`Tenu par ${o.name}, qui l’a demandé au seigneur`:'Son fondateur n’est plus'} (jour ${b.od}).</p>`}
     if(b.built<1){const rd=ready(b);if(d.phases)h+=`<p class="st">Grand chantier — phase ${(b.ph||0)+1} / ${d.phases.length} : ${d.phases[b.ph||0].n}</p>`;h+=`<p class="st">${rd?'En construction — '+Math.floor(b.built*100)+' %':'En attente de matériaux'}</p><div class="bar"><i style="width:${b.built*100}%"></i></div>`+
       Object.keys(b.need).map(r=>`<div class="need"><span>${ic(RM[r][1])} ${RM[r][0]}</span><span class="${(b.got[r]||0)>=b.need[r]?'ok':'no'}">${b.got[r]||0} / ${b.need[r]}</span></div>`).join('')+
       `<p class="names">Les bâtisseurs de l’atelier apportent les matériaux depuis les réserves.</p>`}
@@ -3153,7 +3268,7 @@ $('info').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!
   else if(k==='jm'||k==='jp')jobAdjust(a.dataset.t,k==='jp'?1:-1);
   else if(k==='diet'){const r=a.dataset.r;if(G.diet[r]&&FOOD.filter(f=>G.diet[f]).length<2)toast('Il faut garder au moins un aliment.',1);else G.diet[r]=G.diet[r]?0:1}
   else if(sel&&sel.b){const b=sel.b;if(k==='wm')wantJob(b,-1);if(k==='wp')wantJob(b,1);if(k==='prio')b.prio=b.prio?0:1;if(k==='lkr'||k==='lkw'){const L=b.look=b.look||{},A=k==='lkr'?LOOKR:LOOKW,f=k==='lkr'?'rc':'wall',i=A.indexOf(L[f]);L[f]=i+1>=A.length?undefined:A[i+1];if(!L.rc&&!L.wall)delete b.look}if(k==='lk0')delete b.look;if(k==='lkall'){for(const o of G.buildings)if(o.type===b.type){if(b.look)o.look={...b.look};else delete o.look}toast('Apparence appliquée à tous les bâtiments de ce type.')}
-    if(k==='buy'||k==='sell'){const c=(G.car||[]).find(o=>o.id==a.dataset.c&&o.st==='stay')||carAt(b);if(c)(k==='buy'?tradeBuy:tradeSell)(c,a.dataset.r)}if(k==='cacc')contrAcc(+a.dataset.id);if(k==='cdel')contrDel(+a.dataset.id);if(k==='banquet')banquet();if(k==='move'){setTool({b:b.type,move:b.id,r:0});select(null);return}if(k==='demo')demolish(b)}
+    if(k==='buy'||k==='sell'){const c=(G.car||[]).find(o=>o.id==a.dataset.c&&o.st==='stay')||carAt(b);if(c)(k==='buy'?tradeBuy:tradeSell)(c,a.dataset.r)}if(k&&k.startsWith('xp'))expAct(k,a,b);if(k==='cacc')contrAcc(+a.dataset.id);if(k==='cdel')contrDel(+a.dataset.id);if(k==='banquet')banquet();if(k==='move'){setTool({b:b.type,move:b.id,r:0});select(null);return}if(k==='demo')demolish(b)}
   if(sel)renderInfo();updateHUD()});
 {const q=$('quests'),st=JSON.parse(localStorage.getItem('royaume_qpos')||'{}');const keep=()=>{try{localStorage.setItem('royaume_qpos',JSON.stringify(st))}catch(e){}};
   const place=()=>{if(st.x!=null){q.style.left=Math.min(innerWidth-60,Math.max(0,st.x))+'px';q.style.top=Math.min(innerHeight-40,Math.max(0,st.y))+'px';q.style.right='auto';q.dataset.moved=1}q.classList.toggle('min',!!st.min);$('qmin').textContent=st.min?'▸':'▾'};place();
@@ -3299,7 +3414,7 @@ function restoreG(o){
   if(o.cam){cam.x=o.cam.x;cam.y=o.cam.y;cam.th=cam.thT=o.cam.th;cam.Z=cam.ZT=o.cam.Z}initTex();tool=null;$('found').hidden=true;select(null);buildTabs();refreshMenu();updateHint();return true}
 
 /* ---------------- plusieurs villes ---------------- */
-const GLOB=['v','world','gold','tech','tprog','know','res','rq','opt','diff','cult','relig','day','time','nid','chron','cur'];
+const GLOB=['v','world','gold','tech','tprog','know','res','rq','opt','diff','cult','relig','day','time','nid','chron','cur','exp'];
 const curCell=()=>G.world?(G.cur??G.world.home):null,atHome=()=>!G.world||curCell()===G.world.home;
 const capName=()=>atHome()?G.name:G.world.cells[G.world.home].n;
 const asPerson=v=>({name:v.name,male:v.male,age:v.age,traits:v.traits});
@@ -3408,7 +3523,7 @@ function frame(now){const rdt=Math.min(.1,(now-last)/1000);last=now;animT+=rdt;
 resize();buildSprites();buildIcons();
 if(!load('royaume_v05_auto'))startNew();else toast(`Bon retour à ${G.name}.`);
 buildTabs();setSpeed(1);updateHint();updateHUD();
-window.__R={get G(){return G},cityDay,sTotal,cityPop,apFoodCap,pxDay,pxOf,contrDay,contrAcc,contrDel,fairDay,fairGo,carHTML,startProc,endProc,pilgDay,pilgTick,relicEvent,heresyEvent,religDay,flowAgg,get FLOWS(){return FLOWS},shopFor,mktHTML,foodDays,reqDay,reqCands,reqSpot,openReq,ownerTick,get evQ(){return evQ},worldView,buildWorldTex,wCellAt,camB,get WT(){return WT},VIEW,toggleView,vMatch,roadTodo,roadWork,openChains,mkCaravan,updateCaravans,waterPath,get ALLEY(){return ALLEY},alleyScan,redrawAll,taxDay,treasuryDay,takeLoan,repayLoan,extraTax,hasAdm,UPK,stew,stewardTick,stewNeeds,stewAdvice,jobPrio,FACT,factionsDay,facRequest,facOf,openHier,appointGov,govDay,govCands,fireGov,govHTML,DIS,infect,hospiceDay,hireMercs,militaryDay,wmax,healDay,lifeDay,openTree,treeLayout,setFollow,get follow(){return follow},actOf,spawnHouse,hamletDay,houseDemand,advice,computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,tryUpgrade,hcapL,qName,qRenameCult,cityThr,thrS,DEF,thumb,fireCov,startFire,updateFires,progress,spawnFoe,combatTick,phNeed,thrTrade,thrHTML,migration,cityDay,diffLabels,housing,resB,resPts,knowParts,houseNext,modelOf,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
+window.__R={get G(){return G},expDests,expSend,expTick,expMarket,expHome,expHTML,expAct,expPos,expIncident,get EXF(){return EXF},set EXF(v){EXF=v},cityDay,sTotal,cityPop,apFoodCap,pxDay,pxOf,contrDay,contrAcc,contrDel,fairDay,fairGo,carHTML,startProc,endProc,pilgDay,pilgTick,relicEvent,heresyEvent,religDay,flowAgg,get FLOWS(){return FLOWS},shopFor,mktHTML,foodDays,reqDay,reqCands,reqSpot,openReq,ownerTick,get evQ(){return evQ},worldView,buildWorldTex,wCellAt,camB,get WT(){return WT},VIEW,toggleView,vMatch,roadTodo,roadWork,openChains,mkCaravan,updateCaravans,waterPath,get ALLEY(){return ALLEY},alleyScan,redrawAll,taxDay,treasuryDay,takeLoan,repayLoan,extraTax,hasAdm,UPK,stew,stewardTick,stewNeeds,stewAdvice,jobPrio,FACT,factionsDay,facRequest,facOf,openHier,appointGov,govDay,govCands,fireGov,govHTML,DIS,infect,hospiceDay,hireMercs,militaryDay,wmax,healDay,lifeDay,openTree,treeLayout,setFollow,get follow(){return follow},actOf,spawnHouse,hamletDay,houseDemand,advice,computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,tryUpgrade,hcapL,qName,qRenameCult,cityThr,thrS,DEF,thumb,fireCov,startFire,updateFires,progress,spawnFoe,combatTick,phNeed,thrTrade,thrHTML,migration,cityDay,diffLabels,housing,resB,resPts,knowParts,houseNext,modelOf,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
 requestAnimationFrame(frame);
 }
 </script>
