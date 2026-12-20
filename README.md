@@ -3,6 +3,31 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.23 — seuils simples, pompiers, aqueduc et armées
+
+- **Seuils de commerce plus simples** : chaque ressource a un **minimum** et un **maximum**.
+  - Sous le minimum, l'intendant achète aux marchands. Au-dessus du maximum, il vend. « — » veut dire rien.
+  - Par exemple « planches : minimum 50 » : la ville n'en manque jamais.
+  - Les anciens réglages sont convertis.
+- **Seuils dans le pilote automatique** : une ville que vous avez quittée, si elle a un comptoir ou un port, achète et vend chaque jour selon ses propres seuils. Le plafond d'achat et la réserve d'or sont respectés.
+- **Caserne de pompiers** (Services, sans technologie) :
+  - Deux fois moins d'incendies dans son rayon.
+  - Ses pompiers accourent au premier cri, même loin d'un puits, et éteignent le feu deux fois et demie plus vite.
+  - Le feu se propage désormais aux bâtiments voisins quand aucune caserne ne veille.
+- **Aqueduc, premier grand chantier**, débloqué par la nouvelle technologie *Hydraulique* (après Architecture) :
+  - Il se bâtit en trois phases : fondations et piles, arches, canal et château d'eau. Chaque phase demande ses propres matériaux.
+  - Il se bâtit près d'une rivière ou d'un lac.
+  - Achevé, l'eau coule dans le canal et il apporte l'eau à un grand rayon.
+  - Il alimente les **fontaines publiques** de toute la ville : eau et +3 bonheur, avec des jets animés.
+- **Armées distinctes** :
+  - **Nos soldats** portent la livrée rouge et or, un bouclier et un casque. Le plus aguerri de chaque caserne porte l'étendard du royaume.
+  - **L'armée ennemie** est en bleu à croix blanche. Elle marche en colonne derrière son porte-bannière et elle est plus robuste.
+  - **Les brigands** portent capuches et haches, et des torches la nuit.
+  - Les alertes, la chronique et les causes de mort distinguent l'armée ennemie des brigands.
+- **Bâtiments déjà possédés** : dans le menu de construction, une pastille sur chaque carte montre combien vous en avez déjà.
+  - « ✓ 2 » pour ceux en service, « ⚒ 1 » pour ceux en chantier.
+  - En choisissant un bâtiment que vous avez déjà (sauf les maisons), un message vous le rappelle avant de poser le nouveau.
+
 ## Version 0.22.1 — seuils de commerce et habitants retenus
 
 - **Seuils de commerce** (fiche du comptoir ou du port) : pour chaque ressource, vous fixez un seuil et un mode.
