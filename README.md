@@ -3,6 +3,24 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.22 — recherche à l'établi et densité des maisons
+
+- **La recherche prend du temps** : plus de points accumulés qui débloquent une technologie d'un coup.
+  - Un érudit doit étudier à un établi pour qu'elle avance.
+  - Le **Cabinet d'étude** est disponible dès le départ, sans technologie (Services, 18 bois et 6 pierre, 1 érudit). Il lance la première recherche, l'Écriture (3 à 4 jours avec un seul érudit).
+  - Le **Scriptorium** (après l'Écriture) fait étudier ses scribes 50 % plus vite.
+  - Ce qui accélère l'étude : l'expérience de l'érudit, les traits habile et sage, le Studium (+40 %), le greffe et les archives, la charte royale. Un érudit malheureux étudie moins bien.
+  - Une barre de progression avec le nom de la recherche s'affiche au-dessus de l'établi pendant l'étude.
+  - **File d'attente** : pendant une recherche, les autres boutons deviennent « Ensuite » ; elles s'enchaînent toutes seules et chacune garde ses progrès.
+  - Les moines et les sages apportent encore un petit appoint chaque jour. L'ancien savoir en réserve des vieilles parties est versé à la recherche en cours, 5 points par jour.
+- **Trois niveaux de maisons, dont deux à débloquer** :
+  - **Chaumière** (4 habitants) : de plain-pied, plus basse qu'avant.
+  - **Maison à étage** (6 habitants) : nouvelle technologie *Maisons à étage* (Essor, après la Charpenterie). Elle demande 70 % de bonheur, 8 planches et 8 pierre.
+  - **Maison de ville** (8 habitants) : nouvelle technologie *Urbanisme* (Grandeur, après Maisons à étage et Architecture). Elle demande 75 % de bonheur, de l'eau et un marché proches, 14 planches et 20 pierre. Elle a trois nouveaux modèles : rez-de-chaussée en pierre et étages à colombage.
+  - Plus la maison est haute, plus ses habitants sont heureux et plus elle paie d'impôts.
+  - La fiche de la maison indique la prochaine étape et la recherche qu'il faut.
+  - Dans les anciennes sauvegardes, les maisons à étage gardent leur niveau et la technologie leur est accordée.
+
 ## Version 0.21.1 — pilote automatique des villes
 
 - Quand vous partez gouverner une autre ville, celle que vous quittez n'est plus livrée à elle-même : **l'intendant prend les commandes**.
