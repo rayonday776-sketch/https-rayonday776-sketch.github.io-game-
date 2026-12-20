@@ -3,6 +3,29 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.27 — une flotte à nous
+
+- **Chantier naval** : dans la fiche du port, on construit ses propres navires. Une coque est sur cale à la fois, et on peut avoir jusqu'à 8 navires.
+  - **Cogue marchande** : 60 en cale.
+  - **Caravelle** : 100 en cale, plus rapide.
+  - **Caraque** : 160 en cale, un peu armée ; il faut un bourg.
+  - **Galère de guerre** : il faut la recherche Art de la guerre.
+- **Navires visibles** : les navires au port sont amarrés près du quai, avec un pavillon bleu pour les navires marchands et rouge pour les navires de guerre. Une coque en construction apparaît en transparence.
+- **Expéditions maritimes** vers 4 destinations d'outre-mer, chacune avec ses demandes et ses produits :
+  - le Port franc de Mirabel (3 jours) ;
+  - la République de Corail (5 jours) ;
+  - les Comptoirs du Nord (6 jours) ;
+  - les Îles aux Épices (9 jours, très lucratives).
+
+  On choisit le navire, la cargaison, l'escorte de galères et ce qu'on rapporte. Le navire appareille sous vos yeux, disparaît au large et revient au quai ; sur la carte du monde, il suit sa route en pointillés.
+- **Dangers de la mer** :
+  - pirates à l'abordage : payer, fuir en jetant la cargaison ou combattre. Un navire peut être pris, et une galère coulée ;
+  - tempêtes, calme plat ;
+  - affaires en chemin.
+
+  Avec deux galères d'escorte, les pirates n'ont presque aucune chance.
+- **Défense de la côte** : des pirates viennent régulièrement menacer le port. Les galères amarrées les prennent en chasse et rapportent du butin. Sans galère, il faut payer, ou les pirates débarquent.
+
 ## Version 0.26 — administrer, instruire, aménager
 
 - **Des bâtiments administratifs avec un vrai rôle** :
