@@ -3,6 +3,29 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.26 — administrer, instruire, aménager
+
+- **Des bâtiments administratifs avec un vrai rôle** :
+  - **Greffe et archives** : le greffier copie des livres sur parchemin (2 peaux par livre, un livre en 3 jours, en 2 si le scriptorium travaille). Chaque livre accélère la recherche de 2,5 % (jusqu'à 30 %). Avec les livres, on peut :
+    - les vendre à un monastère lointain ;
+    - en offrir un au royaume rival ;
+    - **dresser le cadastre** (impôts +10 %) ;
+    - **rédiger le coutumier** (assises plus fréquentes, amendes +50 %).
+    Événements : manuscrit rare, faussaire, registres gâtés par l'humidité.
+  - **Tribunal — les assises** : vous jugez vous-même les affaires de vos habitants : vol, borne déplacée, dette, vieille rancune, accusation de sorcellerie. Amende, clémence ou bannissement : chaque sentence fâche les uns et plaît aux autres. La réputation de votre justice (sévère, clémente, équitable) se construit au fil des jugements.
+  - **Trésorerie** : un atelier monétaire **frappe monnaie** avec du fer. On peut aussi **rogner la monnaie** : elle rapporte plus, mais les prix montent et les marchands grognent. Les **placements chez les Lombards** rapportent 15 à 25 % en dix jours, avec un risque de faillite.
+  - **Maison des guildes** : une **charte** donne un privilège à une guilde (bâtisseurs, artisans, vivres ou marchands). La guilde peut aussi **financer l'apprentissage** : on progresse 50 % plus vite. Les meilleurs ouvriers présentent un **chef-d'œuvre** pour devenir maîtres.
+- **L'école des enfants, propre à chaque civilisation** :
+  - De 6 à 13 ans, les enfants vont en classe chaque matin. Les noms suivent la religion et la culture : école paroissiale, kuttab, heder, école de la pagode, case des enfants, école de brousse…
+  - Le **collège** (nouvelle recherche « Enseignement ») prend les plus avancés. Selon la culture et la religion, il s'appelle collège du couvent, académie, medersa, yeshiva, monastère-école, case ou bois sacré des initiés.
+  - À l'âge adulte, un enfant passé par l'école est **instruit**, et un ancien du collège **lettré** : ils travaillent plus vite, apprennent et étudient mieux, et font de meilleurs gouverneurs. Les parents sont contents.
+- **Ponts en diagonale** : glissez en diagonale au-dessus de l'eau ; le tablier est continu et le chemin plus court.
+- **Ordre des chantiers** : la liste numérote les chantiers (1er, 2e, 3e…). On les monte, on les descend ou on en passe un en premier. Les bâtisseurs suivent cet ordre, mais un chantier qui attend ses matériaux ne bloque pas les suivants.
+- **Cartes plus vivantes** :
+  - la lagune est plus large et compte de vraies îles, avec plages et bois, où s'établir et que l'on relie par des ponts ;
+  - les rivières ont des affluents et des bras qui contournent des îlots, et un delta à l'embouchure sur les cartes côtières.
+- Menu de construction : l'onglet **Élevage** est maintenant à côté de **Nourriture**.
+
 ## Version 0.25 — nos propres caravanes
 
 - **Expéditions depuis l'écurie** : dans la fiche de l'écurie (avec son palefrenier), vous affrétez votre propre caravane.

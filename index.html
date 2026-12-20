@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Royaume — v0.25</title>
+<title>Royaume — v0.26</title>
 <meta name="claude:search" content="Royaume est un jeu de gestion et de construction de village médiéval dans le navigateur, en 2D isométrique façon pixel art avec rotation libre de la caméra. On choisit où fonder son village, on peint des zones résidentielles, on affecte bâtisseurs, bûcherons, pêcheurs, fermiers, meuniers et boulangers, on construit ponts, entrepôts et chaînes de production, et l'on traverse les saisons jusqu'à l'hiver enneigé. City-builder inspiré de Foundation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -203,7 +203,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 <div id="sys" hidden>
   <div class="panel">
     <h2>Royaume</h2>
-    <p>Chroniques d'un nouveau monde · version 0.25</p>
+    <p>Chroniques d'un nouveau monde · version 0.26</p>
     <button id="bResume">Reprendre</button>
     <button id="bSave">Sauvegarde rapide</button>
     <button id="bLoad">Sauvegardes…</button>
@@ -225,7 +225,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 {
 'use strict';
 /* ================================================================
-   ROYAUME v0.25 — city-builder médiéval, 2D isométrique pixel art
+   ROYAUME v0.26 — city-builder médiéval, 2D isométrique pixel art
    G = état d'UNE ville (prévu pour plusieurs villes reliées plus tard).
    Ressources stockées physiquement dans les bâtiments de stockage.
    ================================================================ */
@@ -433,10 +433,10 @@ const DEF={
  forge:{name:'Forge',cat:'prod',w:2,h:2,cost:{planks:10,stone:15},workers:1,bt:16,kind:'conv',conv:{i:'iron',o:'tools',n:2,r:1,t:10},tier:0,desc:'Forge des outils avec le fer. Tant qu’il y a des outils en réserve, tous les ouvriers travaillent 15 % plus vite.'},
  townhall:{name:'Hôtel de ville',cat:'adm',w:4,h:3,cost:{planks:30,stone:40},gold:60,workers:2,bt:36,tier:1,desc:'Siège des échevins : le centre perçoit l’impôt jusqu’à 20 cases (au lieu de 12) avec 85 % d’efficacité (au lieu de 60 %). Les habitants y présentent leurs requêtes de construction au seigneur. Permet de lever une taxe extraordinaire. Attractivité +4.'},
  taxoffice:{name:'Bureau du percepteur',cat:'adm',w:2,h:2,cost:{wood:10,planks:12,stone:8},gold:20,workers:2,bt:16,radius:24,kind:'tax',tier:0,desc:'Ses percepteurs passent de maison en maison dans un rayon de 24 cases et rapportent tout l’impôt dû. Sans eux, les maisons éloignées du centre ne paient rien.'},
- court:{name:'Tribunal',cat:'adm',w:3,h:3,cost:{planks:25,stone:35},gold:50,workers:1,bt:30,tier:1,desc:'Le juge tranche les querelles, punit les fraudeurs et rend des amendes : complots découverts plus tôt, querelles de clans plus rares, loyauté +3, et quelques amendes pour le trésor.'},
- treasury:{name:'Trésorerie',cat:'adm',w:3,h:2,cost:{planks:20,stone:40,iron:5},gold:40,workers:1,bt:28,tier:1,desc:'Coffres-forts gardés : les brigands ne peuvent plus voler l’or, la collecte gagne 10 % d’efficacité, et les banquiers lombards vous prêtent de l’argent.'},
- archives:{name:'Greffe et archives',cat:'adm',w:2,h:2,cost:{planks:15,stone:15},gold:25,workers:1,bt:18,tier:0,desc:'Le greffier tient les registres : +2 savoir par jour, les gouverneurs détournent deux fois moins, et l’on sait ce qu’ils ont pris.'},
- guildhall:{name:'Maison des guildes',cat:'adm',w:3,h:2,cost:{planks:25,stone:20},gold:40,workers:1,bt:24,tier:1,desc:'Les guildes s’y réunissent : artisans et marchands +6 de satisfaction, et ils paient leurs cotisations sans rechigner.'},
+ court:{name:'Tribunal',cat:'adm',w:3,h:3,cost:{planks:25,stone:35},gold:50,workers:1,bt:30,tier:1,desc:'Le juge tranche les querelles, punit les fraudeurs et rend des amendes : complots découverts plus tôt, querelles de clans plus rares, loyauté +3. Le seigneur y tient les assises : vols, dettes, bornes, rancunes… à vous de rendre la sentence.'},
+ treasury:{name:'Trésorerie',cat:'adm',w:3,h:2,cost:{planks:20,stone:40,iron:5},gold:40,workers:1,bt:28,tier:1,desc:'Coffres-forts gardés : les brigands ne peuvent plus voler l’or, la collecte gagne 10 % d’efficacité, et les banquiers lombards prêtent de l’argent et font fructifier vos placements. Son atelier monétaire frappe monnaie avec du fer.'},
+ archives:{name:'Greffe et archives',cat:'adm',w:2,h:2,cost:{planks:15,stone:15},gold:25,workers:1,bt:18,tier:0,desc:'Le greffier tient les registres et copie des livres sur parchemin (2 peaux par livre). Les livres accélèrent la recherche, se vendent, et permettent de dresser le cadastre ou de rédiger le coutumier. Les gouverneurs y détournent deux fois moins.'},
+ guildhall:{name:'Maison des guildes',cat:'adm',w:3,h:2,cost:{planks:25,stone:20},gold:40,workers:1,bt:24,tier:1,desc:'Les guildes s’y réunissent : artisans et marchands +6 de satisfaction, cotisations payées sans rechigner. Le seigneur y scelle une charte qui accélère un corps de métier, finance l’apprentissage et reçoit les chefs-d’œuvre des futurs maîtres.'},
  storehouse:{name:'Entrepôt',cat:'store',w:3,h:3,cost:{wood:20,planks:10},workers:0,bt:18,store:200,tier:0,desc:'Réserve de 200 par ressource. Les marchandises s’empilent dans sa cour.'},
  aqueduct:{name:'Aqueduc',cat:'serv',w:1,h:10,water:1,cost:{stone:60,wood:25},phases:[{n:'Fondations et piles',c:{stone:60,wood:25}},{n:'Arches',c:{stone:80,planks:30}},{n:'Canal et château d’eau',c:{stone:50,planks:20}}],workers:0,bt:240,radius:22,tier:1,need:'water',desc:'Grand chantier en trois phases (fondations et piles, arches, canal et château d’eau) : 190 pierre, 25 bois et 50 planches en tout, livrés phase après phase. À bâtir près d’une rivière ou d’un lac. Achevé, il apporte l’eau à toutes les maisons dans un grand rayon et alimente les fontaines publiques de toute la ville.'},
  fountain:{name:'Fontaine publique',cat:'serv',w:1,h:1,cost:{stone:14},workers:0,bt:8,radius:10,tier:1,need:'water',desc:'Alimentée par l’aqueduc, où qu’elle soit dans la ville : eau pour les maisons proches et +3 bonheur. Sans aqueduc achevé, elle reste à sec.'},
@@ -448,6 +448,8 @@ const DEF={
  cathedral:{name:'Cathédrale',cat:'relig',w:5,h:7,cost:{planks:80,stone:200,tools:10},gold:120,workers:3,bt:120,radius:36,tier:2,need:'faith',relig:1,cap:150,desc:'Le grand œuvre d’une génération : 150 fidèles, un immense rayon de foi, +1 ferveur par jour, et sa renommée attire trois fois plus de pèlerins, qui laissent leurs aumônes.'},
  hostel:{name:'Hôtellerie des pèlerins',cat:'relig',w:3,h:2,cost:{wood:20,planks:15,stone:10},gold:15,workers:1,bt:18,tier:1,relig:1,desc:'Gîte et couvert pour les pèlerins : ils restent plus longtemps, donnent deux fois plus d’aumônes, et un pèlerin de plus vient chaque jour.'},
  monastery:{name:'Monastère',cat:'relig',w:4,h:4,cost:{planks:35,stone:60},workers:3,bt:50,kind:'conv',conv:{i:'wheat',o:'beer',n:3,r:2,t:10},tier:2,relig:1,desc:'Ora et labora : les moines prient et brassent la bière avec le blé. La bière réjouit les maisons, la prière nourrit la ferveur.'},
+ ecole:{name:'Petite école',cat:'serv',w:3,h:2,cost:{wood:15,planks:12,stone:6},workers:1,bt:16,tier:0,kind:'edu',lvl:1,seats:8,desc:'Le maître y apprend aux enfants de 6 à 13 ans à lire, écrire et compter (8 élèves). Un enfant qui a fréquenté l’école devient un adulte instruit : il travaille, apprend et étudie plus vite. Les parents sont contents (+3).'},
+ academie:{name:'Collège',cat:'serv',w:4,h:3,cost:{planks:30,stone:40},gold:40,workers:2,bt:32,tier:1,kind:'edu',lvl:2,seats:10,desc:'Enseignement supérieur pour les enfants de 10 à 13 ans déjà passés par l’école (10 élèves) : ils apprennent deux fois plus vite et peuvent devenir lettrés — les meilleurs ouvriers, érudits et gouverneurs.'},
  study:{name:'Cabinet d’étude',cat:'serv',w:2,h:2,cost:{wood:18,stone:6},workers:1,bt:12,tier:0,kind:'research',rf:1,desc:'Un pupitre, des chandelles et quelques livres : un érudit y passe ses journées à étudier la recherche choisie. Sans personne à l’étude, la recherche n’avance pas.'},
  firehouse:{name:'Caserne de pompiers',cat:'serv',w:2,h:2,cost:{wood:15,planks:10,stone:10},workers:2,bt:16,radius:18,tier:0,desc:'Ses pompiers veillent sur le quartier : deux fois moins d’incendies dans leur rayon, et au premier cri ils accourent avec leurs seaux et leurs tonneaux d’eau (même loin d’un puits). Un pompier éteint le feu deux fois et demie plus vite qu’un voisin, et le feu ne se propage plus.'},
  school:{name:'Scriptorium',cat:'serv',w:2,h:2,cost:{planks:15,stone:10},workers:2,bt:18,tier:0,kind:'research',rf:1.5,desc:'Grand atelier du savoir : ses scribes étudient 50 % plus vite qu’au cabinet d’étude, et l’expérience les rend plus vifs encore.'},
@@ -460,12 +462,12 @@ const DEF={
  toll:{name:'Péage',cat:'com',w:2,h:2,cost:{wood:15,stone:15},workers:1,bt:12,tier:0,desc:'Un péager taxe chaque caravane (4 à 13 or) et chaque pèlerin (1 or) qui entre en ville. Les marchands, agacés, viennent un jour plus tard.'},
  stable:{name:'Écurie',cat:'com',w:3,h:2,cost:{wood:25,planks:10},workers:1,bt:16,tier:0,desc:'Relais pour les attelages : les caravanes viennent plus souvent (tous les 3 à 5 jours) et apportent plus de marchandises. Le palefrenier attelle aussi notre propre caravane, qui part vendre au loin.'},
 };
-const CATS=[{id:'zone',name:'Aménagement',icon:'flag'},{id:'food',name:'Nourriture',icon:'wheat'},{id:'prod',name:'Production',icon:'axe'},{id:'store',name:'Stockage',icon:'crate'},{id:'serv',name:'Services',icon:'bucket'},{id:'relig',name:'Religion',icon:'bell'},{id:'mil',name:'Militaire',icon:'shield'},{id:'elev',name:'Élevage',icon:'sheep'},{id:'nob',name:'Noblesse',icon:'crown'},{id:'com',name:'Commerce',icon:'gold'},{id:'adm',name:'Administration',icon:'scroll'}];
+const CATS=[{id:'zone',name:'Aménagement',icon:'flag'},{id:'food',name:'Nourriture',icon:'wheat'},{id:'elev',name:'Élevage',icon:'sheep'},{id:'prod',name:'Production',icon:'axe'},{id:'store',name:'Stockage',icon:'crate'},{id:'serv',name:'Services',icon:'bucket'},{id:'relig',name:'Religion',icon:'bell'},{id:'mil',name:'Militaire',icon:'shield'},{id:'nob',name:'Noblesse',icon:'crown'},{id:'com',name:'Commerce',icon:'gold'},{id:'adm',name:'Administration',icon:'scroll'}];
 const ZT={res:{name:'Zone résidentielle',icon:'house',desc:'Les colons y bâtissent leurs maisons.'},field:{name:'Champs',icon:'wheat',desc:'Cultivés par les fermes proches. Vert = terre fertile.'},
- road:{name:'Chemin',icon:'path',desc:'Tracez-le en terre battue ; vos bâtisseurs l’empierrent puis le pavent peu à peu (pierre). Plus il est pavé, plus on y marche vite.'},bridge:{name:'Pont',icon:'bridge',desc:'Glissez par-dessus l’eau. 3 planches par case.'},
+ road:{name:'Chemin',icon:'path',desc:'Tracez-le en terre battue ; vos bâtisseurs l’empierrent puis le pavent peu à peu (pierre). Plus il est pavé, plus on y marche vite.'},bridge:{name:'Pont',icon:'bridge',desc:'Glissez par-dessus l’eau (en ligne droite ou en diagonale). 3 planches par case.'},
  erase:{name:'Effacer',icon:'x',desc:'Retire zones, champs et chemins.'},demolish:{name:'Démolir',icon:'hammer',desc:'Détruit un bâtiment (50 % remboursés).'}};
-const JOB={workshop:'Bâtisseur',woodcutter:'Bûcheron',quarry:'Carrier',sawmill:'Scieur',gatherer:'Cueilleur',fisher:'Pêcheur',farm:'Fermier',mill:'Meunier',bakery:'Boulanger',market:'Marchand',chapel:'Curé',church:'Curé',monastery:'Moine',hunter:'Chasseur',furrier:'Pelletier',herbalist:'Herboriste',barracks:'Soldat',armory:'Armurier',tower:'Guetteur',sheepfold:'Berger',cowshed:'Vacher',pigsty:'Porcher',henhouse:'Volailler',dairy:'Fromager',weaver:'Tisserand',brewery:'Brasseur',tavern:'Tavernier',mine:'Mineur',forge:'Forgeron',school:'Scribe',study:'Érudit',firehouse:'Pompier',manor:'Domestique',castle:'Garde',post:'Négociant',port:'Docker',stable:'Palefrenier',townhall:'Échevin',taxoffice:'Percepteur',court:'Juge',treasury:'Trésorier',archives:'Greffier',guildhall:'Syndic',apothecary:'Apothicaire',barber:'Barbier',baths:'Étuviste',hospice:'Hospitalier',forgearm:'Heaumier',armsdealer:'Marchand d’armes'};
-const SHIRT={none:'#8a8478',workshop:'#c8742a',woodcutter:'#5f7f34',quarry:'#767a82',sawmill:'#8a5a33',gatherer:'#9c3d4a',fisher:'#2f7f86',farm:'#c9a03c',mill:'#d8cfb8',bakery:'#e8dcc4',market:'#3f6fa0',chapel:'#2a2430',church:'#2a2430',monastery:'#6b4a2e',hunter:'#4d5a2c',furrier:'#9a7048',herbalist:'#5c8a4a',barracks:'#a8322a',armory:'#4a4a52',tower:'#3d6b3a',sheepfold:'#8a9a6a',cowshed:'#6a5a4a',pigsty:'#a8706a',henhouse:'#c8a060',dairy:'#d8d2c0',weaver:'#7a5a8a',brewery:'#a8782a',tavern:'#8a3a2a',mine:'#5a5450',forge:'#3a3a40',school:'#3a4a7a',study:'#4a5a8a',firehouse:'#b8402a',manor:'#6a5a7a',castle:'#7a2a3a',post:'#3a7a6a',port:'#2a5a8a',stable:'#7a6040',townhall:'#2a3a6a',taxoffice:'#6a5a2a',court:'#1a1a22',treasury:'#8a6a1a',archives:'#4a3a5a',guildhall:'#7a3a5a',apothecary:'#4a8a6a',barber:'#c8c0b0',baths:'#5a8ab0',hospice:'#e8e2d4',forgearm:'#4a4448',armsdealer:'#6a3a2a'};
+const JOB={workshop:'Bâtisseur',woodcutter:'Bûcheron',quarry:'Carrier',sawmill:'Scieur',gatherer:'Cueilleur',fisher:'Pêcheur',farm:'Fermier',mill:'Meunier',bakery:'Boulanger',market:'Marchand',chapel:'Curé',church:'Curé',monastery:'Moine',hunter:'Chasseur',furrier:'Pelletier',herbalist:'Herboriste',barracks:'Soldat',armory:'Armurier',tower:'Guetteur',sheepfold:'Berger',cowshed:'Vacher',pigsty:'Porcher',henhouse:'Volailler',dairy:'Fromager',weaver:'Tisserand',brewery:'Brasseur',tavern:'Tavernier',mine:'Mineur',forge:'Forgeron',school:'Scribe',ecole:'Maître d’école',academie:'Régent',study:'Érudit',firehouse:'Pompier',manor:'Domestique',castle:'Garde',post:'Négociant',port:'Docker',stable:'Palefrenier',townhall:'Échevin',taxoffice:'Percepteur',court:'Juge',treasury:'Trésorier',archives:'Greffier',guildhall:'Syndic',apothecary:'Apothicaire',barber:'Barbier',baths:'Étuviste',hospice:'Hospitalier',forgearm:'Heaumier',armsdealer:'Marchand d’armes'};
+const SHIRT={none:'#8a8478',workshop:'#c8742a',woodcutter:'#5f7f34',quarry:'#767a82',sawmill:'#8a5a33',gatherer:'#9c3d4a',fisher:'#2f7f86',farm:'#c9a03c',mill:'#d8cfb8',bakery:'#e8dcc4',market:'#3f6fa0',chapel:'#2a2430',church:'#2a2430',monastery:'#6b4a2e',hunter:'#4d5a2c',furrier:'#9a7048',herbalist:'#5c8a4a',barracks:'#a8322a',armory:'#4a4a52',tower:'#3d6b3a',sheepfold:'#8a9a6a',cowshed:'#6a5a4a',pigsty:'#a8706a',henhouse:'#c8a060',dairy:'#d8d2c0',weaver:'#7a5a8a',brewery:'#a8782a',tavern:'#8a3a2a',mine:'#5a5450',forge:'#3a3a40',school:'#3a4a7a',ecole:'#4a6a8a',academie:'#2a2a4a',study:'#4a5a8a',firehouse:'#b8402a',manor:'#6a5a7a',castle:'#7a2a3a',post:'#3a7a6a',port:'#2a5a8a',stable:'#7a6040',townhall:'#2a3a6a',taxoffice:'#6a5a2a',court:'#1a1a22',treasury:'#8a6a1a',archives:'#4a3a5a',guildhall:'#7a3a5a',apothecary:'#4a8a6a',barber:'#c8c0b0',baths:'#5a8ab0',hospice:'#e8e2d4',forgearm:'#4a4448',armsdealer:'#6a3a2a'};
 SHIRT.cathedral=SHIRT.church;SHIRT.tradehouse=SHIRT.post||SHIRT.none;SHIRT.toll=SHIRT.post||SHIRT.none;JOB.tradehouse='Négociant';JOB.toll='Péager';SHIRT.hostel=SHIRT.tavern||SHIRT.none;
 const HAT={firehouse:'#b08a3a',workshop:'#e8b440',farm:'#e0c878',fisher:'#2c4a66',bakery:'#f6f2ea',chapel:'#1e1a26',church:'#1e1a26',monastery:'#56391f',hunter:'#6a4a2a',barracks:'#9aa0a6',tower:'#5a4a30',sheepfold:'#5a4a2a',dairy:'#f2eee4',mine:'#c8a030',woodcutter:'#3f5a25',mill:'#bfb6a0',castle:'#9aa0a6'};
 let HAIR=['#2e1f14','#5a3a1e','#8a5a2a','#c9a45a','#3b3b3b','#7a2e1a'];
@@ -576,6 +578,8 @@ const MODELS={
    {r:[.1,.25,.25,2.75],h:.22,roof:'none',wall:'stone',win:0},{r:[2.75,.25,2.9,2.75],h:.22,roof:'none',wall:'stone',win:0}],ex:[{k:'calv',p:[1.5,.55],z:0,top:1}]},
  calvary:{parts:[{r:[.3,.3,.7,.7],h:.14,roof:'none',wall:'stone',win:0}],ex:[{k:'calv',p:[.5,.5],z:.14,top:1}]},
  chapel:{parts:[{r:[.25,.95,1.75,2.85],h:.95,roof:'gable',rh:.75,ax:'y',wall:'stone',rc:'slate',door:1},{r:[.5,.15,1.5,1.05],h:1.75,roof:'pyr',rh:.95,wall:'stone',rc:'slate'}],ex:[{k:'cross',p:[1,.6],z:2.7,top:1}]},
+ ecole:{parts:[{r:[.2,.4,2.8,1.6],h:.6,roof:'gable',rh:.5,ax:'x',wall:'timber',rc:'red',door:1},{r:[1.3,.55,1.7,.95],z:1.1,h:.35,roof:'pyr',rh:.4,wall:'plank',rc:'slate',win:0}],ex:[{k:'bush',p:[.25,1.8]},{k:'bush',p:[2.75,1.8]},{k:'crates',p:[2.8,.3]}]},
+ academie:{parts:[{r:[.2,.2,3.8,1.1],h:.8,roof:'gable',rh:.5,ax:'x',wall:'stone',rc:'slate',door:0},{r:[.2,1.1,1.1,2.8],h:.8,roof:'gable',rh:.5,ax:'y',wall:'stone',rc:'slate',door:1},{r:[3,1.1,3.8,1.9],h:1.7,roof:'pyr',rh:.7,wall:'stone',rc:'slate'}],ex:[{k:'bush',p:[2.3,2.2]},{k:'bush',p:[1.6,2.6]},{k:'barrel',p:[3.6,2.6]}]},
  school:{parts:[{r:[.2,.3,1.8,1.6],h:.72,roof:'gable',rh:.55,ax:'x',wall:'stone',rc:'red',door:1}],ex:[{k:'barrel',p:[1.7,1.75]}]},
  manor:{parts:[{r:[.3,.5,2.9,2.6],h:1,roof:'gable',rh:.8,ax:'x',wall:'stone',rc:'slate',door:1},{r:[2.9,.3,3.8,1.3],h:1.9,roof:'pyr',rh:.9,wall:'stone',rc:'slate'}],ex:[{k:'flag',p:[3.6,2.6]},{k:'bushR',p:[.4,.25]},{k:'bushR',p:[3.6,1.9]}]},
  castle:{parts:[{r:[.1,.1,4.9,.4],h:.6,roof:'none',wall:'stone',win:0},{r:[.1,3.6,1.9,3.9],h:.6,roof:'none',wall:'stone',win:0},{r:[3.1,3.6,4.9,3.9],h:.6,roof:'none',wall:'stone',win:0},{r:[.1,.4,.4,3.6],h:.6,roof:'none',wall:'stone',win:0},{r:[4.6,.4,4.9,3.6],h:.6,roof:'none',wall:'stone',win:0},
@@ -655,6 +659,7 @@ function newGame(seed,clim,mapT,cult){
   const MT=g.mapT,side=rnd()*4|0,UV=(x,y)=>[[y,x],[x,N-1-y],[N-1-y,N-1-x],[N-1-x,y]][side],sea=MT==='plage'||MT==='lagune',seaL=N*(MT==='lagune'?.62:.8),beach=new Uint8Array(N*N),isle=new Uint8Array(N*N);
   if(MT==='source')g.spring=[Math.round(N*.35+rnd()*N*.3)+.5,Math.round(N*.35+rnd()*N*.3)+.5];const stream=new Uint8Array(N*N);
   if(g.spring){let [x,y]=g.spring,a=rnd()*6.28;for(let k=0;k<600;k++){a+=(rnd()-.5)*.45;const px=x|0,py=y|0;x+=Math.cos(a)*.5;y+=Math.sin(a)*.5;if(!inMap(x|0,y|0))break;stream[idx(x|0,y|0)]=1;stream[idx(x|0,py)]=1}}
+  const coastF=v=>seaL+(fbm(v/14,1.5,s+31)-.5)*18,ISL=[];if(MT==='lagune')for(let k=0;k<4;k++){const v=N*(.13+.245*k)+(rnd()-.5)*10;ISL.push([coastF(v)+9+rnd()*7,v,4.6+rnd()*3])}
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=idx(x,y);let w=false,fb=0;
     const ld=Math.min(...lakes.map(([lx,ly])=>Math.hypot(x-lx,(y-ly)*1.2)))-(3+fbm(x/4,y/4,s+9)*3);
     if(MT==='classique'||MT==='chaines'){const rv=N*.62+Math.sin(x/9+s)*5+(fbm(x/13,3,s+3)-.5)*10;w=Math.abs(y-rv)<1.5||ld<0}
@@ -662,11 +667,20 @@ function newGame(seed,clim,mapT,cult){
     else if(MT==='source'){const d=Math.hypot(x+.5-g.spring[0],y+.5-g.spring[1]);w=d<2.4+fbm(x/3,y/3,s+9)*1.2||!!stream[i];fb=.32*Math.max(0,1-d/22)}
     else{const [u,v]=UV(x,y),coast=seaL+(fbm(v/14,1.5,s+31)-.5)*18,rv=N*.45+Math.sin(u/9+s)*5+(fbm(u/13,3,s+3)-.5)*10;
       if(u>coast)w=true;else if(Math.abs(v-rv)<1.4)w=true;else if(ld<0&&u<coast-18)w=true;
-      if(MT==='lagune'){const bar=coast+11+(fbm(v/10,7,s+33)-.5)*6;if(u>bar-1.7&&u<bar+1.7&&fbm(v/6,2,s+35)<.64){w=false;beach[i]=1}
-        else if(u>coast+2&&u<bar-3.5){const iv=fbm(x/9,y/9,s+37)+(fbm(x/3,y/3,s+39)-.5)*.12;if(iv>.61){w=false;if(iv<.65)beach[i]=1;else isle[i]=1}}}
+      if(MT==='lagune'){const bar=coast+26+(fbm(v/10,7,s+33)-.5)*6;if(u>bar-1.7&&u<bar+1.7&&fbm(v/6,2,s+35)<.64){w=false;beach[i]=1}
+        else if(u>coast+2&&u<bar-3.5){let id=9;for(const[cu,cv,cr]of ISL)id=Math.min(id,Math.hypot(u-cu,(v-cv)*.85)-(cr+(fbm(x/4,y/4,s+41)-.5)*3.2));
+          if(id<0){w=false;if(id>-1.4)beach[i]=1;else isle[i]=1}else{const iv=fbm(x/9,y/9,s+37)+(fbm(x/3,y/3,s+39)-.5)*.12;if(iv>.64){w=false;if(iv<.67)beach[i]=1;else isle[i]=1}}}}
       if(!w&&u<=coast&&u>coast-4-fbm(v/7,4,s+38)*4)beach[i]=1}
     if(w)g.ter[i]=1;
     g.fert[i]=clamp(fbm(x/9,y/9,s+5)*1.5-.2+C.fert+fb,0,1);if(beach[i])g.fert[i]=.05;g.tint[i]=fbm(x/6,y/6,s+40)}
+  if(MT!=='source'){const IUV=(u,v)=>[[v,u],[u,N-1-v],[N-1-v,N-1-u],[N-1-u,v]][side],P2=(u,v)=>sea?IUV(u,v):[u,v],
+      rvF=u=>sea?N*.45+Math.sin(u/9+s)*5+(fbm(u/13,3,s+3)-.5)*10:MT==='vallee'?N*.5+Math.sin(u/11+s)*6+(fbm(u/13,3,s+3)-.5)*8:N*.62+Math.sin(u/9+s)*5+(fbm(u/13,3,s+3)-.5)*10,
+      dig=(u,v,wd)=>{const[x,y]=P2(u,v),X=Math.round(x),Y=Math.round(y);if(!inMap(X,Y))return;const k=idx(X,Y);g.ter[k]=1;isle[k]=0;beach[k]=0;if(wd>1&&rnd()<wd-1){const[x2,y2]=P2(u+.7,v+.7),X2=Math.round(x2),Y2=Math.round(y2);if(inMap(X2,Y2)){const k2=idx(X2,Y2);g.ter[k2]=1;isle[k2]=0;beach[k2]=0}}},
+      uMax=v=>sea?coastF(v)-1:N-2;
+    const trib=()=>{let u=N*(.15+rnd()*.5),v=rvF(u);const sd=rnd()<.5?1:-1;let a=sd*(1+rnd()*.5);for(let k=0;k<420;k++){a+=(rnd()-.5)*.4+(sd*1.15-a)*.05;u+=Math.cos(a)*.5;v+=Math.sin(a)*.5;if(v<0||v>N-1||u<0||u>N-1)break;if(u>uMax(v))break;dig(u,v,k<60?1.5:1.15)}};
+    const loop=()=>{let u=N*(.12+rnd()*.6),v=rvF(u);const sd=rnd()<.5?1:-1,n1=18+rnd()*16;let a=sd*.65;for(let k=0;k<260;k++){const tg=k<n1?sd*.65:-sd*.7;a+=(tg-a)*.12+(rnd()-.5)*.25;u+=Math.cos(a)*.5;v+=Math.sin(a)*.5;if(u>uMax(v)||u>N-2||v<1||v>N-2)break;dig(u,v,1.6);if(k>n1&&Math.abs(v-rvF(u))<1.2)break}};
+    const delta=()=>{let v0=rvF(N*.5),u=coastF(v0)-18-rnd()*10,v=rvF(u);let a=(rnd()<.5?1:-1)*(.35+rnd()*.35);for(let k=0;k<200;k++){a+=(rnd()-.5)*.25;u+=Math.cos(a)*.5;v+=Math.sin(a)*.5;if(v<1||v>N-2)break;dig(u,v,1.5);if(u>coastF(v)+1)break}};
+    const nT=MT==='vallee'?2:1,nL=MT==='vallee'?2:1+(rnd()<.6?1:0);for(let k=0;k<nT;k++)trib();for(let k=0;k<nL;k++)loop();if(sea){delta();delta()}}
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=idx(x,y);if(g.ter[i]!==1)continue;let land=9;
     for(let r=1;r<=3&&land===9;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=x+dx,Y=y+dy;if(inMap(X,Y)&&g.ter[idx(X,Y)]!==1)land=Math.min(land,r)}
     g.wdep[i]=land===9?3:land-1;g.fish[i]=2+rnd()*2+(MT==='lagune'?1:0)}
@@ -1064,7 +1078,7 @@ function tavernNight(){for(const tv of G.buildings){if(tv.type!=='tavern'||!tv.v
       foodDays()<5&&'À la taverne, on s’inquiète : les greniers se vident.',beer&&'La bière coule à flots ce soir à la taverne !'].filter(Boolean);toast(pick(R))}}}
 function skLvl(v){const x=v.sk&&v.sk[jobType(v)]||0;return x>=300?3:x>=120?2:x>=40?1:0}
 function skTitle(v){const l=skLvl(v),f=!v.male;return isSoldier(v)?['Recrue',f?'Soldate':'Soldat',f?'Vétérane':'Vétéran','Capitaine'][l]:[f?'Apprentie':'Apprenti',f?'Confirmée':'Confirmé',f?'Experte':'Expert','Maître'][l]}
-function gainXp(v,n){const jt=jobType(v);if(!jt||jt==='none'||!JOB[jt])return;v.sk=v.sk||{};const l0=skLvl(v);v.sk[jt]=(v.sk[jt]||0)+n*(has(v,'habile')?2:1);const l1=skLvl(v);
+function gainXp(v,n){const jt=jobType(v);if(!jt||jt==='none'||!JOB[jt])return;v.sk=v.sk||{};const l0=skLvl(v);v.sk[jt]=(v.sk[jt]||0)+n*(has(v,'habile')?2:1)*(G.appr&&hasAdm('guildhall')?1.5:1)*(1+.25*eduLvl(v));const l1=skLvl(v);
   if(l1>l0){remember(v,'progres',`Devenu${v.male?'':'e'} ${skTitle(v).toLowerCase()}`,8,3);bubble(v,'happy');if(l1===3)chron(isSoldier(v)?`${v.name} devient capitaine de la garde.`:`${v.name} devient maître dans son métier (${JOB[jt].toLowerCase()}).`,'shield')}}
 const WISH={tavern:{t:'Passer une soirée à la taverne',ok:v=>v.mem.some(m=>m.k==='taverne'),av:()=>cnt('tavern')},marry:{t:'Trouver l’âme sœur',ok:v=>!!v.spouse,av:v=>!v.spouse&&v.age>=18&&v.age<=45},
   house:{t:'Vivre dans une maison à étage',ok:v=>{const h=getB(v.home);return!!h&&h.level>1},av:()=>hasT('etage')},master:{t:'Progresser dans son métier',ok:v=>skLvl(v)>(v.wl0||0),av:v=>!!v.job&&skLvl(v)<3},
@@ -1261,11 +1275,15 @@ function hpop(){const top=hp[0],li=hp.pop(),lf=hf.pop();if(hp.length){hp[0]=li;h
 const DX=[1,-1,0,0,1,1,-1,-1],DY=[0,0,1,-1,1,-1,1,-1];
 const RSP=[1,1.25,1.42,1.6],RTC=[1,.72,.6,.5];
 function tcost(j){return G.bridge[j]?.5:G.road[j]?RTC[G.road[j]]:(G.wear[j]>5?.68:G.wear[j]>2?.85:1)*((G.treeK[j]&&G.treeG[j]>.4)?1.35:1)*(G.rock[j]?1.8:1)*(G.zone[j]===2?1.2:1)}
+const dgOK=(i,j,dx,dy)=>{const v=dx*dy>0?2:3;return G.bridge[i]===v||G.bridge[j]===v};
+/* segments des ponts diagonaux autour d’une case (centre à centre) */
+function diagSegs(x,y){const out=[];for(let j=y-1;j<=y+1;j++)for(let i=x-1;i<=x+1;i++){if(!inMap(i,j))continue;const v=G.bridge[idx(i,j)];if(v<2)continue;const sx=1,sy=v===2?1:-1;
+  for(const k of[1,-1]){const X=i+sx*k,Y=j+sy*k;if(!inMap(X,Y))continue;const n=idx(X,Y);if(k===1||G.bridge[n]!==v)if(G.bridge[n]||G.ter[n]!==1)out.push([i+.5,j+.5,X+.5,Y+.5,v])}}return out}
 function findPath(s,t){if(s===t)return[];sid++;hp.length=0;hf.length=0;gS[s]=0;seen[s]=sid;came[s]=-1;const tx=t%N,ty=(t/N)|0;hpush(s,0);let it=0;
   while(hp.length){const i=hpop();if(i===t){const out=[];let k=t;while(k!==s){out.push(k);k=came[k]}return out.reverse()}
     if(shut[i]===sid)continue;shut[i]=sid;if(++it>N*N)break;const x=i%N,y=(i/N)|0;
     for(let d=0;d<8;d++){const nx=x+DX[d],ny=y+DY[d];if(nx<0||ny<0||nx>=N||ny>=N)continue;const j=ny*N+nx;
-      if(j!==t&&!walk(j))continue;if(d>=4&&(!walk(y*N+nx)||!walk(ny*N+x)))continue;if(shut[j]===sid)continue;
+      if(j!==t&&!walk(j))continue;if(d>=4&&(!walk(y*N+nx)||!walk(ny*N+x))&&!dgOK(i,j,DX[d],DY[d]))continue;if(shut[j]===sid)continue;
       const gg=gS[i]+tcost(j)*(d>=4?1.414:1);if(seen[j]!==sid||gg<gS[j]){seen[j]=sid;gS[j]=gg;came[j]=i;const ax=Math.abs(nx-tx),ay=Math.abs(ny-ty);hpush(j,gg+(Math.max(ax,ay)+.414*Math.min(ax,ay))*.5)}}}
   return null}
 function nearestTile(cx,cy,r,test){let best=-1,bd=1e9;const x0=Math.max(0,Math.floor(cx-r)),x1=Math.min(N-1,Math.ceil(cx+r)),y0=Math.max(0,Math.floor(cy-r)),y1=Math.min(N-1,Math.ceil(cy+r));
@@ -1278,7 +1296,7 @@ function updateVillager(v,dt){
       if(v.cd<=0){v.cd=v.rng?1.6:1;if(v.rng)ARROWS.push({x0:v.x,y0:v.y,z0:.5,x1:f.x,y1:f.y,t:0});hitFoe(f,Math.round((v.rng?14:(v.armed?16:7)+(isSoldier(v)?skLvl(v)*3:0))*(has(v,'brave')?1.3:1)*armMul(v)),v)}return}
     if(d>45||(f.st==='flee'&&d>7)||(f.st==='defend'&&!v.assault&&d>12))v.foe=0;else{v.rp=(v.rp||0)-dt;if(!v.path||v.rp<=0){v.rp=1.2;if(!goTo(v,tileOf(f)))v.foe=0}}}}
   if(v.hitT>0)v.hitT-=dt;
-  if(v.timer>0){v.timer-=dt*(WACT[v.act]?(has(v,'travailleur')?1.25:has(v,'paresseux')?.8:1)*(1+.1*skLvl(v))*(G.toolsOK?(hasT('outillage')?1.25:1.15):1)*armMul(v):1);if(v.act==='build'&&v.site){const s=getB(v.site);if(s)progress(s,dt)}
+  if(v.timer>0){v.timer-=dt*(WACT[v.act]?(has(v,'travailleur')?1.25:has(v,'paresseux')?.8:1)*(1+.1*skLvl(v))*(G.toolsOK?(hasT('outillage')?1.25:1.15):1)*armMul(v)*chMul(v)*eduMul(v):1);if(v.act==='build'&&v.site){const s=getB(v.site);if(s)progress(s,dt)}
     if(v.timer<=0){v.timer=0;if(WACT[v.act])gainXp(v,1);const f=v.onDone;v.onDone=null;if(f)f()}return}
   if(v.path){const j=v.path[v.pi];if(j===undefined){v.path=null;return}const tx=j%N+.5,ty=((j/N)|0)+.5,dx=tx-v.x,dy=ty-v.y,d=Math.hypot(dx,dy);
     const t0=tileOf(v);const sp=1.35*(G.bridge[t0]?1.6:G.road[t0]?RSP[G.road[t0]]:G.wear[t0]>5?1.35:1)*(v.carry?.85:1)*(v.foe||v.assault?1.3:1)*legMul(v);const st=sp*dt;v.walk+=dt;
@@ -1315,7 +1333,7 @@ function think(v){
   if(t>.78){const m=G.buildings.find(b=>b.type==='market'&&b.built>=1);
     if(m&&rnd()<.5)goTo(v,pick(around(m))||entry(m),()=>wait(v,3+rnd()*4,'chat'));else{const e=entry(home);goTo(v,e,()=>{v.inside=true;wait(v,4,'rest')})}return}
   if(v.noble&&v.age>=14){wander(v,home,4,'stroll');return}
-  if(v.age<14){wander(v,home,3,'play');return}
+  if(v.age<14){if(schoolGo(v,t))return;wander(v,home,3,'play');return}
   const b=getB(v.job);
   if(b&&b.built>=1){work(v,b);return}
   wander(v,center,3,'idle')}
@@ -1341,9 +1359,10 @@ function roadWork(v,b){const mx=roadMax(),KEEP=10;if(total('stone')<KEEP+1)retur
 function work(v,b){const d=DEF[b.type],[cx,cy]=bc(b);const res=k=>{if(v.rt>=0)G.resv[v.rt]=0;v.rt=k;if(k>=0)G.resv[k]=v.id};
   const noRoom=r=>!storeFor(r,cx,cy);
   switch(d.kind){
+  case 'edu':{const e=entry(b),go=()=>{v.inside=true;wait(v,10+rnd()*4,'teach')};if(tileOf(v)===e)go();else if(!goTo(v,e,go))wander(v,b,2);return}
   case 'research':{if(!G.res){b.status='Aucune recherche choisie (panneau Recherche)';return wander(v,b,2)}b.status='';const e=entry(b),go=()=>{v.inside=true;wait(v,8+rnd()*3,'study',()=>{if(G.buildings.includes(b))resStudy(v,b)})};
     if(tileOf(v)===e)go();else goTo(v,e,go);break}
-  case 'build':{const sites=G.buildings.filter(s=>s.built<1||s.upg).sort((a,c)=>(a.prio?0:1e7)+a.id-((c.prio?0:1e7)+c.id));
+  case 'build':{const sites=siteList();
     let blocked=0;
     for(const s of sites){if(s.unr>clock()){blocked++;continue}
       if(s.upg||ready(s)){const a=around(s).sort(()=>rnd()-.5).slice(0,4);let ok=false;for(const t of a.length?a:[entry(s)])if(goTo(v,t,()=>{v.site=s.id;wait(v,3,'build',()=>{v.site=0})})){ok=true;break}
@@ -1433,7 +1452,7 @@ const C_GR1=rgbOf('#7e9c4c'),C_GR2=rgbOf('#58873a'),C_AUT=rgbOf('#a89a4e'),C_SNO
   C_ROAD=rgbOf('#9a8156'),C_ROCK=rgbOf('#7a7064'),C_SOIL=rgbOf('#7d5c3b'),C_WS=rgbOf('#5b97ad'),C_WD=rgbOf('#2e5d80'),C_ICE=rgbOf('#c4dbe4'),C_PL=rgbOf('#a27646');
 const MAPS={classique:{n:'Rivière',d:'Une rivière traverse la plaine, quelques lacs et montagnes.'},plage:{n:'Côte',d:'La mer borde un côté de la carte : longues plages, pêche en mer, port marchand.'},
  vallee:{n:'Vallée',d:'Une rivière au fond d’une vallée fertile, entre deux chaînes de montagnes.'},source:{n:'Source',d:'Pas de grande rivière : une source jaillit et nourrit un ruisseau. Ses abords sont fertiles et donnent l’eau aux maisons proches.'},
- chaines:{n:'Chaînes de montagnes',d:'De longues crêtes barrent la carte : beaucoup de minerai, peu de place, des cols à trouver.'},lagune:{n:'Lagune',d:'Un cordon de sable ferme une lagune peu profonde semée d’îlots : poissons en abondance.'}};
+ chaines:{n:'Chaînes de montagnes',d:'De longues crêtes barrent la carte : beaucoup de minerai, peu de place, des cols à trouver.'},lagune:{n:'Lagune',d:'Un cordon de sable ferme une large lagune semée d’îles : on peut s’y établir et les relier par des ponts. Poissons en abondance.'}};
 const MP=()=>MAPS[G.mapT]||MAPS.classique;
 const CLIM={
  tempere:{n:'Tempéré',d:'Quatre saisons, forêts, lacs et quelques montagnes. L’équilibre.',cov:.07,edge:1,tree:1,lakes:3,heat:1,snow:1,peak:4,crop:[1,1.2,1,0],sick:1,ore:1,fert:0,g:['#7e9c4c','#58873a'],seas:['Printemps','Été','Automne','Hiver']},
@@ -1467,11 +1486,13 @@ function drawMtn(c,i,sI){const x=i%N,y=(i/N)|0,lv=G.hgt[i],z=lv*HU,H=(X,Y)=>inMa
     c.fillStyle=snowT?(hv<.5?'rgba(150,170,190,.35)':'rgba(255,255,255,.7)'):hv<.45?'rgba(60,50,40,.25)':hv<.75?'rgba(255,250,235,.16)':lv<=2&&CL()!==CLIM.aride?'rgba(90,130,60,.45)':'rgba(40,32,24,.3)';c.fillRect(Math.round(px),Math.round(py),u*(hv>.6?3:2),u)}
   if(!snowT&&hash2(i,21,3)<.35){const [qx,qy]=P(x+.25+hash2(i,22,3)*.5,y+.25+hash2(i,23,3)*.5,z);c.fillStyle='rgba(40,30,22,.35)';c.fillRect(Math.round(qx),Math.round(qy),u*4,u);c.fillRect(Math.round(qx+u*3),Math.round(qy+u),u*3,u)}}
 function nearMtn(x,y,w,h){for(let j=y-1;j<=y+h;j++)for(let i=x-1;i<=x+w;i++)if(inMap(i,j)&&G.hgt[idx(i,j)])return true;return false}
-function drawTile(i,fr,sI){if(sI===undefined)sI=tileSI(i);tsi[i]=sI;const x=i%N,y=(i/N)|0,win=sI===3;
+function drawTile(i,fr,sI){if(sI===undefined)sI=tileSI(i);tsi[i]=sI;const x=i%N,y=(i/N)|0,win=sI===3,sg=diagSegs(x,y);
   for(let py=0;py<T;py++)for(let px=0;px<T;px++){const X=x*T+px,Y=y*T+py,h=hash2(X,Y,7);
     const jx=Math.floor(x+(px+.5)/T+(hash2(X,Y,11)-.5)*.7),jy=Math.floor(y+(py+.5)/T+(hash2(X,Y,17)-.5)*.7);
     const j=idx(clamp(jx,0,N-1),clamp(jy,0,N-1));let r,g,b;
-    if(G.bridge[i]){const hz=(x>0&&!G.bridge[i-1]&&G.ter[i-1]!==1)||(x<N-1&&!G.bridge[i+1]&&G.ter[i+1]!==1)||(x>0&&G.bridge[i-1])||(x<N-1&&G.bridge[i+1]);
+    if(sg.length){let bd=9,bv=2;for(const[a,b,c2,d2,v]of sg){const fx=x+(px+.5)/T,fy=y+(py+.5)/T,ex=c2-a,ey=d2-b,t=clamp(((fx-a)*ex+(fy-b)*ey)/(ex*ex+ey*ey),0,1),dd=Math.hypot(fx-a-ex*t,fy-b-ey*t);if(dd<bd){bd=dd;bv=v}}
+      if(bd<.4){const fx=x+(px+.5)/T,fy=y+(py+.5)/T,a=Math.floor((bv===2?fx+fy:fx-fy)*T*.72),f=(((a%3)+3)%3===0?.62:1)*(.9+hash2(a,7,5)*.2)*(bd>.32?.68:1);[r,g,b]=C_PL;r*=f;g*=f;b*=f;if(win&&h>.6){[r,g,b]=C_SNOW}tex32[Y*N*T+X]=pk(r,g,b);continue}}
+    if(G.bridge[i]===1){const hz=(x>0&&!G.bridge[i-1]&&G.ter[i-1]!==1)||(x<N-1&&!G.bridge[i+1]&&G.ter[i+1]!==1)||(x>0&&G.bridge[i-1])||(x<N-1&&G.bridge[i+1]);
       const a=hz?px:py,e=hz?py:px;const f=(a%3===0?.62:1)*(.9+hash2((a/3)|0,i,5)*.2)*(e===0||e===T-1?.7:1);[r,g,b]=C_PL;r*=f;g*=f;b*=f;if(win&&h>.6){[r,g,b]=C_SNOW}tex32[Y*N*T+X]=pk(r,g,b);continue}
     if(G.ter[j]===1){const t=G.wdep[j]/3,wk=WK[j];r=C_WS[0]+(C_WD[0]-C_WS[0])*t;g=C_WS[1]+(C_WD[1]-C_WS[1])*t;b=C_WS[2]+(C_WD[2]-C_WS[2])*t;
       const fx=x+(px+.5)/T+(hash2(X,Y,11)-.5)*.7,fy=y+(py+.5)/T+(hash2(X,Y,17)-.5)*.7,ld=G.wdep[j]<=1?edgeD(fx,fy,isLand):9;
@@ -1593,7 +1614,7 @@ function drawBlades(c,b){const bl=modelOf(b).blades;const w=L2W(b.type,b.rot,bl[
   for(let k=0;k<4;k++){const a=ang+k*Math.PI/2,ca=Math.cos(a),sa=Math.sin(a);seg(c,pt(ca,sa,0,0),pt(ca,sa,R,0),'#4a3020');
     poly(c,[pt(ca,sa,R*.28,0),pt(ca,sa,R,0),pt(ca,sa,R,.17),pt(ca,sa,R*.28,.17)],winter()?'#f4f6f6':'#ece0c4','#6a5a40')}
   const h=P(hx,hy,z);c.fillStyle='#3a2616';c.fillRect(Math.round(h[0])-1,Math.round(h[1])-1,3,3)}
-const SIGN={bakery:'food',woodcutter:'axe',sawmill:'planks',gatherer:'berries',fisher:'fish',hunter:'meat',furrier:'furs',herbalist:'potion',apothecary:'potion',barber:'heart',brewery:'beer',tavern:'beer',forge:'tools',armory:'sword',forgearm:'helm',dairy:'cheese',weaver:'cloth',mill:'flour',taxoffice:'gold',treasury:'gold',court:'scroll',archives:'scroll',school:'book',study:'book',hostel:'house',firehouse:'bucket',armsdealer:'shield',tradehouse:'crate',post:'crate',sheepfold:'wool',henhouse:'egg',cowshed:'milk',baths:'bucket',hospice:'cross',workshop:'hammer',guildhall:'hammer',toll:'gold',quarry:'stone',mine:'iron',barracks:'shield'};
+const SIGN={ecole:'book',academie:'scroll',bakery:'food',woodcutter:'axe',sawmill:'planks',gatherer:'berries',fisher:'fish',hunter:'meat',furrier:'furs',herbalist:'potion',apothecary:'potion',barber:'heart',brewery:'beer',tavern:'beer',forge:'tools',armory:'sword',forgearm:'helm',dairy:'cheese',weaver:'cloth',mill:'flour',taxoffice:'gold',treasury:'gold',court:'scroll',archives:'scroll',school:'book',study:'book',hostel:'house',firehouse:'bucket',armsdealer:'shield',tradehouse:'crate',post:'crate',sheepfold:'wool',henhouse:'egg',cowshed:'milk',baths:'bucket',hospice:'cross',workshop:'hammer',guildhall:'hammer',toll:'gold',quarry:'stone',mine:'iron',barracks:'shield'};
 function drawSign(c,b){const ik=SIGN[b.type],im=ik&&ICONIMG[ik];if(!im||!im.complete||cam.Z<14||b.built<1)return;const d=DEF[b.type],u=Math.max(1,Math.round(cam.Z/16));
   const w0=L2W(b.type,b.rot,d.w/2+.42,d.h-.04),w1=L2W(b.type,b.rot,d.w/2+.42,d.h+.2),[ax,ay]=P(b.x+w0[0],b.y+w0[1],.62),[bx,by]=P(b.x+w1[0],b.y+w1[1],.62);
   c.strokeStyle='#2a1c10';c.lineWidth=u;c.beginPath();c.moveTo(Math.round(ax),Math.round(ay));c.lineTo(Math.round(bx),Math.round(by));c.stroke();
@@ -1734,7 +1755,7 @@ function render(){
   const mtnOn=cam.Z>=9;
   for(const i of VIS){const x=i%N+.5,y=((i/N)|0)+.5;
     if(mtnOn&&G.hgt[i]){if(vis(x,y))O.push([depth(x,y),9,i]);continue}
-    if(G.bridge[i]){if(!vis(x,y))continue;const X=i%N,Y=(i/N)|0;for(const [dx,dy,a,b] of[[1,0,[X+1,Y],[X+1,Y+1]],[-1,0,[X,Y],[X,Y+1]],[0,1,[X,Y+1],[X+1,Y+1]],[0,-1,[X,Y],[X+1,Y]]]){
+    if(G.bridge[i]){if(!vis(x,y)||G.bridge[i]>1)continue;const X=i%N,Y=(i/N)|0;for(const [dx,dy,a,b] of[[1,0,[X+1,Y],[X+1,Y+1]],[-1,0,[X,Y],[X,Y+1]],[0,1,[X,Y+1],[X+1,Y+1]],[0,-1,[X,Y],[X+1,Y]]]){
       const nx=X+dx,ny=Y+dy;if(inMap(nx,ny)&&G.ter[idx(nx,ny)]===1&&!G.bridge[idx(nx,ny)])O.push([depth((a[0]+b[0])/2,(a[1]+b[1])/2),3,'rail',0,0,[a,b]])}continue}
     if(!G.treeK[i]&&!G.rock[i]&&!G.berry[i])continue;if(!vis(x,y))continue;
     const vv=hash2(i,3,1)*3|0,ts=tileSI(i),ox=(hash2(i,5,1)-.5)*.35,oy=(hash2(i,6,1)-.5)*.35;
@@ -1800,6 +1821,8 @@ function drawGhost(c){const hp=hoverPlace();if(!hp)return;c.globalAlpha=.7;
   for(const [t,x,y,rot] of list){const [w,h]=fpOf(t,rot);const fake={id:-1,type:t,x,y,w,h,rot,built:1,residents:[],level:1,upg:0,stock:{},got:{},busy:0};
     drawBuilding(c,fake);for(const e of modelOf(fake).ex){if(e.top)continue;const ww=L2W(t,rot,e.p[0],e.p[1]);drawExtra(c,e.k,x+ww[0],y+ww[1],0)}}c.globalAlpha=1}
 function dragTiles(){if(!drag||drag.a<0||drag.b<0)return[];const [ax,ay]=ti(drag.a),[bx,by]=ti(drag.b);const out=[];
+  if(tool.z==='bridge'){const dx=bx-ax,dy=by-ay,m=Math.min(Math.abs(dx),Math.abs(dy)),M=Math.max(Math.abs(dx),Math.abs(dy));
+    if(m>=2&&m>=M*.5){let x=ax,y=ay;out.push(idx(x,y));for(let k=0;k<m;k++){x+=Math.sign(dx);y+=Math.sign(dy);out.push(idx(x,y))}while(x!==bx){x+=Math.sign(bx-x);out.push(idx(x,y))}while(y!==by){y+=Math.sign(by-y);out.push(idx(x,y))}return out}}
   if(tool.z==='road'||tool.z==='bridge'){let x=ax,y=ay;out.push(idx(x,y));const horizFirst=Math.abs(bx-ax)>=Math.abs(by-ay);
     const stepX=()=>{while(x!==bx){x+=Math.sign(bx-x);out.push(idx(x,y))}},stepY=()=>{while(y!==by){y+=Math.sign(by-y);out.push(idx(x,y))}};
     if(horizFirst){stepX();stepY()}else{stepY();stepX()}return out}
@@ -1807,7 +1830,8 @@ function dragTiles(){if(!drag||drag.a<0||drag.b<0)return[];const [ax,ay]=ti(drag
 function applyDrag(){const z=tool.z;let n=0;
   if(z==='bridge'){const tiles=dragTiles().filter(i=>G.ter[i]===1&&!G.bridge[i]&&!G.bld[i]);if(!tiles.length)return 0;const need=tiles.length*3;
     if(total('planks')<need){toast(`Il faut ${need} planches pour ce pont (vous en avez ${total('planks')}).`,1);return 0}
-    take('planks',need);for(const i of tiles){G.bridge[i]=1;dirty.add(i)}
+    take('planks',need);const L=dragTiles(),dv={};for(let k=0;k<L.length;k++){for(const n of[L[k-1],L[k+1]]){if(n==null)continue;const ddx=n%N-L[k]%N,ddy=((n/N)|0)-((L[k]/N)|0);dv[L[k]]=dv[L[k]]||new Set();dv[L[k]].add(ddx&&ddy?(ddx*ddy>0?2:3):1)}}
+    for(const i of tiles){const st=dv[i]||new Set([1]);G.bridge[i]=st.has(1)||st.size>1?1:[...st][0];dirty.add(i);const x=i%N,y=(i/N)|0;for(let j=y-1;j<=y+1;j++)for(let q=x-1;q<=x+1;q++)if(inMap(q,j))dirty.add(idx(q,j))}
     for(const i of dragTiles())if(G.ter[i]!==1&&!G.bld[i]&&!G.rock[i]){G.road[i]=1;G.zone[i]=0;G.treeK[i]=0;G.berry[i]=0;dirty.add(i)}
     toast(`Pont de ${tiles.length} cases construit (−${need} planches).`);return tiles.length}
   for(const i of dragTiles()){if(G.ter[i]===1)continue;
@@ -1846,7 +1870,7 @@ function dawn(){const p=pop();const AF=FOOD.filter(r=>G.diet[r]);const types=AF.
   if(winter()&&CL().heat){const fn=Math.ceil(p/8*Math.max(1,CL().heat)),fg=take('furs',fn)+(total('furs')<fn?take('cloth',Math.max(0,fn-Math.floor(total('furs')))):0);G.furOK=fg>0&&fg>=fn*.5}else G.furOK=false;
   if(cnt('monastery')||total('beer')>0){const need=Math.ceil(p/5),got=take('beer',need);G.beerOK=got>0&&got>=need*.5}else G.beerOK=false;
   {const w=G.villagers.filter(v=>v.job).length,need=Math.ceil(w/12);G.toolsOK=need>0&&take('tools',need)>=need}
-  wagesDay();healDay();researchDay();nobleDay();tradeDay();computeQuarters();alleyScan();quarterDay();brainDay();worldDay();livingDay();hamletDay();relocateDay();militaryDay();treasuryDay();reqDay();religDay();
+  wagesDay();healDay();researchDay();nobleDay();tradeDay();admDay();eduDay();computeQuarters();alleyScan();quarterDay();brainDay();worldDay();livingDay();hamletDay();relocateDay();militaryDay();treasuryDay();reqDay();religDay();
   pietyDay();feasts();lifeDay();threatDay();herdDay();for(const v of G.villagers)if(!v.leaving)wishDay(v)}
 function forestAt(x,y){let n=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)if(inMap(x+i,y+j)&&G.treeK[idx(x+i,y+j)])n++;return n>=5}
 const deerCap=()=>Math.round(N*N/220);
@@ -1878,7 +1902,7 @@ const RELS={
 const RL=()=>RELS[G&&G.relig]||RELS.catho;
 const RELIGIONS=Object.entries(RELS).map(([k,r])=>[k,r.n,r.d,1]);
 const DEF0={chapel:DEF.chapel.desc,church:DEF.church.desc,mon:DEF.monastery.desc};
-function applyRelig(){const r=RL();DEF.cathedral.name=CATHN[G&&G.relig]||'Cathédrale';JOB.cathedral=r.cl;JOB.hostel='Hôtelier';DEF.chapel.name=r.chapel;DEF.church.name=r.church;DEF.monastery.name=r.mon;DEF.calvary.name=r.calv;JOB.chapel=JOB.church=r.cl;JOB.monastery=r.mk;
+function applyRelig(){applyEdu();const r=RL();DEF.cathedral.name=CATHN[G&&G.relig]||'Cathédrale';JOB.cathedral=r.cl;JOB.hostel='Hôtelier';DEF.chapel.name=r.chapel;DEF.church.name=r.church;DEF.monastery.name=r.mon;DEF.calvary.name=r.calv;JOB.chapel=JOB.church=r.cl;JOB.monastery=r.mk;
   if(!G||!G.relig||G.relig==='catho'){DEF.chapel.desc=DEF0.chapel;DEF.church.desc=DEF0.church;DEF.monastery.desc=DEF0.mon;return}
   DEF.chapel.desc=`Petit lieu de culte de quartier : apporte la foi aux maisons proches. ${r.cl==='Nganga'?'Le nganga':'Le '+r.cl.toLowerCase()} y conduit ${r.svc} du ${r.day} (20 places).`;
   DEF.church.desc=`Grand lieu de culte : ${r.call} pour ${r.svc} du ${r.day} (60 places). Deux membres du clergé. Grand rayon de foi.`;
@@ -2080,7 +2104,7 @@ function mkCaravan(b,sea){const st=G.buildings.some(o=>o.type==='stable'&&o.buil
   while(Object.keys(want).length<3&&cand.length){const r=cand.splice(rnd()*cand.length|0,1)[0];want[r]=Math.max(1,Math.round(pxOf(r)*(.9+rnd()*.5)))}
   if(G.buildings.some(o=>o.type==='armsdealer'&&o.built>=1&&o.workers.length))for(const r of['weapons','armor'])if(total(r)>=1)want[r]=Math.round(VAL[r]*1.6*(.95+rnd()*.3));
   thrOrders(off,want,q);
-  return{id:G.nid++,sea:sea?1:0,sz,b:b.id,name:pick(CARN),off,want,purse:Math.round((60+rnd()*70)*q),st:'come',x:0,y:0,path:null,pi:0,fx:1}}
+  return{id:G.nid++,sea:sea?1:0,sz,b:b.id,name:pick(CARN),off,want,purse:Math.round((60+rnd()*70)*q*(chartOn('marchands')?1.2:1)),st:'come',x:0,y:0,path:null,pi:0,fx:1}}
 function carArrive(c,b){c.st='stay';c.until=clock()+.6;G.carD=G.day;{const tl=G.buildings.find(o=>o.type==='toll'&&o.built>=1&&o.workers.length);if(tl&&!c.tolled){c.tolled=1;const fee=4+(c.sz||0)*3;G.gold+=fee;led('peage',fee);tl.got2=(tl.got2||0)+fee;c.purse=Math.max(10,c.purse-fee)}}if(c.fair){G.gold+=6;led('foire',6)}const w=c.sea?'Un navire marchand accoste au port':'Une caravane arrive au comptoir';
   toast(`${w} : cliquez sur le bâtiment pour commercer.`);chron(`${w} : maître ${c.name} propose ${Object.keys(c.off).map(rn).join(', ')}.`,'gold');thrTrade(c)}
 function spawnCaravan(b,sea){const c=mkCaravan(b,sea);
@@ -2159,7 +2183,7 @@ function expDests(){const out=[],W=G.world,cur=curCell();
       if(c.own==='d'&&wVis(c))out.push({k:'d'+c.i,cell:c.i,n:c.dn,d:Math.max(1,wDist(cur,c.i)),want:['bread','meat','fish','wheat','tools','cheese'],sell:['furs','hides','wood'],risk:.05,dis:1});
       if(c.own==='p'&&c.i!==cur&&c.city)out.push({k:'p'+c.i,cell:c.i,n:cityName(c.i),d:Math.max(1,wDist(cur,c.i)),want:[],sell:TRADABLE.filter(r=>sTotal(c.city,r)>=10).sort((a,b)=>sTotal(c.city,b)-sTotal(c.city,a)).slice(0,4),risk:.02,own:1})}}
   return out}
-function expPx(D,r){if(D.own)return 0;const w=D.want.includes(r),rv=G.world&&G.world.rival;let p=pxOf(r)*(w?1.35:.95)*(1+.05*D.d);if(D.dis&&w)p*=1.15;if(D.rv&&!(rv&&rv.treaty))p*=.9;return p}
+function expPx(D,r){if(D.own)return 0;const w=D.want.includes(r),rv=G.world&&G.world.rival;let p=pxOf(r)*(w?1.35:.95)*(1+.05*D.d);if(D.dis&&w)p*=1.15;if(D.rv&&!(rv&&rv.treaty))p*=.9;if(chartOn('marchands'))p*=1.1;return p}
 function expSale(D,cargo,m=1){let g=0;for(const r in cargo){const n=cargo[r],p=expPx(D,r)*m,a=Math.min(n,25);g+=a*p+(n-a)*p*.7}return Math.round(g)}
 const expRisk=(D,esc)=>1-Math.pow(1-D.risk*EXESC[esc].k*(winter()?1.3:1),2*D.d);
 const expBusy=b=>(G.exp&&G.exp.list||[]).find(e=>e.b===b.id);
@@ -2251,6 +2275,116 @@ function expHTML(b){const E=expS(),BX="style=\"width:auto;padding:0 6px;font:16p
 function expLog(){const L=(G.exp&&G.exp.log)||[];return L.length?`<p>Dernières expéditions</p>`+L.map(o=>`<p class="names">Jour ${o.d} · ${capF(o.dn)} : ${o.t} <b style="color:${o.net>=0?'#9fd07a':'#e89a80'}">(${o.net>=0?'+':''}${o.net} or net)</b>${o.note?' — '+o.note:''}</p>`).join(''):''}
 function expAct(k,a,b){if(k==='xpd'){EXF.dest=a.dataset.k}else if(k==='xpc'){const r=a.dataset.r,n=+a.dataset.n,cur=EXF.cargo[r]||0,room=EXPCAP-expLoad();let q=cur+(n>0?Math.min(n,room):n);q=clamp(q,0,Math.floor(total(r)));if(q)EXF.cargo[r]=q;else delete EXF.cargo[r]}
   else if(k==='xpe')EXF.esc=+a.dataset.i;else if(k==='xpr')EXF.ret=a.dataset.r;else if(k==='xpgo')expSend(b)}
+/* ---------------- éducation des enfants ---------------- */
+const EDUN={ecole:{catho:'École paroissiale',protestant:'Petite école du temple',islam:'Kuttab',judaisme:'Heder',bouddhisme:'École de la pagode',bantou:'Case des enfants',ouest:'École de brousse',_europe:'Petite école',_arabe:'Kuttab',_asie:'École de clan',_bantou:'Case des enfants',_ouest:'École de brousse'},
+ academie:{catho:'Collège du couvent',protestant:'Académie',islam:'Medersa',judaisme:'Yeshiva',bouddhisme:'Monastère-école',bantou:'Case des initiés',ouest:'Bois sacré des initiés',_europe:'Collège',_arabe:'Medersa',_asie:'Académie',_bantou:'Case des initiés',_ouest:'Bois sacré des initiés'}};
+const EDUJ={ecole:{islam:'Fqih',judaisme:'Melamed',bouddhisme:'Bonze enseignant',bantou:'Ancien',ouest:'Ancien',_:'Maître d’école'},academie:{catho:'Frère enseignant',islam:'Ouléma',judaisme:'Rabbin',bouddhisme:'Moine lettré',bantou:'Initiateur',ouest:'Initiateur',_:'Régent'}};
+function applyEdu(){const rl=G&&G.relig,cu=(G&&G.cult)||'europe';for(const k of['ecole','academie']){DEF[k].name=EDUN[k][rl]||EDUN[k]['_'+cu]||DEF[k].name;JOB[k]=EDUJ[k][rl]||EDUJ[k]._}}
+const jobPl=j=>{j=j.toLowerCase();const m=j.match(/^(\S+)( (?:d’|de |du |des ).*)$/);return m?(m[1].endsWith('s')?m[1]:m[1]+'s')+m[2]:j.split(' ').map(w=>/[sxz]$/.test(w)?w:w+'s').join(' ')};
+const eduLvl=v=>{const e=v.edu||0;return e>=40?2:e>=15?1:0};
+const eduMul=v=>v.age>=14?1+.08*eduLvl(v):1;
+const eduName=v=>['',v.male?'Instruit':'Instruite',v.male?'Lettré':'Lettrée'][eduLvl(v)];
+function eduDay(){const S=G.buildings.filter(b=>DEF[b.type]&&DEF[b.type].kind==='edu'&&b.built>=1);
+  for(const v of G.villagers)if(v.sch&&(!getB(v.sch)||v.age>=14||v.leaving))v.sch=0;
+  const acRoom=()=>S.some(b=>DEF[b.type].lvl===2&&b.workers.length&&G.villagers.filter(o=>o.sch===b.id).length<DEF[b.type].seats);
+  for(const v of G.villagers){const b=v.sch&&getB(v.sch);if(b&&DEF[b.type].lvl===1&&v.age>=10&&(v.edu||0)>=6&&acRoom())v.sch=0}
+  for(const b of S)b.pup=G.villagers.filter(v=>v.sch===b.id).map(v=>v.id);
+  for(const v of G.villagers.filter(v=>v.age>=6&&v.age<14&&!v.leaving&&!v.sch).sort((a,b)=>b.age-a.age)){const h=getB(v.home)||G.buildings[0],[hx,hy]=bc(h);let best=null,bd=1e9;
+    for(const b of S){const d=DEF[b.type];if(!b.workers.length||b.pup.length>=d.seats)continue;if(d.lvl===2&&(v.age<10||(v.edu||0)<6))continue;const[bx,by]=bc(b),dd=Math.hypot(bx-hx,by-hy)-(d.lvl===2?60:0);if(dd<bd){bd=dd;best=b}}
+    if(best){v.sch=best.id;best.pup.push(v.id)}}
+  for(const v of G.villagers)if(v.sch&&v.schD===G.day-1)for(const pid of v.parents||[]){const p=vById(pid);if(p)remember(p,'ecole','Ses enfants vont à l’école',3,2)}
+  for(const v of G.villagers)if(v.age===14&&v.edu>=15&&!v.eduN){v.eduN=1;if(eduLvl(v)===2)chron(`${v.name} sort ${deN(DEF.academie.name.toLowerCase())} : ${v.male?'un':'une'} ${eduName(v).toLowerCase()} de plus à ${G.name}.`,'book')}}
+function schoolGo(v,t){if(!v.sch||v.age<6||v.age>=14||t<.3||t>=.56||v.schD===G.day)return false;const s=getB(v.sch);if(!s||s.built<1||!s.workers.length)return false;v.schD=G.day;
+  const lv=DEF[s.type].lvl,e=entry(s),go=()=>{v.inside=true;wait(v,26+rnd()*6,'school',()=>{v.inside=false;v.edu=(v.edu||0)+(lv===2?2:1)*(hasT('universite')&&lv===2?1.25:1)})};if(tileOf(v)===e){go();return true}return!!goTo(v,e,go)}
+function eduHTML(b){const d=DEF[b.type],P=(b.pup||[]).map(vById).filter(Boolean);return`<h4>${ic('book')} Élèves : ${P.length} / ${d.seats}</h4><p class="names">${P.map(v=>`<a href="#" data-a="vsel" data-id="${v.id}">${first(v)}</a> (${v.age} ans, ${Math.floor(v.edu||0)})`).join(', ')||'Aucun élève pour l’instant.'}</p><p class="names">${b.workers.length?'Les élèves viennent chaque matin.':'Sans maître, pas de classe.'} ${d.lvl===2?'Il faut avoir 10 ans et 6 jours d’école.':'De 6 à 13 ans.'} Instruit à 15 jours d’école, lettré à 40 (le collège compte double).</p>`}
+/* ---------------- administration : greffe, tribunal, trésorerie, guildes ---------------- */
+const bookCap=()=>G.buildings.filter(b=>b.type==='archives'&&b.built>=1).length*12;
+const bookMul=()=>1+Math.min(.3,.025*(G.books||0));
+const CHART={batisseurs:{n:'Guilde des bâtisseurs',d:'Bâtisseurs 25 % plus rapides',ok:jt=>jt==='workshop',m:1.25},
+ artisans:{n:'Guilde des artisans',d:'Ateliers de production 15 % plus rapides',ok:jt=>DEF[jt]&&DEF[jt].cat==='prod',m:1.15},
+ vivres:{n:'Guilde des vivres',d:'Fermes, pêche, élevage 15 % plus rapides',ok:jt=>DEF[jt]&&(DEF[jt].cat==='food'||DEF[jt].cat==='elev'),m:1.15},
+ marchands:{n:'Guilde des marchands',d:'Bourses des caravanes +20 %, expéditions +10 %',ok:()=>false,m:1}};
+const chartOn=k=>G.chart&&G.chart.k===k&&hasAdm('guildhall');
+function chMul(v){if(!G.chart||!hasAdm('guildhall'))return 1;const C=CHART[G.chart.k],jt=jobType(v);return C&&C.ok(jt)?C.m:1}
+const adults=()=>G.villagers.filter(v=>v.age>=16&&!v.leaving&&!v.noble&&!v.merc);
+const justTone=()=>{const s=(G.just&&G.just.s)||0,c=(G.just&&G.just.c)||0;return s+c<2?'encore inconnue':s>c+2?'sévère':c>s+2?'clémente':'équitable'};
+function judged(kind){G.just=G.just||{s:0,c:0,n:0};G.just.n++;if(kind==='s'){G.just.s++;fmod('officiers',2);fmod('paysans',-1)}else if(kind==='c'){G.just.c++;fmod('paysans',2)}G.aszD=G.day}
+function banish(v,why){fire(v);v.leaving=true;chron(`${v.name} est banni${v.male?'':'e'} de ${G.name} ${why}.`,'x')}
+function assizes(){const ap=adults();if(ap.length<4){toast('Pas assez d’habitants pour plaider.',1);return}if(!hasAdm('court'))return;
+  const gap=G.coutume?4:6;if((G.aszD??-99)>G.day-gap){toast(`Prochaines assises le jour ${G.aszD+gap}.`,1);return}
+  const A=pick(ap),B=pick(ap.filter(v=>v!==A)),a=first(A),b=first(B),f=(G.coutume?1.5:1),fine=Math.round(10*f),cases=[];
+  const grudge=ap.find(v=>v.gr&&Object.keys(v.gr).some(id=>(v.gr[id]||0)>=30&&vById(+id)));
+  cases.push(()=>{const it=pick(['une poule','un sac de farine','une hache','un manteau','deux pots de miel','une bourse']);
+    askEvent('Assises : un vol',`${A.name} est accusé${A.male?'':'e'} d’avoir volé ${it} à ${B.name}. Les témoins sont formels. Le juge attend votre sentence.`,[
+     {l:`Amende de ${fine} or`,d:chip(`+${fine} or`,'g')+chip(`${a} −6`,'n')+chip(`${b} +4`,'g'),f:()=>{G.gold+=fine;led('amende',fine);remember(A,'juge','Condamné à l’amende',-6,4);remember(B,'juge','Justice rendue',4,3);judged('n');chron(`Assises : ${A.name} paie ${fine} or d’amende pour vol.`,'scroll')}},
+     {l:'Clémence : restituer et pardonner',d:chip(`${a} +6`,'g')+chip(`${b} −4`,'n')+chip('paysans +2','g'),f:()=>{remember(A,'juge','Pardonné par le seigneur',6,5);remember(B,'juge','Le voleur s’en tire',-4,3);judged('c');chron(`Assises : le seigneur pardonne à ${A.name}.`,'scroll')}},
+     {l:'Bannissement',d:chip(`${a} quitte la ville`,'n')+chip(`${b} +6`,'g')+chip('officiers +2','g'),f:()=>{remember(B,'juge','Justice rendue',6,4);banish(A,'pour vol');judged('s')}}])});
+  if(cnt('farm'))cases.push(()=>askEvent('Assises : une borne déplacée',`${A.name} et ${B.name} se disputent la limite d’un champ : chacun jure que l’autre a déplacé la borne pendant la nuit.`,[
+     {l:`Donner raison à ${a}`,d:chip(`${a} +6`,'g')+chip(`${b} −6`,'n'),f:()=>{remember(A,'juge','A gagné son procès',6,4);remember(B,'juge','A perdu son procès',-6,4);judged('n')}},
+     {l:`Donner raison à ${b}`,d:chip(`${b} +6`,'g')+chip(`${a} −6`,'n'),f:()=>{remember(B,'juge','A gagné son procès',6,4);remember(A,'juge','A perdu son procès',-6,4);judged('n')}},
+     {l:'Partager et faire jurer la paix',d:chip('les deux +2','g')+chip('ils deviennent amis','g'),f:()=>{for(const[x,y]of[[A,B],[B,A]]){remember(x,'juge','Paix jurée devant le juge',2,3);x.fr=x.fr||{};x.fr[y.id]=(x.fr[y.id]||0)+25}judged('c');chron(`Assises : ${A.name} et ${B.name} jurent la paix sur leur borne.`,'scroll')}}]));
+  {const n=8+(rnd()*12|0);cases.push(()=>askEvent('Assises : une dette',`${A.name} doit ${n} or à ${B.name} depuis l’hiver et ne peut pas payer. ${b} réclame justice.`,[
+     {l:`Le trésor rembourse (−${n} or)`,ok:G.gold>=n,d:chip(`${a} +6`,'g')+chip(`${b} +6`,'g'),f:()=>{G.gold-=n;led('amende',-n);remember(A,'juge','Le seigneur a payé sa dette',6,5);remember(B,'juge','Remboursé',6,3);judged('c')}},
+     {l:'Travaux pour le créancier',d:chip(`${a} −8`,'n')+chip(`${b} +4`,'g')+chip('officiers +2','g'),f:()=>{remember(A,'juge','Condamné aux travaux',-8,5);remember(B,'juge','Justice rendue',4,3);judged('s')}},
+     {l:'Effacer la dette',d:chip(`${a} +6`,'g')+chip(`${b} −8`,'n'),f:()=>{remember(A,'juge','Dette effacée',6,4);remember(B,'juge','Dépouillé par le juge',-8,5);judged('c')}}]))}
+  if(grudge){const g=grudge,o=vById(+Object.keys(g.gr).find(id=>(g.gr[id]||0)>=30&&vById(+id)));if(o&&o!==g)cases.push(()=>askEvent('Assises : une vieille rancune',`${g.name} et ${o.name} en sont venus aux mains une fois de trop. Leur rancune empoisonne tout le quartier.`,[
+     {l:`Amende aux deux (+${fine*2} or)`,d:chip(`+${fine*2} or`,'g')+chip('les deux −4','n'),f:()=>{G.gold+=fine*2;led('amende',fine*2);for(const x of[g,o])remember(x,'juge','Mis à l’amende',-4,4);judged('s')}},
+     {l:'Les réconcilier',d:chip('la rancune s’efface','g'),f:()=>{g.gr[o.id]=0;if(o.gr)o.gr[g.id]=0;for(const x of[g,o])remember(x,'juge','Réconcilié devant le juge',3,4);judged('c');chron(`Assises : ${g.name} et ${o.name} se serrent la main devant le juge.`,'heart')}}]))}
+  if(G.relig&&rnd()<.5)cases.push(()=>askEvent('Assises : une accusation de sorcellerie',`Des voisins accusent ${A.name} de jeter des sorts : une vache a tari, un enfant a pris la fièvre. Le clergé réclame un procès.`,[
+     {l:'Relaxer : ce ne sont que des ragots',d:chip(`${a} +8`,'g')+chip('clergé −4','n'),f:()=>{remember(A,'juge','Relaxé',8,6);fmod('clerge',-4);judged('c');chron(`Assises : ${A.name} est relaxé${A.male?'':'e'} de l’accusation de sorcellerie.`,'scroll')}},
+     {l:'Imposer une pénitence',d:chip(`${a} −4`,'n')+chip('clergé +2','g'),f:()=>{remember(A,'juge','Condamné à la pénitence',-4,5);fmod('clerge',2);judged('n')}},
+     {l:'Bannir',d:chip(`${a} quitte la ville`,'n')+chip('clergé +4','g')+chip('la peur s’installe','n'),f:()=>{fmod('clerge',4);for(const v of G.villagers)if(rnd()<.4)remember(v,'peur','A vu bannir une sorcière',-2,3);banish(A,'pour sorcellerie');judged('s')}}]));
+  pick(cases)()}
+function mint(debase){const t=G.buildings.find(b=>b.type==='treasury'&&b.built>=1&&b.workers.length);if(!t)return;if((G.mintD??-9)>G.day-2)return toast('La frappe reprendra dans deux jours.',1);if(total('iron')<5)return toast('Il faut 5 fer.',1);
+  take('iron',5);G.mintD=G.day;const g=debase?32:20;G.gold+=g;led('frappe',g);
+  if(debase){G.debase=(G.debase||0)+1;for(const r of TRADABLE)pxMove(r,.04);fmod('marchands',-5);chron('La trésorerie frappe une monnaie rognée : les marchands grincent, les prix montent.','gold');toast(`Monnaie rognée : +${g} or, mais les prix montent.`,1)}
+  else{chron('La trésorerie frappe 20 or de bonne monnaie.','gold');toast(`Frappe de monnaie : +${g} or.`)}}
+function invest(n){if(!hasAdm('treasury'))return;G.inv=G.inv||[];if(G.inv.length>=3)return toast('Trois placements au plus.',1);if(G.gold<n)return toast(`Il faut ${n} or.`,1);
+  G.gold-=n;led('place',-n);G.inv.push({n,due:G.day+10,r:.15+rnd()*.1});chron(`${n} or placés chez les banquiers lombards pour dix jours.`,'gold');toast(`${n} or placés jusqu’au jour ${G.day+10}.`)}
+function invDay(){for(const o of(G.inv||[]).slice()){if(G.day<o.due)continue;G.inv=G.inv.filter(x=>x!==o);
+  if(rnd()<.06){const b=Math.round(o.n*.5);G.gold+=b;led('place',b);chron(`Banqueroute ! La banque lombarde fait faillite : on ne récupère que ${b} or sur ${o.n}.`,'x');toast(`Faillite des banquiers : ${b} or récupérés sur ${o.n}.`,1)}
+  else{const b=Math.round(o.n*(1+o.r));G.gold+=b;led('place',b);chron(`Les banquiers rendent ${b} or (placement de ${o.n}).`,'gold');toast(`Placement rendu : +${b} or (dont ${b-o.n} d’intérêts).`)}}}
+function setCharter(k){if(!hasAdm('guildhall'))return;if(G.chart&&G.chart.k===k)return;if(G.chart&&G.day<G.chart.d+10)return toast(`Une nouvelle charte pourra être signée le jour ${G.chart.d+10}.`,1);if(G.gold<30)return toast('Il faut 30 or.',1);
+  G.gold-=30;led('charte',-30);G.chart={k,d:G.day};fmod(k==='marchands'?'marchands':'artisans',4);chron(`Le seigneur scelle la charte de la ${CHART[k].n.toLowerCase()} : ${CHART[k].d.toLowerCase()}.`,'scroll');toast(`Charte signée : ${CHART[k].n}.`)}
+function bookAct(k){const B=G.books||0;
+  if(k==='adbsell'){if(B<1)return;G.books--;const g=22+(rnd()*14|0);G.gold+=g;led('livres',g);toast(`Un livre vendu à un monastère lointain : +${g} or.`)}
+  else if(k==='adcad'){if(G.cadastre||B<4||G.gold<30)return toast('Il faut 4 livres et 30 or.',1);G.books-=4;G.gold-=30;led('livres',-30);G.cadastre=1;chron('Le greffe dresse le cadastre : chaque maison, chaque champ est inscrit. Plus personne n’échappe à l’impôt.','scroll');toast('Cadastre dressé : collecte +10 %.')}
+  else if(k==='adcout'){if(G.coutume||B<3)return toast('Il faut 3 livres.',1);G.books-=3;G.coutume=1;chron('Le greffe met par écrit la coutume du pays : le tribunal juge plus vite et plus sévèrement.','scroll');toast('Coutumier rédigé : assises tous les 4 jours, amendes +50 %.')}
+  else if(k==='adbgift'){const rv=G.world&&G.world.rival;if(!rv||rv.dead||B<1)return;G.books--;rv.att=clamp(rv.att+12,-100,100);chron(`Un livre enluminé est offert à ${rv.ruler} : la cour ${rvDu(rv.n)} est flattée.`,'book');toast(`${capF(rv.n)} apprécie le présent (+12).`)}}
+function admDay(){invDay();
+  for(const b of G.buildings){if(b.type!=='archives'||b.built<1||!b.workers.length)continue;
+    if((G.books||0)>=bookCap()){b.status='Archives pleines : vendez ou utilisez des livres.';continue}
+    b.bp=(b.bp||0)+.34+(G.buildings.some(o=>o.type==='school'&&o.built>=1&&o.workers.length)?.33:0);
+    if(b.bp>=1){if(total('hides')<2){b.status='Il manque 2 peaux pour le parchemin.';b.bp=1}else{take('hides',2);b.bp-=1;G.books=(G.books||0)+1;b.status='';if(G.books===1)chron('Le greffier achève le premier livre des archives.','book')}}}
+  if(G.opt&&G.opt.events===0)return;
+  if(hasAdm('court')&&G.day>=(G.aszD??-99)+(G.coutume?4:6)&&G.aszN!==G.day&&(G.aszN??-9)<G.day-3){G.aszN=G.day;toast('Des plaideurs attendent au tribunal : tenez les assises.')}
+  if((G.books||0)>=1&&rnd()<.03){const r=rnd();
+    if(r<.4&&G.res){const c=35+(rnd()*20|0);askEvent('Un manuscrit rare',`Un clerc de passage propose aux archives un vieux traité, recopié dans un monastère d’outre-mer. Il en veut ${c} or.`,[{l:`L’acheter (−${c} or)`,ok:G.gold>=c,d:chip('+30 points de recherche','g')+chip('+1 livre','g'),f:()=>{G.gold-=c;led('livres',-c);resAdd(30);G.books=Math.min(bookCap(),(G.books||0)+1)}},{l:'Décliner',d:'',f:()=>{}}])}
+    else if(r<.7){const v=pick(adults());if(v)askEvent('Un faussaire',`Le greffier découvre qu’un acte de propriété a été falsifié : la main de ${v.name} ne fait guère de doute.`,[
+      {l:hasAdm('court')?'Livrer au tribunal (amende 15 or)':'Amende de 15 or',d:chip('+15 or','g')+chip(`${first(v)} −6`,'n'),f:()=>{G.gold+=15;led('amende',15);remember(v,'juge','Pris pour faux',-6,5);judged('s')}},
+      {l:'Fermer les yeux',d:chip(`${first(v)} +4`,'g'),f:()=>{remember(v,'juge','Le greffier s’est tu',4,3)}}])}
+    else{G.books--;chron('L’humidité gâte un registre des archives : un livre est perdu.','x')}}
+  if(hasAdm('guildhall')&&rnd()<.04){const v=pick(G.villagers.filter(v=>v.job&&!v.leaving&&skLvl(v)===2&&DEF[jobType(v)]&&['prod','food','elev'].includes(DEF[jobType(v)].cat)));
+    if(v)askEvent('Un chef-d’œuvre',`${v.name}, ${JOB[jobType(v)].toLowerCase()}, présente son chef-d’œuvre aux jurés de la guilde et demande la maîtrise.`,[
+      {l:'L’acheter pour la ville (−25 or)',ok:G.gold>=25,d:chip('maîtrise accordée','g')+chip('prestige +5','g')+chip('tout le monde +2','g'),f:()=>{G.gold-=25;led('charte',-25);(v.sk=v.sk||{})[jobType(v)]=300;G.prest=Math.min(100,(G.prest??30)+5);for(const o of G.villagers)remember(o,'chefoeuvre','A admiré un chef-d’œuvre',2,3);chron(`Le chef-d’œuvre de ${v.name} est exposé à la maison des guildes : ${first(v)} devient maître.`,'crown')}},
+      {l:'Accorder la maîtrise',d:chip(`${first(v)} devient maître`,'g')+chip('artisans +2','g'),f:()=>{(v.sk=v.sk||{})[jobType(v)]=300;remember(v,'progres','Reçu maître par la guilde',8,4);fmod('artisans',2);chron(`${v.name} est reçu${v.male?'':'e'} maître par la guilde.`,'crown')}},
+      {l:'Refuser : pas encore',d:chip(`${first(v)} −6`,'n'),f:()=>remember(v,'juge','Maîtrise refusée',-6,4)}])}
+  if(G.appr&&hasAdm('guildhall')){const n=Math.min(Math.floor(G.gold),2);G.gold-=n;led('charte',-n)}}
+function admHTML(b){const BX="style=\"width:auto;padding:0 8px;font:17px 'Jersey 10',monospace\"",B=G.books||0,row=(k,t,ok=true)=>`<div class="row"><button data-a="${k}" ${BX} ${ok?'':'disabled'}>${t}</button></div>`;let h='';
+  if(b.type==='archives'){h+=`<h4>${ic('book')} Bibliothèque</h4><div class="need"><span>Livres</span><span class="px">${B} / ${bookCap()}</span></div><div class="bar"><i style="width:${Math.min(100,(b.bp||0)*100)}%;background:#8a6ad8"></i></div>
+    <p class="names">Le greffier copie un livre en 3 jours (2 si le scriptorium travaille), avec 2 peaux pour le parchemin. Chaque livre accélère la recherche de 2,5 % (jusqu’à 30 %) : actuellement +${Math.round((bookMul()-1)*100)} %.</p>
+    ${row('adbsell','Vendre un livre (≈ 28 or)',B>=1)}${G.cadastre?'<p class="names">✓ Cadastre dressé : collecte des impôts +10 %.</p>':row('adcad','Dresser le cadastre (4 livres, 30 or)',B>=4&&G.gold>=30)+'<p class="names">Toutes les maisons inscrites : collecte des impôts +10 %, pour toujours.</p>'}
+    ${G.coutume?'<p class="names">✓ Coutumier rédigé : assises tous les 4 jours, amendes +50 %.</p>':row('adcout','Rédiger le coutumier (3 livres)',B>=3)+'<p class="names">La coutume mise par écrit : le tribunal tient ses assises plus souvent, et ses amendes sont plus lourdes.</p>'}
+    ${G.world&&G.world.rival&&!G.world.rival.dead?row('adbgift',`Offrir un livre ${rvAu(G.world.rival.n)}`,B>=1):''}`}
+  if(b.type==='court'){const gap=G.coutume?4:6,nx=(G.aszD??-99)+gap,J=G.just||{s:0,c:0,n:0};h+=`<h4>${ic('scroll')} Assises</h4><p class="names">Le seigneur juge les querelles des habitants : vols, dettes, bornes, rancunes${G.relig?', sorcellerie':''}. Chaque sentence plaît aux uns et fâche les autres.</p>
+    ${row('adasz',G.day>=nx?'Tenir les assises':`Prochaines assises le jour ${nx}`,G.day>=nx&&b.workers.length)}
+    <div class="need"><span>Affaires jugées</span><span>${J.n}</span></div><div class="need"><span>Réputation de la justice</span><span class="px">${justTone()}</span></div><p class="names">Sévérité : les officiers approuvent, les paysans grondent. Clémence : les paysans vous aiment.${G.coutume?'':' Un coutumier rédigé au greffe rendrait les assises plus fréquentes.'}</p>`}
+  if(b.type==='treasury'){const md=(G.mintD??-9)>G.day-2,inv=G.inv||[];h+=`<h4>${ic('gold')} Atelier monétaire</h4>${row('admint','Frapper monnaie (5 fer → 20 or)',!md&&total('iron')>=5)}${row('addeb','Rogner la monnaie (5 fer → 32 or)',!md&&total('iron')>=5)}<p class="names">Une frappe tous les 2 jours. La monnaie rognée rapporte plus, mais les prix montent et les marchands s’en plaignent${G.debase?` (déjà ${G.debase} fois)`:''}.</p>
+    <h4>Placements</h4>${inv.map(o=>`<p class="names">${o.n} or chez les Lombards · rendus le jour ${o.due}</p>`).join('')||'<p class="names">Aucun placement.</p>'}${row('adinv50','Placer 50 or (10 jours)',G.gold>=50&&inv.length<3)}${row('adinv100','Placer 100 or (10 jours)',G.gold>=100&&inv.length<3)}<p class="names">Rapporte 15 à 25 % en dix jours, mais une banque sur seize fait faillite.</p>`}
+  if(b.type==='guildhall'){const C=G.chart;h+=`<h4>${ic('hammer')} Charte de guilde</h4><p class="names">Une seule guilde à la fois reçoit le privilège du seigneur (30 or ; on peut en changer tous les 10 jours).</p>`+Object.entries(CHART).map(([k,o])=>`<div class="row"><button data-a="adch" data-k="${k}" ${BX} ${C&&C.k===k?'disabled':''}>${C&&C.k===k?'✓ ':''}${o.n}</button></div><p class="names" style="margin-top:0">${o.d}</p>`).join('')+
+    `<h4>Apprentissage</h4>${row('adappr',G.appr?'Arrêter l’apprentissage':'Financer l’apprentissage (2 or par jour)')}<p class="names">Les maîtres forment les jeunes : tout le monde progresse 50 % plus vite dans son métier.${G.appr?' <b>En cours.</b>':''} Les meilleurs ouvriers présentent parfois un chef-d’œuvre pour devenir maîtres.</p>`}
+  return h}
+function admAct(k,a,b){if(k==='adasz')assizes();else if(k==='admint')mint(0);else if(k==='addeb')mint(1);else if(k==='adinv50')invest(50);else if(k==='adinv100')invest(100);else if(k==='adch')setCharter(a.dataset.k);else if(k==='adappr'){G.appr=G.appr?0:1;toast(G.appr?'Les guildes prennent des apprentis.':'Fin de l’apprentissage financé.')}else bookAct(k)}
 /* ---- seuils de commerce : l’intendant vend l’excédent et rachète jusqu’au seuil ---- */
 const THRB=[25,50,100,200,500],THRK=[0,25,50,100,200];
 function thrS(){const T=G.thr=G.thr||{};for(const r in T){const t=T[r];if('n' in t){const m=t.m??2;T[r]={lo:m!==0?t.n:null,hi:m!==1?t.n:null}}}return T}
@@ -2372,7 +2506,8 @@ function quarterDay(){for(const q of G.quarters||[]){const t=qStats(q),rs=t.hs.f
     if(t.w==='pauvre')remember(v,'quartier','Vit dans un quartier misérable',-4,1);else if(t.w==='aisé')remember(v,'quartier','Vit dans un beau quartier',4,1)}}}
 /* ---------------- recherche ---------------- */
 const TECH={
- ecriture:{n:'Écriture',e:0,c:15,u:['school'],d:'Débloque le scriptorium, où les scribes produisent du savoir.'},
+ ecriture:{n:'Écriture',e:0,c:15,u:['school','ecole'],d:'Débloque le scriptorium, où les scribes produisent du savoir, et l’école des enfants.'},
+ pedagogie:{n:'Enseignement',e:2,c:50,p:['ecriture','droit'],u:['academie'],d:'Débloque le collège : les enfants instruits peuvent devenir lettrés.'},
  meunerie:{n:'Meunerie',e:0,c:25,u:['mill','bakery'],d:'Débloque le moulin et la boulangerie.'},
  charpente:{n:'Charpenterie',e:0,c:30,d:'Les chantiers avancent 20 % plus vite.'},
  etage:{n:'Maisons à étage',e:1,c:35,p:['charpente'],d:'Les chaumières heureuses s’agrandissent d’un étage : 6 habitants au lieu de 4.'},
@@ -2399,8 +2534,8 @@ const TLOCK={};for(const k in TECH)for(const b of TECH[k].u||[])TLOCK[b]=k;
 const techLock=b=>TLOCK[b]&&!hasT(TLOCK[b])?TLOCK[b]:null;
 const techOpen=k=>!hasT(k)&&(TECH[k].p||[]).every(hasT);
 const resB=()=>G.buildings.filter(b=>DEF[b.type].kind==='research'&&b.built>=1);
-const resMul=()=>(hasT('universite')?1.4:1)*(hasAdm('archives')?1.15:1)*(G.charter?1.1:1);
-function resPts(v,b){return .45*(DEF[b.type].rf||1)*(1+.15*skLvl(v))*(has(v,'habile')?1.2:1)*(has(v,'sage')?1.3:1)*(v.happy<30?.7:1)*resMul()}
+const resMul=()=>(hasT('universite')?1.4:1)*bookMul()*(G.charter?1.1:1);
+function resPts(v,b){return(1+.25*eduLvl(v))*.45*(DEF[b.type].rf||1)*(1+.15*skLvl(v))*(has(v,'habile')?1.2:1)*(has(v,'sage')?1.3:1)*(v.happy<30?.7:1)*resMul()}
 function knowParts(){const ps=resB().flatMap(b=>b.workers.map(vById).filter(v=>v&&!v.sick).map(v=>[v,b]));
   return[['Érudits à l’étude',Math.round(ps.reduce((a,[v,b])=>a+resPts(v,b)*10,0)*10)/10],[RL().mks,Math.round(G.buildings.filter(b=>b.type==='monastery'&&b.built>=1).reduce((a,b)=>a+b.workers.length,0)*.5*10)/10],['Sages du village',G.villagers.filter(v=>has(v,'sage')&&v.age>=30&&!jobOf(v,'research')).length*.3]]}
 const jobOf=(v,k)=>{const b=getB(v.job);return!!b&&DEF[b.type].kind===k};
@@ -2548,12 +2683,12 @@ function politicsHTML(){const ad=G.villagers.filter(v=>v.age>=16&&!v.leaving&&!v
 
 
 /* ---------------- trésor : impôts, collecte, entretien, cotisations, emprunts ---------------- */
-const UPK={barracks:2,tower:1,castle:4,school:1,hospice:2,baths:1,market:1,chapel:1,church:2,lists:1,port:2,post:1,stable:1,townhall:3,taxoffice:1,court:2,treasury:2,archives:1,guildhall:1,armsdealer:1,drillyard:1,garden:1};
+const UPK={ecole:1,academie:2,barracks:2,tower:1,castle:4,school:1,hospice:2,baths:1,market:1,chapel:1,church:2,lists:1,port:2,post:1,stable:1,townhall:3,taxoffice:1,court:2,treasury:2,archives:1,guildhall:1,armsdealer:1,drillyard:1,garden:1};
 const upkOf=b=>(UPK[b.type]||0)+(b.ul&&b.type==='barracks'?1:0);
-const LEDN={tax:'Impôts perçus',dime:'Dîme',trade:'Commerce',cens:'Cens seigneurial',gouv:'Gouverneurs (impôts − dépenses)',amende:'Amendes du tribunal',cotis:'Cotisations des guildes',quest:'Mandats du roi',taxex:'Taxe extraordinaire',loan:'Emprunt',solde:'Solde des soldats',upk:'Entretien des bâtiments',build:'Bâtiments (coût en or)',merc:'Mercenaires',fac:'Requêtes des factions',prime:'Primes d’installation',noble:'Train de vie de la noblesse',banquet:'Banquets',req:'Requêtes des habitants',dette:'Remboursement',aumone:'Aumônes des pèlerins',pilote:'Pilote automatique (achats)',seuil:'Seuils de commerce',contrat:'Contrats de commerce',foire:'Foire annuelle',peage:'Péage',expe:'Expéditions (caravanes)',relique:'Reliques'};
+const LEDN={tax:'Impôts perçus',dime:'Dîme',trade:'Commerce',cens:'Cens seigneurial',gouv:'Gouverneurs (impôts − dépenses)',amende:'Amendes du tribunal',cotis:'Cotisations des guildes',quest:'Mandats du roi',taxex:'Taxe extraordinaire',loan:'Emprunt',solde:'Solde des soldats',upk:'Entretien des bâtiments',build:'Bâtiments (coût en or)',merc:'Mercenaires',fac:'Requêtes des factions',prime:'Primes d’installation',noble:'Train de vie de la noblesse',banquet:'Banquets',req:'Requêtes des habitants',dette:'Remboursement',aumone:'Aumônes des pèlerins',pilote:'Pilote automatique (achats)',seuil:'Seuils de commerce',contrat:'Contrats de commerce',foire:'Foire annuelle',peage:'Péage',expe:'Expéditions (caravanes)',relique:'Reliques',frappe:'Atelier monétaire',place:'Placements chez les Lombards',charte:'Guildes (chartes, apprentissage)',livres:'Livres et archives'};
 const hasAdm=t=>G.buildings.some(b=>b.type===t&&b.built>=1&&b.workers.length);
 function collectorFor(h){const[x,y]=bc(h);return G.buildings.find(o=>o.type==='taxoffice'&&o.built>=1&&o.workers.length&&Math.hypot(bc(o)[0]-x,bc(o)[1]-y)<=radOf(o))}
-function taxDay(){const tc=hasT('droit')?1.25:1,ctr=G.buildings[0],th=hasAdm('townhall'),R0=th?20:12,eff=(th?.85:.6)+(hasAdm('treasury')?.1:0);let due=0,got=0,lost=0,far=0;
+function taxDay(){const tc=hasT('droit')?1.25:1,ctr=G.buildings[0],th=hasAdm('townhall'),R0=th?20:12,eff=(th?.85:.6)+(hasAdm('treasury')?.1:0)+(G.cadastre?.1:0);let due=0,got=0,lost=0,far=0;
   for(const b of G.buildings){if(b.type!=='house'||b.built<1)continue;const d=b.residents.filter(id=>{const v=vById(id);return v&&v.age>=14}).length*(b.level>2?1.2:b.level>1?.9:.5)*b.happy/100*TAXM[G.tax??2]*tc;if(d<=0)continue;due+=d;
     if(ctr&&Math.hypot(bc(b)[0]-bc(ctr)[0],bc(b)[1]-bc(ctr)[1])<=R0){got+=d*eff;lost+=d*(1-eff);b.due=0}
     else if(collectorFor(b)){const cap=d*4,nd=(b.due||0)+d;if(nd>cap){lost+=nd-cap;b.due=cap}else b.due=nd}else{lost+=d;far++;b.due=0}}
@@ -2563,7 +2698,7 @@ function treasuryDay(){G.taxColY=G.taxCol||0;G.taxCol=0;let up=0;const unp=[];fo
   if(up)led('upk',-up);
   if(unp.length){G.broke=G.day;for(const b of unp)for(const id of b.workers){const v=vById(id);if(v){remember(v,'impaye','Ses gages ne sont pas payés',-8,2);const k=facOf(v);if(k)fmod(k,-2)}}if(!G.brokeT||G.brokeT<G.day-3){G.brokeT=G.day;chron(`Le trésor est vide : l’entretien de ${unp.length} bâtiment${unp.length>1?'s':''} n’est pas payé.`,'x');toast('Trésor vide : entretien impayé !',1)}}
   if(G.cotis&&G.day%2===0){let n=0;for(const v of G.villagers)if(['artisans','marchands'].includes(facOf(v))){n++}if(n){G.gold+=n;led('cotis',n);if(!hasAdm('guildhall')){fmod('artisans',-3);fmod('marchands',-3)}}}
-  if(hasAdm('court')){const a=Math.floor(pop()/8);if(a){G.gold+=a;led('amende',a)}}
+  if(hasAdm('court')){const a=Math.floor(pop()/8*(G.coutume?1.5:1));if(a){G.gold+=a;led('amende',a)}}
   const L=G.loan;if(L&&G.day>=L.due){if(G.gold>=L.rep){G.gold-=L.rep;led('dette',-L.rep);chron(`L’emprunt aux banquiers lombards est remboursé (${L.rep} or).`,'gold');G.loan=null}
     else{const p=Math.floor(G.gold);G.gold-=p;L.rep-=p;if(p)led('dette',-p);let seized=0;for(const r of['tools','iron','cloth','planks','stone','furs','wine','spices'])if(L.rep>0){const q=Math.min(Math.floor(total(r)),Math.ceil(L.rep/VAL[r]));if(q>0){take(r,q);L.rep-=q*VAL[r];seized+=q}}
       G.debtD=G.day;chron(`Les créanciers lombards saisissent ${seized} marchandises pour se payer${L.rep>0?' ; il reste '+Math.round(L.rep)+' or dus':''}.`,'x');toast('Les créanciers se servent dans vos entrepôts !',1);if(L.rep<=0)G.loan=null;else L.due=G.day+5}}}
@@ -2608,18 +2743,20 @@ function stewAdvice(){const S=stew(),need=stewNeeds();
   if(S.wood===1&&need.wood)return'Intendant : l’hiver approche et le bois de chauffage manque. Renforcez les bûcherons.';
   if(S.newb===1){const b=G.buildings.find(b=>b.doneD!=null&&G.day-b.doneD<=3&&b.built>=1&&b.workers.length<b.want);if(b&&!G.villagers.some(v=>!v.job&&v.age>=14&&!v.leaving&&!v.sick&&!v.noble))return`Intendant : « ${DEF[b.type].name} » attend ${b.want-b.workers.length} travailleur${b.want-b.workers.length>1?'s':''}. Retirez un poste ailleurs.`}
   return''}
-function sitesHTML(){const BS="style=\"width:auto;padding:0 7px;font:16px 'Jersey 10',monospace\"",S=G.buildings.filter(b=>b.built<1||b.upg).sort((a,c)=>(c.prio?1:0)-(a.prio?1:0)||a.id-c.id);
+const siteOrd=b=>b.ord??(b.prio?-1e7+b.id:b.id),siteList=()=>G.buildings.filter(b=>b.built<1||b.upg).sort((a,c)=>siteOrd(a)-siteOrd(c));
+function siteMove(id,d){const L=siteList(),i=L.findIndex(b=>b.id===id);if(i<0)return;const j=d==='top'?0:i+d;if(j<0||j>=L.length)return;const [b]=L.splice(i,1);L.splice(j,0,b);L.forEach((o,k)=>{o.ord=k;o.prio=k===0&&d==='top'&&o===b?1:o.prio&&o!==b?o.prio:0});if(d!=='top')b.prio=0}
+function sitesHTML(){const BS="style=\"width:auto;padding:0 7px;font:16px 'Jersey 10',monospace\"",S=siteList();
   const bld=G.villagers.filter(v=>{const b=getB(v.job);return b&&DEF[b.type].kind==='build'}),on=id=>bld.filter(v=>v.site===id||v.dest===id||(v.pend&&v.pend.s===id)).length;
   let h=`<h3>Chantiers</h3><p class="st">${S.length?S.length+' en cours':'Aucun chantier'} · ${bld.length} bâtisseur${bld.length>1?'s':''}${bld.length?'':' — bâtissez une cabane de bâtisseurs'}</p>`;
   {const [a,b2]=roadTodo();if(a+b2)h+=`<p class="names">Chemins : ${a} case${a>1?'s':''} à empierrer${G.tier>=1?`, ${b2} à paver`:' (le pavage viendra avec le stade de village)'}. Les bâtisseurs s’en chargent case par case quand ils n’ont pas de chantier, avec la pierre des réserves (ils en gardent toujours 10 pour les chantiers).</p>`}
   if(!S.length)return h+'<p class="names">Choisissez un bâtiment dans le menu du bas pour ouvrir un chantier.</p>';
-  for(const b of S){const d=DEF[b.type],need=b.upg?{}:b.need||{},tot=Object.values(need).reduce((a,n)=>a+n,0),got=Object.keys(need).reduce((a,r)=>a+Math.min(need[r],b.got[r]||0),0),
+  S.forEach((b,ix)=>{const d=DEF[b.type],need=b.upg?{}:b.need||{},tot=Object.values(need).reduce((a,n)=>a+n,0),got=Object.keys(need).reduce((a,r)=>a+Math.min(need[r],b.got[r]||0),0),
     mat=tot?got/tot:1,pc=Math.min(99,Math.round((b.upg||b.built)*100)),miss=Object.keys(need).filter(r=>(b.got[r]||0)<need[r]),w=on(b.id),lack=miss.filter(r=>total(r)<need[r]-(b.got[r]||0)-(b.inb[r]||0));
-    h+=`<div class="site${b.prio?' pr':''}"><div class="need"><span><b>${b.upg?'↑ ':''}${d.name}</b>${b.prio?' <span style="color:#f0c860">★</span>':''}</span><span>${pc} %</span></div>
+    h+=`<div class="site${b.prio?' pr':''}"><div class="need"><span><b style="color:#f0c860">${ix+1}${ix?'e':'er'}</b> · <b>${b.upg?'↑ ':''}${d.name}</b>${b.prio?' <span style="color:#f0c860">★</span>':''}</span><span>${pc} %</span></div>
     <div class="bar2"><i style="width:${Math.round(mat*100)}%;background:#8a6a3a"></i><i style="width:${pc}%;background:#d8b050"></i></div>
     <p class="names">${miss.length?'Matériaux : '+miss.map(r=>`${ic(r)} ${b.got[r]||0}/${need[r]}`).join(' '):b.upg?'Agrandissement en cours':'Tous les matériaux sont livrés'}${w?` · ${w} au travail`:''}${b.unrK?' · <span style="color:#e8a070">inaccessible</span>':''}${lack.length?` · <span style="color:#e8a070">manque ${lack.map(r=>rn(r)).join(', ')} en réserve</span>`:''}</p>
-    <div class="row"><button data-a="sprio" data-id="${b.id}" ${BS}>${b.prio?'★ Prioritaire':'☆ Prioriser'}</button><button data-a="sgo" data-id="${b.id}" ${BS}>Voir</button></div></div>`}
-  return h}
+    <div class="row"><button data-a="sup" data-id="${b.id}" ${BS} ${ix?'':'disabled'} title="Monter">▲</button><button data-a="sdn" data-id="${b.id}" ${BS} ${ix<S.length-1?'':'disabled'} title="Descendre">▼</button><button data-a="sprio" data-id="${b.id}" ${BS} ${ix?'':'disabled'}>${ix?'Passer en 1er':'★ En premier'}</button><button data-a="sgo" data-id="${b.id}" ${BS}>Voir</button></div></div>`});
+  return h+(S.length>1?'<p class="names">Les bâtisseurs vont au premier chantier prêt (matériaux livrés), puis au suivant : un chantier qui attend ses matériaux ne bloque pas la file.</p>':'')}
 function stewHTML(){const S=stew(),BS="style=\"width:auto;padding:0 8px;font:17px 'Jersey 10',monospace\"",need=stewNeeds();
   return`<h3>Intendant</h3><p class="st">L’assistance que vous lui accordez, domaine par domaine.</p>`+Object.entries(STEWD).map(([k,[n,d]])=>`<p style="margin-top:8px"><b>${n}</b>${need[k]?' <span style="color:#e8a070">· besoin actuel</span>':''}</p><div class="row">${STL.map((t,i)=>`<button data-a="stl" data-k="${k}" data-l="${i}" ${BS} class="${S[k]===i?'on':''}">${S[k]===i?'✓ ':''}${t}</button>`).join('')}</div><p class="names">${d}</p>`).join('')+
   `<p style="margin-top:8px">Seuil d’alerte des vivres</p><div class="row"><button data-a="stt" data-d="-1">−</button><b class="px" style="flex:1;text-align:center">${S.thr} jours</b><button data-a="stt" data-d="1">+</button></div><p class="names">Réserves actuelles : ${foodDays()>=99?'—':Math.floor(foodDays())+' jours'}. Conseils : il vous prévient (bandeau du conseiller). Automatique : il déplace lui-même les travailleurs, deux à la fois au plus.</p>
@@ -2718,7 +2855,7 @@ function facRequest(k){const L=vById(G.facs[k].lead);if(!L)return;const t=FACT[k
 /* ---------------- gouverneurs ---------------- */
 const GPOL={tax:['Aucun','Léger','Normal','Lourd'],rec:['Aucune','Modestes','Fastueuses'],ent:['Aucun','Fêtes','Jeux et foires'],san:['Rien','Herboristes','Médecins, quarantaine']},GPN={tax:'Impôts',rec:'Réceptions',ent:'Divertissements',san:'Santé'};
 const govCost=P=>[0,2,5][P.rec]+[0,1,3][P.ent]+[0,2,4][P.san];
-function govSkill(v){return clamp(Math.round(1+v.age/25+(has(v,'sage')?1.5:0)+(has(v,'habile')?1:0)+(has(v,'travailleur')?.5:0)+skLvl(v)*.5+(v.noble?1:0)),1,5)}
+function govSkill(v){return clamp(Math.round(1+v.age/25+(has(v,'sage')?1.5:0)+(has(v,'habile')?1:0)+(has(v,'travailleur')?.5:0)+skLvl(v)*.5+(v.noble?1:0)+eduLvl(v)*.5),1,5)}
 function govCands(){return G.villagers.filter(v=>v.age>=22&&!v.leaving&&!v.merc&&v.id!==G.lord&&!(G.lord&&v.spouse===G.lord)&&!v.sick).sort((a,b)=>govSkill(b)-govSkill(a)||(b.op??60)-(a.op??60)).slice(0,4)}
 function govAuto(g){const t=g.traits||[],H=x=>t.includes(x);return{tax:H('cupide')?3:H('jovial')||H('sociable')?1:2,rec:H('cupide')||H('ambitieux')?2:H('grincheux')?0:1,ent:H('jovial')||H('buveur')||H('sociable')?2:1,san:H('sage')||H('pieux')?2:1}}
 function appointGov(c,v){c.gov={name:v.name,male:v.male,age:v.age,traits:(v.traits||[]).slice(),sk:govSkill(v),loy:clamp(Math.round((v.op??60)*.7+20+(has(v,'loyal')?15:0)),10,100),auto:1,d:G.day,stolen:0,inc:0,noble:v.noble?1:0};c.gov.pol=govAuto(c.gov);c.hap=c.hap??55;
@@ -3120,7 +3257,7 @@ function advice(){const p=pop(),homeless=G.villagers.filter(v=>!v.home&&!v.merc)
 function select(o){sel=o;$('info').hidden=!o;if(o)renderInfo()}
 const nameOf=id=>(G.villagers.find(v=>v.id===id)||{}).name;
 function stockList(st,cap){return RES.filter(r=>(st[r]||0)>=1).map(r=>`<div class="need"><span>${ic(RM[r][1])} ${RM[r][0]}</span><span class="px">${Math.floor(st[r])}${cap?' / '+cap:''}</span></div>`).join('')||'<p class="names">Vide</p>'}
-function actOf(v,raw){const a={walk:'Se déplace',chop:'Abat un arbre',mine:'Taille la pierre',pick:'Récolte',sow:'Sème',build:'Construit',sleep:'Dort',rest:'Se repose',serve:'Travaille',study:'Étudie',chat:'Flâne au marché',idle:'Attend',shoot:'Tire à l’arc',get pray(){return'Assiste à '+RL().svc},tend:'Soigne les bêtes',recueil:'Se recueille',chat:'Bavarde',cheer:'Assiste au tournoi',fight:'Se bat',drill:'S’entraîne',hide:'Se met à l’abri',tavern:'À la taverne',pave:'Pave le chemin',collect:'Perçoit l’impôt',shop:'Fait ses courses',proc:'Suit la procession',sell:'Tient son étal',fish:'Pêche',craft:'Travaille à l’atelier',stroll:'Se promène'}[v.act]||'Réfléchit';
+function actOf(v,raw){const a={walk:'Se déplace',chop:'Abat un arbre',mine:'Taille la pierre',pick:'Récolte',sow:'Sème',build:'Construit',sleep:'Dort',rest:'Se repose',serve:'Travaille',study:'Étudie',school:'À l’école',teach:'Fait la classe',chat:'Flâne au marché',idle:'Attend',shoot:'Tire à l’arc',get pray(){return'Assiste à '+RL().svc},tend:'Soigne les bêtes',recueil:'Se recueille',chat:'Bavarde',cheer:'Assiste au tournoi',fight:'Se bat',drill:'S’entraîne',hide:'Se met à l’abri',tavern:'À la taverne',pave:'Pave le chemin',collect:'Perçoit l’impôt',shop:'Fait ses courses',proc:'Suit la procession',sell:'Tient son étal',fish:'Pêche',craft:'Travaille à l’atelier',stroll:'Se promène'}[v.act]||'Réfléchit';
   if(raw)return a;return v.inside?(v.sick?'Alité':'À l’intérieur'):({water:'Combat l’incendie',play:'Joue',sick:'Se repose, malade'}[v.act]||a)}
 function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x" data-a="close" title="Fermer">✕</button>';
   if(sel.pop){const types=[...new Set(G.buildings.filter(b=>b.built>=1&&DEF[b.type].workers).map(b=>b.type))];
@@ -3161,7 +3298,7 @@ function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x"
     const fr=Object.entries(v.fr).filter(([id,n])=>n>=30&&vById(+id)&&+id!==v.spouse).sort((a,b)=>b[1]-a[1]).slice(0,3);
     h+=`<h3>${v.name}</h3><p class="st">${v.age} ans · <i class="sw" style="display:inline-block;width:10px;height:10px;background:${SHIRT[jobType(v)]||SHIRT.none}"></i> ${role}${v.sick?` · <span style="color:#b8d890">${DIS[v.dis]?DIS[v.dis].n.toLowerCase():'blessé'+(v.male?'':'e')}${v.hosp?' · soigné'+(v.male?'':'e')+' à l’hospice':''}${v.med?' · a pris un remède':''}</span>`:''}${v.merc?` · <span style="color:#e8c070">mercenaire jusqu’au jour ${v.merc}</span>`:''}${v.armor?' · en armure':''}</p>
     <p>${v.inside?(v.sick?'Alité':'À l’intérieur'):({water:'Combat l’incendie',play:'Joue',sick:'Se repose, malade'}[v.act]||actN)}${v.carry?' · porte '+v.camt+' '+rn(v.carry):''}</p><p>Logement : ${home?(home.type==='manor'?'Manoir':'Maison n°'+home.id):'sans-abri'}${commute(v)!==null?` · trajet ${commute(v)} cases (${commute(v)<=12?'tout près':commute(v)>30?'loin : −4 bonheur':'correct'})`:''}</p>
-    ${v.age>=14&&v.job?`<p>${skTitle(v)}${v.champ?` · champion${v.male?'':'ne'} ×${v.champ}`:''} <span class="names">(${(v.sk&&v.sk[jobType(v)]||0)} expérience)</span></p>`:''}${v.age>=16&&v.amb&&AMB[v.amb]?`<p class="names">Ambition : <b>${AMB[v.amb].t}</b>${v.ambOk?' · '+v.ambOk+' déjà réalisée'+(v.ambOk>1?'s':''):''}</p>`:''}${v.wish&&WISH[v.wish]?`<p class="names">Souhait : <b>${WISH[v.wish].t}</b></p>`:''}
+    ${v.age<14&&v.age>=6?`<p class="names">${v.sch&&getB(v.sch)?'Élève : '+DEF[getB(v.sch).type].name:'Ne va pas à l’école'} · ${Math.floor(v.edu||0)} jours d’instruction</p>`:eduLvl(v)?`<p class="names">${ic('book')} ${eduName(v)} : travaille ${eduLvl(v)*8} % plus vite, apprend et étudie mieux</p>`:''}${v.age>=14&&v.job?`<p>${skTitle(v)}${v.champ?` · champion${v.male?'':'ne'} ×${v.champ}`:''} <span class="names">(${(v.sk&&v.sk[jobType(v)]||0)} expérience)</span></p>`:''}${v.age>=16&&v.amb&&AMB[v.amb]?`<p class="names">Ambition : <b>${AMB[v.amb].t}</b>${v.ambOk?' · '+v.ambOk+' déjà réalisée'+(v.ambOk>1?'s':''):''}</p>`:''}${v.wish&&WISH[v.wish]?`<p class="names">Souhait : <b>${WISH[v.wish].t}</b></p>`:''}
     <div class="traits">${v.traits.map(t=>`<span title="${TRAITS[t].d}">${TRAITS[t].n}</span>`).join('')}</div>${facLine(v)}${brainHTML(v)}
     <p>Humeur ${v.happy|0} %</p><div class="bar"><i style="width:${v.happy|0}%;background:${v.happy<35?'#c0533a':v.happy<60?'#d8a33a':'#7fae4a'}"></i></div>
     ${v.mem.length?v.mem.map(m=>`<div class="need"><span>${m.t}</span><span class="${m.m>0?'ok':'no'}">${m.m>0?'+':''}${m.m}</span></div>`).join(''):'<p class="names">Rien de marquant ces jours-ci.</p>'}
@@ -3187,7 +3324,7 @@ function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x"
     ${treasuryHTML()}`}
   else if(sel.chron){h+=`<h3>Chronique de ${G.name}</h3><p class="st">Les grands et petits événements du village</p>`+((G.chron||[]).slice(0,60).map(e=>`<div class="chr">${ic(e.i)}<span><small>Jour ${e.d}</small>${e.t}</span></div>`).join('')||'<p class="names">Rien encore. L’histoire commence…</p>')}
   else{const b=sel.b;if(!G.buildings.includes(b)){select(null);return}const d=DEF[b.type];
-    h+=`<h3>${b.nm||(b.type==='house'?HNAME[b.level||1]:d.name)}</h3>`;if(b.type==='market'&&b.built>=1){const fc=(G.car||[]).filter(o=>o.b===b.id&&o.st==='stay');if(fc.length)h+=`<h4>La foire</h4>`+fc.map(carHTML).join('');else if((G.car||[]).some(o=>o.b===b.id))h+=`<p class="st">Les marchands de la foire arrivent.</p>`;h+=mktHTML(b)}if(b.type==='tradehouse'&&b.built>=1)h+=(b.workers.length?contrHTML():'<p class="st">Il faut un négociant.</p>')+pxHTML();if((b.type==='post'||b.type==='port')&&b.built>=1)h+=thrHTML()+pxHTML();if(b.type==='stable'&&b.built>=1)h+=expHTML(b);if(b.type==='toll'&&b.built>=1)h+=`<p class="names">Péages perçus : ${b.got2||0} or sur les caravanes${G.pilgN?', plus 1 or par pèlerin':''}.</p>`;if(DEF[b.type].relig&&b.built>=1&&G.relig&&['church','cathedral','hostel','chapel'].includes(b.type))h+=religHTML(b);if(b.type==='house'&&b.built>=1&&b.residents.length){const pt=Object.entries(b.pan||{}).filter(([,n])=>n>=1);h+=`<p class="names">Garde-manger : ${pt.length?pt.map(([r,n])=>`${Math.floor(n)} ${rn(r)}`).join(', '):'vide'}${b.shopD===G.day?' · courses faites aujourd’hui':''}.</p>`}if(b.owner){const o=vById(b.owner);h+=`<p class="names">${o?`Tenu par ${o.name}, qui l’a demandé au seigneur`:'Son fondateur n’est plus'} (jour ${b.od}).</p>`}
+    h+=`<h3>${b.nm||(b.type==='house'?HNAME[b.level||1]:d.name)}</h3>`;if(b.type==='market'&&b.built>=1){const fc=(G.car||[]).filter(o=>o.b===b.id&&o.st==='stay');if(fc.length)h+=`<h4>La foire</h4>`+fc.map(carHTML).join('');else if((G.car||[]).some(o=>o.b===b.id))h+=`<p class="st">Les marchands de la foire arrivent.</p>`;h+=mktHTML(b)}if(b.type==='tradehouse'&&b.built>=1)h+=(b.workers.length?contrHTML():'<p class="st">Il faut un négociant.</p>')+pxHTML();if((b.type==='post'||b.type==='port')&&b.built>=1)h+=thrHTML()+pxHTML();if(b.type==='stable'&&b.built>=1)h+=expHTML(b);if(['court','treasury','archives','guildhall'].includes(b.type)&&b.built>=1)h+=admHTML(b);if(DEF[b.type].kind==='edu'&&b.built>=1)h+=eduHTML(b);if(b.type==='toll'&&b.built>=1)h+=`<p class="names">Péages perçus : ${b.got2||0} or sur les caravanes${G.pilgN?', plus 1 or par pèlerin':''}.</p>`;if(DEF[b.type].relig&&b.built>=1&&G.relig&&['church','cathedral','hostel','chapel'].includes(b.type))h+=religHTML(b);if(b.type==='house'&&b.built>=1&&b.residents.length){const pt=Object.entries(b.pan||{}).filter(([,n])=>n>=1);h+=`<p class="names">Garde-manger : ${pt.length?pt.map(([r,n])=>`${Math.floor(n)} ${rn(r)}`).join(', '):'vide'}${b.shopD===G.day?' · courses faites aujourd’hui':''}.</p>`}if(b.owner){const o=vById(b.owner);h+=`<p class="names">${o?`Tenu par ${o.name}, qui l’a demandé au seigneur`:'Son fondateur n’est plus'} (jour ${b.od}).</p>`}
     if(b.built<1){const rd=ready(b);if(d.phases)h+=`<p class="st">Grand chantier — phase ${(b.ph||0)+1} / ${d.phases.length} : ${d.phases[b.ph||0].n}</p>`;h+=`<p class="st">${rd?'En construction — '+Math.floor(b.built*100)+' %':'En attente de matériaux'}</p><div class="bar"><i style="width:${b.built*100}%"></i></div>`+
       Object.keys(b.need).map(r=>`<div class="need"><span>${ic(RM[r][1])} ${RM[r][0]}</span><span class="${(b.got[r]||0)>=b.need[r]?'ok':'no'}">${b.got[r]||0} / ${b.need[r]}</span></div>`).join('')+
       `<p class="names">Les bâtisseurs de l’atelier apportent les matériaux depuis les réserves.</p>`}
@@ -3216,7 +3353,7 @@ function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x"
       <p class="names">${houseNext(b)}</p>`}
     if(b.built>=1&&!['well','calvary','cemetery','garden','fountain','aqueduct','lists','market'].includes(b.type)){const L=b.look||{},rcN=L.rc?LOOKRN[L.rc]:'d’origine',wN=L.wall?LOOKWN[L.wall]:'d’origine';
       h+=`<p style="margin:8px 0 2px">Apparence</p><div class="row" style="flex-wrap:wrap;gap:4px"><button data-a="lkr" ${BX}>Toit : ${rcN}</button><button data-a="lkw" ${BX}>Murs : ${wN}</button>${b.look?`<button data-a="lk0" ${BX}>D’origine</button>`:''}<button data-a="lkall" ${BX}>Appliquer à tous les ${b.type==='house'?'maisons':'« '+d.name+' »'}</button></div>`}
-    if(d.workers&&b.built>=1){h+=`<div class="row"><button data-a="wm" title="Retirer un poste">−</button><b class="px">${b.workers.length} / ${b.want} ${JOB[b.type]?JOB[b.type].toLowerCase()+'s':'travailleurs'}</b><button data-a="wp" title="Ajouter un poste">+</button></div>
+    if(d.workers&&b.built>=1){h+=`<div class="row"><button data-a="wm" title="Retirer un poste">−</button><b class="px">${b.workers.length} / ${b.want} ${JOB[b.type]?jobPl(JOB[b.type]):'travailleurs'}</b><button data-a="wp" title="Ajouter un poste">+</button></div>
       <p class="names">${b.workers.map(nameOf).filter(Boolean).join(', ')||'Personne'} · max ${wmax(b)}</p>`;
       if(d.kind==='farm'){let f=0,r=0;const [x,y]=bc(b);for(let i=0;i<N*N;i++)if(G.zone[i]===2&&Math.hypot(i%N+.5-x,((i/N)|0)+.5-y)<=d.radius){f++;if(G.crop[i]>=1)r++}h+=`<p>Champs dans le rayon : ${f} (${r} mûrs)</p>${f?'':'<p class="names">Peignez des champs (Aménagement → Champs) autour de la ferme.</p>'}`}
       if(d.kind==='build'){const s=G.buildings.filter(o=>o.built<1||o.upg).length;h+=`<p>Chantiers en cours : ${s}</p>`}}
@@ -3256,7 +3393,7 @@ $('info').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!
     else if(k==='thrui')G.thrUI=G.thrUI?0:1;else if(k==='thrb')G.thrB=((G.thrB??1)+1)%THRB.length;else if(k==='thrk')G.thrK=((G.thrK??2)+1)%THRK.length;
     if(t&&t.lo!=null&&t.hi!=null&&t.hi<t.lo+10){if(k==='thrlp')t.hi=t.lo+10;else t.lo=Math.max(0,t.hi-10)}
     const c=sel&&sel.b&&carAt(sel.b);if(c&&k!=='thrui'&&k!=='thrx')thrTrade(c);renderInfo();return}
-  else if(k==='sprio'){e.preventDefault();const b=getB(+a.dataset.id);if(b)b.prio=b.prio?0:1}
+  else if(k==='sprio'){e.preventDefault();siteMove(+a.dataset.id,'top')}else if(k==='sup'||k==='sdn'){e.preventDefault();siteMove(+a.dataset.id,k==='sup'?-1:1)}
   else if(k==='sgo'){e.preventDefault();const b=getB(+a.dataset.id);if(b){const[x,y]=bc(b);cam.x=x;cam.y=y;select({b})}return}
   else if(k==='quart'){e.preventDefault();const q=(G.quarters||[]).find(o=>o.id===+a.dataset.id);if(q){select({q:q.id});cam.x=q.x;cam.y=q.y}return}
   else if(k==='qren'){const q=(G.quarters||[]).find(o=>o.id===sel.q);const nm=q&&prompt('Nouveau nom du quartier :',q.name);if(q&&nm&&nm.trim()){q.name=nm.trim().slice(0,32);q.own=1}}
@@ -3267,8 +3404,8 @@ $('info').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!
   else if(k==='immig'){G.immig=G.immig?0:1;toast(G.immig?'Les portes sont ouvertes aux nouveaux colons.':'Les portes sont fermées : plus aucun colon n’arrivera.')}
   else if(k==='jm'||k==='jp')jobAdjust(a.dataset.t,k==='jp'?1:-1);
   else if(k==='diet'){const r=a.dataset.r;if(G.diet[r]&&FOOD.filter(f=>G.diet[f]).length<2)toast('Il faut garder au moins un aliment.',1);else G.diet[r]=G.diet[r]?0:1}
-  else if(sel&&sel.b){const b=sel.b;if(k==='wm')wantJob(b,-1);if(k==='wp')wantJob(b,1);if(k==='prio')b.prio=b.prio?0:1;if(k==='lkr'||k==='lkw'){const L=b.look=b.look||{},A=k==='lkr'?LOOKR:LOOKW,f=k==='lkr'?'rc':'wall',i=A.indexOf(L[f]);L[f]=i+1>=A.length?undefined:A[i+1];if(!L.rc&&!L.wall)delete b.look}if(k==='lk0')delete b.look;if(k==='lkall'){for(const o of G.buildings)if(o.type===b.type){if(b.look)o.look={...b.look};else delete o.look}toast('Apparence appliquée à tous les bâtiments de ce type.')}
-    if(k==='buy'||k==='sell'){const c=(G.car||[]).find(o=>o.id==a.dataset.c&&o.st==='stay')||carAt(b);if(c)(k==='buy'?tradeBuy:tradeSell)(c,a.dataset.r)}if(k&&k.startsWith('xp'))expAct(k,a,b);if(k==='cacc')contrAcc(+a.dataset.id);if(k==='cdel')contrDel(+a.dataset.id);if(k==='banquet')banquet();if(k==='move'){setTool({b:b.type,move:b.id,r:0});select(null);return}if(k==='demo')demolish(b)}
+  else if(sel&&sel.b){const b=sel.b;if(k==='wm')wantJob(b,-1);if(k==='wp')wantJob(b,1);if(k==='prio'){if(b.prio){b.prio=0;b.ord=undefined}else siteMove(b.id,'top')}if(k==='lkr'||k==='lkw'){const L=b.look=b.look||{},A=k==='lkr'?LOOKR:LOOKW,f=k==='lkr'?'rc':'wall',i=A.indexOf(L[f]);L[f]=i+1>=A.length?undefined:A[i+1];if(!L.rc&&!L.wall)delete b.look}if(k==='lk0')delete b.look;if(k==='lkall'){for(const o of G.buildings)if(o.type===b.type){if(b.look)o.look={...b.look};else delete o.look}toast('Apparence appliquée à tous les bâtiments de ce type.')}
+    if(k==='buy'||k==='sell'){const c=(G.car||[]).find(o=>o.id==a.dataset.c&&o.st==='stay')||carAt(b);if(c)(k==='buy'?tradeBuy:tradeSell)(c,a.dataset.r)}if(k&&k.startsWith('xp'))expAct(k,a,b);if(k&&k.startsWith('ad'))admAct(k,a,b);if(k==='cacc')contrAcc(+a.dataset.id);if(k==='cdel')contrDel(+a.dataset.id);if(k==='banquet')banquet();if(k==='move'){setTool({b:b.type,move:b.id,r:0});select(null);return}if(k==='demo')demolish(b)}
   if(sel)renderInfo();updateHUD()});
 {const q=$('quests'),st=JSON.parse(localStorage.getItem('royaume_qpos')||'{}');const keep=()=>{try{localStorage.setItem('royaume_qpos',JSON.stringify(st))}catch(e){}};
   const place=()=>{if(st.x!=null){q.style.left=Math.min(innerWidth-60,Math.max(0,st.x))+'px';q.style.top=Math.min(innerHeight-40,Math.max(0,st.y))+'px';q.style.right='auto';q.dataset.moved=1}q.classList.toggle('min',!!st.min);$('qmin').textContent=st.min?'▸':'▾'};place();
@@ -3414,7 +3551,7 @@ function restoreG(o){
   if(o.cam){cam.x=o.cam.x;cam.y=o.cam.y;cam.th=cam.thT=o.cam.th;cam.Z=cam.ZT=o.cam.Z}initTex();tool=null;$('found').hidden=true;select(null);buildTabs();refreshMenu();updateHint();return true}
 
 /* ---------------- plusieurs villes ---------------- */
-const GLOB=['v','world','gold','tech','tprog','know','res','rq','opt','diff','cult','relig','day','time','nid','chron','cur','exp'];
+const GLOB=['v','world','gold','tech','tprog','know','res','rq','opt','diff','cult','relig','day','time','nid','chron','cur','exp','inv'];
 const curCell=()=>G.world?(G.cur??G.world.home):null,atHome=()=>!G.world||curCell()===G.world.home;
 const capName=()=>atHome()?G.name:G.world.cells[G.world.home].n;
 const asPerson=v=>({name:v.name,male:v.male,age:v.age,traits:v.traits});
@@ -3523,7 +3660,7 @@ function frame(now){const rdt=Math.min(.1,(now-last)/1000);last=now;animT+=rdt;
 resize();buildSprites();buildIcons();
 if(!load('royaume_v05_auto'))startNew();else toast(`Bon retour à ${G.name}.`);
 buildTabs();setSpeed(1);updateHint();updateHUD();
-window.__R={get G(){return G},expDests,expSend,expTick,expMarket,expHome,expHTML,expAct,expPos,expIncident,get EXF(){return EXF},set EXF(v){EXF=v},cityDay,sTotal,cityPop,apFoodCap,pxDay,pxOf,contrDay,contrAcc,contrDel,fairDay,fairGo,carHTML,startProc,endProc,pilgDay,pilgTick,relicEvent,heresyEvent,religDay,flowAgg,get FLOWS(){return FLOWS},shopFor,mktHTML,foodDays,reqDay,reqCands,reqSpot,openReq,ownerTick,get evQ(){return evQ},worldView,buildWorldTex,wCellAt,camB,get WT(){return WT},VIEW,toggleView,vMatch,roadTodo,roadWork,openChains,mkCaravan,updateCaravans,waterPath,get ALLEY(){return ALLEY},alleyScan,redrawAll,taxDay,treasuryDay,takeLoan,repayLoan,extraTax,hasAdm,UPK,stew,stewardTick,stewNeeds,stewAdvice,jobPrio,FACT,factionsDay,facRequest,facOf,openHier,appointGov,govDay,govCands,fireGov,govHTML,DIS,infect,hospiceDay,hireMercs,militaryDay,wmax,healDay,lifeDay,openTree,treeLayout,setFollow,get follow(){return follow},actOf,spawnHouse,hamletDay,houseDemand,advice,computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,tryUpgrade,hcapL,qName,qRenameCult,cityThr,thrS,DEF,thumb,fireCov,startFire,updateFires,progress,spawnFoe,combatTick,phNeed,thrTrade,thrHTML,migration,cityDay,diffLabels,housing,resB,resPts,knowParts,houseNext,modelOf,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
+window.__R={get G(){return G},siteList,siteMove,sitesHTML,eduDay,schoolGo,eduLvl,eduHTML,applyEdu,applyDrag,setTool,setDrag:(a,b)=>{drag={tool:1,a,b}},findPath,diagSegs,admDay,admHTML,admAct,assizes,mint,invest,invDay,setCharter,bookAct,chMul,bookMul,expDests,expSend,expTick,expMarket,expHome,expHTML,expAct,expPos,expIncident,get EXF(){return EXF},set EXF(v){EXF=v},cityDay,sTotal,cityPop,apFoodCap,pxDay,pxOf,contrDay,contrAcc,contrDel,fairDay,fairGo,carHTML,startProc,endProc,pilgDay,pilgTick,relicEvent,heresyEvent,religDay,flowAgg,get FLOWS(){return FLOWS},shopFor,mktHTML,foodDays,reqDay,reqCands,reqSpot,openReq,ownerTick,get evQ(){return evQ},worldView,buildWorldTex,wCellAt,camB,get WT(){return WT},VIEW,toggleView,vMatch,roadTodo,roadWork,openChains,mkCaravan,updateCaravans,waterPath,get ALLEY(){return ALLEY},alleyScan,redrawAll,taxDay,treasuryDay,takeLoan,repayLoan,extraTax,hasAdm,UPK,stew,stewardTick,stewNeeds,stewAdvice,jobPrio,FACT,factionsDay,facRequest,facOf,openHier,appointGov,govDay,govCands,fireGov,govHTML,DIS,infect,hospiceDay,hireMercs,militaryDay,wmax,healDay,lifeDay,openTree,treeLayout,setFollow,get follow(){return follow},actOf,spawnHouse,hamletDay,houseDemand,advice,computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,tryUpgrade,hcapL,qName,qRenameCult,cityThr,thrS,DEF,thumb,fireCov,startFire,updateFires,progress,spawnFoe,combatTick,phNeed,thrTrade,thrHTML,migration,cityDay,diffLabels,housing,resB,resPts,knowParts,houseNext,modelOf,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
 requestAnimationFrame(frame);
 }
 </script>
