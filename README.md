@@ -3,6 +3,34 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.24 — des bâtiments qui ne se ressemblent plus
+
+- **Une vingtaine de bâtiments redessinés** avec leur propre silhouette :
+  - boulangerie avec four à pain en coupole ;
+  - forge et forge d'armures avec leur foyer sous un auvent ouvert ;
+  - brasserie avec tour de séchage, taverne à étage en encorbellement ;
+  - scierie avec son hangar, tisserand avec ses étoffes colorées qui sèchent ;
+  - fromagerie avec sa resserre ronde, herboriste avec son jardin, apothicaire avec sa tourelle ;
+  - armurerie crénelée, bureau du percepteur à étage, tribunal à colonnade ;
+  - trésorerie flanquée de tourelles, archives avec leur tour ;
+  - barbier avec son poteau rayé ;
+  - caserne avec tour de guet et râtelier, hôtellerie avec son aile.
+- **Enseignes de métier** : au-dessus de la porte de chaque atelier et service, une enseigne montre son produit (pain, bière, outils, poisson, livre…). On peut les masquer dans Affichage.
+- **Apparence au choix** : dans la fiche d'un bâtiment, vous choisissez le toit (chaume, tuiles, ardoise, bardeaux…) et les murs (colombages, pierre, planches, rondins). Un bouton applique ce choix à tous les bâtiments du même type.
+- **Édifices religieux propres à chaque religion**, plus grands et plus détaillés :
+  - catholicisme : église à clocher et abside, cathédrale à deux tours et transept ;
+  - protestantisme : temples blancs et sobres à flèche fine ;
+  - islam : mosquées à coupole verte, cour et minarets ;
+  - judaïsme : synagogues à coupoles et tours de façade ;
+  - bouddhisme : pagodes à étages et stupas ;
+  - spiritualité bantoue : grandes cases des ancêtres entourées de cases et de palissades ;
+  - traditions d'Afrique de l'Ouest : sanctuaires en banco à pinacles et poutres saillantes.
+- **Noms de quartiers selon la civilisation et le quartier** :
+  - Selon la civilisation : Hay al-Andalous, Djoliba-So, Vallée des Bambous, Quartier du Baobab…
+  - Selon la religion : Quartier de la Mosquée, Quartier de la Pagode…
+  - Selon les bâtiments : Quartier du Port, Quartier administratif, Quartier du Palais de justice, Quartier des Lettrés, Quartier marchand, Quartier de la Garnison, Quartier des Artisans, Quartier des Fontaines.
+  - Les anciens noms qui ne collent pas sont renommés, sauf ceux que vous avez choisis vous-même.
+
 ## Version 0.23 — seuils simples, pompiers, aqueduc et armées
 
 - **Seuils de commerce plus simples** : chaque ressource a un **minimum** et un **maximum**.
