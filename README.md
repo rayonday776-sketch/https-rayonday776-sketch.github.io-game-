@@ -3,6 +3,37 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.21 — le monde d'un seul tenant, la ville qui demande
+
+- **Carte du monde continue**. On dézoome à la molette de la rue jusqu'aux 36 régions, sans écran de chargement.
+  - Autour de la ville s'étend le vrai terrain des régions voisines : mer, côtes, fleuves, forêts, montagnes enneigées. Il suit les saisons.
+  - En dézoomant apparaissent les frontières, la couleur de chaque royaume, le brouillard des terres inconnues, les noms des régions et les villes en miniature. Des pointillés relient la capitale aux colonies.
+  - De loin, la ville se résume à ses toits colorés par catégorie.
+  - Cliquer une région à grande distance ouvre sa fiche dans un panneau latéral.
+  - **M** (ou le bouton Monde) fait un dézoom animé sur tout le monde ; appuyer à nouveau ramène la caméra où elle était.
+- **Requêtes des habitants** (il faut un hôtel de ville).
+  - Tous les 2 à 4 jours, un habitant vient demander de quoi ouvrir un atelier : celui qui manque à une chaîne (scierie quand le bois s'entasse, moulin quand le blé attend…) ou une source de vivres quand les greniers sont maigres.
+  - La caméra montre l'emplacement qu'il a choisi, avec le bâtiment en transparence.
+  - Le requérant explique son projet et la suite de la chaîne. Le bailli, le chef de sa faction et parfois le clergé donnent leur avis.
+  - Trois choix, avec leurs effets affichés : **financer entièrement** (il apporte tous les matériaux), **payer la moitié** (il en apporte la moitié), **refuser**.
+  - Le bâtiment porte son nom (« Scierie de Margot ») et il en devient le premier ouvrier.
+- **Marché et flux de marchandises visibles**.
+  - Les marchands vont chercher vivres, bière et vin dans les entrepôts et les portent sur leurs étals.
+  - En fin d'après-midi, un habitant de chaque maison fait les courses, au marché ou à défaut à l'entrepôt, et rentre avec son panier. Chaque maison a un garde-manger, où l'on mange en premier.
+  - La fiche du marché montre les étals, les rations vendues et ce que contiennent les garde-manger du quartier.
+  - Dans le panneau Affichage, **Flux de marchandises** dessine tous les trajets du dernier jour : flèches animées de la couleur de chaque ressource, épaisseur selon les quantités, et le palmarès des trajets.
+- **Religion**.
+  - **Processions** : lors des grandes fêtes, le clergé mène jusqu'à 30 fidèles à travers les rues, bannière en tête.
+  - **Pèlerins** : ils arrivent chaque jour quand la ferveur est assez haute, prient et laissent des aumônes. Il en vient davantage avec une église, une relique ou une cathédrale.
+  - **Reliques** : un colporteur en propose. On peut acheter (au risque d'un faux), faire examiner par les scribes ou refuser.
+  - **Hérésie** : un prêcheur conteste le clergé. On peut tolérer, organiser une dispute publique ou bannir.
+  - Nouveaux bâtiments : **cathédrale** (nom selon la religion, 150 fidèles, +1 ferveur par jour) et **hôtellerie des pèlerins**.
+- **Commerce**.
+  - **Cours du marché** : chaque ressource a un prix qui bouge avec les ventes, les achats, les saisons, les guerres, les disettes et les afflux soudains. Les cours s'affichent au comptoir, au port et à la maison de négoce.
+  - **Maison de négoce** : contrats avec le royaume voisin et des ligues marchandes. On livre une commande avant l'échéance pour une belle somme ; un contrat rompu coûte un dédit et fâche le partenaire.
+  - **Foire annuelle** en été, autour du marché : grande foire (des caravanes, un droit de place par étal, la ville en fête) ou petite foire.
+  - **Péage** : chaque caravane et chaque pèlerin paie. En contrepartie, les marchands viennent un jour plus tard.
+
 ## Version 0.20.2 — panneau Affichage
 
 - Nouveau panneau **Affichage** (bouton à droite ou touche V). Les réglages sont gardés d'une partie à l'autre.
