@@ -3,6 +3,16 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.21.1 — pilote automatique des villes
+
+- Quand vous partez gouverner une autre ville, celle que vous quittez n'est plus livrée à elle-même : **l'intendant prend les commandes**.
+  - Il termine les chantiers dont les matériaux sont livrés.
+  - Quand les greniers baissent, il pourvoit les ateliers de vivres en ouvriers.
+  - Si les vivres ou le bois de chauffage manquent malgré tout, il en achète aux marchands sur le trésor, dans la limite que vous fixez : aucun, 10, 25 ou 50 or par jour. Ces achats apparaissent dans le livre de comptes.
+  - Il retient les habitants : on ne part qu'après 4 jours de famine, ou si le moral tombe très bas (et non plus au bout de 2 jours de faim).
+- Chaque ville absente a un **moral** : il dépend des vivres, du chauffage, des services (puits, marché, culte, taverne), du logement et de l'impôt. Il s'affiche dans la carte du monde et se retrouve dans le bonheur des habitants à votre retour.
+- Le panneau de la ville dans la carte du monde montre ce que l'intendant a fait les derniers jours. On peut l'y congédier ou régler ses achats.
+
 ## Version 0.21 — le monde d'un seul tenant, la ville qui demande
 
 - **Carte du monde continue**. On dézoome à la molette de la rue jusqu'aux 36 régions, sans écran de chargement.
