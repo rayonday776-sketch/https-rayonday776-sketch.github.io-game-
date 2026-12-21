@@ -3,6 +3,15 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.30 — frontières raccordées et villes liées
+
+- **Frontières raccordées** : une nouvelle ville bâtie à côté d'une ville existante prolonge son terrain. Rivières, forêts, montagnes et rochers continuent de l'autre côté de la frontière, puis rejoignent peu à peu le paysage propre à la région. Une rivière venue de la voisine rejoint nos eaux ou finit dans un étang ; une rivière coupée de notre côté est reliée à celle d'en face.
+- **Visites** : chaque jour, un habitant peut partir voir ses cousins (même nom de famille) ou des amis dans la ville voisine. On le voit marcher jusqu'à la frontière et au-delà. Il revient un ou deux jours plus tard, heureux, et souvent avec un cadeau : fromage, vin, drap…
+- **Clients voisins** : des habitants de la ville d'à côté viennent à pied à notre marché et y dépensent de l'or.
+- **Mariages entre villes** : deux célibataires des deux villes veulent s'épouser. Au choix : le conjoint vient vivre chez nous, notre habitant part vivre là-bas, ou l'union est refusée.
+- **Renforts** : quand notre ville est attaquée, la garnison d'une ville voisine (caserne ou tour) envoie 3 soldats, ou 5 s'il existe une route directe. Ils combattent deux jours puis rentrent chez eux.
+- Ces échanges sont deux fois plus fréquents avec une route directe.
+
 ## Version 0.29 — les villes voisines sur une même terre
 
 - **Villes voisines en détail** : une ville bâtie dans une région voisine (côte à côte ou en diagonale) s'affiche au même niveau de détail que la vôtre : terrain, forêts, montagnes, bâtiments, champs, réserves. La carte devient une seule terre continue.
