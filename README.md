@@ -3,6 +3,21 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.29 — les villes voisines sur une même terre
+
+- **Villes voisines en détail** : une ville bâtie dans une région voisine (côte à côte ou en diagonale) s'affiche au même niveau de détail que la vôtre : terrain, forêts, montagnes, bâtiments, champs, réserves. La carte devient une seule terre continue.
+- **Ses habitants vivent sous vos yeux** : ils partent au travail le matin, flânent, puis rentrent dormir le soir. Son économie continue de tourner avec l'intendant.
+- **Cliquer sur un bâtiment voisin** affiche ses travailleurs, ses habitants, ses réserves, et le moral de la ville.
+- **Gouverner sans changer de vue** : le bouton « Gouverner » fait passer d'une ville à l'autre sans déplacer la caméra.
+- **Route directe** entre deux villes côte à côte :
+  - elle se trace depuis la fiche d'un bâtiment voisin ou depuis la carte du monde, et coûte de la pierre et de l'or ;
+  - elle est pavée de centre à centre en passant la frontière ;
+  - les routes commerciales y portent 50 % de plus ;
+  - les deux villes s'entraident en vivres : celle qui a faim reçoit de l'autre ;
+  - elle rend la ville plus attirante (+3 par route).
+- **Convois** : les échanges entre villes voisines circulent en charrettes visibles sur la route.
+- **Option** « Villes voisines en détail » dans les réglages, pour les machines plus lentes.
+
 ## Version 0.28 — plus de plantage, des mines, des dépendances, des vies
 
 - **Plantage corrigé** : le jeu se figeait quand le centre du village n'était pas joignable depuis les bords de la carte (village sur une île de lagune, entrée bouchée). À chaque départ d'habitant, de caravane ou de pèlerin, le jeu lançait alors une centaine de recherches de chemin sur toute la carte. La zone joignable est maintenant calculée une seule fois.
