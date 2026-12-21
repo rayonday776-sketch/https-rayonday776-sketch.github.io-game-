@@ -3,6 +3,33 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.36 — terroirs, contrats et registre des victoires
+
+- **Régions qui se fondent les unes dans les autres** : sur la carte, les climats voisins se mélangent au lieu de se couper net.
+  - Couleurs, forêts, montagnes et neige passent en douceur d'une région à l'autre. En hiver, la neige s'amincit en plaques vers une région méditerranéenne au lieu de s'arrêter sur un trait.
+  - En été, les terres sèches gagnent peu à peu les régions voisines.
+  - Le bord de votre ville suit désormais la saison de la carte : fini l'anneau vert en plein hiver ou l'anneau de neige en été.
+  - Dans un nouveau monde, un désert ne touche plus directement une région de montagne enneigée : un climat tempéré fait toujours la transition.
+- **Terroirs** : chaque région façonne la ville qu'on y fonde.
+  - Ses forêts rendent la carte boisée ou dégagée, ses terres changent le rendement des champs (de −22 % à +20 %) et son minerai la richesse des gisements (de −30 % à +40 %).
+  - Les spécialités comptent : une région de vignobles permet de planter un **Vignoble** (du vin sans matière première, sauf en hiver sous la neige), une région d'épices un **Jardin d'épices**, et une région de filon d'or donne un riche gisement d'or.
+  - La fiche de chaque région sur la carte du monde décrit son terroir et sa spécialité.
+- **Contrats réguliers** dans le Bureau des expéditions : préparez un convoi ou une flotte, choisissez la fréquence (dès le retour, tous les 10, 20 ou 30 jours) et « Signer un contrat ».
+  - Le convoi repart tout seul avec le même chargement, en gardant 20 % des réserves en ville.
+  - À chaque voyage réussi, la clientèle devient fidèle : +3 % sur les prix, jusqu'à +15 %.
+  - Chaque contrat affiche ses voyages, son bénéfice net et son prochain départ. On peut le mettre en pause, le lancer tout de suite ou le rompre (six contrats au plus par ville).
+- **Paris aux jeux** : avant le premier combat ou le départ de la course, pariez 10, 25, 50 ou 100 or sur un concurrent. La cote dépend de sa force : le favori rapporte peu, l'outsider jusqu'à 9 fois la mise.
+- **Champions** : chaque arène a son champion en titre, signalé par une couronne pendant les jeux.
+  - Le détrôner est annoncé dans la chronique.
+  - Après 3, 5 et 8 victoires, le champion gagne un surnom : « le Lion de… », « l'Invaincu de… », « la Légende de… ».
+- **Réputation des arènes** : chaque jeu la fait monter, et elle retombe lentement sans spectacle.
+  - Elle attire des visiteurs qui paient leur place à chaque jeu et rend la ville plus attirante.
+  - La fiche de l'arène montre la réputation, le champion en titre et les derniers vainqueurs.
+- **Registre des victoires**, ouvert depuis la chronique, la caserne ou une arène :
+  - Guerre : batailles rangées, défenses, assauts et sièges, avec le bilan des victoires, des défaites, des ennemis tombés et de nos morts ;
+  - Jeux : chaque jeu, son vainqueur, les paris et les recettes ;
+  - Champions : le palmarès complet de toutes vos villes.
+
 ## Version 0.35 — convois, flottes et assauts en terre ennemie
 
 - **Bureau des expéditions** : une seule fenêtre pour préparer caravanes et navires, ouverte depuis l'écurie (« Organiser un convoi ») ou le port (« Organiser une flotte »).

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Royaume — v0.35</title>
+<title>Royaume — v0.36</title>
 <meta name="claude:search" content="Royaume est un jeu de gestion et de construction de village médiéval dans le navigateur, en 2D isométrique façon pixel art avec rotation libre de la caméra. On choisit où fonder son village, on peint des zones résidentielles, on affecte bâtisseurs, bûcherons, pêcheurs, fermiers, meuniers et boulangers, on construit ponts, entrepôts et chaînes de production, et l'on traverse les saisons jusqu'à l'hiver enneigé. City-builder inspiré de Foundation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,11 +100,16 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 #info .lg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px}#info .lg i{display:inline-block;width:12px;height:3px;margin-right:4px;vertical-align:middle;border-radius:2px}#info .chain>p{margin:7px 0 2px;font-size:13px}#info .cr{display:flex;flex-wrap:wrap;align-items:center;gap:3px}#info .cn{display:inline-flex;flex-direction:column;padding:2px 5px;border-radius:4px;font-size:12px;line-height:1.15;background:rgba(0,0,0,.22)}#info .cn small{font-size:10px;opacity:.85}#info .cn.b{border:1px solid #7fae4a}#info .cn.b.warn{border-color:#e8a070}#info .cn.b.off{border-color:#6a5a4a;opacity:.6}#info .ar{opacity:.6}
 #bSites{position:fixed;right:8px;bottom:140px;width:auto;padding:4px 10px;font:18px 'Jersey 10',monospace;color:#e8d8b0;cursor:pointer}#bSites b{color:#f0c860}
 #bProd{position:fixed;right:8px;bottom:212px;width:auto;padding:4px 10px;font:18px 'Jersey 10',monospace;color:#e8d8b0;cursor:pointer}
+#regM{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,96vw);max-height:86vh;display:flex;flex-direction:column;padding:10px 14px;z-index:5;font-size:14px}
+#regM .th{display:flex;align-items:center;gap:10px}#regM .th h3{flex:1;margin:0;color:#f0c860;font:26px 'Jersey 10',monospace}#regM button{width:auto;min-height:28px;padding:0 8px;font:17px 'Jersey 10',monospace}#regM .tabs{display:flex;gap:4px}#regM .tabs button.on{outline:2px solid #f0c860}
+#regM .rgs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0;padding:6px 8px;background:#0003;border-radius:4px}#regM .rgs b{color:#f0c860;font-size:17px}
+#regM .rgl{overflow:auto;max-height:62vh;display:flex;flex-direction:column;gap:3px;padding-right:4px}#regM .rgr{display:grid;grid-template-columns:24px 1fr;gap:0 6px;padding:3px 6px;border-left:3px solid #7fae4a;background:#2a1c1060;border-radius:3px}#regM .rgr.l{border-left-color:#b8432f}#regM .rgr .rgn{grid-column:2;opacity:.9;font-size:13px}#regM .rgi{text-align:center;color:#f0c860}#regM .ic{width:16px;height:16px;vertical-align:-3px}
 #expM{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,96vw);max-height:90vh;display:flex;flex-direction:column;padding:10px 14px;z-index:5;font-size:14px}
 #expM .th{display:flex;align-items:center;gap:10px}#expM .th h3{flex:1;margin:0;color:#f0c860;font:26px 'Jersey 10',monospace}#expM button{width:auto;min-height:28px;padding:0 8px;font:17px 'Jersey 10',monospace}#expM button.on{background:#6b4a2a;color:#ffe9a8;border-color:#d4a63c}
 #expM .tabs{display:flex;gap:4px}#expM h4{margin:8px 0 4px;color:#f0c860}#expM .ic{width:16px;height:16px;vertical-align:-3px}
 #expM .xg{display:grid;grid-template-columns:250px 1fr;gap:12px;min-height:0;flex:1}#expM .xc1{overflow:auto;max-height:58vh;display:flex;flex-direction:column;gap:3px;padding-right:4px}#expM .xc2{overflow:auto;max-height:58vh;padding-right:4px}
 #expM .xd{display:grid;grid-template-columns:1fr auto;text-align:left;padding:3px 8px;font:15px 'Alegreya Sans',serif;min-height:0}#expM .xd b{font-weight:600}#expM .xd span{grid-column:1/3;display:flex;gap:2px;min-height:16px}
+#expM .xcts{display:flex;flex-direction:column;gap:3px;margin:4px 0}#expM .xctr{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;background:#2a1c1080;border:1px solid #6a4a2a;border-radius:4px;padding:2px 6px}#expM .xctr.off{opacity:.6}#expM .xctr small{opacity:.85}#expM .xsig{display:flex;gap:4px;margin-left:auto}i.xct{font-style:normal;background:#7fae4a33;border:1px solid #7fae4a;border-radius:3px;padding:0 3px;font-size:12px}
 #expM .xrow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:4px 0}#expM .xrow>span:first-child{min-width:110px}#expM .xrow b{min-width:22px;text-align:center}
 #expM .xships{display:flex;flex-wrap:wrap;gap:4px}#expM .xships button{display:flex;flex-direction:column;align-items:flex-start;padding:2px 8px;line-height:1.05}#expM .xships small{font:13px 'Alegreya Sans',serif;opacity:.85}
 #expM .xcargo{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;margin:6px 0}#expM .xt{background:#0003;border:1px solid #6a4a2a;border-radius:4px;padding:3px 5px}#expM .xt.w{border-color:#7fae4a}#expM .xt.on{background:#6b4a2a55}
@@ -202,7 +207,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 <button id="bView" class="panel" title="Affichage : noms et surlignage (touche V)">Affichage</button>
 <button id="bProd" class="panel" title="Production par filière : emplois, zones, flux (touche P)">Production</button>
 <div id="prodM" class="panel" hidden></div>
-<div id="expM" class="panel" hidden></div>
+<div id="expM" class="panel" hidden></div><div id="regM" class="panel" hidden></div>
 <div id="viewP" class="panel" hidden></div>
 <div id="world" class="panel" hidden></div>
 
@@ -234,7 +239,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 <div id="sys" hidden>
   <div class="panel">
     <h2>Royaume</h2>
-    <p>Chroniques d'un nouveau monde · version 0.35</p>
+    <p>Chroniques d'un nouveau monde · version 0.36</p>
     <button id="bResume">Reprendre</button>
     <button id="bSave">Sauvegarde rapide</button>
     <button id="bLoad">Sauvegardes…</button>
@@ -457,6 +462,8 @@ const DEF={
  henhouse:{name:'Poulailler',cat:'elev',w:3,h:2,cost:{wood:12,planks:4},workers:1,bt:10,kind:'herd',fence:1,herd:{a:'hen',nm:'poules',o:'eggs',y:.35,cap:12,s:4,g:.4,lit:2,f:0,w:.6,m:1,hd:0,ic:'egg'},tier:0,desc:'Les poules pondent toute l’année, un peu moins en hiver, sans rien coûter.'},
  dairy:{name:'Fromagerie',cat:'elev',w:2,h:2,cost:{planks:12,stone:10},workers:1,bt:16,kind:'conv',conv:{i:'milk',o:'cheese',n:2,r:1.5,t:9},tier:0,desc:'Transforme le lait en fromage : plus nourrissant, et le colporteur l’achète bien.'},
  weaver:{name:'Tisserand',cat:'prod',w:2,h:2,cost:{wood:10,planks:10},workers:1,bt:14,kind:'conv',conv:{i:'wool',o:'cloth',n:2,r:1,t:10},tier:0,desc:'Tisse la laine en draps. En hiver, draps et fourrures protègent du froid. Le colporteur les paie cher.'},
+ vigne:{name:'Vignoble',cat:'prod',w:3,h:3,cost:{wood:14,planks:8},workers:2,bt:14,kind:'terroir',out:'wine',y:1,sp:'wine',tier:0,desc:'Seulement dans une région de vignobles. Des rangs de ceps et un petit pressoir : les vignerons tirent du vin du terroir, sauf en hiver sous la neige. Le vin se vend cher et réjouit les foyers.'},
+ epices:{name:'Jardin d’épices',cat:'prod',w:3,h:2,cost:{wood:10,planks:10},workers:2,bt:14,kind:'terroir',out:'spices',y:1,sp:'spices',tier:0,desc:'Seulement dans une région d’épices. Safran, poivre et cannelle séchés au soleil : un luxe que les foyers riches réclament et que les marchands paient très cher.'},
  brewery:{name:'Brasserie',cat:'prod',w:2,h:2,cost:{planks:12,stone:8},workers:1,bt:16,kind:'conv',conv:{i:'wheat',o:'beer',n:2,r:1,t:9},tier:0,desc:'Brasse la bière avec le blé. Indispensable à une bonne taverne.'},
  tavern:{name:'Taverne',cat:'serv',w:3,h:2,cost:{wood:20,planks:15,stone:10},workers:1,bt:20,radius:18,need:'tavern',tier:0,desc:'Le soir, les villageois viennent y boire une bière et se faire des amis… et parfois se battre. On y entend des rumeurs.'},
  lists:{name:'Lice de tournoi',cat:'mil',w:5,h:3,cost:{wood:30,planks:20},gold:15,workers:0,bt:20,fence:1,tier:0,desc:'Tous les 6 jours, les hérauts proposent un tournoi : le village vient applaudir, les soldats s’aguerrissent et le vainqueur devient champion.'},
@@ -497,8 +504,8 @@ const CATS=[{id:'zone',name:'Aménagement',icon:'flag'},{id:'food',name:'Nourrit
 const ZT={res:{name:'Zone résidentielle',icon:'house',desc:'Les colons y bâtissent leurs maisons.'},field:{name:'Champs',icon:'wheat',desc:'Cultivés par les fermes proches. Vert = terre fertile.'},
  road:{name:'Chemin',icon:'path',desc:'Tracez-le en terre battue ; vos bâtisseurs l’empierrent puis le pavent peu à peu (pierre). Plus il est pavé, plus on y marche vite.'},bridge:{name:'Pont',icon:'bridge',desc:'Glissez par-dessus l’eau (en ligne droite ou en diagonale). 3 planches par case.'},
  erase:{name:'Effacer',icon:'x',desc:'Retire zones, champs et chemins.'},demolish:{name:'Démolir',icon:'hammer',desc:'Détruit un bâtiment (50 % remboursés).'}};
-const JOB={workshop:'Bâtisseur',woodcutter:'Bûcheron',quarry:'Carrier',sawmill:'Scieur',gatherer:'Cueilleur',fisher:'Pêcheur',farm:'Fermier',mill:'Meunier',bakery:'Boulanger',market:'Marchand',chapel:'Curé',church:'Curé',monastery:'Moine',hunter:'Chasseur',furrier:'Pelletier',herbalist:'Herboriste',barracks:'Soldat',armory:'Armurier',tower:'Guetteur',sheepfold:'Berger',cowshed:'Vacher',pigsty:'Porcher',henhouse:'Volailler',dairy:'Fromager',weaver:'Tisserand',brewery:'Brasseur',tavern:'Tavernier',mine:'Mineur',forge:'Forgeron',school:'Scribe',ecole:'Maître d’école',academie:'Régent',study:'Érudit',firehouse:'Pompier',manor:'Domestique',castle:'Garde',post:'Négociant',port:'Docker',stable:'Palefrenier',townhall:'Échevin',taxoffice:'Percepteur',court:'Juge',treasury:'Trésorier',archives:'Greffier',guildhall:'Syndic',apothecary:'Apothicaire',barber:'Barbier',baths:'Étuviste',hospice:'Hospitalier',forgearm:'Heaumier',armsdealer:'Marchand d’armes'};
-const SHIRT={none:'#8a8478',workshop:'#c8742a',woodcutter:'#5f7f34',quarry:'#767a82',sawmill:'#8a5a33',gatherer:'#9c3d4a',fisher:'#2f7f86',farm:'#c9a03c',mill:'#d8cfb8',bakery:'#e8dcc4',market:'#3f6fa0',chapel:'#2a2430',church:'#2a2430',monastery:'#6b4a2e',hunter:'#4d5a2c',furrier:'#9a7048',herbalist:'#5c8a4a',barracks:'#a8322a',armory:'#4a4a52',tower:'#3d6b3a',sheepfold:'#8a9a6a',cowshed:'#6a5a4a',pigsty:'#a8706a',henhouse:'#c8a060',dairy:'#d8d2c0',weaver:'#7a5a8a',brewery:'#a8782a',tavern:'#8a3a2a',mine:'#5a5450',forge:'#3a3a40',school:'#3a4a7a',ecole:'#4a6a8a',academie:'#2a2a4a',study:'#4a5a8a',firehouse:'#b8402a',manor:'#6a5a7a',castle:'#7a2a3a',post:'#3a7a6a',port:'#2a5a8a',stable:'#7a6040',townhall:'#2a3a6a',taxoffice:'#6a5a2a',court:'#1a1a22',treasury:'#8a6a1a',archives:'#4a3a5a',guildhall:'#7a3a5a',apothecary:'#4a8a6a',barber:'#c8c0b0',baths:'#5a8ab0',hospice:'#e8e2d4',forgearm:'#4a4448',armsdealer:'#6a3a2a'};
+const JOB={vigne:'Vigneron',epices:'Jardinier des épices',workshop:'Bâtisseur',woodcutter:'Bûcheron',quarry:'Carrier',sawmill:'Scieur',gatherer:'Cueilleur',fisher:'Pêcheur',farm:'Fermier',mill:'Meunier',bakery:'Boulanger',market:'Marchand',chapel:'Curé',church:'Curé',monastery:'Moine',hunter:'Chasseur',furrier:'Pelletier',herbalist:'Herboriste',barracks:'Soldat',armory:'Armurier',tower:'Guetteur',sheepfold:'Berger',cowshed:'Vacher',pigsty:'Porcher',henhouse:'Volailler',dairy:'Fromager',weaver:'Tisserand',brewery:'Brasseur',tavern:'Tavernier',mine:'Mineur',forge:'Forgeron',school:'Scribe',ecole:'Maître d’école',academie:'Régent',study:'Érudit',firehouse:'Pompier',manor:'Domestique',castle:'Garde',post:'Négociant',port:'Docker',stable:'Palefrenier',townhall:'Échevin',taxoffice:'Percepteur',court:'Juge',treasury:'Trésorier',archives:'Greffier',guildhall:'Syndic',apothecary:'Apothicaire',barber:'Barbier',baths:'Étuviste',hospice:'Hospitalier',forgearm:'Heaumier',armsdealer:'Marchand d’armes'};
+const SHIRT={vigne:'#7a2a4a',epices:'#c8702a',none:'#8a8478',workshop:'#c8742a',woodcutter:'#5f7f34',quarry:'#767a82',sawmill:'#8a5a33',gatherer:'#9c3d4a',fisher:'#2f7f86',farm:'#c9a03c',mill:'#d8cfb8',bakery:'#e8dcc4',market:'#3f6fa0',chapel:'#2a2430',church:'#2a2430',monastery:'#6b4a2e',hunter:'#4d5a2c',furrier:'#9a7048',herbalist:'#5c8a4a',barracks:'#a8322a',armory:'#4a4a52',tower:'#3d6b3a',sheepfold:'#8a9a6a',cowshed:'#6a5a4a',pigsty:'#a8706a',henhouse:'#c8a060',dairy:'#d8d2c0',weaver:'#7a5a8a',brewery:'#a8782a',tavern:'#8a3a2a',mine:'#5a5450',forge:'#3a3a40',school:'#3a4a7a',ecole:'#4a6a8a',academie:'#2a2a4a',study:'#4a5a8a',firehouse:'#b8402a',manor:'#6a5a7a',castle:'#7a2a3a',post:'#3a7a6a',port:'#2a5a8a',stable:'#7a6040',townhall:'#2a3a6a',taxoffice:'#6a5a2a',court:'#1a1a22',treasury:'#8a6a1a',archives:'#4a3a5a',guildhall:'#7a3a5a',apothecary:'#4a8a6a',barber:'#c8c0b0',baths:'#5a8ab0',hospice:'#e8e2d4',forgearm:'#4a4448',armsdealer:'#6a3a2a'};
 SHIRT.cathedral=SHIRT.church;SHIRT.tradehouse=SHIRT.post||SHIRT.none;SHIRT.toll=SHIRT.post||SHIRT.none;JOB.tradehouse='Négociant';JOB.toll='Péager';SHIRT.hostel=SHIRT.tavern||SHIRT.none;
 const HAT={firehouse:'#b08a3a',workshop:'#e8b440',farm:'#e0c878',fisher:'#2c4a66',bakery:'#f6f2ea',chapel:'#1e1a26',church:'#1e1a26',monastery:'#56391f',hunter:'#6a4a2a',barracks:'#9aa0a6',tower:'#5a4a30',sheepfold:'#5a4a2a',dairy:'#f2eee4',mine:'#c8a030',woodcutter:'#3f5a25',mill:'#bfb6a0',castle:'#9aa0a6'};
 let HAIR=['#2e1f14','#5a3a1e','#8a5a2a','#c9a45a','#3b3b3b','#7a2e1a'];
@@ -584,6 +591,8 @@ const MODELS={
  henhouse:{parts:[{r:[.15,.15,1.05,.85],h:.45,roof:'gable',rh:.32,ax:'x',wall:'plank',rc:'shingle',door:1,win:0}],ex:[]},
  dairy:{parts:[{r:[.2,.4,1.3,1.6],h:.55,roof:'gable',rh:.45,ax:'y',wall:'stone',rc:'slate',door:1},{r:[1.25,.2,1.85,.8],h:.5,roof:'cone',rh:.45,wall:'stone',rc:'slate',round:1,win:0}],ex:[{k:'barrel',p:[1.7,1.3]},{k:'breadcrate',p:[1.7,1.8]}]},
  weaver:{parts:[{r:[.2,.2,1.35,1.25],h:.55,roof:'gable',rh:.45,ax:'x',wall:'plank',rc:'thatch',door:1}],ex:[{k:'drape',p:[1.35,1.65]},{k:'sack',p:[1.75,.5]}]},
+ vigne:{parts:[{r:[2.1,.2,2.85,.95],h:.5,roof:'gable',rh:.35,ax:'x',wall:'lime',rc:'red',door:1}],ex:[{k:'bush',p:[.4,.5]},{k:'bush',p:[.4,1.1]},{k:'bush',p:[.4,1.7]},{k:'bush',p:[.4,2.3]},{k:'bush',p:[1.1,.5]},{k:'bush',p:[1.1,1.1]},{k:'bush',p:[1.1,1.7]},{k:'bush',p:[1.1,2.3]},{k:'bush',p:[1.8,1.5]},{k:'bush',p:[1.8,2.1]},{k:'bush',p:[2.5,1.6]},{k:'bush',p:[2.5,2.3]},{k:'barrel',p:[2.3,1.1]},{k:'bush',p:[1.8,.6]},{k:'barrel',p:[2.6,1.1]}]},
+ epices:{parts:[{r:[.2,.2,1.1,1],h:.5,roof:'awn',wall:'plank',rc:'clothR',win:0}],ex:[{k:'basket',p:[1.4,.5]},{k:'basket',p:[1.8,.5]},{k:'sack',p:[2.3,.5]},{k:'bush',p:[1.4,1.4]},{k:'bush',p:[2,1.4]},{k:'bush',p:[2.6,1.4]},{k:'drape',p:[.65,1.1]}]},
  brewery:{parts:[{r:[.2,.65,1.4,1.75],h:.6,roof:'gable',rh:.45,ax:'x',wall:'stone',rc:'red',door:1},{r:[1.2,.2,1.82,.82],h:1.05,roof:'pyr',rh:.6,wall:'timber',rc:'slate',win:0},{r:[1.42,.42,1.6,.6],z:1.6,h:.28,roof:'none',wall:'plank',top:1,win:0,chim:2}],ex:[{k:'barrel',p:[1.7,1.3]},{k:'barrel',p:[1.75,1.75]},{k:'sackY',p:[.4,.35]}]},
  tavern:{parts:[{r:[.25,.3,2.75,1.45],h:.5,roof:'none',wall:'stone',door:1},{r:[.18,.22,2.82,1.52],z:.5,h:.5,roof:'gable',rh:.55,ax:'x',wall:'timber',rc:'shingle'},{r:[2.2,.45,2.38,.63],z:1.2,h:.4,roof:'none',wall:'stone',top:1,win:0,chim:1}],ex:[{k:'barrel',p:[2.7,1.8]},{k:'barrel',p:[2.4,1.85]},{k:'flag',p:[.3,1.8]},{k:'hay',p:[1.0,1.85]}]},
  lists:{parts:[{r:[1.5,.15,3.5,.75],h:.35,roof:'gable',rh:.4,ax:'x',wall:'plank',rc:'clothR',win:0},{r:[.7,1.45,4.3,1.55],h:.16,roof:'none',wall:'plank',win:0}],ex:[{k:'flag',p:[.4,.4]},{k:'flag',p:[4.6,.4]}]},
@@ -1476,6 +1485,7 @@ function work(v,b){const d=DEF[b.type],[cx,cy]=bc(b);const res=k=>{if(v.rt>=0)G.
   case 'mine':{const vn=mineVein(b);if(!vn&&b.type==='shaft'){b.status='Aucun filon : prospectez';return wander(v,b,2)}const r=vn?(ORE[vn.k].r||'stone'):((b.tc=(b.tc||0)+1)%3===0)?'stone':'iron';if(noRoom(r)){b.status='Réserves pleines';return wander(v,b,2)}b.status='';const e=entry(b),go=()=>{v.inside=true;b.busy++;wait(v,8,'mine',()=>{v.inside=false;b.busy=Math.max(0,b.busy-1);v.carry=r;v.camt=r==='iron'?2:3;if(vn){v.camt=2;vn.q-=2;if(!ORE[vn.k].r){const g=4+(rnd()*5|0);G.gold+=g;led('mine',g);v.camt=1;if(rnd()<.2)remember(v,'filon','Des pépites d’or dans la batée',6,3)}if(vn.q<=0){vn.q=0;b.vein=0;chron(`Le ${depName(vn).toLowerCase()} est épuisé.`,'mtn');toast(`${depName(vn)} épuisé : la mine cherche un autre filon.`,1)}}
       if(rnd()<.025*CL().ore){const g=10+(rnd()*25|0);G.gold+=g;remember(v,'filon','A trouvé un filon d’or',10,4);bubble(v,'gold');toast(`Filon d’or à la mine ! ${first(v)} rapporte ${g} or.`);chron(`${v.name} a trouvé un filon d’or (+${g} or).`,'gold')}})};
     if(tileOf(v)===e)go();else if(!goTo(v,e,go))wander(v,b,2);break}
+  case 'terroir':{const o=d.out;if(noRoom(o)){b.status='Réserves pleines';return wander(v,b,2)}if(CL().snow&&seasonIdx()===3){b.status='Hiver : la terre dort';return wander(v,b,2)}b.status='';const e=entry(b),go=()=>wait(v,16,'tend',()=>{if(!G.buildings.includes(b))return;v.carry=o;v.camt=d.y||1});if(tileOf(v)===e)go();else if(!goTo(v,e,go))wander(v,b,2);break}
   case 'herd':{const H=d.herd;if(!b.herd)addHerd(b,H.s);if(!b.herd.length){b.status='Plus aucune bête : attendez un marchand de bétail';return wander(v,b,2)}
     if(noRoom(H.o)){b.status='Réserves pleines';return wander(v,b,2)}b.status=b.hungry?'Les bêtes ont faim : il faut du blé en hiver':'';const e=entry(b),go=()=>wait(v,7,'tend',()=>herdYield(v,b));
     if(tileOf(v)===e)go();else if(!goTo(v,e,go))wander(v,b,2);break}
@@ -1697,7 +1707,7 @@ function drawBlades(c,b){const bl=modelOf(b).blades;const w=L2W(b.type,b.rot,bl[
   for(let k=0;k<4;k++){const a=ang+k*Math.PI/2,ca=Math.cos(a),sa=Math.sin(a);seg(c,pt(ca,sa,0,0),pt(ca,sa,R,0),'#4a3020');
     poly(c,[pt(ca,sa,R*.28,0),pt(ca,sa,R,0),pt(ca,sa,R,.17),pt(ca,sa,R*.28,.17)],winter()?'#f4f6f6':'#ece0c4','#6a5a40')}
   const h=P(hx,hy,z);c.fillStyle='#3a2616';c.fillRect(Math.round(h[0])-1,Math.round(h[1])-1,3,3)}
-const SIGN={ecole:'book',academie:'scroll',bakery:'food',woodcutter:'axe',sawmill:'planks',gatherer:'berries',fisher:'fish',hunter:'meat',furrier:'furs',herbalist:'potion',apothecary:'potion',barber:'heart',brewery:'beer',tavern:'beer',forge:'tools',armory:'sword',forgearm:'helm',dairy:'cheese',weaver:'cloth',mill:'flour',taxoffice:'gold',treasury:'gold',court:'scroll',archives:'scroll',school:'book',study:'book',hostel:'house',firehouse:'bucket',armsdealer:'shield',tradehouse:'crate',post:'crate',sheepfold:'wool',henhouse:'egg',cowshed:'milk',baths:'bucket',hospice:'cross',workshop:'hammer',guildhall:'hammer',toll:'gold',quarry:'stone',mine:'iron',barracks:'shield'};
+const SIGN={vigne:'wine',epices:'spice',ecole:'book',academie:'scroll',bakery:'food',woodcutter:'axe',sawmill:'planks',gatherer:'berries',fisher:'fish',hunter:'meat',furrier:'furs',herbalist:'potion',apothecary:'potion',barber:'heart',brewery:'beer',tavern:'beer',forge:'tools',armory:'sword',forgearm:'helm',dairy:'cheese',weaver:'cloth',mill:'flour',taxoffice:'gold',treasury:'gold',court:'scroll',archives:'scroll',school:'book',study:'book',hostel:'house',firehouse:'bucket',armsdealer:'shield',tradehouse:'crate',post:'crate',sheepfold:'wool',henhouse:'egg',cowshed:'milk',baths:'bucket',hospice:'cross',workshop:'hammer',guildhall:'hammer',toll:'gold',quarry:'stone',mine:'iron',barracks:'shield'};
 function drawSign(c,b){const ik=SIGN[b.type],im=ik&&ICONIMG[ik];if(!im||!im.complete||cam.Z<14||b.built<1)return;const d=DEF[b.type],u=Math.max(1,Math.round(cam.Z/16));
   const w0=L2W(b.type,b.rot,d.w/2+.42,d.h-.04),w1=L2W(b.type,b.rot,d.w/2+.42,d.h+.2),[ax,ay]=P(b.x+w0[0],b.y+w0[1],.62),[bx,by]=P(b.x+w1[0],b.y+w1[1],.62);
   c.strokeStyle='#2a1c10';c.lineWidth=u;c.beginPath();c.moveTo(Math.round(ax),Math.round(ay));c.lineTo(Math.round(bx),Math.round(by));c.stroke();
@@ -1973,7 +1983,7 @@ function dawn(){const p=pop();const AF=FOOD.filter(r=>G.diet[r]);const types=AF.
   if(winter()&&CL().heat){const fn=Math.ceil(p/8*Math.max(1,CL().heat)),fg=take('furs',fn)+(total('furs')<fn?take('cloth',Math.max(0,fn-Math.floor(total('furs')))):0);G.furOK=fg>0&&fg>=fn*.5}else G.furOK=false;
   if(cnt('monastery')||total('beer')>0){const need=Math.ceil(p/5),got=take('beer',need);G.beerOK=got>0&&got>=need*.5}else G.beerOK=false;
   {const w=G.villagers.filter(v=>v.job).length,need=Math.ceil(w/12);G.toolsOK=need>0&&take('tools',need)>=need}
-  for(const f of[wagesDay,healDay,researchDay,nobleDay,tradeDay,admDay,eduDay,fleetDay,axDay,mineDay,charDay,computeQuarters,alleyScan,quarterDay,brainDay,worldDay,livingDay,hamletDay,relocateDay,militaryDay,treasuryDay,reqDay,religDay,pietyDay,feasts,lifeDay,threatDay,herdDay,nbLinkDay,statueDay,jewelDay,compDay,weatherDay,rainDay,cxDay,wallDay,armyDay,garrisonDay])safe(f);
+  for(const f of[wagesDay,healDay,researchDay,nobleDay,tradeDay,admDay,eduDay,fleetDay,ctDay,arenaDay,axDay,mineDay,charDay,computeQuarters,alleyScan,quarterDay,brainDay,worldDay,livingDay,hamletDay,relocateDay,militaryDay,treasuryDay,reqDay,religDay,pietyDay,feasts,lifeDay,threatDay,herdDay,nbLinkDay,statueDay,jewelDay,compDay,weatherDay,rainDay,cxDay,wallDay,armyDay,garrisonDay])safe(f);
   for(const v of G.villagers)if(!v.leaving)safe(()=>wishDay(v),'wishDay')}
 function forestAt(x,y){let n=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)if(inMap(x+i,y+j)&&G.treeK[idx(x+i,y+j)])n++;return n>=5}
 const deerCap=()=>Math.round(N*N/220);
@@ -2147,7 +2157,7 @@ function tryUpgrade(){if(G.buildings.filter(b=>b.upg&&b.type==='house').length>=
 function houseNext(b){const L=(b.level||1)+1;if(L>3)return'Maison de ville : la plus haute densité du royaume.';const u=HUP[L],T=TECH[u.t],cs=Object.entries(u.c).map(([r,n])=>n+' '+rn(r)).join(' et ');
   return(hasT(u.t)?'':`<span style="color:#e8a070">Recherche requise : ${T.n}.</span> `)+`Évolue en ${HNAME[L].toLowerCase()} (${HCAP[L]} places) à ${u.hp} % de bonheur${u.nd?', avec eau et marché à proximité':''}, pour ${cs}.`}
 function attractParts(){const free=Math.max(0,housing()-pop()),p=Math.max(1,pop()),df=foodDays(),svc=['well','market','chapel','church'].filter(t=>G.buildings.some(b=>b.type===t&&b.built>=1)).length;
-  return[['Bonheur',Math.round(avgHappy()*.5)],['Logements libres',Math.min(6,free)*4],['Réserves de nourriture',df<(seasonIdx()>=2?8:5)?-20:Math.round(Math.min(10,df)*2)],['Services',svc*4],['Ferveur',G.relig?Math.round(G.piety/10):0],['Tournoi récent',G.tourD>=G.day-3?8:0],['Impôts',TAXA[G.tax??2]],['Prime d’installation',G.prime?12:0],['Prestige de la noblesse',G.lord?Math.round(((G.prest??30)-30)/5):0],['Charte royale',G.charter?6:0],['Hôtel de ville',hasAdm('townhall')?4:0],['Dettes impayées',(G.debtD??-99)>=G.day-10?-10:0],['Commerce',(G.carD??-9)>=G.day-4?5:0],['Rayonnement des colonies',G.world?Math.min(8,G.world.cells.filter(c=>c.own==='p'&&!c.home).length*2):0],['Complexes religieux',Math.min(12,(G.cxSum||0)*2)],['Grand bazar',Math.min(6,(G.cxMkt||0)*2)],['Palais',Math.min(6,(G.cxPal||0)*2)],['Arène des jeux',G.buildings.some(b=>DEF[b.type]&&DEF[b.type].cu&&b.built>=1)?4:0],['Routes vers les villes voisines',G.world?Math.min(6,nbLinks()*3):0],['Guerre',G.world&&G.world.rival.war?-8:0],['Hiver',winter()?Math.round(-15*Math.min(1,CL().heat)):0],['Production de nourriture',foodProd()<pop()?-10:0],['Famine',G.starving?-30:0]]}
+  return[['Bonheur',Math.round(avgHappy()*.5)],['Logements libres',Math.min(6,free)*4],['Réserves de nourriture',df<(seasonIdx()>=2?8:5)?-20:Math.round(Math.min(10,df)*2)],['Services',svc*4],['Ferveur',G.relig?Math.round(G.piety/10):0],['Tournoi récent',G.tourD>=G.day-3?8:0],['Impôts',TAXA[G.tax??2]],['Prime d’installation',G.prime?12:0],['Prestige de la noblesse',G.lord?Math.round(((G.prest??30)-30)/5):0],['Charte royale',G.charter?6:0],['Hôtel de ville',hasAdm('townhall')?4:0],['Dettes impayées',(G.debtD??-99)>=G.day-10?-10:0],['Commerce',(G.carD??-9)>=G.day-4?5:0],['Rayonnement des colonies',G.world?Math.min(8,G.world.cells.filter(c=>c.own==='p'&&!c.home).length*2):0],['Complexes religieux',Math.min(12,(G.cxSum||0)*2)],['Grand bazar',Math.min(6,(G.cxMkt||0)*2)],['Palais',Math.min(6,(G.cxPal||0)*2)],['Arène des jeux',(G.buildings.some(b=>DEF[b.type]&&DEF[b.type].cu&&b.built>=1)?4:0)+Math.round(Math.max(0,...G.buildings.filter(b=>ARENA[b.type]).map(b=>b.rep||0))/20)],['Routes vers les villes voisines',G.world?Math.min(6,nbLinks()*3):0],['Guerre',G.world&&G.world.rival.war?-8:0],['Hiver',winter()?Math.round(-15*Math.min(1,CL().heat)):0],['Production de nourriture',foodProd()<pop()?-10:0],['Famine',G.starving?-30:0]]}
 function attract(){return clamp(attractParts().reduce((s,x)=>s+x[1],0),0,100)}
 function foodDays(){const p=pop();if(!p)return 99;const F=FOOD.filter(r=>G.diet[r]);let n=F.reduce((s,r)=>s+total(r),0);for(const b of G.buildings)if(b.pan||b.type==='market')for(const r of F)n+=(b.pan?b.pan[r]||0:0)+(b.type==='market'?b.stock[r]||0:0);return n/p}
 const occ=()=>G.villagers.reduce((s,v)=>s+(v.leaving||v.noble||v.merc?0:v.age<14?.5:1),0);
@@ -2287,7 +2297,7 @@ function expDests(){const out=[],W=G.world,cur=curCell();
       if(c.own==='d'&&wVis(c))out.push({k:'d'+c.i,cell:c.i,n:c.dn,d:Math.max(1,wDist(cur,c.i)),want:['bread','meat','fish','wheat','tools','cheese'],sell:['furs','hides','wood'],risk:.05,dis:1});
       if(c.own==='p'&&c.i!==cur&&c.city)out.push({k:'p'+c.i,cell:c.i,n:cityName(c.i),d:Math.max(1,wDist(cur,c.i)),want:[],sell:TRADABLE.filter(r=>sTotal(c.city,r)>=10).sort((a,b)=>sTotal(c.city,b)-sTotal(c.city,a)).slice(0,4),risk:.02,own:1})}}
   return out}
-function expPx(D,r){if(D.own)return 0;const w=D.want.includes(r),rv=G.world&&G.world.rival;let p=pxOf(r)*(w?1.35:.95)*(1+.05*D.d);if(D.dis&&w)p*=1.15;if(D.rv&&!(rv&&rv.treaty))p*=.9;if(chartOn('marchands'))p*=1.1;return p}
+function expPx(D,r){if(D.own)return 0;const w=D.want.includes(r),rv=G.world&&G.world.rival;let p=pxOf(r)*(w?1.35:.95)*(1+.05*D.d);if(D.dis&&w)p*=1.15;if(D.rv&&!(rv&&rv.treaty))p*=.9;if(chartOn('marchands'))p*=1.1;return p*ctBonus(D)}
 function expSale(D,cargo,m=1,th=25){let g=0;for(const r in cargo){const n=cargo[r],p=expPx(D,r)*m,a=Math.min(n,th);g+=a*p+(n-a)*p*.7}return Math.round(g)}
 const expRisk=(D,esc)=>1-Math.pow(1-D.risk*EXESC[esc].k*(winter()?1.3:1),2*D.d);
 const expBusy=b=>wagUsed(b)>=wagSlots(b);
@@ -2339,7 +2349,7 @@ function expMarket(e){const D=(e.sea?seaDests():expDests()).find(x=>x.k===e.dest
 function expHome(e){const E=expS();if(!E.list.includes(e))return;E.list=E.list.filter(o=>o!==e);if(e.sea)seaHome(e);const away=G.world&&e.o!==curCell(),oc=away&&G.world.cells[e.o]&&G.world.cells[e.o].city;
   G.gold+=e.gold;if(e.gold)led('expe',e.gold);for(const r in e.got){if(oc)sAdd(oc,r,e.got[r]);else addAny(r,e.got[r])}
   const got=Object.entries(e.got).map(([r,q])=>q+' '+rn(r)),net=e.gold-e.fee,sum=[e.gold?e.gold+' or':null,...got].filter(Boolean).join(', ')||'rien';
-  E.log.unshift({d:G.day,dn:e.dn,name:e.name,t:sum,net,note:e.note.join(', ')});E.log.length=Math.min(E.log.length,6);
+  E.log.unshift({d:G.day,dn:e.dn,name:e.name,t:sum,net,note:e.note.join(', ')});if(e.ct){const ct=(E.ct||[]).find(c=>c.id===e.ct);if(ct){ct.runs=(ct.runs||0)+1;ct.net=(ct.net||0)+net;ct.lastNet=net}}E.log.length=Math.min(E.log.length,6);
   chron(`${e.sea?(e.lostShip?'L’équipage de « '+e.sn+' », racheté aux pirates,':'« '+e.sn+' »'):'La caravane de maître '+e.name} rentre de ${e.dn}${away?' à '+cityName(e.o):''} : ${sum}${e.note.length?' ('+e.note.join(', ')+')':''}.`,'gold');toast(`${e.sea?'Retour de « '+e.sn+' »':'Retour de la caravane'} (${e.dn}) : ${sum}.`)}
 function expTick(){const E=G.exp;if(!E||!E.list.length)return;const t=clock();
   for(const e of E.list.slice()){
@@ -2878,7 +2888,9 @@ function genDeposits(){const L=[];const near=(i,f,r)=>{const x=i%N,y=(i/N)|0;for
   const add=(k,test,n)=>{for(let t=0,c=0;t<3000&&c<n;t++){const i=(rnd()*N*N)|0,x=i%N,y=(i/N)|0;if(x<6||y<6||x>N-7||y>N-7||!land(i)||!test(i))continue;if(L.some(d=>Math.hypot(d.x-x,d.y-y)<7))continue;const q=Math.round((120+rnd()*300)*(k==='or'?.35:k==='argent'?.6:1));L.push({id:G.nid++,k,x:x+.5,y:y+.5,r:2+rnd()*1.5,q,q0:q,f:0});c++}};
   const mt=i=>near(i,j=>G.hgt[j],2),rk=i=>near(i,j=>G.rock[j],2),any=()=>true;const hasM=G.hgt.some?G.hgt.some(x=>x):true;
   add('fer',hasM?mt:rk,Math.round(3*ore));add('cuivre',hasM?mt:rk,Math.round(2*ore));add('etain',hasM?mt:rk,Math.round(2*ore));add('argent',hasM?mt:rk,Math.max(1,Math.round(1.3*ore)));add('or',hasM?mt:rk,1);
-  add('charbon',any,3);add('sel',any,2);add('marbre',rk,2);if(L.filter(d=>d.k==='marbre').length<1)add('marbre',any,1);G.dep=L}
+  add('charbon',any,3);add('sel',any,2);add('marbre',rk,2);if(L.filter(d=>d.k==='marbre').length<1)add('marbre',any,1);
+  if(G.goldVein){const n0=L.length;add('or',hasM?mt:rk,1);if(L.length===n0)add('or',any,1);if(L.length>n0){const g=L[L.length-1];g.q=g.q0=Math.max(g.q0,520);g.r=3.2}}
+  if(G.depMul&&G.depMul!==1)for(const d of L){d.q=d.q0=Math.round(d.q0*G.depMul)}G.dep=L}
 const depNear=(x,y,r,f)=>(G.dep||[]).filter(d=>(f===undefined||d.f===f)&&d.q>0&&Math.hypot(d.x-x,d.y-y)<=r+d.r*.5).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y));
 const depRich=d=>d.q0>330?'riche':d.q0>200?'moyen':'maigre';
 const depName=d=>`Filon ${/^[aeiouyéè]/i.test(ORE[d.k].n)?'d’':'de '}${ORE[d.k].n}`;
@@ -3182,7 +3194,7 @@ const fmod=(k,n)=>{const o=G.facs&&G.facs[k];if(o){o.mod=clamp((o.mod||0)+n,-40,
 /* ---- requêtes de construction : un habitant demande au seigneur de financer son atelier ---- */
 const chip=(t,k)=>`<span class="chip${k?' '+k:''}">${t}</span>`;
 function makes(t,r){const d=DEF[t];return d.out===r||d.conv&&d.conv.o===r||d.herd&&d.herd.o===r||(t==='hunter'&&r==='hides')||(t==='mine'&&(r==='iron'||r==='stone'))}
-function canReq(t){const d=DEF[t];return!!d&&!(d.relig&&!G.relig)&&!techLock(t)&&(d.tier||0)<=G.tier&&(!d.req||cnt(d.req)>0)&&!G.buildings.some(b=>b.type===t&&b.built<1)}
+function canReq(t){const d=DEF[t];return!!d&&!(d.cu&&d.cu!==(G.cult||'europe'))&&!(d.sp&&d.sp!==regSp())&&!(d.relig&&!G.relig)&&!techLock(t)&&(d.tier||0)<=G.tier&&(!d.req||cnt(d.req)>0)&&!G.buildings.some(b=>b.type===t&&b.built<1)}
 function reqCands(){const out=[],fd=foodDays(),has=t=>G.buildings.some(b=>b.type===t);
   for(const t in DEF){const d=DEF[t];if(!d.conv||!d.conv.i||d.relig||has(t)||!canReq(t))continue;const i=d.conv.i;
     if((t==='armory'||t==='forgearm')&&!cnt('barracks'))continue;
@@ -3317,6 +3329,7 @@ const WNAM=['d’Aubrac','des Saules','de Brumeval','d’Ormeaux','de Rocheclair
 const RIVK=['le Royaume d’Ostrevant','la Principauté de Morvane','le Duché de Valtaire','le Royaume de Castelbrun','la Marche de Kervan'];
 const capF=t=>t[0].toUpperCase()+t.slice(1),rvDu=n=>n.startsWith('le ')?'du '+n.slice(3):'de '+n,rvAu=n=>n.startsWith('le ')?'au '+n.slice(3):'à '+n;
 const SPN={wine:'vignobles',spices:'comptoir aux épices',gold:'filon d’or'};
+const wadjN=i=>{const x=i%WN,y=(i/WN)|0;return[[1,0],[-1,0],[0,1],[0,-1]].filter(([a,b])=>x+a>=0&&x+a<WN&&y+b>=0&&y+b<WN).map(([a,b])=>(y+b)*WN+x+a)};
 const wadj=i=>{const x=i%WN,y=(i/WN)|0;return[[1,0],[-1,0],[0,1],[0,-1]].filter(([a,b])=>x+a>=0&&x+a<WN&&y+b>=0&&y+b<WN).map(([a,b])=>(y+b)*WN+x+a)};
 const wOwnedAdj=(i,o)=>wadj(i).some(n=>G.world.cells[n].own===o);
 const mkPerson=()=>{const m=rnd()<.5;return{name:pick(m?NM:NF)+' '+pick(SURN),male:m,age:18+(rnd()*25|0),traits:rollTraits()}};
@@ -3327,7 +3340,8 @@ function initWorld(){if(!G.founded)return;const r=mulberry((G.seed|0)+99),P=a=>a
     c.res={wood:clamp(Math.round((clim==='aride'?.5:clim==='tropical'?2.6:1.8)+r()-.5),0,3),fert:clamp(Math.round(({vallee:2.6,source:2.2,classique:1.8,plage:1.2,lagune:1,chaines:.6}[mt])-(clim==='aride'?.8:clim==='montagne'?.6:0)+r()-.5),0,3),
       ore:clamp(Math.round(({chaines:2.6,vallee:1.2}[mt]||.4)+(clim==='montagne'?.8:0)+r()-.5),0,3),game:clamp(Math.round(1.4+r()*1.6-(clim==='aride'?.8:0)),0,3),fish:coast?3:['classique','vallee'].includes(mt)?1:0};
     c.sp=coast&&clim==='tropical'?'spices':(clim==='aride'||(clim==='tempere'&&lat>.6))&&r()<.45?'wine':mt==='chaines'&&r()<.3?'gold':coast&&r()<.15?'spices':null;cells.push(c)}
-  const home=cells[hy*WN+hx];Object.assign(home,{own:'p',home:1,clim:G.clim,mt:G.mapT,n:G.name,exp:1});
+  const home=cells[hy*WN+hx];Object.assign(home,{own:'p',home:1,clim:G.clim,mt:G.mapT,n:G.name,exp:1});home.shaped=1;if(home.sp==='gold'&&!G.dep)G.goldVein=1;
+  {const TI={montagne:0,tempere:1,aride:2,tropical:3},TK=['montagne','tempere','aride','tropical'];for(let it=0;it<4;it++)for(const c of cells){if(c.home)continue;for(const n of wadjN(c.i)){const o=cells[n],d=TI[o.clim]-TI[c.clim];if(Math.abs(d)>1){c.clim=TK[TI[c.clim]+Math.sign(d)];break}}}}
   const rc=cells[(hy<3?WN-1:0)*WN+(hx<3?WN-1:0)];rc.own='r';rc.cap=1;
   const rcu=P(Object.keys(CULTS).filter(k=>k!==(G.cult||'europe'))),RC=CULTS[rcu];
   G.world={cells,home:home.i,rival:{n:P(RC.rival),cult:rcu,ruler:P(RC.nm)+' '+P(['le Hardi','le Sombre','le Juste','l’Ancien','le Fier','le Roux']),str:14,att:0,war:0,treaty:0,next:G.day+5,emb:G.day+8},sel:home.i,conv:{}};
@@ -3421,6 +3435,20 @@ function wGeo(){const W=G.world,sd=(G.seed|0)%100000,key=sd+':'+W.home;if(WGEO&&
   WGEO={key,reg,reg2,edge,ter,nz,mtn,ctr:ctr.map((o,i)=>o[2]?[o[0]/o[2],o[1]/o[2]]:cen[i])};return WGEO}
 const WPAL={tempere:[[93,138,60],[104,146,67],[59,97,40]],montagne:[[124,133,102],[134,141,112],[77,94,69]],aride:[[196,164,99],[205,176,110],[150,128,72]],tropical:[[62,122,58],[71,132,65],[38,88,40]]};
 const hexRGB=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+/* v0.36 : fondu entre climats voisins — chaque pixel mélange les régions proches selon leur distance */
+const CSNOW={tempere:1,montagne:1,aride:0,tropical:0};let WBL=null;
+function wBlend(){const W=G.world,g=wGeo(),key=g.key+':'+W.cells.map(c=>c.clim[0]+c.res.wood+(c.res.ore>=2?'o':c.res.ore)+(c.mt==='chaines'?'c':'')).join('');if(WBL&&WBL.key===key)return WBL;
+  const sd=(G.seed|0)%100000,M=WM*WM,P=new Float32Array(M*9),sn=new Float32Array(M),fr=new Float32Array(M),mp=new Float32Array(M),dry=new Float32Array(M),TAU=WS*.3;
+  const cen=W.cells.map(c=>[(c.x+.5+(hash2(c.x,c.y,sd+3)-.5)*.5)*WS,(c.y+.5+(hash2(c.x,c.y,sd+5)-.5)*.5)*WS]);
+  const cf=W.cells.map(c=>{const p=WPAL[c.clim]||WPAL.tempere;return{p:[...p[0],...p[1],...p[2]],sn:CSNOW[c.clim]||0,fr:(c.clim==='aride'?.2:.3)+c.res.wood*.075,mp:c.mt==='chaines'?.62:c.clim==='montagne'?.45:c.res.ore>=2?.25:c.res.ore>=1?.12:0,dry:c.clim==='aride'?1:0}});
+  for(let y=0;y<WM;y++)for(let x=0;x<WM;x++){const k=y*WM+x,wx=x+(fbm(x*.07,y*.07,sd+11)-.5)*14,wy=y+(fbm(x*.07,y*.07,sd+17)-.5)*14,gx=Math.floor(wx/WS),gy=Math.floor(wy/WS),ds=[];let dm=1e9;
+    for(let j=gy-1;j<=gy+1;j++)for(let i=gx-1;i<=gx+1;i++){if(i<0||j<0||i>=WN||j>=WN)continue;const n=j*WN+i,d=Math.hypot(wx-cen[n][0],wy-cen[n][1]);ds.push([n,d]);if(d<dm)dm=d}
+    let ws=0;const acc=new Float32Array(13);for(const[n,d]of ds){const w=Math.exp(-(d-dm)/TAU);if(w<.02)continue;ws+=w;const o=cf[n];for(let q=0;q<9;q++)acc[q]+=o.p[q]*w;acc[9]+=o.sn*w;acc[10]+=o.fr*w;acc[11]+=o.mp*w;acc[12]+=o.dry*w}
+    for(let q=0;q<9;q++)P[k*9+q]=acc[q]/ws;sn[k]=acc[9]/ws;fr[k]=acc[10]/ws;mp[k]=acc[11]/ws;dry[k]=acc[12]/ws}
+  WBL={key,P,sn,fr,mp,dry};return WBL}
+// échantillon bilinéaire du fondu en coordonnées WM (fractionnaires)
+function wBlAt(B,gx,gy,out){const x=clamp(gx-.5,0,WM-1.001),y=clamp(gy-.5,0,WM-1.001),xi=x|0,yi=y|0,tx=x-xi,ty=y-yi,x1=Math.min(WM-1,xi+1),y1=Math.min(WM-1,yi+1),k00=yi*WM+xi,k10=yi*WM+x1,k01=y1*WM+xi,k11=y1*WM+x1,a=(1-tx)*(1-ty),b=tx*(1-ty),c=(1-tx)*ty,d=tx*ty;
+  for(let q=0;q<9;q++)out[q]=B.P[k00*9+q]*a+B.P[k10*9+q]*b+B.P[k01*9+q]*c+B.P[k11*9+q]*d;out[9]=B.sn[k00]*a+B.sn[k10]*b+B.sn[k01]*c+B.sn[k11]*d;out[10]=B.fr[k00]*a+B.fr[k10]*b+B.fr[k01]*c+B.fr[k11]*d;out[11]=B.mp[k00]*a+B.mp[k10]*b+B.mp[k01]*c+B.mp[k11]*d;out[12]=B.dry[k00]*a+B.dry[k10]*b+B.dry[k01]*c+B.dry[k11]*d;return out}
 /* ---- monde continu : le terrain des 36 régions autour de la ville ---- */
 const WTP=2,WKT=N/WS;let WT=null,WTK='',WOV=null,WOK='',WSEG=null,WSEGK='',wPrev=null;
 const ZMIN=()=>G&&G.siegeMap?8:G&&G.world&&G.founded?.35:3;
@@ -3432,10 +3460,12 @@ function wRegC(){const g=wGeo(),cur=curCell(),key=g.key+':'+cur;if(WRC&&WRCK===k
 function wCellAt(x,y){const c=G.world.cells[curCell()],gx=Math.floor((x+c.x*N)/WKT),gy=Math.floor((y+c.y*N)/WKT);if(gx<0||gy<0||gx>=WM||gy>=WM)return-1;return wRegC()[gy*WM+gx]}
 const mixC=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
 function cityEdgeCols(){const cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d');x.imageSmoothingEnabled=true;x.drawImage(tex,0,0,N,N);return x.getImageData(0,0,N,N).data}
+// saison des tuiles du bord de la ville : la texture du monde se recolle quand le bord change de saison
+function edgeSeas(){if(typeof tsi==='undefined'||!tsi)return'';let a=[0,0,0,0];for(let k=0;k<N;k+=6)for(const i of[k,(N-1)*N+k,k*N,k*N+N-1])a[tsi[i]&3]++;return a.map(v=>Math.round(v/12)).join('')}
 function worldSI(){const b=SB||seasonBlend();return b[2]>.5?b[1]:b[0]}
 function buildWorldTex(){const Wd=G.world,g=wGeo(),sd=(G.seed|0)%100000,cc=Wd.cells[curCell()],si=worldSI(),K=WKT,S=WN*N/WTP;
   const cv=WT&&WT.width===S?WT:document.createElement('canvas');cv.width=cv.height=S;const x2=cv.getContext('2d'),im=x2.createImageData(S,S),D=im.data;
-  const ec=cityEdgeCols(),ox=cc.x*N,oy=cc.y*N,BL=44,terAt=(a,b)=>g.ter[clamp(b|0,0,WM-1)*WM+clamp(a|0,0,WM-1)];
+  const ec=cityEdgeCols(),ox=cc.x*N,oy=cc.y*N,BL=44,WB=wBlend(),bo=new Float32Array(13),terAt=(a,b)=>g.ter[clamp(b|0,0,WM-1)*WM+clamp(a|0,0,WM-1)];
   for(let py=0;py<S;py++)for(let px=0;px<S;px++){const X=px*WTP+1,Y=py*WTP+1,h=hash2(px,py,sd+91);
     const gx=X/K+(vnoise(X*.03,Y*.03,sd+81)-.5)*2.4+(vnoise(X*.11,Y*.11,sd+82)-.5)*.8,gy=Y/K+(vnoise(X*.03,Y*.03,sd+83)-.5)*2.4+(vnoise(X*.11,Y*.11,sd+79)-.5)*.8;
     const k=clamp(gy|0,0,WM-1)*WM+clamp(gx|0,0,WM-1),t=g.ter[k],c=Wd.cells[g.reg[k]];let col,land=false,forest=false;
@@ -3443,15 +3473,17 @@ function buildWorldTex(){const Wd=G.world,g=wGeo(),sd=(G.seed|0)%100000,cc=Wd.ce
       col=sh?(h<.07?[122,170,198]:[72,126,168]):(n<.42?[42,80,124]:[49,92,138]);if(!sh&&h<.012)col=[100,144,184]}
     else if(t===2)col=h<.5?[216,196,138]:[206,186,128];
     else if(t===3||t===4)col=h<.1?[128,176,204]:[76,134,182];
-    else{land=true;const P=WPAL[c.clim]||WPAL.tempere,f=fbm(X*.035,Y*.035,sd+85),fr=(c.clim==='aride'?.2:.3)+c.res.wood*.075,mp=c.mt==='chaines'?.62:c.clim==='montagne'?.45:c.res.ore>=2?.25:c.res.ore>=1?.12:0;
+    else{land=true;wBlAt(WB,gx,gy,bo);const P=[[bo[0],bo[1],bo[2]],[bo[3],bo[4],bo[5]],[bo[6],bo[7],bo[8]]],f=fbm(X*.035,Y*.035,sd+85),fr=bo[10],mp=bo[11]<.03?0:bo[11];
       let m=0;if(mp){const q=fbm(X*.02,Y*.02,sd+86);m=(1-Math.abs(2*q-1))*mp*1.55}
-      if(m>.55){const q2=fbm((X-4)*.02,(Y-4)*.02,sd+86),m2=(1-Math.abs(2*q2-1))*mp*1.55;col=m2>m?[96,92,88]:[148,144,134];if(h<.1)col=col.map(v=>v-14);if(m>.8&&(c.clim==='montagne'||c.mt==='chaines'))col=m2>m?[200,206,210]:[238,240,236]}
+      if(m>.55){const q2=fbm((X-4)*.02,(Y-4)*.02,sd+86),m2=(1-Math.abs(2*q2-1))*mp*1.55;col=m2>m?[96,92,88]:[148,144,134];if(h<.1)col=col.map(v=>v-14);if(m>.8&&(c.clim==='montagne'||c.mt==='chaines'||bo[9]>.5&&m>.9))col=m2>m?[200,206,210]:[238,240,236]}
       else if(f<fr){forest=true;col=h<.3?P[2].map(v=>v-14):h>.92?P[2].map(v=>v+16):P[2]}
       else{const f2=vnoise(X*.08,Y*.08,sd+87);col=f2<.45?P[0]:P[1];if(h<.035)col=P[2];if(m>.36)col=mixC(col,[132,126,110],.45)}}
-    if(land&&si===3&&CLIM[c.clim]&&c.clim!=='tropical'&&c.clim!=='aride')col=h<.1?col:mixC(col,[228,234,238],forest?.55:.8);
+    if(land&&si===3&&bo[9]>.02){const q=vnoise(X*.05,Y*.05,sd+89)*.7+h*.3,s9=bo[9]*1.15;if(q<s9-.08)col=h<.1?col:mixC(col,[228,234,238],forest?.55:.8);else if(q<s9+.1)col=mixC(col,[214,222,224],forest?.25:.4)}
+    else if(land&&si===1&&bo[12]>.05&&!forest&&vnoise(X*.06,Y*.06,sd+93)<bo[12]*.8)col=mixC(col,[196,170,104],.3*bo[12]);
     else if(land&&si===2&&forest)col=mixC(col,h<.5?[176,108,46]:[196,140,58],.55);
     const lx=X-ox,ly=Y-oy,dx=lx<0?-lx:lx>N?lx-N:0,dy=ly<0?-ly:ly>N?ly-N:0,d=Math.sqrt(dx*dx+dy*dy);
-    if(d<BL){const sv=d/BL+(vnoise(X*.07,Y*.07,sd+88)-.5)*.75;if(sv<.5){const e=(clamp(ly|0,0,N-1)*N+clamp(lx|0,0,N-1))*4,v=(h-.5)*10;col=[ec[e]+v,ec[e+1]+v,ec[e+2]+v]}}
+    if(d<BL){const sv=d/BL+(vnoise(X*.07,Y*.07,sd+88)-.5)*.75;if(sv<.5){const e=(clamp(ly|0,0,N-1)*N+clamp(lx|0,0,N-1))*4,v=(h-.5)*10;col=[ec[e]+v,ec[e+1]+v,ec[e+2]+v];
+}}
     const o=(py*S+px)*4;D[o]=col[0];D[o+1]=col[1];D[o+2]=col[2];D[o+3]=255}
   x2.putImageData(im,0,0);WT=cv}
 function buildWorldOv(){const Wd=G.world,g=wGeo(),RG=wRegC(),cv=WOV||document.createElement('canvas');cv.width=cv.height=WM;const x=cv.getContext('2d'),im=x.createImageData(WM,WM),D=im.data,vis=Wd.cells.map(c=>!!wVis(c));
@@ -3463,7 +3495,7 @@ function worldSegs(){const g=wGeo(),RG=wRegC(),out=[];for(let y=0;y<WM;y++)for(l
   return out}
 const WGL={CASTLE:'x.x.x/xoxox/xooox/xoxox/xxxxx',TOWER:'.x.../.xoo./.xox./.x.../xxx..',HOUSE:'..x../.xox./xooox/xowox/xxxxx',FLAG:'xoo./xooo/xoo./x.../x...',HUT:'..x../.xox./xooox/xxxxx'};
 function wGlyph(c,m,x,y,col,u){const rows=m.split('/');for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){const ch=rows[j][i];if(ch==='.')continue;c.fillStyle=ch==='x'?'#1a1008':ch==='o'?col:'#f3e6c4';c.fillRect(Math.round(x+(i-rows[j].length/2)*u),Math.round(y+j*u),u,u)}}
-function drawWorldGround(c){if(!G.world||!G.founded)return;const key=(G.seed|0)+':'+curCell()+':'+worldSI()+':'+G.world.home;if(!WT||WTK!==key){WTK=key;buildWorldTex()}
+function drawWorldGround(c){if(!G.world||!G.founded)return;const key=(G.seed|0)+':'+curCell()+':'+worldSI()+':'+G.world.home+':'+edgeSeas();if(!WT||WTK!==key){WTK=key;buildWorldTex()}
   const cc=G.world.cells[curCell()];c.imageSmoothingEnabled=false;c.drawImage(WT,-cc.x*N,-cc.y*N,WN*N,WN*N)}
 function drawWorldOver(c){if(!G.world||!G.founded)return;const Wd=G.world,cc=Wd.cells[curCell()],ok=Wd.cells.map(o=>(wVis(o)?1:0)+(o.own||'-')+(nbDet(o.i)?'d':'')).join('')+curCell();if(!WOV||WOK!==ok){WOK=ok;buildWorldOv()}
   const ox=-cc.x*N,oy=-cc.y*N,Z=cam.Z,fa=Z<1.6?1:clamp(1-(Z-1.6)/8,.55,1);c.imageSmoothingEnabled=true;c.globalAlpha=fa;c.drawImage(WOV,ox,oy,WN*N,WN*N);c.globalAlpha=1;c.imageSmoothingEnabled=false;
@@ -3494,7 +3526,7 @@ function drawWorldMarks(c){if(!G.world||!G.founded||cam.Z>=6)return;const Wd=G.w
 function worldView(on){const el=$('world');if(on===undefined)on=!wPrev;if(on){if(!G.world)initWorld();if(!G.world)return;if(!wPrev)wPrev={x:cam.x,y:cam.y,Z:cam.ZT};const b=camB();cam.xT=(b[0]+b[1])/2;cam.yT=(b[2]+b[3])/2;cam.ZT=clamp(Math.min(W/((b[1]-b[0])*1.42),H/((b[3]-b[2])*.71))*.95,ZMIN(),72);if(G.world.sel==null)G.world.sel=curCell();el.hidden=false;renderWorld()}
   else{if(wPrev){cam.xT=wPrev.x;cam.yT=wPrev.y;cam.ZT=wPrev.Z}wPrev=null;el.hidden=true}}
 function drawWorldMap(cv){const W=G.world,g=wGeo(),cx=cv.getContext('2d'),sd=(G.seed|0)%100000,off=document.createElement('canvas');off.width=off.height=WM;const oc=off.getContext('2d'),im=oc.createImageData(WM,WM),D=im.data;
-  const vis=W.cells.map(c=>!!wVis(c)),sel=W.sel;
+  const vis=W.cells.map(c=>!!wVis(c)),sel=W.sel,WB=wBlend();
   for(let y=0;y<WM;y++)for(let x=0;x<WM;x++){const k=y*WM+x,h=hash2(x,y,sd+61);let r=g.reg[k];
     if(g.edge[k]<2.2&&h<.5&&vis[g.reg2[k]]===vis[r])r=g.reg2[k]; // tramage entre régions
     const c=W.cells[r],t=g.ter[k];let col;
@@ -3502,7 +3534,7 @@ function drawWorldMap(cv){const W=G.world,g=wGeo(),cx=cv.getContext('2d'),sd=(G.
     else if(t===1)col=h<.06?[86,128,176]:g.nz[k]<.4?[52,94,140]:[59,107,156];
     else if(t===2)col=h<.5?[216,196,138]:[206,186,128];
     else if(t===3||t===4)col=h<.15?[118,170,200]:[74,134,184];
-    else{const P=WPAL[c.clim]||WPAL.tempere,fr=(c.clim==='aride'?.18:.12)+c.res.wood*.13;col=g.nz[k]<fr&&hash2(x,y,sd+67)<.75?P[2]:(h<.5?P[0]:P[1]);if(c.clim==='montagne'&&g.nz[k]>.82&&h<.5)col=[176,182,174]}
+    else{const bq=WB.P,P=[[bq[k*9],bq[k*9+1],bq[k*9+2]],[bq[k*9+3],bq[k*9+4],bq[k*9+5]],[bq[k*9+6],bq[k*9+7],bq[k*9+8]]],fr=(WB.dry[k]*.06+.12)+c.res.wood*.13;col=g.nz[k]<fr&&hash2(x,y,sd+67)<.75?P[2]:(h<.5?P[0]:P[1]);if(c.clim==='montagne'&&g.nz[k]>.82&&h<.5)col=[176,182,174]}
     if(vis[r]&&c.own&&t!==1){const o=hexRGB(OWC[c.own]);col=col.map((v,i)=>v*.8+o[i]*.2)}
     if(vis[r]&&r===sel&&t!==1)col=col.map(v=>Math.min(255,v*1.12+8));
     D[k*4]=col[0];D[k*4+1]=col[1];D[k*4+2]=col[2];D[k*4+3]=255}
@@ -3535,7 +3567,7 @@ const dots=n=>'●'.repeat(n)+'○'.repeat(3-n);
 function renderWorld(){const W=G.world,el=$('world');if(!W||el.hidden)return;const A=(k,t,ok=true)=>`<button data-wa="${k}" ${ok?'':'disabled'}>${t}</button>`;const c=W.cells[W.sel],rv=W.rival,v=wVis(c),ps=pStr(),cols=W.cells.filter(o=>o.own==='p'&&!o.home);
   let d=`<h3 style="margin:0">${v?(c.home?capName()+' — capitale':c.own==='d'?c.dn+' ('+c.n+')':c.n):'Terres inconnues'}</h3>`;
   if(v){if(c.home&&!atHome())d+=`<div>${A('go','Retourner à la capitale')}</div>`;d+=`<p class="st">${c.own==='p'?(c.home?'Capitale':'Notre colonie'):c.own==='r'?'Terres '+rvDu(rv.n)+(c.cap?' — capitale':''):c.own==='d'?'Village dissident mené par '+c.leader:'Terres libres'} · ${CLIM[c.clim].n} · ${MAPS[c.mt].n}</p>`;
-    d+=c.exp?`<div class="need"><span>${ic('wheat')} Terres arables</span><span class="dots">${dots(c.res.fert)}</span></div><div class="need"><span>${ic('wood')} Forêts</span><span class="dots">${dots(c.res.wood)}</span></div><div class="need"><span>${ic('mtn')} Minerai</span><span class="dots">${dots(c.res.ore)}</span></div><div class="need"><span>${ic('meat')} Gibier</span><span class="dots">${dots(c.res.game)}</span></div><div class="need"><span>${ic('fish')} Pêche</span><span class="dots">${dots(c.res.fish)}</span></div>${c.sp?`<p>Richesse : <b>${SPN[c.sp]}</b></p>`:''}`:`<p class="names">Région inexplorée.${c.scout?' Éclaireurs en route (retour jour '+c.scout+').':''}</p>`}
+    d+=c.exp?`<div class="need"><span>${ic('wheat')} Terres arables</span><span class="dots">${dots(c.res.fert)}</span></div><div class="need"><span>${ic('wood')} Forêts</span><span class="dots">${dots(c.res.wood)}</span></div><div class="need"><span>${ic('mtn')} Minerai</span><span class="dots">${dots(c.res.ore)}</span></div><div class="need"><span>${ic('meat')} Gibier</span><span class="dots">${dots(c.res.game)}</span></div><div class="need"><span>${ic('fish')} Pêche</span><span class="dots">${dots(c.res.fish)}</span></div>${terroirHTML(c)}`:`<p class="names">Région inexplorée.${c.scout?' Éclaireurs en route (retour jour '+c.scout+').':''}</p>`}
   else d+=`<p class="names">Personne ne sait ce qu’il y a là-bas. Étendez vos terres pour la découvrir.</p>`;
   if(c.own==='p'&&!c.home&&c.i===curCell()){d+=`<p><b>Vous gouvernez cette ville.</b> ${pop()} habitants${c.fort?' · fortifiée':''}.</p><div>${''}${c.fort?'':A('fort','Fortifier (30 pierre, 15 planches)')}</div><p class="names">Ce qu’elle produit reste ici. Les autres villes continuent de vivre à leur rythme ; les routes commerciales font circuler les ressources.</p>`}
   else if(c.own==='p'&&!c.home){const y=colYield(c);d+=`<p>${c.col.length} colons${c.fort?' · fortifiée':''} · ${c.d?'fondée le jour '+c.d:'rattachée à nous'}${c.city?' · ville bâtie':''}</p><div>${A('go',c.city?'Gouverner cette ville':'Bâtir cette ville',c.city||c.col.length>=2)}</div><p class="names">Chaque jour : ${Object.entries(y).filter(([,n])=>n>=.3).map(([r,n])=>`${n.toFixed(1)} ${r==='gold'?'or':rn(r)}`).join(', ')||'rien'}.</p><div>${A('more','+2 colons')}${c.fort?'':A('fort','Fortifier (30 pierre, 15 planches)')}${A('recall','Rappeler les colons')}</div>`+govHTML(c,A)}
@@ -3591,7 +3623,7 @@ function checkQuests(){QUESTS.forEach((q,k)=>{if(!G.quests[k]&&q.c()){G.quests[k
 
 /* ---------------- interface ---------------- */
 const $=id=>document.getElementById(id);
-function toast(msg,bad){const d=document.createElement('div');d.className='toast panel';d.textContent=msg;if(bad)d.style.borderColor='#b8432f';$('toasts').prepend(d);
+let CTQ=0;function toast(msg,bad){if(CTQ){if(bad)CTQ=msg;return}const d=document.createElement('div');d.className='toast panel';d.textContent=msg;if(bad)d.style.borderColor='#b8432f';$('toasts').prepend(d);
   while($('toasts').children.length>3)$('toasts').lastChild.remove();setTimeout(()=>d.remove(),4500)}
 function capTotal(){return stores().reduce((s,b)=>s+capOf(b),0)}
 function updateHUD(){
@@ -3717,7 +3749,7 @@ function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x"
     <p class="names">${TAXN[tx]} : recettes ×${TAXM[tx]} · bonheur ${TAXH[tx]>=0?'+':''}${TAXH[tx]} · attractivité ${TAXA[tx]>=0?'+':''}${TAXA[tx]}. Levé chaque jour à midi selon le nombre et le bonheur des habitants.</p>
     <div class="row"><button data-a="prime" ${BS}>${G.prime?'Supprimer':'Offrir'} la prime d’installation</button></div><p class="names">${G.prime?'Active : ':''}5 or par nouveau colon · attractivité +12.</p>
     ${treasuryHTML()}`}
-  else if(sel.chron){h+=`<h3>Chronique de ${G.name}</h3><p class="st">Les grands et petits événements du village</p>`+((G.chron||[]).slice(0,60).map(e=>`<div class="chr">${ic(e.i)}<span><small>Jour ${e.d}</small>${e.t}</span></div>`).join('')||'<p class="names">Rien encore. L’histoire commence…</p>')}
+  else if(sel.chron){h+=`<h3>Chronique de ${G.name}</h3><p class="st">Les grands et petits événements du village</p><div class="row"><button data-a="reg" style="width:auto;padding:0 10px;font:18px 'Jersey 10',monospace">Registre des victoires</button></div>`+((G.chron||[]).slice(0,60).map(e=>`<div class="chr">${ic(e.i)}<span><small>Jour ${e.d}</small>${e.t}</span></div>`).join('')||'<p class="names">Rien encore. L’histoire commence…</p>')}
   else{const b=sel.b;if(!G.buildings.includes(b)){select(null);return}const d=DEF[b.type];
     h+=`<h3>${b.nm||(b.type==='house'?HNAME[b.level||1]:d.name)}</h3>`;if(b.type==='statue')h+=`<p class="st">${b.hon==='les fondateurs'?'Les fondateurs':b.hon} — ${b.why||''}</p><p class="names">Pose : ${STATK[b.pose||0]}. Taillée dans le marbre, dressée sur la place.</p>`;if(b.type==='market'&&b.built>=1){const fc=(G.car||[]).filter(o=>o.b===b.id&&o.st==='stay');if(fc.length)h+=`<h4>La foire</h4>`+fc.map(carHTML).join('');else if((G.car||[]).some(o=>o.b===b.id))h+=`<p class="st">Les marchands de la foire arrivent.</p>`;h+=mktHTML(b)}if(b.type==='tradehouse'&&b.built>=1)h+=(b.workers.length?contrHTML():'<p class="st">Il faut un négociant.</p>')+pxHTML();if(b.type==='port'&&b.built>=1)h+=fleetHTML(b);if((b.type==='post'||b.type==='port')&&b.built>=1)h+=thrHTML()+pxHTML();if(b.type==='stable'&&b.built>=1)h+=expHTML(b);h+=axHTML(b);if((b.type==='mine'||b.type==='shaft')&&b.built>=1)h+=mineHTML(b);if(b.type==='prospector')h+=prosHTML(b);if(['court','treasury','archives','guildhall'].includes(b.type)&&b.built>=1)h+=admHTML(b);if(DEF[b.type].kind==='edu'&&b.built>=1)h+=eduHTML(b);if(b.type==='toll'&&b.built>=1)h+=`<p class="names">Péages perçus : ${b.got2||0} or sur les caravanes${G.pilgN?', plus 1 or par pèlerin':''}.</p>`;if(DEF[b.type].relig&&b.built>=1&&G.relig&&['church','cathedral','hostel','chapel'].includes(b.type))h+=religHTML(b);if(b.type==='house'&&b.built>=1&&b.residents.length){const pt=Object.entries(b.pan||{}).filter(([,n])=>n>=1);h+=`<p class="names">Garde-manger : ${pt.length?pt.map(([r,n])=>`${Math.floor(n)} ${rn(r)}`).join(', '):'vide'}${b.shopD===G.day?' · courses faites aujourd’hui':''}.</p>`}if(b.owner){const o=vById(b.owner);h+=`<p class="names">${o?`Tenu par ${o.name}, qui l’a demandé au seigneur`:'Son fondateur n’est plus'} (jour ${b.od}).</p>`}
     if(b.built<1){const rd=ready(b);if(d.phases)h+=`<p class="st">Grand chantier — phase ${(b.ph||0)+1} / ${d.phases.length} : ${d.phases[b.ph||0].n}</p>`;h+=`<p class="st">${rd?'En construction — '+Math.floor(b.built*100)+' %':'En attente de matériaux'}</p><div class="bar"><i style="width:${b.built*100}%"></i></div>`+
@@ -3755,7 +3787,8 @@ function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x"
     const BS="style=\"width:auto;padding:0 10px;font:18px 'Jersey 10',monospace\"";
     if(d.up&&b.built>=1){if(b.ul)h+=`<p class="names">${ic('shield')} ${d.up.name} : ${d.up.d}</p>`;else if(b.upg)h+=`<p class="st">Amélioration en cours — ${Math.floor(b.upg*100)} %</p>`;else{const ok=afford(d.up.cost);h+=`<div class="row"><button data-a="upgB" ${BS} ${ok?'':'disabled'}>Améliorer : ${d.up.name}</button></div><p class="names">${Object.entries(d.up.cost).map(([r,n])=>`${n} ${rn(r)}`).join(', ')} · ${d.up.d} Les bâtisseurs font les travaux.</p>`}}
     if(b.type==='armsdealer'&&b.built>=1)h+=mercHTML()+'<p class="names">Les caravanes paient ici armes et armures 60 % plus cher.</p>';
-    if(b.type==='barracks'&&b.built>=1)h+=garrisonHTML(b)+mercHTML()+bhistHTML();
+    if(b.type==='barracks'&&b.built>=1)h+=garrisonHTML(b)+mercHTML()+bhistHTML()+`<div class="row"><button data-a="reg" style="width:auto;padding:0 10px;font:18px 'Jersey 10',monospace">Registre des victoires</button></div>`;
+    if(ARENA[b.type]&&b.built>=1)h+=arenaHTML(b);
     if((CXB.includes(b.type)||CXT[b.type])&&b.built>=1)h+=cxHTML(b);
     if(b.type==='hospice'&&b.built>=1){const pt=G.villagers.filter(v=>v.hosp===b.id);h+=`<p>Malades soignés : ${pt.length} / ${DEF.hospice.cap}</p><p class="names">${pt.map(v=>`${v.name} (${DIS[v.dis]?DIS[v.dis].n.toLowerCase():'blessé'})`).join(', ')||'Aucun pour l’instant.'}</p>`}
     if(b.type==='baths'&&b.built>=1&&b.workers.length)h+=`<p class="names">${b.on?'Les étuves sont chaudes.':'Plus de bois : les étuves sont froides.'}</p>`;
@@ -3773,7 +3806,7 @@ $('info').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!
   else if(k==='upgB'&&sel&&sel.b){const b=sel.b,u=DEF[b.type].up;if(u&&!b.ul&&!b.upg&&afford(u.cost)){for(const r in u.cost)take(r,u.cost[r]);b.upg=.0001;toast(`Travaux : ${u.name}.`)}}
   else if(k==='merc'&&sel&&sel.b){hireMercs()}
   else if(k.startsWith('hcomp:')){hireCompany(k.slice(6))}
-  else if(k.startsWith('replay:')){replayOpen(+k.slice(7))}
+  else if(k.startsWith('replay:')){replayOpen(+k.slice(7))}else if(k==='reg'){regOpen()}
   else if(k==='cx'&&sel&&sel.b){cxUpgrade(sel.b)}else if(k==='review'){reviewStart();renderInfo()}
   else if(k.startsWith('cmis:')){const [,i,m]=k.split(':');compMission(+i,m)}
   else if(k==='hier'){openHier();return}
@@ -3822,7 +3855,7 @@ $('bView').addEventListener('click',()=>{if(G.founded)toggleView()});
 $('viewP').addEventListener('click',e=>{const b=e.target.closest('[data-va]');if(!b)return;const a=b.dataset.va,v=b.dataset.vv;if(a==='close'){$('viewP').hidden=true;return}
   if(a==='vn')VIEW.vn=v;else if(a==='hb')VIEW.hb=v;else if(a==='t')VIEW[v]=VIEW[v]?0:1;saveView();renderView()});
 $('bSites').addEventListener('click',()=>{if(G.founded)select(sel&&sel.sites?null:{sites:1})});
-$('bProd').addEventListener('click',()=>{if(G.founded)toggleProd()});$('expM').addEventListener('click',e=>{const t=e.target.closest('[data-x]');if(t&&!t.disabled)xoAct(t)});$('prodM').addEventListener('click',e=>{const t=e.target.closest('[data-pa]');if(t)prodAct(t)});
+$('bProd').addEventListener('click',()=>{if(G.founded)toggleProd()});$('regM').addEventListener('click',e=>{const t=e.target.closest('[data-rg]');if(!t)return;if(t.dataset.rg==='x')$('regM').hidden=true;else{REG.tab=t.dataset.rg;regRender()}});$('expM').addEventListener('click',e=>{const t=e.target.closest('[data-x]');if(t&&!t.disabled)xoAct(t)});$('prodM').addEventListener('click',e=>{const t=e.target.closest('[data-pa]');if(t)prodAct(t)});
 $('world').addEventListener('click',e=>{const c=e.target.closest('[data-w]');if(c){G.world.sel=+c.dataset.w;renderWorld();return}const a=e.target.closest('[data-wa]');if(a&&!a.disabled){worldAct(a.dataset.wa);renderWorld();updateHUD()}});
 $('crest').addEventListener('click',()=>{if(G.founded)select(sel&&sel.chron?null:{chron:1})});
 $('evB').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&!b.disabled)answerEv(+b.dataset.k)});
@@ -3842,7 +3875,7 @@ function thumb(type){const tk=type+':'+(G.cult||'europe')+':'+(G.relig||'');if(t
 function costHTML(c){return Object.entries(c).map(([r,n])=>`<span class="${total(r)<n?'poor':''}">${ic(RM[r][1])} ${n}</span>`).join('')}
 function refreshMenu(){const m=$('menu');if(!openCat||!G.founded){m.hidden=true;return}m.hidden=false;
   if(openCat==='zone'){m.innerHTML=Object.entries(ZT).map(([k,z])=>`<button class="card${tool&&tool.z===k?' on':''}" data-z="${k}"><div class="zi"><img src="${ICON[z.icon]}" alt=""></div><b>${z.name}</b><span class="cost">${z.desc}</span></button>`).join('');return}
-  const list=Object.entries(DEF).filter(([k,d])=>d.cat===openCat&&(!d.cu||d.cu===(G.cult||'europe'))),cntB=k=>{const a=G.buildings.filter(b=>b.type===k);return[a.filter(b=>b.built>=1).length,a.filter(b=>b.built<1).length]};
+  const list=Object.entries(DEF).filter(([k,d])=>d.cat===openCat&&(!d.cu||d.cu===(G.cult||'europe'))&&(!d.sp||d.sp===regSp())),cntB=k=>{const a=G.buildings.filter(b=>b.type===k);return[a.filter(b=>b.built>=1).length,a.filter(b=>b.built<1).length]};
   m.innerHTML=list.map(([k,d])=>{const nf=d.relig&&!G.relig,tl=techLock(k),lock=nf||tl||(d.tier||0)>G.tier;return`<button class="card${lock?' lock':''}${tool&&tool.b===k?' on':''}" data-b="${k}" title="${d.desc}"><span data-th="${k}"></span>${(([n,c])=>n||c?`<span class="own${n?'':' s'}" title="Vous en avez ${n} en service${c?` et ${c} en chantier`:''}">${n?'✓ '+n:''}${c?(n?' ':'')+'⚒ '+c:''}</span>`:'')(cntB(k))}${lock?`<span class="lk">${nf?'Choisir la foi':tl?ic('book')+' '+TECH[tl].n:TIERS[d.tier][0]+' requis'}</span>`:''}<b>${d.name}</b><span class="cost">${costHTML(d.cost)}${d.gold?` ${ic('gold')} ${d.gold}`:''}${UPK[k]?` · <small title="Entretien par jour">−${UPK[k]}/j</small>`:''}${d.workers?` · ${ic('pop')} ${d.workers}`:''}</span></button>`}).join('');
   m.querySelectorAll('[data-th]').forEach(s=>s.replaceWith(thumb(s.dataset.th)))}
 $('menu').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;
@@ -3904,7 +3937,7 @@ function followHUD(){const el=$('follow');if(!follow){el.hidden=true;return}cons
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=1;const k=e.key.toLowerCase();if(k==='m'&&G.founded){toggleWorld();return}if(k==='i'&&G.founded){select(sel&&sel.stew?null:{stew:1});return}if(k==='c'&&G.founded){select(sel&&sel.sites?null:{sites:1});return}if(k==='v'&&G.founded){toggleView();return}if(k==='p'&&G.founded){toggleProd();return}if(k==='h'&&G.founded){if($('hier').hidden)openHier();else $('hier').hidden=true;return}
   if(e.code==='KeyQ')rot90(-1);if(e.code==='KeyE')rot90(1);if(e.code==='KeyR'&&tool&&tool.b)tool.r=(tool.r+1)%4;
   if(k===' '){e.preventDefault();setSpeed(speed?0:1)}if(k==='1')setSpeed(1);if(k==='2')setSpeed(2);if(k==='3')setSpeed(5);if(k==='4')setSpeed(10);
-  if(k==='escape'){if(!$('expM').hidden){xoClose();return}if(!$('treeM').hidden){$('treeM').hidden=true;return}if(!$('hier').hidden){$('hier').hidden=true;return}if(!$('chainM').hidden){$('chainM').hidden=true;return}if(!$('viewP').hidden){$('viewP').hidden=true;return}if(!$('world').hidden){worldAct('close');return}if(follow){setFollow(0);return}if(tool&&!tool.found)setTool(null);else if(sel)select(null);else if(openCat){openCat=null;buildTabs();refreshMenu()}else toggleSys()}});
+  if(k==='escape'){if(!$('expM').hidden){xoClose();return}if(!$('regM').hidden){$('regM').hidden=true;return}if(!$('treeM').hidden){$('treeM').hidden=true;return}if(!$('hier').hidden){$('hier').hidden=true;return}if(!$('chainM').hidden){$('chainM').hidden=true;return}if(!$('viewP').hidden){$('viewP').hidden=true;return}if(!$('world').hidden){worldAct('close');return}if(follow){setFollow(0);return}if(tool&&!tool.found)setTool(null);else if(sel)select(null);else if(openCat){openCat=null;buildTabs();refreshMenu()}else toggleSys()}});
 addEventListener('keyup',e=>{keys[e.code]=0});
 function rot90(d){const q=Math.round((cam.thT-Math.PI/4)/(Math.PI/2));cam.thT=Math.PI/4+(q+d)*Math.PI/2}
 $('rotL').onclick=()=>rot90(-1);$('rotR').onclick=()=>rot90(1);
@@ -3923,7 +3956,7 @@ setTimeout(()=>{if(localStorage.getItem('royaume_hint')===null){hintMin=true;upd
 $('bDiff').onclick=()=>{G.diff.lvl=(G.diff.lvl+1)%4;if(!G.diff.lvl){G.foes=[];G.camps=[];G.alarm=0}diffLabels()};$('bFreq').onclick=()=>{G.diff.freq=(G.diff.freq+1)%3;diffLabels()};
 $('bSave').onclick=()=>{const k=G.slot||SLOTS[0];toast(save(k)?`Partie sauvegardée (emplacement ${SLOTS.indexOf(k)+1}).`:'Sauvegarde impossible : espace plein, supprimez un emplacement.',!G.founded)};
 const SLOTS=['royaume_v05','royaume_s2','royaume_s3','royaume_s4','royaume_s5'],AUTO='royaume_v05_auto';
-const VER='0.35';
+const VER='0.36';
 function slotMeta(k){try{const m=localStorage.getItem(k+'_m');if(m)return JSON.parse(m);const s=localStorage.getItem(k);if(!s)return null;const o=JSON.parse(s);return{n:o.name,d:o.day,p:(o.villagers||[]).length,c:(CLIM[o.clim]||CLIM.tempere).n}}catch(e){return null}}
 function snapThumb(){try{const c=document.createElement('canvas');c.width=192;c.height=120;const x=c.getContext('2d');x.imageSmoothingEnabled=false;const r=Math.max(192/cv.width,120/cv.height),w=192/r,h=120/r;x.drawImage(cv,(cv.width-w)/2,(cv.height-h)/2,w,h,0,0,192,120);return c.toDataURL('image/jpeg',.72)}catch(e){return null}}
 function saveMeta(kb){const W=G.world,nc=W?W.cells.filter(c=>c.own==='p'&&(c.city||c.i===W.home)).length:1;
@@ -3985,7 +4018,7 @@ function restoreG(o){
   if(o.cam){cam.x=o.cam.x;cam.y=o.cam.y;cam.th=cam.thT=o.cam.th;cam.Z=cam.ZT=o.cam.Z}initTex();tool=null;$('found').hidden=true;select(null);buildTabs();refreshMenu();updateHint();return true}
 
 /* ---------------- plusieurs villes ---------------- */
-const GLOB=['v','world','gold','tech','tprog','know','res','rq','opt','diff','cult','relig','day','time','nid','chron','cur','exp','inv'];
+const GLOB=['v','world','gold','tech','tprog','know','res','rq','opt','diff','cult','relig','day','time','nid','chron','cur','exp','inv','vict'];
 const curCell=()=>G.world?(G.cur??G.world.home):null,atHome=()=>!G.world||curCell()===G.world.home;
 const capName=()=>atHome()?G.name:G.world.cells[G.world.home].n;
 const asPerson=v=>({name:v.name,male:v.male,age:v.age,traits:v.traits});
@@ -3993,8 +4026,22 @@ function packCity(){const o={};for(const k in G)if(!GLOB.includes(k))o[k]=G[k];o
   o.villagers=G.villagers.map(v=>({...v,path:null,onArrive:null,onDone:null,timer:0,inside:false,rt:-1,site:0,pend:null,act:'',aim:null,fireB:0,mass:0,bub:null,foe:0}));o.foes=G.foes.map(f=>({...f,path:null}));
   o.cam={x:cam.x,y:cam.y,th:cam.thT,Z:cam.Z};o.hapBG=Math.round(G.villagers.reduce((a,v)=>a+(v.happy??60),0)/Math.max(1,G.villagers.length));o.ap=o.ap||{on:1,buy:10};o.apLog=[];return JSON.parse(JSON.stringify(o))}
 function spawnPersons(list,x,y){for(const pp of list){const v=spawnVillager(x+(rnd()-.5)*2,y+(rnd()-.5)*2);Object.assign(v,{name:pp.name,male:pp.male,age:pp.age,traits:pp.traits||v.traits})}}
+/* ===== v0.36 : terroirs — chaque région façonne la ville qu'on y fonde ===== */
+const regCell=()=>G&&G.world&&G.world.cells[curCell()];
+const regSp=()=>{const c=regCell();return c?c.sp:null};
+function regionShape(tc){if(!tc||!tc.res||tc.shaped)return;const R=tc.res;
+  if(R.wood<=0){for(let i=0;i<N*N;i++)if(G.treeK[i]&&hash2(i%N,(i/N)|0,77)<.55)G.treeK[i]=0}
+  else if(R.wood<=1){for(let i=0;i<N*N;i++)if(G.treeK[i]&&hash2(i%N,(i/N)|0,77)<.25)G.treeK[i]=0}
+  else if(R.wood>=3){const add=[];for(let i=N;i<N*N-N;i++)if(!G.treeK[i]&&G.ter[i]===0&&!G.hgt[i]&&!G.rock[i]){let nb=0,k0=0;for(const k of[i-1,i+1,i-N,i+N])if(G.treeK[k]){nb++;k0=G.treeK[k]}if(nb>=2&&hash2(i%N,(i/N)|0,78)<.55)add.push([i,k0])}for(const[i,k]of add){G.treeK[i]=k;G.treeG[i]=1}}
+  const fm=[.78,.92,1.06,1.2][R.fert]??1;for(let i=0;i<N*N;i++)if(G.ter[i]===0)G.fert[i]=Math.min(1,G.fert[i]*fm);
+  G.depMul=[.7,.9,1.1,1.4][R.ore]??1;if(tc.sp==='gold')G.goldVein=1;G.dep=null;tc.shaped=1}
+const TERR={wine:{b:'vigne',n:'vignobles',d:'On peut y planter un Vignoble qui donne du vin.'},spices:{b:'epices',n:'comptoir aux épices',d:'On peut y cultiver un Jardin d’épices.'},gold:{b:null,n:'filon d’or',d:'Une ville fondée ici trouve un riche filon d’or.'}};
+function terroirHTML(c){if(!c||!c.res)return'';const R=c.res,q=(v,a)=>a[clamp(v,0,3)],t=[];
+  t.push(q(R.wood,['presque pas d’arbres','forêts clairsemées','bois ordinaires','forêts épaisses']));t.push(q(R.fert,['sols pauvres (−22 % aux champs)','sols médiocres (−8 %)','bonnes terres (+6 %)','terres grasses (+20 %)']));
+  t.push(q(R.ore,['gisements maigres (−30 %)','gisements modestes (−10 %)','gisements corrects (+10 %)','gisements riches (+40 %)']));
+  return`<p class="names"><b>Terroir</b> : ${t.join(', ')}.${c.sp?` <b style="color:#f0c860">Spécialité : ${TERR[c.sp].n}.</b> ${TERR[c.sp].d}`:''}${c.own==='p'&&!c.city&&!c.home?' Ces traits façonneront la ville qu’on y fondera.':''}</p>`}
 function newCityFrom(tc,glob){tc.seed=tc.seed||((Math.random()*1e9)|0);
-  newGame(tc.seed,CLIM[tc.clim]?tc.clim:'tempere',MAPS[tc.mt]?tc.mt:'classique',glob.cult);G.nid=glob.nid;G.name=wShort(tc.n)||tc.n;G.world=glob.world;{const k=safe(()=>stitchBorders(tc));if(k)tc.stitch=k}G.world=null;
+  newGame(tc.seed,CLIM[tc.clim]?tc.clim:'tempere',MAPS[tc.mt]?tc.mt:'classique',glob.cult);G.nid=glob.nid;G.name=wShort(tc.n)||tc.n;G.world=glob.world;{const k=safe(()=>stitchBorders(tc));if(k)tc.stitch=k}G.world=null;safe(()=>regionShape(tc),'terroir');
   let spot=null;const cx=N/2|0,cy=N/2|0;
   for(let r=0;r<70&&!spot;r+=2){const n=Math.max(8,r*3);for(let k=0;k<n&&!spot;k++){const a=k/n*Math.PI*2,x=Math.round(cx+Math.cos(a)*r),y=Math.round(cy+Math.sin(a)*r);let ok=true;
     for(let j=y-3;j<y+8&&ok;j++)for(let i=x-4;i<x+10;i++){if(!inMap(i,j)){ok=false;break}const t=idx(i,j);if(G.ter[t]===1||G.hgt[t]||G.rock[t]){ok=false;break}}if(ok)spot=[x,y]}}
@@ -4349,7 +4396,7 @@ function gamesTick(dt){const T=G.tourney;if(!T){const el=document.getElementById
     for(const i of[B.a,B.b]){const v=T.f[i].vid&&vById(T.f[i].vid);if(v)v.fight=0}T.next.push(B.wi);T.bout=null;T.pause=1.4;gamesHUD(1)}
   T.hudT=(T.hudT||0)-dt;if(T.hudT<=0){T.hudT=.25;gamesHUD()}}
 function gamesClose(){const T=G.tourney;if(T&&T.f)for(const f of T.f){const v=f.vid&&vById(f.vid);if(v)v.fight=0}for(const v of G.villagers)if(v.watch){v.watch=0;if(v.act==='cheer')v.timer=0}G.tourney=null;gamesHUD()}
-function gamesFinish(T,wi){const w=T.f[wi],A=ARENA[(getB(T.b)||{}).type]||ARENA.lists;gamesClose();if(!w)return;
+function gamesFinish(T,wi){const w=T.f[wi],A=ARENA[(getB(T.b)||{}).type]||ARENA.lists;gamesClose();safe(()=>gamesSettle(T,wi,getB(T.b)),'jeux');if(!w)return;
   for(const v of G.villagers)if(v.age>=4&&v.vid!==w.vid)remember(v,'tournoi',T.big>1?`De grands jeux mémorables (${A.n.toLowerCase()})`:'A vu les jeux',T.big>1?12:5,T.big>1?3:2);if(T.big>1)G.tourD=G.day;
   for(const f of T.f){const v=f.vid&&vById(f.vid);if(v&&isSoldier(v))gainXp(v,15)}
   if(w.vid){const v=vById(w.vid);if(v){v.champ=(v.champ||0)+1;remember(v,'champion','Champion des jeux !',18,6);bubble(v,'shield');life(v,`Champion : ${A.n}`);if(total('jewels')>=1&&!v.jw){take('jewels',1);v.jw=1}
@@ -4378,11 +4425,57 @@ function drawBout(c,b){const T=G.tourney;if(!T||!T.v31||T.b!==b.id)return;const 
 /* bandeau du combat en cours */
 function gamesHUD(force){let el=document.getElementById('gamesB');const T=G&&G.tourney;if(!T||!T.v31){if(el)el.hidden=true;return}
   if(!el){el=document.createElement('div');el.id='gamesB';el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:4;background:rgba(36,26,18,.94);border:2px solid #6a4a2a;border-radius:6px;padding:6px 12px;color:#f2e6cc;font:15px "Alegreya Sans",serif;min-width:320px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.5)';document.body.appendChild(el);
-    el.addEventListener('click',e=>{const a=e.target.closest('[data-g]');if(!a)return;const L=G.tourney&&getB(G.tourney.b);if(!L)return;if(a.dataset.g==='see'){const [x,y]=bc(L);cam.xT=x;cam.yT=y;cam.ZT=Math.max(cam.ZT,26)}else if(a.dataset.g==='skip'){G.tourney.pause=0;if(G.tourney.bout&&!G.tourney.bout.race){const B=G.tourney.bout;gEnd(G.tourney,B,gStr(G.tourney,B.a)+rnd()*3>gStr(G.tourney,B.b)+rnd()*3?0:1)}}})}
-  el.hidden=false;const L=getB(T.b),A=ARENA[L?L.type:'lists'],B=T.bout,nm=f=>`<b style="color:${f.col}">${f.nm.split(' ')[0]}</b>${f.from!==G.name?` <small>(${f.from})</small>`:''}`,left=T.next.length+T.pairs.length*2;
+    el.addEventListener('click',e=>{const a=e.target.closest('[data-g]');if(!a)return;const L=G.tourney&&getB(G.tourney.b);if(!L)return;if(a.dataset.g.startsWith('bet:'))betPlace(+a.dataset.g.slice(4));else if(a.dataset.g==='stake'){const S=[10,25,50,100];G.tourney.stake=S[(S.indexOf(G.tourney.stake||25)+1)%S.length];gamesHUD(1)}else if(a.dataset.g==='see'){const [x,y]=bc(L);cam.xT=x;cam.yT=y;cam.ZT=Math.max(cam.ZT,26)}else if(a.dataset.g==='skip'){G.tourney.pause=0;if(G.tourney.bout&&!G.tourney.bout.race){const B=G.tourney.bout;gEnd(G.tourney,B,gStr(G.tourney,B.a)+rnd()*3>gStr(G.tourney,B.b)+rnd()*3?0:1)}}})}
+  el.hidden=false;const L=getB(T.b),A=ARENA[L?L.type:'lists'],B=T.bout,nm=f=>`${L&&L.champ===chKey(f)?'♛ ':''}<b style="color:${f.col}">${f.nm.split(' ')[0]}</b>${f.from!==G.name?` <small>(${f.from})</small>`:''}`,left=T.next.length+T.pairs.length*2;
+  const bo=betOpen(T),od=bo||T.bet?betOdds(T):null;
+  const bet=bo?`<div style="margin-top:4px;font-size:14px">Parier <button data-g="stake" style="width:auto;padding:0 6px;margin:0 2px" title="Changer la mise">${T.stake||25} or</button> sur : ${T.f.map((f,i)=>`<button data-g="bet:${i}" style="width:auto;padding:0 6px;margin:1px 2px;border-color:${f.col}">${f.nm.split(' ')[0]} ×${od[i]}</button>`).join('')}</div>`:T.bet?`<div style="margin-top:3px;font-size:14px;opacity:.9">Votre pari : ${T.bet.st} or sur <b style="color:${T.f[T.bet.fi].col}">${T.f[T.bet.fi].nm.split(' ')[0]}</b> à ${T.bet.od} contre 1</div>`:'';
+  const ch=L&&L.champ&&VR().champs[L.champ],chIn=ch&&T.f.some(f=>chKey(f)===L.champ);
   const rl=B&&!B.race?(left<=0&&!T.pairs.length?'Finale':left<=2?'Demi-finale':'Premier tour'):'';
   let mid=B?B.race?`Course : ${B.ph==='start'?'les chevaux s’alignent…':B.rs.slice().sort((x,y)=>y.th-x.th).map(r=>nm(T.f[r.fi])).join(' · ')}`:`${rl} : ${nm(T.f[B.a])} <span style="opacity:.7">contre</span> ${nm(T.f[B.b])}${T.kind==='joust'&&B.ph==='charge'?` — passe ${B.pass+1}/3 (${B.pt[0]}–${B.pt[1]})`:''}`:T.pause>0&&T.log.length?T.log[T.log.length-1]:'Les combattants se préparent…';
-  el.innerHTML=`<div style="font:18px 'Jersey 10',monospace;color:#f0c860">${A.n}</div><div>${mid}</div><div style="margin-top:4px"><button data-g="see" style="width:auto;padding:1px 10px;margin:0 3px">Regarder</button>${B&&!B.race?'<button data-g="skip" style="width:auto;padding:1px 10px;margin:0 3px">Abréger</button>':''}</div>`}
+  el.innerHTML=`<div style="font:18px 'Jersey 10',monospace;color:#f0c860">${A.n}</div>${ch?`<div style="font-size:13px;opacity:.85">Champion en titre : ${chName(ch)}${chIn?' — remet son titre en jeu':''}</div>`:''}<div>${mid}</div><div style="margin-top:4px"><button data-g="see" style="width:auto;padding:1px 10px;margin:0 3px">Regarder</button>${B&&!B.race?'<button data-g="skip" style="width:auto;padding:1px 10px;margin:0 3px">Abréger</button>':''}</div>${bet}`}
+/* ===== v0.36 : spectacles (paris, champions, réputation) et registre des victoires ===== */
+const VR=()=>{const V=G.vict=G.vict||{war:[],games:[],champs:{}};V.war=V.war||[];V.games=V.games||[];V.champs=V.champs||{};return V};
+function vWar(o){const V=VR();V.war.unshift({d:G.day,city:G.name,...o});if(V.war.length>200)V.war.length=200}
+const chKey=f=>f.vid?'v'+f.vid:'g'+f.nm+'|'+f.from;
+function chTitle(c){if(c.wins<3)return'';const a=c.male===false;return c.wins>=8?(a?'la Légende de ':'la Légende de ')+c.from:c.wins>=5?(a?'l’Invaincue de ':'l’Invaincu de ')+c.from:(a?'la Lionne de ':'le Lion de ')+c.from}
+const chName=c=>c.nm+(chTitle(c)?', '+chTitle(c):'');
+function arenaRep(b){return Math.round(b&&b.rep||0)}
+function arenaDay(){for(const b of G.buildings)if(ARENA[b.type]&&b.rep)b.rep=Math.max(0,b.rep-.35)}
+/* cotes : plus un combattant est fort, moins il rapporte */
+function betOdds(T){const e=T.f.map(f=>Math.exp((f.str||0)*.3)),s=e.reduce((a,x)=>a+x,0);return e.map(x=>Math.round(clamp(.9*s/x,1.2,9)*10)/10)}
+function betOpen(T){return T&&!T.bet&&!T.log.length&&!(T.bout&&T.bout.race&&T.bout.ph!=='start')}
+function betPlace(i){const T=G.tourney;if(!betOpen(T))return;const st=T.stake||25;if(G.gold<st)return toast(`Il faut ${st} or pour parier.`,1);const od=betOdds(T)[i];G.gold-=st;led('trade',-st);T.bet={fi:i,st,od};toast(`Pari : ${st} or sur ${T.f[i].nm.split(' ')[0]} à ${od} contre 1.`);gamesHUD(1)}
+function gamesSettle(T,wi,L){const w=T.f[wi],A=ARENA[L?L.type:'lists']||ARENA.lists,V=VR();
+  /* paris */
+  let bt='';if(T.bet){const f=T.f[T.bet.fi];if(T.bet.fi===wi){const g=Math.round(T.bet.st*T.bet.od);G.gold+=g;led('trade',g);bt=`pari gagné : +${g} or`;toast(`Votre pari sur ${f.nm.split(' ')[0]} rapporte ${g} or !`)}else{bt=`pari perdu (${T.bet.st} or sur ${f.nm.split(' ')[0]})`;toast(`Pari perdu : ${f.nm.split(' ')[0]} n’a pas gagné.`,1)}}
+  /* réputation et recette des visiteurs */
+  let vis=0,gate=0;if(L){const r0=L.rep||0;vis=Math.round(r0/4*(T.big>1?1.5:1));gate=vis;if(gate){G.gold+=gate;led('trade',gate)}L.rep=Math.min(100,r0+(T.big>1?8:3)+(T.guests?4:0))}
+  /* champion */
+  let note='';if(w){const k=chKey(w),old=L&&L.champ&&V.champs[L.champ];const c=V.champs[k]=V.champs[k]||{nm:w.nm,from:w.from,vid:w.vid||0,male:w.male,wins:0,kinds:{},first:G.day};c.nm=w.nm;c.wins++;c.kinds[A.k]=(c.kinds[A.k]||0)+1;c.last=G.day;c.arena=A.n;
+    if(old&&L.champ!==k&&T.f.some(f=>chKey(f)===L.champ)){note=`${w.nm.split(' ')[0]} détrône ${chName(old)}`;chron(`${A.n} : ${w.nm} détrône le champion en titre, ${chName(old)} !`,'shield')}
+    if(c.wins===3||c.wins===5||c.wins===8){chron(`${c.nm} gagne le surnom de « ${chTitle(c)} » après ${c.wins} victoires.`,'shield');toast(`${c.nm} devient ${chTitle(c)} !`)}
+    if(L)L.champ=k}
+  V.games.unshift({d:G.day,city:G.name,arena:A.n,kind:A.k,big:T.big,nm:w?w.nm:'—',from:w?w.from:'',key:w?chKey(w):'',n:T.f.length,vis,gate,bet:bt,note});if(V.games.length>200)V.games.length=200;
+  if(vis)chron(`${vis} spectateurs venus des environs ont payé leur place aux jeux (+${gate} or).`,'gold')}
+function arenaHTML(b){const V=VR(),r=arenaRep(b),c=b.champ&&V.champs[b.champ],G2=V.games.filter(g=>g.arena===(ARENA[b.type]||{}).n&&g.city===G.name);
+  return`<h4>Réputation des jeux</h4><div class="need"><span>${r<15?'Inconnue':r<40?'Locale':r<70?'Réputée dans la région':'Célèbre dans tout le royaume'}</span><span class="px">${r} / 100</span></div><div class="xb" style="height:6px;background:#0005;border-radius:3px;margin:2px 0 4px"><i style="display:block;height:100%;width:${r}%;background:#d4a63c;border-radius:3px"></i></div>
+   <p class="names">Les jeux font grimper la réputation, qui s’efface lentement sans spectacle. Chaque point attire des visiteurs qui paient leur place (≈ ${Math.round(r/4)} or par jeux) et rend la ville plus attirante.</p>
+   ${c?`<p>${ic('shield')} Champion en titre : <b>${chName(c)}</b> <small>(${c.wins} victoire${c.wins>1?'s':''}${c.from!==G.name?', de '+c.from:''})</small></p>`:''}
+   ${G2.length?`<p class="names">Derniers jeux : ${G2.slice(0,3).map(g=>`j.${g.d} ${g.nm.split(' ')[0]}`).join(' · ')}</p>`:''}<div class="row"><button data-a="reg" style="width:auto;padding:0 10px;font:18px 'Jersey 10',monospace">Registre des victoires</button></div>`}
+/* le registre : guerre, jeux, champions */
+let REG={tab:'war'};
+function regOpen(tab){if(tab)REG.tab=tab;const el=$('regM');el.hidden=false;regRender()}
+function regRender(){const el=$('regM');if(!el||el.hidden)return;const V=VR(),t=REG.tab,W=V.war,wins=W.filter(w=>w.win).length;
+  let h=`<div class="th"><h3>Registre des victoires</h3><div class="tabs">${[['war','Guerre'],['games','Jeux'],['champs','Champions']].map(([k,n])=>`<button data-rg="${k}" class="${t===k?'on':''}">${n}</button>`).join('')}</div><button data-rg="x" title="Fermer (Échap)">✕</button></div>`;
+  if(t==='war'){const kill=W.reduce((a,w)=>a+(w.killed||0),0),dead=W.reduce((a,w)=>a+(w.dead||0),0),sg=W.filter(w=>w.k==='siege');
+    h+=`<div class="rgs"><span><b>${wins}</b> victoire${wins>1?'s':''}</span><span><b>${W.length-wins}</b> défaite${W.length-wins>1?'s':''}</span><span><b>${sg.filter(w=>w.win).length}</b> / ${sg.length} assauts réussis</span><span><b>${kill}</b> ennemis tombés</span><span><b>${dead}</b> des nôtres morts</span></div>`;
+    h+=W.length?`<div class="rgl">${W.map(w=>`<div class="rgr ${w.win?'w':'l'}"><span class="rgi">${w.win?'✔':'✘'}</span><span><b>${w.t}</b><small> · jour ${w.d}${w.foe?' · contre '+w.foe:''}${w.city&&w.city!==G.name?' · '+w.city:''}</small></span><span class="rgn">${w.us||0} contre ${w.them||0}${w.dead||w.killed?` · ${w.killed||0} tués, ${w.dead||0} perdus`:''}</span></div>`).join('')}</div>`:'<p class="names">Aucune bataille encore. Les victoires et défaites s’inscriront ici : batailles rangées, défenses, assauts et sièges.</p>'}
+  else if(t==='games'){const G2=V.games,bw=G2.filter(g=>g.bet&&g.bet.startsWith('pari gagné')).length,bn=G2.filter(g=>g.bet).length,gate=G2.reduce((a,g)=>a+(g.gate||0),0);
+    h+=`<div class="rgs"><span><b>${G2.length}</b> jeux</span><span><b>${G2.filter(g=>g.big>1).length}</b> grands jeux</span><span>Paris : <b>${bw}</b> / ${bn} gagnés</span><span><b>${gate}</b> or de recettes</span></div>`;
+    h+=G2.length?`<div class="rgl">${G2.map(g=>`<div class="rgr w"><span class="rgi">${ic('shield')}</span><span><b>${g.arena}</b><small> · jour ${g.d}${g.city!==G.name?' · '+g.city:''} · ${g.n} concurrents${g.big>1?' · grands jeux':''}</small></span><span class="rgn">Vainqueur : <b>${g.nm}</b>${g.from&&g.from!==g.city?' ('+g.from+')':''}${g.note?' — '+g.note:''}${g.bet?' — '+g.bet:''}</span></div>`).join('')}</div>`:'<p class="names">Aucun jeu encore. Bâtissez une arène ou une lice.</p>'}
+  else{const C=Object.values(V.champs).sort((a,b)=>b.wins-a.wins||b.last-a.last);
+    h+=C.length?`<div class="rgl">${C.map((c,i)=>`<div class="rgr w"><span class="rgi">${i===0?'♛':i+1}</span><span><b>${chName(c)}</b><small> · ${c.from}${c.vid&&!vById(c.vid)?' · disparu':''}</small></span><span class="rgn"><b>${c.wins}</b> victoire${c.wins>1?'s':''} · ${Object.entries(c.kinds).map(([k,n])=>`${n} ${({joust:'joute',glad:'gladiature',lutte:'lutte',baton:'bâton',sumo:'sumo',race:'course'}[k]||k)}`).join(', ')} · de j.${c.first} à j.${c.last}</span></div>`).join('')}</div>`:'<p class="names">Aucun champion encore.</p>'}
+  if(el._h!==h){el.innerHTML=h;el._h=h}}
 /* ---------------- v0.31 : compagnies de mercenaires et missions ---------------- */
 const MCOMP={s:{n:'Petite bande',men:3,c:45,d:10,cav:0},m:{n:'Compagnie franche',men:6,c:100,d:14,cav:1},l:{n:'Grande compagnie',men:12,c:210,d:18,cav:3}};
 const MMIS={garde:{n:'Garde de la ville',d:'Ils tiennent la caserne et défendent la ville.'},escorte:{n:'Escorte des caravanes',d:'Les expéditions partent avec eux : risque de brigands divisé par 3.'},camp:{n:'Assaut d’un camp',d:'Ils marchent seuls sur le camp de brigands le plus proche.'},front:{n:'Prêts pour la guerre',d:'Ils forment l’avant-garde des batailles rangées (+15 % de force).'}};
@@ -4501,6 +4594,7 @@ function fbEnd(win,retreat){const fb=G.fb;if(!fb)return;G.fb=null;const F=G.foes
   const dead=fb.n0[0]-US.length,killed=fb.n0[1]-F.length;for(const v of US){v.fbat=0;interrupt(v);if(!v.sick){gainXp(v,20);remember(v,win?'victoire':'defaite',win?`A vaincu à la bataille : ${fb.title.toLowerCase()}`:'A survécu à une défaite',win?10:-6,6)}}
   for(const f of F){f.fb=0;f.hx=null;f.path=null;f.tgt=0;f.st=fb.k==='defense'&&!win?'march':'flee'}
   G.bhist=G.bhist||[];const H={id:fb.id,title:fb.title,d:G.day,win:!!win,us:fb.n0[0],them:fb.n0[1],dead,killed,themN:fb.themN,col:fb.col,rec:fb.rec.filter((_,i)=>fb.rec.length<=180||i%Math.ceil(fb.rec.length/180)===0)};G.bhist.unshift(H);if(G.bhist.length>4)G.bhist.length=4;for(const h of G.bhist.slice(2))h.rec=null;
+  if(!fb.siege)safe(()=>vWar({t:fb.title,k:fb.k||'bataille',win:!!win,us:fb.n0[0],them:fb.n0[1],dead,killed,foe:fb.themN,live:1}));
   fbHUD();safe(()=>fbOutcome(fb,!!win,{dead,killed,n:fb.n0[0],retreat}));if(fb.army&&!fb.siege)safe(()=>armyBack(fb,!!win));if(fb.siege)safe(()=>siegeAfter(win));if(G.world&&!$('world').hidden)safe(renderWorld)}
 function fbOutcome(fb,win,r){const W=G.world,rv=W&&W.rival;
   if(fb.k==='attaque'){const c=W.cells[fb.cell];if(!c)return;attackOutcome(c,{win,dead:r.dead,n:r.n})}
@@ -4724,7 +4818,7 @@ function armyDisband(A,silent){const W=G.world,c=W.cells[A.at];W.armies=armies()
 function genWin(A){const p=A.gen&&A.men.find(o=>o.name===A.gen.name);if(p)p.gw=(p.gw||0)+1}
 function armyHit(A,frac,winner){let dead=0;for(const p of A.men.slice())if(rnd()<frac){A.men=A.men.filter(o=>o!==p);dead++}else p.xp+=winner?20:10;
   if(A.gen&&!A.men.some(p=>p.name===A.gen.name)){const old=A.gen.name;pickGen(A);if(A.men.length)chron(`Le général ${old} est tombé. ${A.gen.name} prend le commandement.`,'x')}return dead}
-function bhAdd(title,win,us,them,dead,killed,themN){G.bhist=G.bhist||[];G.bhist.unshift({id:G.nid++,title,d:G.day,win:!!win,us,them,dead,killed,themN,rec:null});if(G.bhist.length>4)G.bhist.length=4}
+function bhAdd(title,win,us,them,dead,killed,themN){safe(()=>vWar({t:title,k:'auto',win:!!win,us,them,dead,killed,foe:themN}));G.bhist=G.bhist||[];G.bhist.unshift({id:G.nid++,title,d:G.day,win:!!win,us,them,dead,killed,themN,rec:null});if(G.bhist.length>4)G.bhist.length=4}
 /* bataille hors de la ville courante : résolue sur la carte du monde */
 function armyClash(P,eStr,ctx){const ps=aStr(P)*(.8+rnd()*.4),es=eStr*(.8+rnd()*.4),win=ps>=es,r=es/Math.max(1,ps),n0=P.men.length;
   const dead=armyHit(P,win?clamp(.06+.18*r,.04,.35):clamp(.25+.2*r,.25,.6),win);if(win){P.wins=(P.wins||0)+1;genWin(P)}
@@ -4897,25 +4991,57 @@ function xoAct(t){const a=t.dataset.x,C=xoC();
   else if(a==='fill')xoFill();else if(a==='empty')C.cargo={};
   else if(a==='nw'){const f=wagFree().length;EXF.nw=clamp(xoN()+(+t.dataset.n),1,Math.max(1,f))}
   else if(a==='ship'){const id=+t.dataset.id;seaSel();if(SEF.ships.includes(id)){if(SEF.ships.length>1)SEF.ships=SEF.ships.filter(x=>x!==id)}else SEF.ships.push(id)}
+  else if(a==='cper'){const P=[0,10,20,30];XO.per=P[(P.indexOf(XO.per||0)+1)%P.length]}
+  else if(a==='csign')ctSign();
+  else if(a==='ctog'){const ct=ctList().find(c=>c.id===+t.dataset.id);if(ct){ct.on=!ct.on;if(ct.on)ct.next=G.day}}
+  else if(a==='cdel'){const E=expS();E.ct=(E.ct||[]).filter(c=>c.id!==+t.dataset.id);toast('Contrat rompu.')}
+  else if(a==='cnow'){const ct=ctList().find(c=>c.id===+t.dataset.id);if(ct){const r=ctRun(ct);toast(r==='ok'?'Le contrat part sur-le-champ.':ctWhy(r),r!=='ok')}}
   else if(a==='esc')EXF.esc=+t.dataset.i;else if(a==='gal')SEF.gal=Math.max(0,(SEF.gal||0)+(+t.dataset.n));else if(a==='ret')C.ret=t.dataset.r;
   else if(a==='go'){if(XO.mode==='sea'){const p=seaPort();if(!p)return toast('Il faut un port.',1);seaSend(p)}else{const f=wagFree();if(!f.length)return toast(stables().length?'Tous les chariots sont sur les routes (ou il manque un palefrenier).':'Il faut une écurie.',1);expSend(f[0])}}
   if(XO.mode==='sea'){const cap=xoCap();let l=xoLoad();for(const r in SEF.cargo){if(l<=cap)break;const cut=Math.min(SEF.cargo[r],l-cap);SEF.cargo[r]-=cut;l-=cut;if(!SEF.cargo[r])delete SEF.cargo[r]}}
   else{const cap=xoCap();let l=xoLoad();for(const r in EXF.cargo){if(l<=cap)break;const cut=Math.min(EXF.cargo[r],l-cap);EXF.cargo[r]-=cut;l-=cut;if(!EXF.cargo[r])delete EXF.cargo[r]}}
   xoRender();if(sel&&sel.b)renderInfo()}
+/* ===== v0.36 : contrats réguliers — un convoi ou une flotte qui repart tout seul ===== */
+const ctList=()=>(expS().ct=expS().ct||[]);
+const ctPerN=p=>p?'tous les '+p+' j':'dès le retour';
+function ctBonus(D){if(!G||!G.exp||!G.exp.ct)return 1;const ct=G.exp.ct.find(c=>c.dest===D.k&&!!c.sea===!!D.sea&&c.o===curCell());return ct?1+Math.min(.15,.03*(ct.runs||0)):1}
+function ctSign(){const sea=XO.mode==='sea',C=xoC(),D=xoDest();if(!D)return;const L=ctList();if(L.filter(c=>c.o===curCell()).length>=6)return toast('Six contrats au plus par ville.',1);
+  if(L.some(c=>c.dest===D.k&&!!c.sea===sea&&c.o===curCell()))return toast('Un contrat existe déjà vers '+D.n+' : rompez-le d’abord.',1);
+  const n=sea?seaSel().length:xoN(),ct={id:(expS().cid=(expS().cid||0)+1),sea:sea?1:0,o:curCell(),dest:D.k,dn:D.n,cargo:{...C.cargo},n:Math.max(1,n),esc:EXF.esc||0,gal:SEF.gal||0,ret:C.ret||'gold',per:XO.per||0,next:G.day+1,on:1,runs:0,net:0,since:G.day};
+  L.push(ct);chron(`Contrat signé avec ${D.n} : ${n>1?(sea?n+' navires':n+' chariots'):(sea?'un navire':'un chariot')} ${ctPerN(ct.per)}, chargé de ${Object.entries(ct.cargo).map(([r,q])=>q+' '+rn(r)).join(', ')||'rien'}.`,'gold');toast(`Contrat signé : le ${sea?'navire':'convoi'} repartira ${ctPerN(ct.per)}. À chaque voyage réussi, les marchands paieront un peu mieux (jusqu’à +15 %).`);
+  if(!G.exp.list.some(e=>e.dest===D.k)){const r=ctRun(ct);if(r==='ok')ct.next=G.day+Math.max(1,ct.per)}}
+function ctWhy(r){return{busy:'Aucun chariot ou navire libre pour le moment.',port:'Le port n’a pas de dockers.',empty:'Les réserves sont trop basses pour charger.',gold:'Pas assez d’or pour les frais.',shut:'La destination est fermée.',fail:'Le départ a échoué.'}[r]||r}
+function ctRun(ct){const sea=!!ct.sea,Ds=sea?seaDests():expDests(),D=Ds.find(x=>x.k===ct.dest);if(!D||D.shut)return'shut';
+  const sE={...EXF},sS={...SEF};let cap;
+  if(sea){const p=seaPort();if(!p||!p.workers.length)return'port';const M=idleShips(1).sort((a,b)=>shipCap(b)-shipCap(a)).slice(0,ct.n);if(!M.length)return'busy';
+    Object.assign(SEF,{dest:ct.dest,cargo:{},ships:M.map(s=>s.id),gal:Math.min(ct.gal||0,idleShips(0).length),ret:ct.ret});cap=M.reduce((a,s)=>a+shipCap(s),0)}
+  else{const WF=wagFree();if(!WF.length)return'busy';const nw=Math.min(ct.n,WF.length);Object.assign(EXF,{dest:ct.dest,cargo:{},nw,esc:ct.esc||0,ret:ct.ret});cap=nw*expCap()}
+  const C=sea?SEF:EXF;let n=0;for(const r in ct.cargo){const q=Math.min(ct.cargo[r],Math.floor(total(r)*.8),cap-n);if(q>0){C.cargo[r]=q;n+=q}}
+  const back=()=>{Object.assign(EXF,sE,{cargo:sE.cargo});Object.assign(SEF,sS)};
+  if(!n&&!(D.own&&ct.ret!=='gold')){back();return'empty'}
+  const fee=sea?6+2*D.d+(SEF.gal||0)*8+4*(SEF.ships.length-1):5+2*D.d+EXESC[EXF.esc].c+3*(EXF.nw-1);if(G.gold<fee){back();return'gold'}
+  const E=expS(),k0=E.list.length;CTQ=1;try{if(sea)seaSend(seaPort());else expSend(wagFree()[0])}finally{CTQ=0}back();
+  if(E.list.length>k0){const e=E.list[E.list.length-1];e.ct=ct.id;ct.last=G.day;ct.st='';return'ok'}return'fail'}
+function ctDay(){const E=G.exp;if(!E||!E.ct||!E.ct.length)return;for(const ct of E.ct){if(!ct.on||ct.o!==curCell()||G.day<ct.next)continue;if(E.list.some(e=>e.ct===ct.id)&&!ct.per)continue;
+    const r=ctRun(ct);if(r==='ok')ct.next=G.day+Math.max(1,ct.per);else{ct.st=ctWhy(r);ct.next=G.day+1}}}
+function ctStrip(sea){const L=ctList().filter(c=>!!c.sea===sea&&c.o===curCell());if(!L.length)return'';
+  return`<h4>Contrats réguliers</h4><div class="xcts">${L.map(c=>{const away=G.exp.list.some(e=>e.ct===c.id),b=Math.round((ctBonus({k:c.dest,sea:c.sea})-1)*100);
+    return`<div class="xctr${c.on?'':' off'}"><span>${sea?'⚓':ic('crate')}</span><span><b>${capF(c.dn)}</b> · ${c.n} ${sea?'navire':'chariot'}${c.n>1?'s':''} ${ctPerN(c.per)} · ${Object.entries(c.cargo).map(([r,q])=>q+' '+rn(r)).join(', ')||'à vide'}<br><small>${c.runs||0} voyage${(c.runs||0)>1?'s':''} · ${c.net>=0?'+':''}${c.net||0} or net${b?` · clientèle fidèle +${b} %`:''} · ${!c.on?'en pause':away?'en route':c.st?c.st:'prochain départ jour '+Math.max(G.day,c.next)}</small></span><span><button data-x="cnow" data-id="${c.id}" ${c.on&&!away?'':'disabled'} title="Faire partir maintenant">▶</button><button data-x="ctog" data-id="${c.id}">${c.on?'Pause':'Reprendre'}</button><button data-x="cdel" data-id="${c.id}" title="Rompre le contrat">✕</button></span></div>`}).join('')}</div>`}
+function ctNote(sea){const n=ctList().filter(c=>!!c.sea===!!sea&&c.o===curCell()).length;return n?`<p class="names">${n} contrat${n>1?"s":""} régulier${n>1?"s":""} en cours.</p>`:""}
 /* les expéditions en cours, en lignes compactes */
 function xoTrips(only){const L=(G.exp&&G.exp.list||[]).filter(e=>!only||(only==='sea'?e.sea:!e.sea));if(!L.length)return'';
   return`<div class="xtrips">${L.map(e=>{const[s,f,w]=expStatus(e),n=e.sea?(e.ships||[e.ship]).length:(e.nw||1);
-    return`<div class="xtrip"><span class="xi">${e.sea?'⚓':ic('crate')}</span><span class="xn"><b>${e.sea?(n>1?`Flotte de « ${e.sn} » (${n})`:`« ${e.sn} »`):`Convoi de ${e.name}${n>1?` (${n} chariots)`:''}`}</b><small> ${s} · ${w}</small></span><span class="xb"><i style="width:${f*100}%"></i></span></div>`}).join('')}</div>`}
+    return`<div class="xtrip"><span class="xi">${e.sea?'⚓':ic('crate')}</span><span class="xn"><b>${e.sea?(n>1?`Flotte de « ${e.sn} » (${n})`:`« ${e.sn} »`):`Convoi de ${e.name}${n>1?` (${n} chariots)`:''}`}</b><small> ${e.ct?'<i class="xct">contrat</i> ':''}${s} · ${w}</small></span><span class="xb"><i style="width:${f*100}%"></i></span></div>`}).join('')}</div>`}
 /* résumé compact pour la fiche de l'écurie ou du port */
 function xoBrief(sea){const BX="style=\"width:auto;padding:0 10px;font:18px 'Jersey 10',monospace\"";
   if(sea){const M=idleShips(1),Gl=idleShips(0),away=fleetOf(G).filter(s=>s.st==='away').length;
-    return`<h4>⚓ Expéditions maritimes</h4><p class="names">Au port : ${M.length} navire${M.length>1?'s':''} marchand${M.length>1?'s':''} (${M.reduce((a,s)=>a+shipCap(s),0)} en cale), ${Gl.length} galère${Gl.length>1?'s':''}${away?` · ${away} en mer`:''}.</p>`+xoTrips('sea')+`<div class="row"><button data-a="xo" data-k="sea" ${BX} ${M.length?'':'disabled'}>Organiser une flotte</button></div>`}
+    return`<h4>⚓ Expéditions maritimes</h4><p class="names">Au port : ${M.length} navire${M.length>1?'s':''} marchand${M.length>1?'s':''} (${M.reduce((a,s)=>a+shipCap(s),0)} en cale), ${Gl.length} galère${Gl.length>1?'s':''}${away?` · ${away} en mer`:''}.</p>`+xoTrips('sea')+ctNote(1)+`<div class="row"><button data-a="xo" data-k="sea" ${BX} ${M.length?'':'disabled'}>Organiser une flotte</button></div>`}
   const f=wagFree().length,tot=wagTotal();
-  return`<h4>${ic('crate')} Caravanes</h4><p class="names">Chariots prêts : <b>${f}</b> sur ${tot} (${expCap()} marchandises chacun). Chaque écurie avec un palefrenier attelle un chariot, deux avec un enclos des chevaux ; ils partent ensemble en convoi.</p>`+xoTrips('land')+`<div class="row"><button data-a="xo" data-k="land" ${BX} ${f?'':'disabled'}>Organiser un convoi</button></div>`+expLog()}
+  return`<h4>${ic('crate')} Caravanes</h4><p class="names">Chariots prêts : <b>${f}</b> sur ${tot} (${expCap()} marchandises chacun). Chaque écurie avec un palefrenier attelle un chariot, deux avec un enclos des chevaux ; ils partent ensemble en convoi.</p>`+xoTrips('land')+ctNote(0)+`<div class="row"><button data-a="xo" data-k="land" ${BX} ${f?'':'disabled'}>Organiser un convoi</button></div>`+expLog()}
 function xoRender(){const el=$('expM');if(!el||el.hidden)return;const sea=XO.mode==='sea',C=xoC(),D=xoDest(),cap=xoCap(),load=xoLoad(),Ds=xoDests();
   for(const r in C.cargo)if(C.cargo[r]>Math.floor(total(r))){C.cargo[r]=Math.floor(total(r));if(!C.cargo[r])delete C.cargo[r]}
   let h=`<div class="th"><h3>Bureau des expéditions</h3><div class="tabs"><button data-x="mode" data-k="land" class="${sea?'':'on'}">${ic('crate')} Caravanes</button><button data-x="mode" data-k="sea" class="${sea?'on':''}">⚓ Navires</button></div><button data-x="close" title="Fermer (Échap)">✕</button></div>`;
-  h+=xoTrips(sea?'sea':'land');
+  h+=xoTrips(sea?'sea':'land')+ctStrip(sea);
   const M=idleShips(1),free=wagFree().length;
   if(sea&&!seaPort())return el.innerHTML=h+'<p class="st">Il faut un port pour armer des navires.</p>';
   if(sea&&!M.length)return el.innerHTML=h+'<p class="st">Aucun navire marchand au port. Le chantier naval du port peut en construire.</p>';
@@ -4940,7 +5066,7 @@ function xoRender(){const el=$('expM');if(!el||el.hidden)return;const sea=XO.mod
   /* barre du bas : bilan et départ */
   if(D){const n=sea?seaSel().length:xoN(),th=expTh(sea,n,cap),est=D.own?0:expSale(D,C.cargo,1,th),fee=sea?6+2*D.d+(SEF.gal||0)*8+4*(n-1):5+2*D.d+EXESC[EXF.esc].c+3*(n-1),pr=sea?seaRisk(D,SEF.gal||0):expRisk(D,EXF.esc),dd=sea&&seaSel().every(s=>SHIPK[s.k].fast)?Math.max(2,Math.round(D.d*.8)):D.d,
       ok=(load||(D.own&&C.ret!=='gold'))&&G.gold>=fee&&(!sea||(seaPort()||{workers:[]}).workers.length);
-    h+=`<div class="xfoot"><span>${D.own?'Livraison':'Vente estimée'} <b class="px">${D.own?load+' marchandises':'≈ '+est+' or'}</b></span><span>Frais <b>${fee} or</b></span><span>Aller-retour <b>${2*dd} j</b></span><span>Risque <b style="color:${pr<.12?'#9fd07a':pr<.3?'#f0d9a0':'#e89a80'}">${Math.round(pr*100)} %</b></span>${D.own?'':`<span>Bénéfice ≈ <b style="color:${est-fee>=0?'#9fd07a':'#e89a80'}">${est-fee>=0?'+':''}${est-fee} or</b></span>`}<button data-x="go" class="go" ${ok?'':'disabled'}>${sea?`Appareiller (${n} navire${n>1?'s':''})`:`Faire partir le convoi (${n} chariot${n>1?'s':''})`}</button></div>`;
+    h+=`<div class="xfoot"><span>${D.own?'Livraison':'Vente estimée'} <b class="px">${D.own?load+' marchandises':'≈ '+est+' or'}</b></span><span>Frais <b>${fee} or</b></span><span>Aller-retour <b>${2*dd} j</b></span><span>Risque <b style="color:${pr<.12?'#9fd07a':pr<.3?'#f0d9a0':'#e89a80'}">${Math.round(pr*100)} %</b></span>${D.own?'':`<span>Bénéfice ≈ <b style="color:${est-fee>=0?'#9fd07a':'#e89a80'}">${est-fee>=0?'+':''}${est-fee} or</b></span>`}<span class="xsig"><button data-x="cper" title="Fréquence du contrat">${ctPerN(XO.per||0)}</button><button data-x="csign" ${(load||(D.own&&C.ret!=='gold'))?'':'disabled'} title="Ce convoi repartira tout seul avec le même chargement">Signer un contrat</button></span><button data-x="go" class="go" ${ok?'':'disabled'}>${sea?`Appareiller (${n} navire${n>1?'s':''})`:`Faire partir le convoi (${n} chariot${n>1?'s':''})`}</button></div>`;
     if(sea&&!(seaPort()||{workers:[]}).workers.length)h+='<p class="st">Il faut des dockers au port pour charger les navires.</p>'}
   if(el._h!==h){const sc=el.querySelector('.xc2'),top=sc?sc.scrollTop:0;el.innerHTML=h;el._h=h;const s2=el.querySelector('.xc2');if(s2)s2.scrollTop=top}}
 /* ===== v0.35 : spectacle des jeux — le public dans les gradins, les vrais habitants en piste ===== */
@@ -5023,6 +5149,7 @@ function siegeStep(dt){updateFoes(dt);accC+=dt;if(accC>=.25){accC=0;combatTick()
 function siegeLeave(){const S=SIEGE;if(!S)return;const surv=G.villagers.filter(v=>S.ids.includes(v.id));
   if(S.army)safe(()=>armyBack(S.fb,S.win),'armée');
   const glob={};for(const k of GLOB)glob[k]=G[k];glob.cult=S.cult;glob.relig=S.relig;SIEGE=null;restoreG({...S.home,...glob});
+  safe(()=>{const H=S.H||{};vWar({t:'Assaut de '+S.nm,k:'siege',win:!!S.win,us:H.us,them:H.them,dead:H.dead,killed:H.killed,foe:H.themN,live:1})});
   if(S.H){G.bhist=G.bhist||[];G.bhist.unshift(S.H);if(G.bhist.length>4)G.bhist.length=4;for(const h of G.bhist.slice(2))h.rec=null}
   if(S.real){const et=edgeTile(),[ex,ey]=ti(et),cause=`à l’assaut de ${S.nm}`;
     for(const id of S.ids){const hv=G.villagers.find(v=>v.id===id);if(!hv)continue;const sv=surv.find(v=>v.id===id);
@@ -5073,7 +5200,7 @@ addEventListener('error',e=>{if(G)oops(e.error||e.message,'action')});
 resize();buildSprites();buildIcons();
 if(!load('royaume_v05_auto'))startNew();else toast(`Bon retour à ${G.name}.`);
 buildTabs();setSpeed(1);updateHint();updateHUD();
-window.__R={get G(){return G},siegeGo,siegeAsk,siegeLeave,siegeMap,get SIEGE(){return SIEGE},attackCell,armyEnter,xoOpen,xoAct,xoFill,xoRender,wagFree,wagUsed,seaSel,seaPort,rankOf,rankName,rankAura,drillGround,drillSlot,drillTry,reviewStart,reviewEnd,garrisonDay,retireAsk,triumphAsk,ennoble,garrisonHTML,nbWith,cx2Day,CXT,armyRaise,armyGo,armyDay,armyAct,armyHTML,armyClash,armyDisband,rivalMarch,rivalArmyArrive,aStr,armies,wPathCells,wallDrag,wallDay,wallHit,siegeStart,isWall,anyWall,cxUpgrade,cxStyle,cxPieces,cxDay,cxLv,weatherDay,rainDay,quake,erupt,springTide,tideTiles,volcTile,wxTick,hireCompany,compMission,startFieldBattle,fbEnd,fbTick,attackCell,replayOpen,get RP(){return RP},invasionAsk,campaignArmy,isArcher,startTourney,gamesTick,gamesFinish,ARENA,statueDay,jewelDay,artMerchant,drawStatue,stitchBorders,nbLinkDay,nbReinf,nbMarry,nbAwayThink,nbBack,nbWalker,newCityFrom,think,nbVisible,nbReach,entry,nbEnt,nbDet,nbPath,nbRoad,nbConvoy,nbAid,nbGo,nbPick,nbInfoHTML,nbLinkHTML,nbLinked,get NBVIS(){return NBVIS},get NBCV(){return NBCV},NBV,NBC,sceneDraw,genDeposits,mineDay,mineVein,depNear,mineHTML,prosHTML,ORE,reach,edgeTile,arrivalTile,charDay,charSetup,thought,lifeHTML,life,TRAITS,HAB,doHabit,axParentAt,axHTML,axAct,axDay,fleetCap,expCap,axN,axFor,takeFood,prodHTML,renderProd,toggleProd,prodAct,pZones,pBld,pFlows,get PV(){return PV},serial,saveMeta,renderSlots,get ERRS(){return ERRS},safe,shipBuild,fleetDay,pirDay,seaSend,seaIncident,fleetHTML,fleetAct,moored,portDock,get SEF(){return SEF},set SEF(v){SEF=v},siteList,siteMove,sitesHTML,eduDay,schoolGo,eduLvl,eduHTML,applyEdu,applyDrag,setTool,setDrag:(a,b)=>{drag={tool:1,a,b}},findPath,diagSegs,admDay,admHTML,admAct,assizes,mint,invest,invDay,setCharter,bookAct,chMul,bookMul,expDests,expSend,expTick,expMarket,expHome,expHTML,expAct,expPos,expIncident,get EXF(){return EXF},set EXF(v){EXF=v},cityDay,sTotal,cityPop,apFoodCap,pxDay,pxOf,contrDay,contrAcc,contrDel,fairDay,fairGo,carHTML,startProc,endProc,pilgDay,pilgTick,relicEvent,heresyEvent,religDay,flowAgg,get FLOWS(){return FLOWS},shopFor,mktHTML,foodDays,reqDay,reqCands,reqSpot,openReq,ownerTick,get evQ(){return evQ},worldView,buildWorldTex,wCellAt,camB,get WT(){return WT},VIEW,toggleView,vMatch,roadTodo,roadWork,openChains,mkCaravan,updateCaravans,waterPath,get ALLEY(){return ALLEY},alleyScan,redrawAll,taxDay,treasuryDay,takeLoan,repayLoan,extraTax,hasAdm,UPK,stew,stewardTick,stewNeeds,stewAdvice,jobPrio,FACT,factionsDay,facRequest,facOf,openHier,appointGov,govDay,govCands,fireGov,govHTML,DIS,infect,hospiceDay,hireMercs,militaryDay,wmax,healDay,lifeDay,openTree,treeLayout,setFollow,get follow(){return follow},actOf,spawnHouse,hamletDay,houseDemand,advice,computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,tryUpgrade,hcapL,qName,qRenameCult,cityThr,thrS,DEF,thumb,fireCov,startFire,updateFires,progress,spawnFoe,combatTick,phNeed,thrTrade,thrHTML,migration,cityDay,diffLabels,housing,resB,resPts,knowParts,houseNext,modelOf,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
+window.__R={get G(){return G},canReq,regionShape,regSp,terroirHTML,TERR,VR,vWar,regOpen,regRender,betPlace,betOdds,betOpen,gamesSettle,arenaHTML,arenaDay,chName,ctRun,ctDay,ctSign,ctList,ctBonus,siegeGo,siegeAsk,siegeLeave,siegeMap,get SIEGE(){return SIEGE},attackCell,armyEnter,xoOpen,xoAct,xoFill,xoRender,wagFree,wagUsed,seaSel,seaPort,rankOf,rankName,rankAura,drillGround,drillSlot,drillTry,reviewStart,reviewEnd,garrisonDay,retireAsk,triumphAsk,ennoble,garrisonHTML,nbWith,cx2Day,CXT,armyRaise,armyGo,armyDay,armyAct,armyHTML,armyClash,armyDisband,rivalMarch,rivalArmyArrive,aStr,armies,wPathCells,wallDrag,wallDay,wallHit,siegeStart,isWall,anyWall,cxUpgrade,cxStyle,cxPieces,cxDay,cxLv,weatherDay,rainDay,quake,erupt,springTide,tideTiles,volcTile,wxTick,hireCompany,compMission,startFieldBattle,fbEnd,fbTick,attackCell,replayOpen,get RP(){return RP},invasionAsk,campaignArmy,isArcher,startTourney,gamesTick,gamesFinish,ARENA,statueDay,jewelDay,artMerchant,drawStatue,stitchBorders,nbLinkDay,nbReinf,nbMarry,nbAwayThink,nbBack,nbWalker,newCityFrom,think,nbVisible,nbReach,entry,nbEnt,nbDet,nbPath,nbRoad,nbConvoy,nbAid,nbGo,nbPick,nbInfoHTML,nbLinkHTML,nbLinked,get NBVIS(){return NBVIS},get NBCV(){return NBCV},NBV,NBC,sceneDraw,genDeposits,mineDay,mineVein,depNear,mineHTML,prosHTML,ORE,reach,edgeTile,arrivalTile,charDay,charSetup,thought,lifeHTML,life,TRAITS,HAB,doHabit,axParentAt,axHTML,axAct,axDay,fleetCap,expCap,axN,axFor,takeFood,prodHTML,renderProd,toggleProd,prodAct,pZones,pBld,pFlows,get PV(){return PV},serial,saveMeta,renderSlots,get ERRS(){return ERRS},safe,shipBuild,fleetDay,pirDay,seaSend,seaIncident,fleetHTML,fleetAct,moored,portDock,get SEF(){return SEF},set SEF(v){SEF=v},siteList,siteMove,sitesHTML,eduDay,schoolGo,eduLvl,eduHTML,applyEdu,applyDrag,setTool,setDrag:(a,b)=>{drag={tool:1,a,b}},findPath,diagSegs,admDay,admHTML,admAct,assizes,mint,invest,invDay,setCharter,bookAct,chMul,bookMul,expDests,expSend,expTick,expMarket,expHome,expHTML,expAct,expPos,expIncident,get EXF(){return EXF},set EXF(v){EXF=v},cityDay,sTotal,cityPop,apFoodCap,pxDay,pxOf,contrDay,contrAcc,contrDel,fairDay,fairGo,carHTML,startProc,endProc,pilgDay,pilgTick,relicEvent,heresyEvent,religDay,flowAgg,get FLOWS(){return FLOWS},shopFor,mktHTML,foodDays,reqDay,reqCands,reqSpot,openReq,ownerTick,get evQ(){return evQ},worldView,buildWorldTex,wCellAt,camB,get WT(){return WT},VIEW,toggleView,vMatch,roadTodo,roadWork,openChains,mkCaravan,updateCaravans,waterPath,get ALLEY(){return ALLEY},alleyScan,redrawAll,taxDay,treasuryDay,takeLoan,repayLoan,extraTax,hasAdm,UPK,stew,stewardTick,stewNeeds,stewAdvice,jobPrio,FACT,factionsDay,facRequest,facOf,openHier,appointGov,govDay,govCands,fireGov,govHTML,DIS,infect,hospiceDay,hireMercs,militaryDay,wmax,healDay,lifeDay,openTree,treeLayout,setFollow,get follow(){return follow},actOf,spawnHouse,hamletDay,houseDemand,advice,computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,tryUpgrade,hcapL,qName,qRenameCult,cityThr,thrS,DEF,thumb,fireCov,startFire,updateFires,progress,spawnFoe,combatTick,phNeed,thrTrade,thrHTML,migration,cityDay,diffLabels,housing,resB,resPts,knowParts,houseNext,modelOf,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
 requestAnimationFrame(frame);
 }
 </script>
