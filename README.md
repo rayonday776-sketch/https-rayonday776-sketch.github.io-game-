@@ -3,6 +3,55 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.28 — plus de plantage, des mines, des dépendances, des vies
+
+- **Plantage corrigé** : le jeu se figeait quand le centre du village n'était pas joignable depuis les bords de la carte (village sur une île de lagune, entrée bouchée). À chaque départ d'habitant, de caravane ou de pèlerin, le jeu lançait alors une centaine de recherches de chemin sur toute la carte. La zone joignable est maintenant calculée une seule fois.
+- **Autre bug corrigé** : un ouvrier déjà posté sur sa case de destination restait figé. Les ateliers qui livrent et se réapprovisionnent au même entrepôt pouvaient s'arrêter pour de bon.
+- **Filet de sécurité** : si une erreur survient, la partie continue au lieu de se figer. Un petit message s'affiche, et le détail apparaît dans l'écran des sauvegardes.
+- **Sauvegardes** : un nouvel écran avec une carte par emplacement. Chaque carte montre :
+  - une miniature de la ville ;
+  - le nom, le rang, la population, l'or et le nombre de villes ;
+  - l'année, la saison et le jour ;
+  - le climat, la carte, la culture et la religion ;
+  - la date réelle, la taille et la version.
+
+  On confirme avant d'écraser ou de supprimer, et on peut **exporter ou importer une partie en fichier**. Une jauge montre l'espace utilisé dans le navigateur.
+- **Vue Production** (bouton ou touche P) : choisissez une filière (nourriture, élevage, bois, pierre et mines, artisanat) ou une chaîne complète (pain, bière, acier, bronze…).
+  - **Dans le panneau** : les emplois pourvus et vacants, la production des 10 derniers jours, le bilan par type de bâtiment et les goulots, les **zones** où sont regroupés les bâtiments (avec un bouton « Voir »), et la production d'hier de chaque bâtiment.
+  - **Sur la carte** : les zones encadrées, les bâtiments colorés avec leurs ouvriers et leur production, et des **flux animés** d'un maillon de la chaîne au suivant.
+- **Dépendances** : des annexes bâties à côté du bâtiment principal, visibles sur la carte, chacune avec son rôle et son personnage.
+  - **Port** :
+    - **Quai** : un ponton posé sur l'eau. Chaque quai ajoute deux places d'amarrage, et les navires s'y rangent. La flotte compte deux navires de plus par quai, et les navires marchands apportent davantage.
+    - **Grue de port** (grutier) : des cales plus grandes.
+    - **Phare** (gardien du phare) : moitié moins de tempêtes et de pirates, et moins de pirates débarquent.
+  - **Caserne** :
+    - **Archerie** : le maître archer tire sur l'ennemi et entraîne les soldats.
+    - **Réfectoire** : le cuisinier rend les soldats plus heureux et plus loyaux.
+    - **Infirmerie militaire** : le chirurgien soigne les soldats.
+  - **Écurie** :
+    - **Enclos des chevaux** : expéditions plus rapides, et deux caravanes à la fois.
+    - **Maréchalerie** (maréchal-ferrant) : moins de roues cassées.
+    - **Remise à chariots** : 60 marchandises par caravane.
+  - **Lieux de culte** :
+    - **Aumônerie** : l'aumônier nourrit les pauvres.
+    - **Jardin du cloître** : le frère jardinier produit des remèdes.
+    - **Campanile** : plus de ferveur, et l'alarme sonne plus tôt.
+- **Personnages plus vivants** :
+  - **12 nouveaux traits** : curieux, bavard, généreux, avare, colérique, patient, superstitieux, artiste, conteur, ami des bêtes, nostalgique, jaloux.
+  - **8 nouvelles habitudes** : potager, pêche à la ligne, champignons, contes aux enfants, veillées, cierge, lecture, dés.
+  - **De petits drames** : querelles et rixes (avec votre jugement), dons aux pauvres, rumeurs, présages, œuvres d'art, lettres du pays, coups de foudre, rivalités, mentors et apprentis, animaux de compagnie, anniversaires, jalons de carrière.
+  - Chaque habitant a un **plat préféré**, une **pensée du jour** et l'**histoire de sa vie** dans sa fiche.
+- **Mines et prospection** : le sous-sol cache des gisements (fer, houille, cuivre, étain, argent, or, sel gemme, marbre).
+  - La **cabane du prospecteur** les découvre et les montre sur la carte.
+  - Les mines exploitent le filon de leur choix jusqu'à épuisement.
+  - Le **puits de mine** se pose sur un gisement, même en plaine.
+  - Nouveaux ateliers :
+    - **haut fourneau** : fer + houille = acier ;
+    - **fonderie de bronze** : cuivre + étain = bronze, qui sert à couler les cloches (+ferveur) ;
+    - **orfèvre** : argent = bijoux (prestige des nobles) ;
+    - **saloir** : viande + sel = salaisons, un nouveau plat ;
+    - **marbrier** : marbre = statues, qui rendent la place plus belle.
+
 ## Version 0.27 — une flotte à nous
 
 - **Chantier naval** : dans la fiche du port, on construit ses propres navires. Une coque est sur cale à la fois, et on peut avoir jusqu'à 8 navires.
