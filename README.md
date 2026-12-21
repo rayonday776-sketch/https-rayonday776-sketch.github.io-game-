@@ -29,6 +29,9 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
   - Guerre : batailles rangées, défenses, assauts et sièges, avec le bilan des victoires, des défaites, des ennemis tombés et de nos morts ;
   - Jeux : chaque jeu, son vainqueur, les paris et les recettes ;
   - Champions : le palmarès complet de toutes vos villes.
+- **Correction (déplacer les extensions)** : les pièces de complexe (cour d'entraînement, cloître, jardins…) et les dépendances (enclos, maréchalerie…) se déplacent et se tournent avec R.
+  - Elles n'ont plus besoin d'une porte précise : un côté libre suffit.
+  - Au début du déplacement, l'aperçu garde l'orientation actuelle du bâtiment, si bien que sa propre place est toujours acceptée.
 
 ## Version 0.35 — convois, flottes et assauts en terre ennemie
 
