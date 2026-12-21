@@ -32,6 +32,12 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 - **Correction (déplacer les extensions)** : les pièces de complexe (cour d'entraînement, cloître, jardins…) et les dépendances (enclos, maréchalerie…) se déplacent et se tournent avec R.
   - Elles n'ont plus besoin d'une porte précise : un côté libre suffit.
   - Au début du déplacement, l'aperçu garde l'orientation actuelle du bâtiment, si bien que sa propre place est toujours acceptée.
+  - Pendant le déplacement, l'aperçu se cale tout seul sur la place libre la plus proche (jusqu'à 2 cases). Un clic refusé dit pourquoi : place prise par tel bâtiment, trop loin du bâtiment principal, eau, rochers…
+  - Les pièces de complexe peuvent s'éloigner jusqu'à 7 cases de leur bâtiment (5 avant).
+- **Jeux plus courts, au choix** :
+  - pendant les jeux, « Accélérer ×4 » fait défiler combats et course quatre fois plus vite, et ce choix est retenu ;
+  - « Passer » donne tout de suite le vainqueur, les paris et la réputation ;
+  - dans le menu, « Jeux et tournois » se règle une fois pour toutes : spectacle complet, accélérés ×4 ou résultat direct.
 
 ## Version 0.35 — convois, flottes et assauts en terre ennemie
 
