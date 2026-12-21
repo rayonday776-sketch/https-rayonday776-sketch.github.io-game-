@@ -3,6 +3,29 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.35 — convois, flottes et assauts en terre ennemie
+
+- **Bureau des expéditions** : une seule fenêtre pour préparer caravanes et navires, ouverte depuis l'écurie (« Organiser un convoi ») ou le port (« Organiser une flotte »).
+  - Destinations à gauche, chargement en tuiles à droite, bilan en bas : vente estimée, frais, durée, risque et bénéfice.
+  - « Remplir au mieux » charge d'abord ce qui se vend le mieux, en gardant 30 % des réserves en ville ; « Vider » remet tout à zéro ; « max » remplit une marchandise d'un coup.
+- **Convois de plusieurs chariots** : chaque écurie avec un palefrenier attelle un chariot (deux avec un enclos des chevaux), et tous partent ensemble. La capacité s'additionne (40 ou 60 marchandises par chariot) et les acheteurs absorbent davantage.
+- **Flottes** : on engage plusieurs navires marchands à la fois, et leurs cales s'additionnent. On y ajoute autant de galères d'escorte qu'on veut. Tous appareillent et rentrent ensemble.
+- **Fiches de l'écurie et du port allégées** : un résumé, les voyages en cours en barres compactes et le bouton du bureau. Fini les longs défilements.
+- **Assauts en terre ennemie** : attaquer une région ennemie ne se joue plus devant chez vous.
+  - Le jeu dessine la ville attaquée sur le terrain de sa région, dans le style de sa culture : maisons, marché, sanctuaire, taverne, champs autour.
+  - Une capitale a une haute muraille et un château, un bourg ennemi une enceinte et une tour, un bourg de dissidents rien du tout.
+  - Nos béliers ont enfoncé la porte face à nos troupes : on entre par la brèche, sous les flèches des archers postés sur le chemin de ronde.
+  - À la fin, on rentre chez soi avec les survivants. Les morts sont pleurés en ville, les blessés et l'expérience sont conservés. La bataille va dans l'historique et peut être revue.
+- **Armée devant une place** : quand une armée de la carte arrive devant une ville ennemie, on choisit de mener l'assaut en personne, de laisser le général décider (résultat calculé) ou de camper devant.
+- **Jeux plus vivants** (hippodrome, colisée, lutte…) :
+  - les combats et la course gardent le même rythme quelle que soit la vitesse du jeu ;
+  - les cavaliers et combattants sont de vrais habitants, et les spectateurs se pressent autour de l'arène et l'acclament ;
+  - la caméra se place sur l'arène au début des jeux.
+- **Villes laissées de côté figées** : quand vous gouvernez une autre ville, celle que vous quittez ne bouge plus.
+  - Personne ne part et personne n'arrive (seuls les colons ou soldats que vous y envoyez arrivent), le moral reste le même et les vivres ne s'épuisent pas. Sa production continue de s'accumuler.
+  - À votre retour, les postes vacants sont pourvus aussitôt, et personne ne quitte la ville pendant 5 jours, le temps de reprendre les choses en main.
+- **Correction** : les pièces d'un complexe (cour d'entraînement, cloître, jardins…) peuvent de nouveau être déplacées, et tournées avec R.
+
 ## Version 0.34 — vie de garnison
 
 - **Exercices visibles chaque matin**, dans la cour d'entraînement du quartier militaire (agrandie à 4×4) ou sur le terrain d'entraînement :
