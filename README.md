@@ -3,6 +3,28 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.33 — murailles, armées en campagne et grands complexes
+
+- **Murailles et sièges** :
+  - l'outil « Muraille » (menu Aménagement) se trace comme une route : 5 pierres par case, et une route coupée devient une porte. Les bâtisseurs dressent le rempart le lendemain ;
+  - la muraille a des créneaux et des portes à pilier, qui se ferment quand l'ennemi approche. On peut placer des tours le long du mur ;
+  - l'ennemi doit percer le mur. Le bélier frappe la porte la plus proche, des soldats montent à l'échelle, les autres sapent le mur. Une case détruite devient une brèche ;
+  - les archers postés près du mur tirent plus loin et frappent plus fort ;
+  - chaque jour, les brèches sont réparées contre de la pierre et les murs abîmés reprennent des forces.
+- **Armées sur la carte du monde** (panneau Monde, section « Armées en campagne ») :
+  - on lève une armée avec la moitié ou la totalité des soldats de la ville, jusqu'à quatre armées. Les soldats quittent la ville avec des rations ;
+  - chaque armée a un **général nommé**, le plus aguerri de ses hommes, avec un talent : stratège, intendant, rapide ou intrépide. Ses victoires renforcent l'armée ; s'il tombe, un autre prend le commandement ;
+  - on choisit une région sur la carte, puis « Marcher vers » : l'armée avance d'une région tous les deux jours, et son trajet se voit sur la carte du monde ;
+  - **ravitaillement** : l'armée mange chaque jour et touche sa solde. Elle se ravitaille dans nos villes et nos colonies, fourrage en terres libres, et l'on peut lui envoyer un convoi de vivres. Sans vivres ni solde, des hommes désertent ;
+  - entrer sur une terre rivale ou dissidente déclenche une bataille. Si la région touche la ville où vous êtes, **la bataille se livre en direct sur la carte** ; plus loin, elle est résolue et inscrite dans l'historique des batailles ;
+  - une armée rentrée dans sa ville reprend ses postes à la caserne ; dissoute ailleurs, ses hommes s'installent dans la ville ou la colonie ;
+  - **le royaume rival lève aussi des armées**, menées par ses propres généraux. On les voit marcher sur la carte deux jours avant leur arrivée, et on peut les intercepter. Une ville voisine attaquée est défendue par son armée ou sa garnison ; sinon elle est mise à sac et une simple colonie tombe.
+- **Grands complexes** (fiche du bâtiment, trois niveaux, comme les sanctuaires) :
+  - **caserne → forteresse** : cour d'entraînement, armurerie, donjon. Les soldats gagnent de l'expérience chaque jour et des points de vie, et la force du royaume augmente ;
+  - **marché → grand bazar** (grand souk en culture arabe) : rangée d'étals, halle couverte, caravansérail. +2 or par jour et par niveau, plus d'attractivité, et davantage de caravanes ;
+  - **château → palais** : jardins, aile du palais, tour d'honneur. Prestige, attractivité, et une noblesse plus satisfaite ;
+  - les matériaux suivent la culture de la ville.
+
 ## Version 0.32 — batailles en direct et complexes religieux
 
 - **Les batailles se livrent sur la carte, en direct** (la fenêtre de bataille séparée disparaît) :
