@@ -3939,7 +3939,8 @@ function renderSlots(){const el=$('slots');if(!el)return;
     else if(a==='load'){if(load(k)){G.slot=k===AUTO?G.slot:k;$('saves').hidden=true;if(!$('sys').hidden)toggleSys();toast(`${G.name} : partie chargée.`)}else toast('Sauvegarde illisible.',1)}
     else if(a==='exp'){const s=localStorage.getItem(k);if(s){const m=slotMeta(k)||{};dl(s,`${(m.n||'royaume').replace(/[^\wÀ-ÿ-]+/g,'_')}-jour${m.d||0}.royaume.json`)}}
     else if(a==='del'){localStorage.removeItem(k);localStorage.removeItem(k+'_m');if(G.slot===k)G.slot=null;toast('Emplacement supprimé.')}renderSlots()})}
-function dl(text,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+let DLNS;if(window.claude&&window.claude.use)window.claude.use('downloads').then(n=>{DLNS=n}).catch(()=>{DLNS=null});
+function dl(text,name){if(DLNS){DLNS.save({filename:name,data:text}).then(()=>toast('Fichier enregistré.')).catch(()=>toast('Téléchargement annulé.',1));return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 $('bLoad').onclick=()=>{svArm=null;$('saves').hidden=false;renderSlots()};
 $('svClose').onclick=()=>{$('saves').hidden=true};
 $('saves').onclick=e=>{if(e.target.id==='saves')$('saves').hidden=true};
