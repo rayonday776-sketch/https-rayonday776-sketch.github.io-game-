@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Royaume — v0.33</title>
+<title>Royaume — v0.34</title>
 <meta name="claude:search" content="Royaume est un jeu de gestion et de construction de village médiéval dans le navigateur, en 2D isométrique façon pixel art avec rotation libre de la caméra. On choisit où fonder son village, on peint des zones résidentielles, on affecte bâtisseurs, bûcherons, pêcheurs, fermiers, meuniers et boulangers, on construit ponts, entrepôts et chaînes de production, et l'on traverse les saisons jusqu'à l'hiver enneigé. City-builder inspiré de Foundation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -221,7 +221,7 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 <div id="sys" hidden>
   <div class="panel">
     <h2>Royaume</h2>
-    <p>Chroniques d'un nouveau monde · version 0.33</p>
+    <p>Chroniques d'un nouveau monde · version 0.34</p>
     <button id="bResume">Reprendre</button>
     <button id="bSave">Sauvegarde rapide</button>
     <button id="bLoad">Sauvegardes…</button>
@@ -903,7 +903,7 @@ function die(v,cause){fire(v);G.dead=G.dead||{};G.dead[v.id]={name:v.name,male:v
     else if((o.fr[v.id]||0)>=30)remember(o,'deuilami','A perdu un ami',-8*soft,4);delete o.fr[v.id]}
   G.villagers=G.villagers.filter(o=>o!==v);if(sel&&sel.v===v)select(null);
   chron(`${v.name} est mort${v.male?'':'e'} ${cause}, à ${v.age} ans.${cem?` Inhumé${v.male?'':'e'} au cimetière.`:''}`,'x');toast(`${v.name} est mort${v.male?'':'e'} ${cause}.`,1)}
-function interrupt(v){if(v.rt>=0)G.resv[v.rt]=0;v.rt=-1;if(v.pend){const st=getB(v.pend.s);if(st)st.inb[v.pend.r]=Math.max(0,(st.inb[v.pend.r]||0)-v.pend.n);v.pend=null}
+function interrupt(v){v.gl=null;if(v.rt>=0)G.resv[v.rt]=0;v.rt=-1;if(v.pend){const st=getB(v.pend.s);if(st)st.inb[v.pend.r]=Math.max(0,(st.inb[v.pend.r]||0)-v.pend.n);v.pend=null}
   v.path=null;v.timer=0;v.onArrive=v.onDone=null;v.inside=false;v.site=0}
 const DIS={rhume:{n:'Rhume',m:.15,d:[2,2],c:.6},fievre:{n:'Fièvre',m:1,d:[3,4],c:1},dysenterie:{n:'Dysenterie',m:1.4,d:[3,3],c:1.2,w:'de dysenterie'},grippe:{n:'Grippe',m:1.2,d:[3,4],c:1.6,w:'de la grippe'},peste:{n:'Peste',m:5,d:[4,4],c:3,w:'de la peste'}};
 const nearB=(h,t,r,need=1)=>{if(!h)return false;const[x,y]=bc(h);return G.buildings.some(s=>s.type===t&&s.built>=1&&(!need||s.workers.some(id=>{const w=vById(id);return w&&!w.sick}))&&(t!=='baths'||s.on)&&Math.hypot(bc(s)[0]-x,bc(s)[1]-y)<=(r||radOf(s)))};
@@ -1147,9 +1147,9 @@ function tavernNight(){for(const tv of G.buildings){if(tv.type!=='tavern'||!tv.v
       V.length>=2&&`À la taverne, on raconte que ${first(V[0])} a un faible pour ${first(V[1])}…`,'Un vieux raconte à la taverne que les rochers cachent un trésor oublié.',G.piety<30&&G.relig&&'À la taverne, on se plaint que l’église sonne bien rarement.',
       foodDays()<5&&'À la taverne, on s’inquiète : les greniers se vident.',beer&&'La bière coule à flots ce soir à la taverne !'].filter(Boolean);toast(pick(R))}}}
 function skLvl(v){const x=v.sk&&v.sk[jobType(v)]||0;return x>=300?3:x>=120?2:x>=40?1:0}
-function skTitle(v){const l=skLvl(v),f=!v.male;return isSoldier(v)?['Recrue',f?'Soldate':'Soldat',f?'Vétérane':'Vétéran','Capitaine'][l]:[f?'Apprentie':'Apprenti',f?'Confirmée':'Confirmé',f?'Experte':'Expert','Maître'][l]}
+function skTitle(v){const l=skLvl(v),f=!v.male;return isSoldier(v)?rankName(v):[f?'Apprentie':'Apprenti',f?'Confirmée':'Confirmé',f?'Experte':'Expert','Maître'][l]}
 function gainXp(v,n){const jt=jobType(v);if(!jt||jt==='none'||!JOB[jt])return;v.sk=v.sk||{};const l0=skLvl(v);v.sk[jt]=(v.sk[jt]||0)+n*(has(v,'habile')?2:1)*(has(v,'curieux')?1.2:1)*(has(v,'animaux')&&['sheepfold','cowshed','pigsty','henhouse','hunter'].includes(jt)?1.5:1)*(G.appr&&hasAdm('guildhall')?1.5:1)*(1+.25*eduLvl(v));const l1=skLvl(v);
-  if(l1>l0){remember(v,'progres',`Devenu${v.male?'':'e'} ${skTitle(v).toLowerCase()}`,8,3);bubble(v,'happy');if(l1===3)chron(isSoldier(v)?`${v.name} devient capitaine de la garde.`:`${v.name} devient maître dans son métier (${JOB[jt].toLowerCase()}).`,'shield')}}
+  if(l1>l0){remember(v,'progres',`Devenu${v.male?'':'e'} ${skTitle(v).toLowerCase()}`,8,3);bubble(v,'happy');if(l1===3)chron(isSoldier(v)?`${v.name} est désormais ${v.male?'un vétéran aguerri':'une vétérane aguerrie'}.`:`${v.name} devient maître dans son métier (${JOB[jt].toLowerCase()}).`,'shield')}}
 const WISH={tavern:{t:'Passer une soirée à la taverne',ok:v=>v.mem.some(m=>m.k==='taverne'),av:()=>cnt('tavern')},marry:{t:'Trouver l’âme sœur',ok:v=>!!v.spouse,av:v=>!v.spouse&&v.age>=18&&v.age<=45},
   house:{t:'Vivre dans une maison à étage',ok:v=>{const h=getB(v.home);return!!h&&h.level>1},av:()=>hasT('etage')},master:{t:'Progresser dans son métier',ok:v=>skLvl(v)>(v.wl0||0),av:v=>!!v.job&&skLvl(v)<3},
   tourney:{t:'Assister à un tournoi',ok:v=>v.mem.some(m=>m.k==='tournoi'||m.k==='champion'),av:()=>cnt('lists')},feast:{t:'Festoyer à une grande fête',ok:()=>G.fest>=G.day,av:()=>!!G.relig},
@@ -1187,7 +1187,7 @@ function randEvent(){if(G.day<4||G.alarm||G.tourney||evQ.length||rnd()>.3)return
 const clock=()=>G.day+G.time;
 const isSoldier=v=>jobType(v)==='barracks'||!!v.reinf||!!v.army;
 const combatant=v=>isSoldier(v)||!!v.foe||jobType(v)==='tower'||!!v.assault;
-const hpMax=v=>(isSoldier(v)&&v.armed?140:100)+(v.armor?40:0)+(v.steel?20:0)+(isSoldier(v)&&getB(v.job)&&getB(v.job).ul?20:0)+(isSoldier(v)&&getB(v.job)&&getB(v.job).cx?10*cxLv(getB(v.job)):0);
+const hpMax=v=>(isSoldier(v)&&v.armed?140:100)+(v.armor?40:0)+(v.steel?20:0)+(isSoldier(v)&&getB(v.job)&&getB(v.job).ul?20:0)+(isSoldier(v)&&getB(v.job)&&getB(v.job).cx?10*cxLv(getB(v.job)):0)+(isSoldier(v)?(v.rank==='ser'?15:getB(v.job)&&getB(v.job).capt===v.id?30:0):0);
 let ARROWS=[],accC=0;
 const LVN=['Paisibles (aucune)','Faibles','Normales','Rudes'],FQN=['Rares','Normales','Fréquentes'];
 const CHIEF=['le Borgne','le Rouge','Sans-Terre','la Balafre','le Noir','Cœur-de-Pierre','le Loup','Main-Rouge'];
@@ -1321,7 +1321,7 @@ function assignJobs(){for(const b of G.buildings)b.workers=b.workers.filter(id=>
   for(const b of G.buildings)while(b.workers.length>b.want){const id=b.workers.pop();const v=G.villagers.find(o=>o.id===id);if(v)fire(v)}
   const idle=G.villagers.filter(v=>!v.job&&!v.leaving&&v.age>=14&&!v.sick&&!v.noble&&!v.reinf);
   const open=G.buildings.filter(b=>b.built>=1&&b.workers.length<b.want).sort((a,c)=>(c.req||0)-(a.req||0)||a.id-c.id);
-  for(const b of open)while(b.workers.length<b.want&&idle.length){const v=idle.shift();v.job=b.id;b.workers.push(v.id);if(!v.carry){v.path=null;v.timer=0;v.onArrive=v.onDone=null}v.inside=false}}
+  for(const b of open)while(b.workers.length<b.want&&idle.length){const ii=b.type==='barracks'?idle.findIndex(o=>!o.vet&&o.age<50):0;if(ii<0)break;const v=idle.splice(ii,1)[0];v.job=b.id;b.workers.push(v.id);if(!v.carry){v.path=null;v.timer=0;v.onArrive=v.onDone=null}v.inside=false}}
 function wantJob(b,d){const D=DEF[b.type],mx=wmax(b);if(d>0){if(b.want>=mx){toast(`${D.name} : ${mx} postes au maximum.`,1);return}b.want++;b.req=++G.reqc;assignJobs();
     if(b.workers.length<b.want)toast('Aucun colon libre : retirez un travailleur ailleurs (−), il viendra ici.',1)}
   else{b.want=Math.max(0,b.want-1);assignJobs()}}
@@ -1331,7 +1331,7 @@ function jobAdjust(t,d){const bs=G.buildings.filter(b=>b.type===t&&b.built>=1);i
 function fire(v){if(v.rt>=0)G.resv[v.rt]=0;v.rt=-1;const b=getB(v.job);if(b)b.workers=b.workers.filter(id=>id!==v.id);
   if(b&&v.act==='craft')b.busy=Math.max(0,b.busy-1);v.job=0;v.path=null;v.timer=0;v.onArrive=v.onDone=null;v.act='';v.pend=null;v.inside=false;if(v.dest&&getB(v.dest)&&DEF[getB(v.dest).type].conv)v.dest=0}
 const tileOf=v=>idx(clamp(Math.floor(v.x),0,N-1),clamp(Math.floor(v.y),0,N-1));
-function goTo(v,t,fn){const p=findPath(tileOf(v),t);if(!p){v.timer=1+rnd();v.act='idle';return false}v.inside=false;if(!p.length){v.path=null;v.onArrive=null;v.timer=.05;v.act='idle';v.onDone=fn||null;return true}v.path=p;v.pi=0;v.onArrive=fn||null;v.act='walk';return true}
+function goTo(v,t,fn){let s0=tileOf(v),pre=null;if(G.bld[s0]&&!walk(s0)){const ob=getB(G.bld[s0]);if(ob&&(ob.type==='cx_lice'||ob.type==='drillyard')){const e=nearestTile(v.x,v.y,5,walk);if(e>=0){pre=e;s0=e}}}let p=findPath(s0,t);if(p&&pre!=null)p=[pre,...p];if(!p){v.timer=1+rnd();v.act='idle';return false}v.inside=false;if(!p.length){v.path=null;v.onArrive=null;v.timer=.05;v.act='idle';v.onDone=fn||null;return true}v.path=p;v.pi=0;v.onArrive=fn||null;v.act='walk';return true}
 function wait(v,s,act,fn){v.timer=s;v.act=act||'idle';v.onDone=fn||null}
 const jobType=v=>{const b=getB(v.job);return b?b.type:'none'};
 
@@ -1360,11 +1360,12 @@ const WACT={chop:1,mine:1,pick:1,sow:1,build:1,pave:1,fish:1,craft:1,serve:1,sho
 function updateVillager(v,dt){
   if(v.foe){const f=G.foes.find(o=>o.id===v.foe);if(!f||f.hp<=0)v.foe=0;else{const d=Math.hypot(f.x-v.x,f.y-v.y),rg=v.rng||1.25;
     if(d<=rg){v.path=null;v.timer=0;v.act=v.rng?'shoot':'fight';const sx=(f.x-v.x)*CC-(f.y-v.y)*SS;if(Math.abs(sx)>.01)v.fx=sx>0?1:-1;v.cd=(v.cd||0)-dt;
-      if(v.cd<=0){v.cd=v.rng?1.6:1;if(v.rng)ARROWS.push({x0:v.x,y0:v.y,z0:.5,x1:f.x,y1:f.y,t:0});hitFoe(f,Math.round((v.rng?(nearWall(v)?20:14):(v.armed?16:7)+(isSoldier(v)?skLvl(v)*3:0))*(has(v,'brave')?1.3:1)*armMul(v)),v)}return}
+      if(v.cd<=0){v.cd=v.rng?1.6:1;if(v.rng)ARROWS.push({x0:v.x,y0:v.y,z0:.5,x1:f.x,y1:f.y,t:0});hitFoe(f,Math.round((v.rng?(nearWall(v)?20:14):(v.armed?16:7)+(isSoldier(v)?skLvl(v)*3:0))*(has(v,'brave')?1.3:1)*armMul(v)*rankAura(v)),v)}return}
     if(d>45||(f.st==='flee'&&d>7)||(f.st==='defend'&&!v.assault&&!v.fbat&&d>12))v.foe=0;else{v.rp=(v.rp||0)-dt;if(!v.path||v.rp<=0){v.rp=1.2;if(!goTo(v,tileOf(f)))v.foe=0}}}}
   if(v.hitT>0)v.hitT-=dt;
   if(v.timer>0){v.timer-=dt*(WACT[v.act]?(has(v,'travailleur')?1.25:has(v,'paresseux')?.8:1)*(1+.1*skLvl(v))*(G.toolsOK?(hasT('outillage')?1.25:1.15):1)*armMul(v)*chMul(v)*eduMul(v):1);if(v.act==='build'&&v.site){const s=getB(v.site);if(s)progress(s,dt)}
     if(v.timer<=0){v.timer=0;if(WACT[v.act])gainXp(v,1);const f=v.onDone;v.onDone=null;if(f)f()}return}
+  if(v.gl){const g=v.gl,dx=g.x-v.x,dy=g.y-v.y,d=Math.hypot(dx,dy),st=1.1*dt;v.walk+=dt;const sx=dx*CC-dy*SS;if(Math.abs(sx)>.01)v.fx=sx>0?1:-1;if(d<=st){v.x=g.x;v.y=g.y;v.gl=null;v.act=''}else{v.x+=dx/d*st;v.y+=dy/d*st;v.act='walk'}return}
   if(v.path){const j=v.path[v.pi];if(j===undefined){v.path=null;return}const tx=j%N+.5,ty=((j/N)|0)+.5,dx=tx-v.x,dy=ty-v.y,d=Math.hypot(dx,dy);
     const t0=tileOf(v);const sp=1.35*(G.bridge[t0]?1.6:G.road[t0]?RSP[G.road[t0]]:G.wear[t0]>5?1.35:1)*(v.carry?.85:1)*(v.foe||v.assault?1.3:1)*legMul(v);const st=sp*dt;v.walk+=dt;
     const sx=dx*CC-dy*SS;if(Math.abs(sx)>.01)v.fx=sx>0?1:-1;
@@ -1382,6 +1383,7 @@ function think(v){
   if(v.away&&!v.leaving){nbAwayThink(v);return}
   if(v.leaving){const e=v.exitT!=null&&walk(v.exitT)?v.exitT:edgeTile(),gone=()=>{G.villagers=G.villagers.filter(o=>o!==v);if(v.exitI!=null)safe(()=>{const P=nbPath(v.exitI);if(P&&tileOf(v)===nbBorder(P))nbWalker(v,P.pts.slice(P.k),null)})};if(!goTo(v,e,gone))gone();return}
   if(v.fbat&&!v.sick){const fb=G.fb;if(!fb||fb.id!==v.fbat)v.fbat=0;else{if(Math.hypot(fb.x-v.x,fb.y-v.y)>4){const t=nearestTile(fb.x-fb.ux*1.5+(rnd()-.5)*5,fb.y-fb.uy*1.5+(rnd()-.5)*5,4,walk);if(t>=0&&goTo(v,t))return}wait(v,1,'fight');return}}
+  if(G.rev&&!v.sick&&!v.army&&!G.alarm&&isSoldier(v)&&reviewTry(v))return;
   if(v.assault&&!v.sick){const cp=G.camps.find(c=>c.id===v.assault);if(!cp)v.assault=0;else{const t=nearestTile(cp.x,cp.y,4,walk);if(Math.hypot(cp.x-v.x,cp.y-v.y)>4&&t>=0&&goTo(v,t))return;wait(v,1,'fight');return}}
   if((G.alarm||v.fleeU>clock())&&!combatant(v)){const hh=getB(v.home)||center,e=entry(hh);if(tileOf(v)===e){v.inside=true;wait(v,4,'hide')}else if(!goTo(v,e,()=>{v.inside=true;wait(v,4,'hide')}))wait(v,2,'hide');return}
   if(G.tourney&&!v.sick&&!v.leaving&&v.age>=4&&!v.carry){const L=getB(G.tourney.b);if(L){const a=around(L);if(a.includes(tileOf(v)))wait(v,3,'cheer');else if(!goTo(v,a.length?pick(a):entry(L),()=>wait(v,3,'cheer')))wait(v,2,'cheer');return}}
@@ -1466,7 +1468,7 @@ function work(v,b){const d=DEF[b.type],[cx,cy]=bc(b);const res=k=>{if(v.rt>=0)G.
     const rr=radOf(b),hs=G.buildings.filter(h=>h.type==='house'&&(h.due||0)>=1&&!(h.colX>clock())&&(!h.colV||h.colV===v.id||!vById(h.colV)||vById(h.colV).job!==b.id)&&Math.hypot(bc(h)[0]-cx,bc(h)[1]-cy)<=rr).sort((a,c)=>(c.due-Math.hypot(bc(c)[0]-v.x,bc(c)[1]-v.y)*.05)-(a.due-Math.hypot(bc(a)[0]-v.x,bc(a)[1]-v.y)*.05));
     if(!hs.length){b.status='';return wander(v,b,2)}const h=hs[0];h.colV=v.id;b.status='';
     if(!goTo(v,entry(h),()=>wait(v,2,'collect',()=>{if(G.buildings.includes(h)){v.purse=(v.purse||0)+(h.due||0);h.due=0}h.colV=0})))  {h.colV=0;h.colX=clock()+1;wait(v,.5,'idle')}return}
-  case 'guard':{if(!v.armed&&total('weapons')>=1){take('weapons',1);v.armed=1;v.hp=hpMax(v)}if(v.armed&&!v.steel&&total('steel')>=1){take('steel',1);stat('c','steel',1);v.steel=1;v.hp=hpMax(v)}if(!v.armor&&total('armor')>=1){take('armor',1);v.armor=1;v.hp=hpMax(v)}{const dy=G.buildings.find(o=>o.type==='drillyard'&&o.built>=1);if(dy&&!G.alarm&&rnd()<.6){gainXp(v,1.5);b.status=b.workers.some(id=>{const w=vById(id);return w&&!w.armed})?'Soldats sans armes : construisez une armurerie':'';return wander(v,dy,2,'drill')}}b.status=b.workers.some(id=>{const w=vById(id);return w&&!w.armed})?'Soldats sans armes : construisez une armurerie':'';return wander(v,b,3,'drill')}
+  case 'guard':{if(!v.armed&&total('weapons')>=1){take('weapons',1);v.armed=1;v.hp=hpMax(v)}if(v.armed&&!v.steel&&total('steel')>=1){take('steel',1);stat('c','steel',1);v.steel=1;v.hp=hpMax(v)}if(!v.armor&&total('armor')>=1){take('armor',1);v.armor=1;v.hp=hpMax(v)}if(!G.alarm&&(reviewTry(v)||drillTry(v,b))){b.status='';return}{const dy=G.buildings.find(o=>o.type==='drillyard'&&o.built>=1);if(dy&&!G.alarm&&rnd()<.6){gainXp(v,1.5);b.status=b.workers.some(id=>{const w=vById(id);return w&&!w.armed})?'Soldats sans armes : construisez une armurerie':'';return wander(v,dy,2,'drill')}}b.status=b.workers.some(id=>{const w=vById(id);return w&&!w.armed})?'Soldats sans armes : construisez une armurerie':'';return wander(v,b,3,'drill')}
   case 'hunt':{if(noRoom('meat')){b.status='Réserves pleines';return wander(v,b,2)}let best=null,bd=1e9;
     for(const a of G.animals){if(a.hunted&&a.hunted!==v.id)continue;const dd=Math.hypot(a.x-cx,a.y-cy);if(dd<=d.radius&&dd<bd){bd=dd;best=a}}
     if(!best){b.status='Plus de gibier à portée';return wander(v,b,2)}b.status='';best.hunted=v.id;const t=nearestTile(best.x,best.y,3,i=>walk(i));
@@ -1773,7 +1775,8 @@ function drawVillager(c,v){if(v.inside)return;const [sx,sy]=P(v.x,v.y,0);
   if(v.carry){const col=RM[v.carry][2];if(v.carry==='wood'||v.carry==='planks'){R(-1,6,5,1,col);R(-1,7,5,1,sh(col,.75))}else{R(0,8,3,2,col);R(2,8,1,2,sh(col,.75))}}
   const a=v.act;if(a==='chop'||a==='mine'||a==='build'){const up=((animT*(a==='build'?6:4))|0)%2;const tc=a==='chop'?'#9aa0a6':a==='mine'?'#6a6f75':'#8a5a33';
     const hx=v.fx>0?3:-1;R(hx,up?7:4,1,up?2:1,tc);if(up)R(hx,9,1,1,'#5a3a20')}
-  if(jt==='barracks'){if(v.armed){const th=a==='fight'&&((animT*6)|0)%2;R(v.fx>0?3+th:-1-th,2,1,8,'#7a5a3a');R(v.fx>0?3+th:-1-th,10,1,1,'#d0d4d8')}else if(a==='fight'&&((animT*6)|0)%2)R(v.fx>0?3:-1,4,1,1,SK);if(a==='drill'&&((animT*2)|0)%2)R(v.fx>0?3:-1,5,1,1,'#d0d4d8')}
+  if(jt==='barracks'){const dph=a==='drill'?((animT*1.6)|0)%4:a==='spar'?((animT*2.4+(v.id%2)*2)|0)%4:0;if(v.rank==='ser'){R(1,9,1,1,'#f2eee4');R(v.fx>0?0:2,4,1,1,'#e8c063')}if(a==='shootd'){const pl=((animT*1.4+v.id*.37)%1)<.6;R(v.fx>0?3:-1,2,1,6,'#6a4422');if(pl)R(v.fx>0?1:0,5,3,1,'#d8c8a0')}else if(a==='command'){const up=((animT*2)|0)%2;R(v.fx>0?3:-1,up?6:4,1,up?4:2,'#d0d4d8')}else if(v.armed&&dph){const o=dph===2?1:dph===3?-1:0,hx=v.fx>0?1+o:-3-o;R(hx,5,5,1,'#7a5a3a');R(v.fx>0?hx+5:hx-1,5,1,1,'#d0d4d8')}else if(!v.armed&&dph%2)R(v.fx>0?3:-1,5,1,1,SK)
+  else if(v.armed){const th=a==='fight'&&((animT*6)|0)%2;R(v.fx>0?3+th:-1-th,2,1,8,'#7a5a3a');R(v.fx>0?3+th:-1-th,10,1,1,'#d0d4d8')}else if(a==='fight'&&((animT*6)|0)%2)R(v.fx>0?3:-1,4,1,1,SK);}
   if(jt==='tower')R(v.fx>0?3:-1,3,1,4,'#6a4422');
   if(a==='fight'&&jt!=='barracks'&&((animT*6)|0)%2)R(v.fx>0?3:-1,4,1,1,SK);
   if(v.hp!==undefined&&v.hp<hpMax(v))hpBar(c,sx,y-12*k,Math.max(0,v.hp)/hpMax(v),k);
@@ -1954,7 +1957,7 @@ function dawn(){const p=pop();const AF=FOOD.filter(r=>G.diet[r]);const types=AF.
   if(winter()&&CL().heat){const fn=Math.ceil(p/8*Math.max(1,CL().heat)),fg=take('furs',fn)+(total('furs')<fn?take('cloth',Math.max(0,fn-Math.floor(total('furs')))):0);G.furOK=fg>0&&fg>=fn*.5}else G.furOK=false;
   if(cnt('monastery')||total('beer')>0){const need=Math.ceil(p/5),got=take('beer',need);G.beerOK=got>0&&got>=need*.5}else G.beerOK=false;
   {const w=G.villagers.filter(v=>v.job).length,need=Math.ceil(w/12);G.toolsOK=need>0&&take('tools',need)>=need}
-  for(const f of[wagesDay,healDay,researchDay,nobleDay,tradeDay,admDay,eduDay,fleetDay,axDay,mineDay,charDay,computeQuarters,alleyScan,quarterDay,brainDay,worldDay,livingDay,hamletDay,relocateDay,militaryDay,treasuryDay,reqDay,religDay,pietyDay,feasts,lifeDay,threatDay,herdDay,nbLinkDay,statueDay,jewelDay,compDay,weatherDay,rainDay,cxDay,wallDay,armyDay])safe(f);
+  for(const f of[wagesDay,healDay,researchDay,nobleDay,tradeDay,admDay,eduDay,fleetDay,axDay,mineDay,charDay,computeQuarters,alleyScan,quarterDay,brainDay,worldDay,livingDay,hamletDay,relocateDay,militaryDay,treasuryDay,reqDay,religDay,pietyDay,feasts,lifeDay,threatDay,herdDay,nbLinkDay,statueDay,jewelDay,compDay,weatherDay,rainDay,cxDay,wallDay,armyDay,garrisonDay])safe(f);
   for(const v of G.villagers)if(!v.leaving)safe(()=>wishDay(v),'wishDay')}
 function forestAt(x,y){let n=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)if(inMap(x+i,y+j)&&G.treeK[idx(x+i,y+j)])n++;return n>=5}
 const deerCap=()=>Math.round(N*N/220);
@@ -3560,7 +3563,7 @@ function renderWorld(){const W=G.world,el=$('world');if(!W||el.hidden)return;con
    <p class="names"><span style="color:${OWC.p}">■</span> nous · <span style="color:${OWC.r}">■</span> ${capF(rv.n)} · <span style="color:${OWC.d}">■</span> dissidents. ${cols.length} colonie${cols.length>1?'s':''}${(G.exp&&G.exp.list.length)?' · '+G.exp.list.length+' caravane'+(G.exp.list.length>1?'s':'')+' sur les routes':''}${cv.length?' · convoi d’hier : '+cv.map(([r,n])=>n+' '+(r==='gold'?'or':rn(r))).join(', '):''}.</p></div><div class="wd">${d}</div></div>`;
   const mc=$('wmap');if(mc){drawWorldMap(mc);mc.onclick=e=>{W.sel=wPick(mc,e);renderWorld()};mc.onmousemove=e=>{const c=W.cells[wPick(mc,e)];mc.title=wVis(c)?(c.home?capName():c.n):'Terres inconnues'}}}
 function toggleWorld(){worldView()}
-function wagesDay(){const sol=G.villagers.filter(v=>isSoldier(v)||['tower','castle'].includes(jobType(v))).length;if(!sol)return;const pay=Math.min(Math.floor(G.gold),sol);G.gold-=pay;led('solde',-pay);if(pay<sol){for(const v of G.villagers)if(isSoldier(v))remember(v,'solde','Solde impayée',-10,2);toast('Le trésor est vide : la solde des soldats n’est pas payée !',1)}}
+function wagesDay(){const sol=G.villagers.filter(v=>isSoldier(v)||['tower','castle'].includes(jobType(v))).reduce((a,v)=>a+(RPAY[rankOf(v)]||1),0);if(!sol)return;const pay=Math.min(Math.floor(G.gold),sol);G.gold-=pay;led('solde',-pay);if(pay<sol){for(const v of G.villagers)if(isSoldier(v))remember(v,'solde','Solde impayée',-10,2);toast('Le trésor est vide : la solde des soldats n’est pas payée !',1)}}
 function foodProd(){const y=G.hist&&G.hist[0];return y?FOOD.reduce((a,r)=>a+(y.p[r]||0),0):999}
 function migration(){const free=housing()-occ(),hap=avgHappy();
   const at=attract();if(G.immig&&free>0&&at>=30&&!immigBlock()&&rnd()<at/100){const n=Math.min(free,hap>70?2:1);for(let k=0;k<n;k++){const e=edgeTile();spawnVillager(e%N+.5,((e/N)|0)+.5)}if(G.prime){const c=Math.min(Math.floor(G.gold),5*n);G.gold-=c;led('prime',-c)}toast(n>1?`${n} colons rejoignent ${G.name}.`:`Un colon rejoint ${G.name}.`)}
@@ -3764,7 +3767,7 @@ function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x"
     const BS="style=\"width:auto;padding:0 10px;font:18px 'Jersey 10',monospace\"";
     if(d.up&&b.built>=1){if(b.ul)h+=`<p class="names">${ic('shield')} ${d.up.name} : ${d.up.d}</p>`;else if(b.upg)h+=`<p class="st">Amélioration en cours — ${Math.floor(b.upg*100)} %</p>`;else{const ok=afford(d.up.cost);h+=`<div class="row"><button data-a="upgB" ${BS} ${ok?'':'disabled'}>Améliorer : ${d.up.name}</button></div><p class="names">${Object.entries(d.up.cost).map(([r,n])=>`${n} ${rn(r)}`).join(', ')} · ${d.up.d} Les bâtisseurs font les travaux.</p>`}}
     if(b.type==='armsdealer'&&b.built>=1)h+=mercHTML()+'<p class="names">Les caravanes paient ici armes et armures 60 % plus cher.</p>';
-    if(b.type==='barracks'&&b.built>=1)h+=mercHTML()+bhistHTML();
+    if(b.type==='barracks'&&b.built>=1)h+=garrisonHTML(b)+mercHTML()+bhistHTML();
     if((CXB.includes(b.type)||CXT[b.type])&&b.built>=1)h+=cxHTML(b);
     if(b.type==='hospice'&&b.built>=1){const pt=G.villagers.filter(v=>v.hosp===b.id);h+=`<p>Malades soignés : ${pt.length} / ${DEF.hospice.cap}</p><p class="names">${pt.map(v=>`${v.name} (${DIS[v.dis]?DIS[v.dis].n.toLowerCase():'blessé'})`).join(', ')||'Aucun pour l’instant.'}</p>`}
     if(b.type==='baths'&&b.built>=1&&b.workers.length)h+=`<p class="names">${b.on?'Les étuves sont chaudes.':'Plus de bois : les étuves sont froides.'}</p>`;
@@ -3783,7 +3786,7 @@ $('info').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!
   else if(k==='merc'&&sel&&sel.b){hireMercs()}
   else if(k.startsWith('hcomp:')){hireCompany(k.slice(6))}
   else if(k.startsWith('replay:')){replayOpen(+k.slice(7))}
-  else if(k==='cx'&&sel&&sel.b){cxUpgrade(sel.b)}
+  else if(k==='cx'&&sel&&sel.b){cxUpgrade(sel.b)}else if(k==='review'){reviewStart();renderInfo()}
   else if(k.startsWith('cmis:')){const [,i,m]=k.split(':');compMission(+i,m)}
   else if(k==='hier'){openHier();return}
   else if(k==='chainM'){openChains();return}
@@ -3932,7 +3935,7 @@ setTimeout(()=>{if(localStorage.getItem('royaume_hint')===null){hintMin=true;upd
 $('bDiff').onclick=()=>{G.diff.lvl=(G.diff.lvl+1)%4;if(!G.diff.lvl){G.foes=[];G.camps=[];G.alarm=0}diffLabels()};$('bFreq').onclick=()=>{G.diff.freq=(G.diff.freq+1)%3;diffLabels()};
 $('bSave').onclick=()=>{const k=G.slot||SLOTS[0];toast(save(k)?`Partie sauvegardée (emplacement ${SLOTS.indexOf(k)+1}).`:'Sauvegarde impossible : espace plein, supprimez un emplacement.',!G.founded)};
 const SLOTS=['royaume_v05','royaume_s2','royaume_s3','royaume_s4','royaume_s5'],AUTO='royaume_v05_auto';
-const VER='0.33';
+const VER='0.34';
 function slotMeta(k){try{const m=localStorage.getItem(k+'_m');if(m)return JSON.parse(m);const s=localStorage.getItem(k);if(!s)return null;const o=JSON.parse(s);return{n:o.name,d:o.day,p:(o.villagers||[]).length,c:(CLIM[o.clim]||CLIM.tempere).n}}catch(e){return null}}
 function snapThumb(){try{const c=document.createElement('canvas');c.width=192;c.height=120;const x=c.getContext('2d');x.imageSmoothingEnabled=false;const r=Math.max(192/cv.width,120/cv.height),w=192/r,h=120/r;x.drawImage(cv,(cv.width-w)/2,(cv.height-h)/2,w,h,0,0,192,120);return c.toDataURL('image/jpeg',.72)}catch(e){return null}}
 function saveMeta(kb){const W=G.world,nc=W?W.cells.filter(c=>c.own==='p'&&(c.city||c.i===W.home)).length:1;
@@ -4631,7 +4634,7 @@ function cxDay(){safe(cx2Day,'complexes');let s=0;for(const b of G.buildings){if
 /* v0.33 : complexes pour la caserne, le marché et le château */
 const cxD2=(name,w,h,cost,desc,att)=>({name,cat:'cx',att:[att],arad:5,max:1,w,h,cost,workers:0,bt:14,tier:0,desc});
 Object.assign(DEF,{
- cx_lice:cxD2('Cour d’entraînement',3,3,{wood:24,stone:8},'Une cour palissadée et des mannequins de paille où les soldats s’exercent.','barracks'),
+ cx_lice:cxD2('Cour d’entraînement',4,4,{wood:30,stone:8},'Une cour palissadée et des mannequins de paille où les soldats s’exercent.','barracks'),
  cx_armurerie:cxD2('Armurerie',2,2,{stone:30,planks:14},'On y range et répare lances, écus et cottes de mailles.','barracks'),
  cx_donjon:cxD2('Donjon',2,2,{stone:50,planks:16},'La tour maîtresse : le dernier refuge et l’orgueil de la garnison.','barracks'),
  cx_etals:cxD2('Rangée d’étals',3,2,{planks:20,wood:10},'Des échoppes couvertes de toiles où l’on vend de tout.','market'),
@@ -4642,7 +4645,7 @@ Object.assign(DEF,{
  cx_tour:cxD2('Tour d’honneur',1,1,{stone:30,planks:8},'Une haute tour élancée qui se voit de loin.','castle')});
 const BAR=(x0,y0,x1,y1,h,wall)=>({r:[x0,y0,x1,y1],h,roof:'none',wall,win:0});
 Object.assign(MODELS,{
- cx_lice:{parts:[BAR(.1,.1,2.9,.22,.4,'log'),BAR(.1,2.78,1.1,2.9,.4,'log'),BAR(1.9,2.78,2.9,2.9,.4,'log'),BAR(.1,.22,.22,2.78,.4,'log'),BAR(2.78,.22,2.9,2.78,.4,'log'),BAR(.9,1.3,1.05,1.45,.75,'log'),BAR(1.9,1,2.05,1.15,.75,'log')],ex:[{k:'hay',p:[.55,.6]},{k:'flag',p:[2.5,.5]}]},
+ cx_lice:{parts:[BAR(.1,.1,3.9,.22,.4,'log'),BAR(.1,3.78,1.5,3.9,.4,'log'),BAR(2.5,3.78,3.9,3.9,.4,'log'),BAR(.1,.22,.22,3.78,.4,'log'),BAR(3.78,.22,3.9,3.78,.4,'log'),BAR(.45,1.2,.58,1.33,.75,'log'),BAR(.45,2.4,.58,2.53,.75,'log')],ex:[{k:'hay',p:[.5,.55]},{k:'hay',p:[.5,3.3]},{k:'flag',p:[3.5,.5]}]},
  cx_armurerie:{parts:[{r:[.25,.25,1.75,1.75],h:.8,roof:'hip',rh:.45,wall:'stone',rc:'slate',door:1}],ex:[{k:'barrel',p:[.2,1.8]},{k:'barrel',p:[1.8,.3]}]},
  cx_donjon:{parts:[{r:[.3,.3,1.7,1.7],h:2.1,roof:'flat',wall:'stone',win:1,door:1},BAR(.3,.3,.6,.6,2.4,'stone'),BAR(1.4,.3,1.7,.6,2.4,'stone'),BAR(.3,1.4,.6,1.7,2.4,'stone'),BAR(1.4,1.4,1.7,1.7,2.4,'stone')],ex:[{k:'flag',p:[1,1],z:2.1}]},
  cx_etals:{parts:[{r:[.15,.4,.95,1.6],h:.42,roof:'awn',wall:'plank',rc:'clothR',win:0},{r:[1.1,.4,1.9,1.6],h:.42,roof:'awn',wall:'plank',rc:'clothY',win:0},{r:[2.05,.4,2.85,1.6],h:.42,roof:'awn',wall:'plank',rc:'clothB',win:0}],ex:[{k:'barrel',p:[1,1.85]},{k:'crates',p:[2,1.85]}]},
@@ -4711,8 +4714,8 @@ const GENT={strat:{n:'Stratège',d:'+20 % de force au combat'},intend:{n:'Intend
 const RVEPI=['le Boucher','l’Implacable','le Rusé','au Bras de fer','le Borgne','le Loup','la Hache'];
 const solLvl=x=>x>=300?3:x>=120?2:x>=40?1:0;
 const armies=()=>G.world?(G.world.armies=G.world.armies||[]):[];
-function packSol(v){return{name:v.name,male:v.male,age:v.age,traits:v.traits,armed:v.armed||0,armor:v.armor||0,steel:v.steel||0,bow:v.bow||0,cav:v.cav||0,merc:v.merc||0,xp:(v.sk&&v.sk.barracks)||0}}
-function unpackSol(p,tile,keepJob){const[x,y]=ti(tile),v=spawnVillager(x+.5,y+.5);Object.assign(v,{name:p.name,male:p.male,age:p.age,traits:p.traits||rollTraits(),armed:p.armed,armor:p.armor,steel:p.steel,bow:p.bow,cav:p.cav});v.sk=v.sk||{};v.sk.barracks=p.xp||0;ensureBrain(v);
+function packSol(v){return{gw:v.gw||0,rank:v.rank||'',name:v.name,male:v.male,age:v.age,traits:v.traits,armed:v.armed||0,armor:v.armor||0,steel:v.steel||0,bow:v.bow||0,cav:v.cav||0,merc:v.merc||0,xp:(v.sk&&v.sk.barracks)||0}}
+function unpackSol(p,tile,keepJob){const[x,y]=ti(tile),v=spawnVillager(x+.5,y+.5);Object.assign(v,{name:p.name,male:p.male,age:p.age,traits:p.traits||rollTraits(),armed:p.armed,armor:p.armor,steel:p.steel,bow:p.bow,cav:p.cav});v.sk=v.sk||{};v.sk.barracks=p.xp||0;v.gw=p.gw||0;v.rank=p.rank||'';ensureBrain(v);
   if(keepJob){const bk=G.buildings.find(b=>b.type==='barracks'&&b.built>=1&&b.workers.length<wmax(b));if(bk){v.job=bk.id;bk.workers.push(v.id);bk.want=Math.max(bk.want,bk.workers.length)}}v.hp=hpMax(v);return v}
 function wPathCells(a,b){if(a===b)return[];const W=G.world,prev=new Map([[a,-1]]),q=[a];while(q.length){const i=q.shift();if(i===b)break;for(const n of wadj(i))if(!prev.has(n)){prev.set(n,i);q.push(n)}}
   if(!prev.has(b))return null;const p=[];for(let i=b;i!==a;i=prev.get(i))p.unshift(i);return p}
@@ -4732,14 +4735,15 @@ function armyGo(A,to){const p=wPathCells(A.at,to);if(!p)return toast('Aucun chem
   if(p.some(i=>W.cells[i].own==='r')&&!rv.war&&!rv.dead){rv.war=1;rv.wd=G.day;rv.atk=G.day+3;rv.treaty=0;rv.att=Math.min(rv.att,-60);chron(`Nos troupes entrent sur les terres ${rvDu(rv.n)} : c’est la guerre !`,'sword')}
   toast(`${capF(aName(A))} marche vers ${cityName(to)} (${Math.ceil(p.length/aSpd(A))} jours).`)}
 function armyDisband(A,silent){const W=G.world,c=W.cells[A.at];W.armies=armies().filter(a=>a!==A);if(A.side==='r'){if(!W.rival.dead)W.rival.str+=A.n*.8;return}
-  if(A.at===curCell()){const t=edgeTile();for(const p of A.men)unpackSol(p,t,1);if(!silent)chron(`${capF(aName(A))} rentre à ${G.name} : ${A.men.length} soldats reprennent leur poste.`,'shield');if(A.sup>=2)addAny(FOOD.includes('bread')?'bread':FOOD[0],Math.floor(A.sup*.5))}
+  if(A.at===curCell()){const t=edgeTile();for(const p of A.men){const v=unpackSol(p,t,1);if(A.gen&&p.name===A.gen.name&&(p.gw||0)>=2&&!silent)safe(()=>triumphAsk(v,p.gw))}if(!silent)chron(`${capF(aName(A))} rentre à ${G.name} : ${A.men.length} soldats reprennent leur poste.`,'shield');if(A.sup>=2)addAny(FOOD.includes('bread')?'bread':FOOD[0],Math.floor(A.sup*.5))}
   else if(c&&c.own==='p'){for(const p of A.men){const pp={name:p.name,male:p.male,age:p.age,traits:p.traits};if(c.city)(c.add=c.add||[]).push(pp);else c.col.push(pp)}if(!silent)chron(`${capF(aName(A))} se dissout à ${cityName(c.i)} : ses ${A.men.length} hommes s’y installent.`,'flag')}}
+function genWin(A){const p=A.gen&&A.men.find(o=>o.name===A.gen.name);if(p)p.gw=(p.gw||0)+1}
 function armyHit(A,frac,winner){let dead=0;for(const p of A.men.slice())if(rnd()<frac){A.men=A.men.filter(o=>o!==p);dead++}else p.xp+=winner?20:10;
   if(A.gen&&!A.men.some(p=>p.name===A.gen.name)){const old=A.gen.name;pickGen(A);if(A.men.length)chron(`Le général ${old} est tombé. ${A.gen.name} prend le commandement.`,'x')}return dead}
 function bhAdd(title,win,us,them,dead,killed,themN){G.bhist=G.bhist||[];G.bhist.unshift({id:G.nid++,title,d:G.day,win:!!win,us,them,dead,killed,themN,rec:null});if(G.bhist.length>4)G.bhist.length=4}
 /* bataille hors de la ville courante : résolue sur la carte du monde */
 function armyClash(P,eStr,ctx){const ps=aStr(P)*(.8+rnd()*.4),es=eStr*(.8+rnd()*.4),win=ps>=es,r=es/Math.max(1,ps),n0=P.men.length;
-  const dead=armyHit(P,win?clamp(.06+.18*r,.04,.35):clamp(.25+.2*r,.25,.6),win);if(win)P.wins=(P.wins||0)+1;
+  const dead=armyHit(P,win?clamp(.06+.18*r,.04,.35):clamp(.25+.2*r,.25,.6),win);if(win){P.wins=(P.wins||0)+1;genWin(P)}
   const killed=Math.round((ctx.n||Math.round(eStr/5))*(win?clamp(.5+.3/r,.4,.9):clamp(.2/r,.1,.4)));
   bhAdd(ctx.title,win,n0,ctx.n||Math.round(eStr/5),dead,killed,ctx.themN);
   chron(`${ctx.title} : ${win?'victoire':'défaite'} de ${aName(P)}${dead?` (${dead} morts)`:''}.`,win?'shield':'x');toast(`${ctx.title} : ${win?'victoire !':'défaite…'}`,win?0:1);
@@ -4752,7 +4756,7 @@ function armyLive(A,c,ctx){const W=G.world,cur=W.cells[curCell()],from=W.cells[A
   cam.xT=G.fb.x;cam.yT=G.fb.y;cam.ZT=Math.max(cam.ZT,16);toast(`Bataille en vue : ${ctx.title} !`,1);return true}
 function armyBack(fb,win){const A=armies().find(a=>a.id===fb.army);const vs=G.villagers.filter(v=>v.army===fb.army);if(!A){for(const v of vs)v.army=0;return}
   A.men=vs.map(packSol);for(const v of vs){fire(v);G.villagers=G.villagers.filter(o=>o!==v)}A.live=0;A.menLive=null;
-  if(win){A.wins=(A.wins||0)+1;if(fb.cell!=null)A.at=fb.cell}else{A.path=[]}
+  if(win){A.wins=(A.wins||0)+1;genWin(A);if(fb.cell!=null)A.at=fb.cell}else{A.path=[]}
   if(A.gen&&!A.men.some(p=>p.name===A.gen.name)){const old=A.gen.name;pickGen(A);if(A.men.length)chron(`Le général ${old} est tombé. ${A.gen.name} prend le commandement.`,'x')}
   if(fb.rva){const R=armies().find(a=>a.id===fb.rva);if(R){if(win)armies().splice(armies().indexOf(R),1);else R.n=Math.max(1,Math.round(R.n*.6))}}
   if(!A.men.length){chron(`${capF(aName(A))} est anéantie.`,'x');G.world.armies=armies().filter(a=>a!==A)}}
@@ -4814,6 +4818,70 @@ function drawArmies(c,pt,lbl,u){const W=G.world;for(const A of armies()){if(A.si
     const n=A.side==='p'?A.men.length:A.n;for(let k=0;k<Math.min(5,Math.ceil(n/3));k++){const px=x-6*s+k*3*s;c.fillStyle='#1a1008';c.fillRect(px-s,y-3*s,3*s,4*s);c.fillStyle=col;c.fillRect(px-s+1,y-3*s+1,3*s-2,2*s)}
     if(cam.Z<4)lbl(`${A.side==='p'?(A.gen?A.gen.name.split(' ')[0]:''):'⚔'} ${n}`,x+4*s,y-15*s,12,A.side==='p'?'#cfe0ff':'#ffc0a8')}}
 
+/* ---------------- v0.34 : vie de garnison ---------------- */
+const RANKN={rec:['Recrue','Recrue'],sol:['Soldat','Soldate'],vet:['Vétéran','Vétérane'],ser:['Sergent','Sergente'],cap:['Capitaine','Capitaine']};
+const solXp=v=>(v.sk&&v.sk.barracks)||0;
+function rankOf(v){if(!isSoldier(v))return'';const b=getB(v.job);if(b&&b.capt===v.id)return'cap';if(v.rank==='ser')return'ser';const x=solXp(v);return x>=300?'vet':x>=40?'sol':'rec'}
+const rankName=v=>{const r=rankOf(v);return r?RANKN[r][v.male?0:1]:''};
+const RPAY={rec:1,sol:1,vet:1,ser:2,cap:3};
+function rankAura(v){if(!isSoldier(v))return 1;let m=1;for(const o of G.villagers){if(o===v||o.sick||o.inside||!isSoldier(o))continue;if(Math.abs(o.x-v.x)+Math.abs(o.y-v.y)>7)continue;const r=rankOf(o);if(r==='cap')return 1.2;if(r==='ser')m=1.1}return m}
+/* terrain d’exercice : la cour d’entraînement du quartier militaire, sinon le terrain d’entraînement */
+function drillGround(b){const L=G.buildings.find(o=>o.type==='cx_lice'&&o.par===b.id&&o.built>=1);if(L)return{x0:L.x+.75,y0:L.y+.4,x1:L.x+L.w-.35,y1:L.y+L.h-.35,tx:L.x+.5,ty:L.y+L.h/2,xp:2.5,o:L};
+  const [bx,by]=bc(b),D=G.buildings.filter(o=>o.type==='drillyard'&&o.built>=1).sort((p,q)=>Math.hypot(bc(p)[0]-bx,bc(p)[1]-by)-Math.hypot(bc(q)[0]-bx,bc(q)[1]-by))[0];
+  if(D&&Math.hypot(bc(D)[0]-bx,bc(D)[1]-by)<30){const wide=D.w>=D.h;return{x0:D.x+(wide?1.4:.35),y0:D.y+(wide?.35:1.4),x1:D.x+D.w-.35,y1:D.y+D.h-.35,tx:D.x+D.w-.3,ty:D.y+D.h-.3,xp:1.8,o:D}}return null}
+const drillOn=()=>G.time>.3&&G.time<.62&&!G.alarm&&!G.fb&&!(G.wx&&G.wx.k==='storm');
+const scrSign=(dx,dy)=>{const s=dx*CC-dy*SS;return s>=0?1:-1};
+function drillSlot(v,b){const g=drillGround(b);if(!g)return null;const M=b.workers.map(vById).filter(w=>w&&!w.sick&&!w.army&&!w.fbat).sort((p,q)=>p.id-q.id);if(!M.includes(v))return null;
+  const W=g.x1-g.x0,H=g.y1-g.y0,cx=g.x0+W/2,inst=M.find(w=>w.id===b.capt)||M.find(w=>w.rank==='ser'),A=M.filter(w=>w!==inst&&isArcher(w)),T=M.filter(w=>w!==inst&&!isArcher(w)),md=((G.time*24/1.5)|0)%2;
+  const tcx=cx,tcy=g.y0+.8+H*.25;
+  if(v===inst){const x=cx,y=g.y0+.18;return{x,y,fx:scrSign(tcx-x,tcy-y),act:'command',xp:g.xp*1.2}}
+  if(A.includes(v)){const i=A.indexOf(v),x=g.x1-.2,y=clamp(g.y1-.25-i*.5,g.y0+.2,g.y1-.2);return{x,y,fx:scrSign(g.tx-x,g.ty-y),act:'shootd',xp:g.xp,sh:[g.tx,g.ty]}}
+  const i=T.indexOf(v);
+  if(md===1&&T.length>=2){const p=i>>1,cols=Math.max(1,Math.floor(W/1.1)),bx=g.x0+(p%cols+.5)*W/cols,by=Math.min(g.y1-.15,g.y0+.85+Math.floor(p/cols)*.7),side=i%2?1:-1,mate=T[i^1];
+    const x=bx+side*.28,y=by;return{x,y,fx:mate?scrSign(-side,0):1,act:'spar',xp:g.xp*1.1}}
+  const cols=Math.max(2,Math.floor(W/.6)),x=g.x0+(i%cols+.5)*W/cols,y=Math.min(g.y1-.1,g.y0+.8+Math.floor(i/cols)*.55);return{x,y,fx:inst?scrSign(inst.x-x,inst.y-y):1,act:'drill',xp:g.xp}}
+function drillTry(v,b){if(!drillOn()||v.merc&&v.comp&&compOf(v.comp)&&compOf(v.comp).mis!=='garde')return false;const s=drillSlot(v,b);if(!s)return false;const d=Math.hypot(v.x-s.x,v.y-s.y);
+  if(d<.15){v.fx=s.fx;if(s.act==='shootd'){ARROWS.push({x0:v.x,y0:v.y,z0:.5,x1:s.sh[0]+(rnd()-.5)*.3,y1:s.sh[1]+(rnd()-.5)*.3,t:0});wait(v,1.6+rnd()*.6,'shootd',()=>gainXp(v,s.xp*.5));return true}
+    if(s.act==='command'&&rnd()<.25)bubble(v,'sword');wait(v,5+rnd()*2,s.act,()=>gainXp(v,s.xp));return true}
+  if(d<4){v.gl={x:s.x,y:s.y};return true}
+  const t=nearestTile(s.x,s.y,4,walk);if(t<0)return false;return goTo(v,t,()=>{v.gl={x:s.x,y:s.y}})}
+/* revue des troupes */
+function reviewStart(free){const bk=G.buildings.filter(b=>b.type==='barracks'&&b.built>=1);if(!bk.length)return;if(G.rev)return toast('Une revue est déjà en cours.',1);
+  if(!free){if((G.revD??-99)>G.day-5)return toast('Les troupes ont déjà défilé ces jours-ci.',1);if(G.gold<10)return toast('Il faut 10 or.',1);G.gold-=10;led('solde',-10)}
+  const c=G.buildings[0],e=entry(c),ex=e%N,ey=(e/N)|0,n=Math.max(3,G.villagers.filter(v=>isSoldier(v)&&!v.sick&&!v.army).length),cols=Math.min(8,Math.max(3,Math.ceil(n/3))),rows=Math.ceil(n/cols);let best=null,bd=1e9;
+  for(const [w,h] of[[cols,rows],[rows,cols]])for(let y=ey-9;y<=ey+9;y++)for(let x=ex-9;x<=ex+9;x++){let ok=1;for(let j=y;j<y+h&&ok;j++)for(let i=x;i<x+w;i++){if(!inMap(i,j)||!walk(idx(i,j))||G.bridge[idx(i,j)]){ok=0;break}}if(!ok)continue;const d=Math.hypot(x+w/2-ex,y+h/2-ey);if(d>=2&&d<bd){bd=d;best=[x,y,w,h]}}
+  const tiles=[];if(best){const[x,y,w,h]=best;for(let j=0;j<h;j++)for(let i=0;i<w;i++)tiles.push(idx(x+i,y+j))}else{const seen=new Set([e]),q=[e];while(q.length&&tiles.length<40){const t=q.shift();for(const d of[1,-1,N,-N]){const u=t+d;if(u<0||u>=N*N||seen.has(u))continue;seen.add(u);if(walk(u)){q.push(u);tiles.push(u)}}}}
+  G.rev={u:clock()+.2,tiles,i:0,c:[...bc(c)]};G.revD=G.day;for(const v of G.villagers)if(isSoldier(v)&&!v.sick&&!v.army&&!v.fbat){interrupt(v);v.revT=-1}
+  chron(`Grande revue des troupes sur la place de ${G.name}.`,'flag');toast('Les troupes se rassemblent pour la revue !')}
+function reviewTry(v){const R=G.rev;if(!R)return false;if(clock()>R.u){reviewEnd();return false}if(v.revT==null||v.revT<0){v.revT=R.tiles[R.i++%Math.max(1,R.tiles.length)]??-1;if(v.revT<0)return false}
+  if(tileOf(v)!==v.revT){if(!goTo(v,v.revT)){v.revT=null;return false}return true}v.fx=scrSign(R.c[0]-v.x,R.c[1]-v.y);wait(v,3,rankOf(v)==='cap'?'command':'parade');return true}
+function reviewEnd(){const R=G.rev;if(!R)return;G.rev=null;let n=0;for(const v of G.villagers){v.revT=null;if(isSoldier(v)){n++;gainXp(v,8);remember(v,'revue','A défilé à la revue des troupes',6,3)}else if(v.age>=6&&rnd()<.6)remember(v,'revue','A vu défiler les soldats',4,2)}
+  G.prest=Math.min(100,(G.prest??30)+1);chron(`La revue s’achève : ${n} soldats ont défilé sous les vivats.`,'shield')}
+/* grades, retraites, anoblissements */
+function ennoble(v,why){v.noble=1;fire(v);v.rank='';G.prest=Math.min(100,(G.prest??30)+3);remember(v,'anobli','Anobli'+(v.male?'':'e')+' pour ses services',14,8);life(v,'Anobli'+(v.male?'':'e')+' : '+why);bubble(v,'crown');
+  for(const o of G.villagers)if(isSoldier(o)&&o!==v)remember(o,'exemple',`${v.name} a été anobli${v.male?'':'e'} : la carrière des armes mène loin`,4,3);chron(`${v.name} est anobli${v.male?'':'e'} et entre dans la noblesse de ${G.name} (${why}).`,'crown')}
+function retireAsk(v){const r=rankOf(v),t=RANKN[r][v.male?0:1].toLowerCase(),yrs=Math.round(solXp(v)/40),cast=G.buildings.some(b=>b.type==='castle'&&b.built>=1)||!!G.lord;
+  if(r==='rec'||r==='sol'){fire(v);v.vet=1;life(v,'Quitte l’armée');remember(v,'retraite','A raccroché son arme',4,3);chron(`${v.name}, ${v.age} ans, quitte l’armée.`,'shield');return}
+  askEvent(`La retraite d${/^[aeiouéè]/i.test(v.name)?'’':'e '}${v.name}`,`${v.name}, ${t} de ${v.age} ans, a servi ${G.name} durant ${Math.max(2,yrs)} campagnes. ${v.male?'Il':'Elle'} demande à se retirer.`,[
+   {l:'Une pension d’honneur (−20 or)',d:'Les soldats voient qu’on ne les oublie pas',ok:G.gold>=20,f:()=>{G.gold-=20;led('solde',-20);fire(v);v.vet=1;v.rank='';life(v,'Prend sa retraite avec une pension d’honneur');remember(v,'retraite','Retraite avec les honneurs',10,6);for(const o of G.villagers)if(isSoldier(o))remember(o,'pension',`Belle retraite pour ${v.name}`,4,3);chron(`${v.name} prend sa retraite avec une pension d’honneur.`,'heart')}},
+   {l:'L’anoblir (−40 or)',d:cast?'Entre dans la noblesse : prestige +3':'Il faut un château ou un seigneur',ok:cast&&G.gold>=40&&(r==='cap'||r==='vet'||r==='ser'),f:()=>{G.gold-=40;led('solde',-40);ennoble(v,'retraite de '+t)}},
+   {l:'Le garder encore',d:'Moral en baisse',f:()=>remember(v,'refus','On lui refuse sa retraite',-8,4)}])}
+function triumphAsk(v,w){const cast=G.buildings.some(b=>b.type==='castle'&&b.built>=1)||!!G.lord;
+  askEvent('Retour triomphal',`${v.name} ramène son armée à ${G.name} après ${w} victoires. Le peuple se presse aux portes pour voir le général.`,[
+   {l:'Organiser un triomphe (−30 or)',d:'Revue des troupes, joie et prestige',ok:G.gold>=30,f:()=>{G.gold-=30;led('solde',-30);G.prest=Math.min(100,(G.prest??30)+3);for(const o of G.villagers)remember(o,'triomphe',`A acclamé le triomphe de ${v.name}`,6,4);reviewStart(1)}},
+   {l:'Anoblir le général (−40 or)',d:cast?'Il quitte l’armée et entre dans la noblesse':'Il faut un château ou un seigneur',ok:cast&&G.gold>=40,f:()=>{G.gold-=40;led('solde',-40);ennoble(v,`${w} victoires à la tête de l’armée`)}},
+   {l:'Une simple poignée de main',d:'Il s’attendait à mieux',f:()=>remember(v,'ingrat','Ses victoires n’ont pas été saluées',-8,4)}])}
+function garrisonDay(){for(const b of G.buildings){if(b.type!=='barracks'||b.built<1)continue;const W=b.workers.map(vById).filter(w=>w&&!w.merc);if(!b.capt&&b.workers.length>=2){const c=b.workers.map(vById).filter(w=>w&&!w.sick).sort((p,q)=>solXp(q)+(q.armor?50:0)-solXp(p)-(p.armor?50:0))[0];if(c)b.capt=c.id}
+    const rest=W.filter(w=>w.id!==b.capt).sort((p,q)=>solXp(q)-solXp(p)),ns=W.length>=3?Math.max(1,Math.floor(W.length/4)):0;
+    rest.forEach((w,i)=>{const now=i<ns&&solXp(w)>=120;if(now&&w.rank!=='ser'){w.rank='ser';remember(w,'grade',`Promu${w.male?'':'e'} sergent${w.male?'':'e'}`,10,5);bubble(w,'shield');life(w,`Promu${w.male?'':'e'} sergent${w.male?'':'e'}`);chron(`${w.name} est promu${w.male?'':'e'} sergent${w.male?'':'e'}.`,'shield')}else if(!now&&w.rank==='ser')w.rank=''});
+    for(const w of W)if(w.id===b.capt&&w.rank==='ser')w.rank='';
+    if(b.capt&&b.capt!==b.captL){const c=vById(b.capt);if(c&&b.captL){chron(`${c.name} prend le commandement de la caserne : ${c.male?'capitaine':'capitaine'} !`,'crown');life(c,'Nommé'+(c.male?'':'e')+' capitaine');remember(c,'grade','Nommé capitaine',12,6)}b.captL=b.capt}}
+  for(const v of G.villagers){if(!isSoldier(v)||v.merc||v.reinf||v.army||v.sick)continue;if(v.age>=52&&(!v.retAsk||(v.age>=58&&v.retAsk<2))){v.retAsk=(v.retAsk||0)+1;retireAsk(v);break}}}
+function garrisonHTML(b){const W=b.workers.map(vById).filter(Boolean),BS="style=\"width:auto;padding:0 10px;font:18px 'Jersey 10',monospace\"",g=drillGround(b),c=vById(b.capt),S=W.filter(w=>w.rank==='ser'&&w.id!==b.capt);
+  return`<h4 style="margin:8px 0 2px">Garnison</h4><p class="names">${c?`Capitaine : <b>${c.name}</b>. `:''}${S.length?`Sergent${S.length>1?'s':''} : ${S.map(w=>w.name).join(', ')}. `:''}${W.filter(w=>rankOf(w)==='vet').length} vétéran(s), ${W.filter(w=>rankOf(w)==='rec').length} recrue(s). Solde : 1 or par soldat, 2 par sergent, 3 pour le capitaine. Un capitaine proche donne +20 % de dégâts, un sergent +10 %.</p>
+   <p class="names">${g?`Exercices chaque matin ${g.o.type==='cx_lice'?'dans la cour d’entraînement':'sur le terrain d’entraînement'}.`:'Sans cour ni terrain d’entraînement, les soldats s’exercent devant la caserne (moins d’expérience).'}</p>
+   <div class="row"><button data-a="review" ${BS} ${G.rev||(G.revD??-99)>G.day-5||G.gold<10?'disabled':''}>Passer les troupes en revue (10 or)</button></div>`}
+
 function cityInfoHTML(c){const o=c.city;if(!o||c.i===curCell())return'';const st=['wood','planks','stone'].map(r=>`${Math.floor(sTotal(o,r))} ${rn(r)}`).join(', '),fd=Math.floor(FOOD.reduce((a,r)=>a+sTotal(o,r),0)+o.buildings.reduce((a,b)=>a+(b.pan?Object.values(b.pan).reduce((x,y)=>x+y,0):0),0)),lg=o.bg&&o.bg.log?Object.entries(o.bg.log).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,6):[];
   const ap=o.ap||{on:1,buy:10},hb=Math.round(o.hapBG??60),B=(k,t,on)=>`<button data-wa="${k}" class="${on?'on':''}" style="width:auto;padding:2px 8px;margin:2px">${t}</button>`;
   return`<p style="margin-top:6px"><b>${o.name}</b> vit sans vous : ${cityPop(c)} habitants${o.hungry?' · <b style="color:#e8a070">famine</b>':''}.</p>
@@ -4847,7 +4915,7 @@ addEventListener('error',e=>{if(G)oops(e.error||e.message,'action')});
 resize();buildSprites();buildIcons();
 if(!load('royaume_v05_auto'))startNew();else toast(`Bon retour à ${G.name}.`);
 buildTabs();setSpeed(1);updateHint();updateHUD();
-window.__R={get G(){return G},nbWith,cx2Day,CXT,armyRaise,armyGo,armyDay,armyAct,armyHTML,armyClash,armyDisband,rivalMarch,rivalArmyArrive,aStr,armies,wPathCells,wallDrag,wallDay,wallHit,siegeStart,isWall,anyWall,cxUpgrade,cxStyle,cxPieces,cxDay,cxLv,weatherDay,rainDay,quake,erupt,springTide,tideTiles,volcTile,wxTick,hireCompany,compMission,startFieldBattle,fbEnd,fbTick,attackCell,replayOpen,get RP(){return RP},invasionAsk,campaignArmy,isArcher,startTourney,gamesTick,gamesFinish,ARENA,statueDay,jewelDay,artMerchant,drawStatue,stitchBorders,nbLinkDay,nbReinf,nbMarry,nbAwayThink,nbBack,nbWalker,newCityFrom,think,nbVisible,nbReach,entry,nbEnt,nbDet,nbPath,nbRoad,nbConvoy,nbAid,nbGo,nbPick,nbInfoHTML,nbLinkHTML,nbLinked,get NBVIS(){return NBVIS},get NBCV(){return NBCV},NBV,NBC,sceneDraw,genDeposits,mineDay,mineVein,depNear,mineHTML,prosHTML,ORE,reach,edgeTile,arrivalTile,charDay,charSetup,thought,lifeHTML,life,TRAITS,HAB,doHabit,axParentAt,axHTML,axAct,axDay,fleetCap,expCap,axN,axFor,takeFood,prodHTML,renderProd,toggleProd,prodAct,pZones,pBld,pFlows,get PV(){return PV},serial,saveMeta,renderSlots,get ERRS(){return ERRS},safe,shipBuild,fleetDay,pirDay,seaSend,seaIncident,fleetHTML,fleetAct,moored,portDock,get SEF(){return SEF},set SEF(v){SEF=v},siteList,siteMove,sitesHTML,eduDay,schoolGo,eduLvl,eduHTML,applyEdu,applyDrag,setTool,setDrag:(a,b)=>{drag={tool:1,a,b}},findPath,diagSegs,admDay,admHTML,admAct,assizes,mint,invest,invDay,setCharter,bookAct,chMul,bookMul,expDests,expSend,expTick,expMarket,expHome,expHTML,expAct,expPos,expIncident,get EXF(){return EXF},set EXF(v){EXF=v},cityDay,sTotal,cityPop,apFoodCap,pxDay,pxOf,contrDay,contrAcc,contrDel,fairDay,fairGo,carHTML,startProc,endProc,pilgDay,pilgTick,relicEvent,heresyEvent,religDay,flowAgg,get FLOWS(){return FLOWS},shopFor,mktHTML,foodDays,reqDay,reqCands,reqSpot,openReq,ownerTick,get evQ(){return evQ},worldView,buildWorldTex,wCellAt,camB,get WT(){return WT},VIEW,toggleView,vMatch,roadTodo,roadWork,openChains,mkCaravan,updateCaravans,waterPath,get ALLEY(){return ALLEY},alleyScan,redrawAll,taxDay,treasuryDay,takeLoan,repayLoan,extraTax,hasAdm,UPK,stew,stewardTick,stewNeeds,stewAdvice,jobPrio,FACT,factionsDay,facRequest,facOf,openHier,appointGov,govDay,govCands,fireGov,govHTML,DIS,infect,hospiceDay,hireMercs,militaryDay,wmax,healDay,lifeDay,openTree,treeLayout,setFollow,get follow(){return follow},actOf,spawnHouse,hamletDay,houseDemand,advice,computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,tryUpgrade,hcapL,qName,qRenameCult,cityThr,thrS,DEF,thumb,fireCov,startFire,updateFires,progress,spawnFoe,combatTick,phNeed,thrTrade,thrHTML,migration,cityDay,diffLabels,housing,resB,resPts,knowParts,houseNext,modelOf,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
+window.__R={get G(){return G},rankOf,rankName,rankAura,drillGround,drillSlot,drillTry,reviewStart,reviewEnd,garrisonDay,retireAsk,triumphAsk,ennoble,garrisonHTML,nbWith,cx2Day,CXT,armyRaise,armyGo,armyDay,armyAct,armyHTML,armyClash,armyDisband,rivalMarch,rivalArmyArrive,aStr,armies,wPathCells,wallDrag,wallDay,wallHit,siegeStart,isWall,anyWall,cxUpgrade,cxStyle,cxPieces,cxDay,cxLv,weatherDay,rainDay,quake,erupt,springTide,tideTiles,volcTile,wxTick,hireCompany,compMission,startFieldBattle,fbEnd,fbTick,attackCell,replayOpen,get RP(){return RP},invasionAsk,campaignArmy,isArcher,startTourney,gamesTick,gamesFinish,ARENA,statueDay,jewelDay,artMerchant,drawStatue,stitchBorders,nbLinkDay,nbReinf,nbMarry,nbAwayThink,nbBack,nbWalker,newCityFrom,think,nbVisible,nbReach,entry,nbEnt,nbDet,nbPath,nbRoad,nbConvoy,nbAid,nbGo,nbPick,nbInfoHTML,nbLinkHTML,nbLinked,get NBVIS(){return NBVIS},get NBCV(){return NBCV},NBV,NBC,sceneDraw,genDeposits,mineDay,mineVein,depNear,mineHTML,prosHTML,ORE,reach,edgeTile,arrivalTile,charDay,charSetup,thought,lifeHTML,life,TRAITS,HAB,doHabit,axParentAt,axHTML,axAct,axDay,fleetCap,expCap,axN,axFor,takeFood,prodHTML,renderProd,toggleProd,prodAct,pZones,pBld,pFlows,get PV(){return PV},serial,saveMeta,renderSlots,get ERRS(){return ERRS},safe,shipBuild,fleetDay,pirDay,seaSend,seaIncident,fleetHTML,fleetAct,moored,portDock,get SEF(){return SEF},set SEF(v){SEF=v},siteList,siteMove,sitesHTML,eduDay,schoolGo,eduLvl,eduHTML,applyEdu,applyDrag,setTool,setDrag:(a,b)=>{drag={tool:1,a,b}},findPath,diagSegs,admDay,admHTML,admAct,assizes,mint,invest,invDay,setCharter,bookAct,chMul,bookMul,expDests,expSend,expTick,expMarket,expHome,expHTML,expAct,expPos,expIncident,get EXF(){return EXF},set EXF(v){EXF=v},cityDay,sTotal,cityPop,apFoodCap,pxDay,pxOf,contrDay,contrAcc,contrDel,fairDay,fairGo,carHTML,startProc,endProc,pilgDay,pilgTick,relicEvent,heresyEvent,religDay,flowAgg,get FLOWS(){return FLOWS},shopFor,mktHTML,foodDays,reqDay,reqCands,reqSpot,openReq,ownerTick,get evQ(){return evQ},worldView,buildWorldTex,wCellAt,camB,get WT(){return WT},VIEW,toggleView,vMatch,roadTodo,roadWork,openChains,mkCaravan,updateCaravans,waterPath,get ALLEY(){return ALLEY},alleyScan,redrawAll,taxDay,treasuryDay,takeLoan,repayLoan,extraTax,hasAdm,UPK,stew,stewardTick,stewNeeds,stewAdvice,jobPrio,FACT,factionsDay,facRequest,facOf,openHier,appointGov,govDay,govCands,fireGov,govHTML,DIS,infect,hospiceDay,hireMercs,militaryDay,wmax,healDay,lifeDay,openTree,treeLayout,setFollow,get follow(){return follow},actOf,spawnHouse,hamletDay,houseDemand,advice,computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,tryUpgrade,hcapL,qName,qRenameCult,cityThr,thrS,DEF,thumb,fireCov,startFire,updateFires,progress,spawnFoe,combatTick,phNeed,thrTrade,thrHTML,migration,cityDay,diffLabels,housing,resB,resPts,knowParts,houseNext,modelOf,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
 requestAnimationFrame(frame);
 }
 </script>

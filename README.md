@@ -3,6 +3,29 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.34 — vie de garnison
+
+- **Exercices visibles chaque matin**, dans la cour d'entraînement du quartier militaire (agrandie à 4×4) ou sur le terrain d'entraînement :
+  - le capitaine, ou à défaut un sergent, se tient face aux rangs et donne les ordres, épée levée ;
+  - les soldats s'alignent et portent des coups de lance en cadence ; toutes les heures et demie, ils passent aux duels deux à deux ;
+  - les archers tirent sur des cibles de paille, et l'on voit partir les flèches ;
+  - la cour d'entraînement donne plus d'expérience que le terrain d'entraînement. Sans l'un ni l'autre, les soldats s'exercent devant la caserne, comme avant.
+- **Grades** : recrue, soldat, vétéran, sergent et capitaine.
+  - Les meilleurs soldats sont promus sergents, environ un pour quatre ; le plus aguerri commande la caserne comme capitaine ;
+  - le sergent porte un plumet et un galon, le capitaine sa bannière ;
+  - au combat, un capitaine proche donne +20 % de dégâts, un sergent +10 % ;
+  - un sergent a +15 points de vie, un capitaine +30 ;
+  - la solde est de 1 or par soldat, 2 par sergent et 3 pour le capitaine ;
+  - les promotions sont annoncées dans la chronique et inscrites dans la vie des soldats.
+- **Revue des troupes** (fiche de la caserne, 10 or, une fois tous les 5 jours) : les soldats se rangent en carré sur la place, le capitaine en tête. À la fin, les habitants sont ravis, les soldats gagnent de l'expérience et le prestige monte.
+- **Retraite** : à 52 ans, un soldat quitte l'armée. Un sergent, un vétéran ou un capitaine demande sa retraite, et l'on choisit :
+  - une pension d'honneur ;
+  - l'anoblissement, s'il y a un château ou un seigneur ;
+  - le garder encore, ce qui lui pèse.
+
+  Les anciens soldats ne sont plus enrôlés.
+- **Généraux** : chaque victoire compte pour le général. S'il rentre en ville avec au moins deux victoires, c'est un **retour triomphal** : on peut organiser un triomphe avec revue des troupes, l'anoblir, ou lui serrer la main.
+
 ## Version 0.33 — murailles, armées en campagne et grands complexes
 
 - **Murailles et sièges** :
