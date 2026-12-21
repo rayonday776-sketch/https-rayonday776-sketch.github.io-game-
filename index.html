@@ -1460,16 +1460,22 @@ function work(v,b){const d=DEF[b.type],[cx,cy]=bc(b);const res=k=>{if(v.rt>=0)G.
   case 'edu':{const e=entry(b),go=()=>{v.inside=true;wait(v,10+rnd()*4,'teach')};if(tileOf(v)===e)go();else if(!goTo(v,e,go))wander(v,b,2);return}
   case 'research':{if(!G.res){b.status='Aucune recherche choisie (panneau Recherche)';return wander(v,b,2)}b.status='';const e=entry(b),go=()=>{v.inside=true;wait(v,8+rnd()*3,'study',()=>{if(G.buildings.includes(b))resStudy(v,b)})};
     if(tileOf(v)===e)go();else goTo(v,e,go);break}
-  case 'build':{const sites=siteList();
-    let blocked=0;
-    for(const s of sites){if(s.unr>clock()){blocked++;continue}
-      if(s.upg||ready(s)){const a=around(s).sort(()=>rnd()-.5).slice(0,4);let ok=false;for(const t of a.length?a:[entry(s)])if(goTo(v,t,()=>{v.site=s.id;wait(v,3,'build',()=>{v.site=0})})){ok=true;break}
-        if(ok){s.unrK=0;b.status='';return}s.unr=clock()+.2;s.unrK=1;blocked++;continue}
-      const r=missing(s);if(!r)continue;const src=sourceFor(r,v.x,v.y);if(!src)continue;if(!findPath(tileOf(v),entry(s))){s.unr=clock()+.2;s.unrK=1;blocked++;continue}const n=Math.min(6,s.need[r]-(s.got[r]||0)-(s.inb[r]||0));
+  case 'build':{const sites=siteList(),t0=clock();
+    /* v0.36 : équipes par chantier — 2 à 4 bâtisseurs par chantier, sur les 5 premiers chantiers praticables ; s'ils sont pleins, renfort sur ces mêmes chantiers */
+    const eng=s=>{let n=0;for(const o of G.villagers)if(o!==v&&(o.site===s.id||o.dest===s.id||(o.pend&&o.pend.s===s.id)||(o.bsite===s.id&&t0-(o.bsiteT||0)<.35)))n++;return n},mark=s=>{v.bsite=s.id;v.bsiteT=clock()};
+    let blocked=0,fullN=0;
+    for(let pass=1;pass<=2;pass++){let open=0;fullN=0;
+    for(const s of sites){if(open>=SITEWIN)break;if(s.unr>clock()){if(pass===1)blocked++;continue}
+      const full=eng(s)>=siteCap(s)*pass;
+      if(s.upg||ready(s)){open++;if(full){fullN++;continue}const a=around(s).sort(()=>rnd()-.5).slice(0,4);let ok=false;for(const t of a.length?a:[entry(s)])if(goTo(v,t,()=>{v.site=s.id;mark(s);wait(v,3,'build',()=>{v.site=0})})){ok=true;break}
+        if(ok){mark(s);s.unrK=0;b.status='';return}s.unr=clock()+.2;s.unrK=1;if(pass===1)blocked++;continue}
+      const r=missing(s);if(!r)continue;const src=sourceFor(r,v.x,v.y);if(!src)continue;open++;if(full){fullN++;continue}if(!findPath(tileOf(v),entry(s))){s.unr=clock()+.2;s.unrK=1;if(pass===1)blocked++;continue}const n=Math.min(6,s.need[r]-(s.got[r]||0)-(s.inb[r]||0));
       s.inb[r]=(s.inb[r]||0)+n;v.pend={s:s.id,r,n};
-      if(goTo(v,entry(src),()=>{v.pend=null;if(!G.buildings.includes(src))return;const a=Math.min(n,src.stock[r]||0);if(a<=0)return;src.stock[r]-=a;stat('c',r,a);v.carry=r;v.camt=a;v.dest=s.id})){s.unrK=0;b.status='';return}
-      v.pend=null;s.inb[r]-=n;s.unr=clock()+.2;s.unrK=1;blocked++}
-    if(!sites.length||blocked===sites.length){if(roadWork(v,b))return}
+      if(goTo(v,entry(src),()=>{v.pend=null;if(!G.buildings.includes(src))return;const a=Math.min(n,src.stock[r]||0);if(a<=0)return;src.stock[r]-=a;stat('c',r,a);v.carry=r;v.camt=a;v.dest=s.id;mark(s)})){mark(s);s.unrK=0;b.status='';return}
+      v.pend=null;s.inb[r]-=n;s.unr=clock()+.2;s.unrK=1;if(pass===1)blocked++}}
+    v.bsite=0;
+    if(!sites.length||blocked===sites.length||fullN){if(roadWork(v,b))return}
+    if(fullN){b.status='Équipes complètes sur les '+SITEWIN+' premiers chantiers';return wander(v,b,2)}
     b.status=blocked?'Chantier inaccessible : aucun chemin n’y mène':sites.length?'Matériaux introuvables dans les réserves':'Aucun chantier';return wander(v,b,2)}
   case 'wood':{if(noRoom('wood')){b.status='Réserves pleines';return wander(v,b,2)}const k=nearestTile(cx,cy,d.radius,i=>G.treeK[i]&&G.treeG[i]>=1&&!G.resv[i]);if(k<0){b.status='Plus d’arbres adultes à portée';return wander(v,b,2)}b.status='';res(k);
     goTo(v,k,()=>wait(v,4,'chop',()=>{if(G.treeK[k]&&G.treeG[k]>=1){G.treeG[k]=0;v.carry='wood';v.camt=3}res(-1)}));break}
@@ -3157,18 +3163,20 @@ function stewAdvice(){const S=stew(),need=stewNeeds();
   if(S.wood===1&&need.wood)return'Intendant : l’hiver approche et le bois de chauffage manque. Renforcez les bûcherons.';
   if(S.newb===1){const b=G.buildings.find(b=>b.doneD!=null&&G.day-b.doneD<=3&&b.built>=1&&b.workers.length<b.want);if(b&&!G.villagers.some(v=>!v.job&&v.age>=14&&!v.leaving&&!v.sick&&!v.noble))return`Intendant : « ${DEF[b.type].name} » attend ${b.want-b.workers.length} travailleur${b.want-b.workers.length>1?'s':''}. Retirez un poste ailleurs.`}
   return''}
+const SITEWIN=5,siteCap=b=>(b.w*b.h>=16?3:2)+(b.prio?1:0);
 const siteOrd=b=>b.ord??(b.prio?-1e7+b.id:b.id),siteList=()=>G.buildings.filter(b=>b.built<1||b.upg).sort((a,c)=>siteOrd(a)-siteOrd(c));
 function siteMove(id,d){const L=siteList(),i=L.findIndex(b=>b.id===id);if(i<0)return;const j=d==='top'?0:i+d;if(j<0||j>=L.length)return;const [b]=L.splice(i,1);L.splice(j,0,b);L.forEach((o,k)=>{o.ord=k;o.prio=k===0&&d==='top'&&o===b?1:o.prio&&o!==b?o.prio:0});if(d!=='top')b.prio=0}
 function sitesHTML(){const BS="style=\"width:auto;padding:0 7px;font:16px 'Jersey 10',monospace\"",S=siteList();
-  const bld=G.villagers.filter(v=>{const b=getB(v.job);return b&&DEF[b.type].kind==='build'}),on=id=>bld.filter(v=>v.site===id||v.dest===id||(v.pend&&v.pend.s===id)).length;
+  const bld=G.villagers.filter(v=>{const b=getB(v.job);return b&&DEF[b.type].kind==='build'}),on=id=>bld.filter(v=>v.site===id||v.dest===id||(v.pend&&v.pend.s===id)||(v.bsite===id&&clock()-(v.bsiteT||0)<.35)).length;
   let h=`<h3>Chantiers</h3><p class="st">${S.length?S.length+' en cours':'Aucun chantier'} · ${bld.length} bâtisseur${bld.length>1?'s':''}${bld.length?'':' — bâtissez une cabane de bâtisseurs'}</p>`;
   {const [a,b2]=roadTodo();if(a+b2)h+=`<p class="names">Chemins : ${a} case${a>1?'s':''} à empierrer${G.tier>=1?`, ${b2} à paver`:' (le pavage viendra avec le stade de village)'}. Les bâtisseurs s’en chargent case par case quand ils n’ont pas de chantier, avec la pierre des réserves (ils en gardent toujours 10 pour les chantiers).</p>`}
   if(!S.length)return h+'<p class="names">Choisissez un bâtiment dans le menu du bas pour ouvrir un chantier.</p>';
+  h+=`<p class="names">Les bâtisseurs se répartissent en équipes : 2 par chantier (3 pour les grands, +1 pour le prioritaire), sur les ${SITEWIN} premiers chantiers de la liste. Un chantier bloqué (matériaux absents, pas de chemin) est sauté au profit du suivant. S’il reste des bras, ils renforcent ces mêmes chantiers.</p>`;
   S.forEach((b,ix)=>{const d=DEF[b.type],need=b.upg?{}:b.need||{},tot=Object.values(need).reduce((a,n)=>a+n,0),got=Object.keys(need).reduce((a,r)=>a+Math.min(need[r],b.got[r]||0),0),
     mat=tot?got/tot:1,pc=Math.min(99,Math.round((b.upg||b.built)*100)),miss=Object.keys(need).filter(r=>(b.got[r]||0)<need[r]),w=on(b.id),lack=miss.filter(r=>total(r)<need[r]-(b.got[r]||0)-(b.inb[r]||0));
     h+=`<div class="site${b.prio?' pr':''}"><div class="need"><span><b style="color:#f0c860">${ix+1}${ix?'e':'er'}</b> · <b>${b.upg?'↑ ':''}${d.name}</b>${b.prio?' <span style="color:#f0c860">★</span>':''}</span><span>${pc} %</span></div>
     <div class="bar2"><i style="width:${Math.round(mat*100)}%;background:#8a6a3a"></i><i style="width:${pc}%;background:#d8b050"></i></div>
-    <p class="names">${miss.length?'Matériaux : '+miss.map(r=>`${ic(r)} ${b.got[r]||0}/${need[r]}`).join(' '):b.upg?'Agrandissement en cours':'Tous les matériaux sont livrés'}${w?` · ${w} au travail`:''}${b.unrK?' · <span style="color:#e8a070">inaccessible</span>':''}${lack.length?` · <span style="color:#e8a070">manque ${lack.map(r=>rn(r)).join(', ')} en réserve</span>`:''}</p>
+    <p class="names">${miss.length?'Matériaux : '+miss.map(r=>`${ic(r)} ${b.got[r]||0}/${need[r]}`).join(' '):b.upg?'Agrandissement en cours':'Tous les matériaux sont livrés'}${w?` · ${w}/${siteCap(b)} au travail`:''}${b.unrK?' · <span style="color:#e8a070">inaccessible</span>':''}${lack.length?` · <span style="color:#e8a070">manque ${lack.map(r=>rn(r)).join(', ')} en réserve</span>`:''}</p>
     <div class="row"><button data-a="sup" data-id="${b.id}" ${BS} ${ix?'':'disabled'} title="Monter">▲</button><button data-a="sdn" data-id="${b.id}" ${BS} ${ix<S.length-1?'':'disabled'} title="Descendre">▼</button><button data-a="sprio" data-id="${b.id}" ${BS} ${ix?'':'disabled'}>${ix?'Passer en 1er':'★ En premier'}</button><button data-a="sgo" data-id="${b.id}" ${BS}>Voir</button></div></div>`});
   return h+(S.length>1?'<p class="names">Les bâtisseurs vont au premier chantier prêt (matériaux livrés), puis au suivant : un chantier qui attend ses matériaux ne bloque pas la file.</p>':'')}
 function stewHTML(){const S=stew(),BS="style=\"width:auto;padding:0 8px;font:17px 'Jersey 10',monospace\"",need=stewNeeds();

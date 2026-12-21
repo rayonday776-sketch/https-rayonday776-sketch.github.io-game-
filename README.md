@@ -38,6 +38,7 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
   - pendant les jeux, « Accélérer ×4 » fait défiler combats et course quatre fois plus vite, et ce choix est retenu ;
   - « Passer » donne tout de suite le vainqueur, les paris et la réputation ;
   - dans le menu, « Jeux et tournois » se règle une fois pour toutes : spectacle complet, accélérés ×4 ou résultat direct.
+- **Équipes de chantier** : les bâtisseurs ne se jettent plus tous sur le même chantier. Ils forment des équipes de 2 (3 pour les grands bâtiments, +1 pour le chantier prioritaire) sur les 5 premiers chantiers de la liste ; un chantier bloqué est sauté au profit du suivant, et les bras en trop renforcent ces mêmes chantiers puis empierrent les chemins. La liste des chantiers affiche « 2/2 au travail ».
 
 ## Version 0.35 — convois, flottes et assauts en terre ennemie
 
