@@ -3,6 +3,27 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.32 — batailles en direct et complexes religieux
+
+- **Les batailles se livrent sur la carte, en direct** (la fenêtre de bataille séparée disparaît) :
+  - attaquer une région rivale fait marcher nos soldats vers la frontière de ce côté. L'armée ennemie y arrive en rangs, avec ses fantassins, ses archers et ses cavaliers, puis la mêlée se joue sous vos yeux ;
+  - un bandeau indique les forces encore debout des deux camps, avec les boutons « Voir » et « Sonner la retraite » ;
+  - une armée qui tombe à 30 % de ses effectifs rompt et s'enfuit ;
+  - face à une invasion, « livrer bataille en rase campagne » fait sortir l'armée hors de la ville. Si nous perdons, les survivants ennemis marchent sur la ville.
+- **Archers et cavaliers sur la carte** :
+  - les soldats d'une caserne dotée d'une archerie tirent à distance ;
+  - avec une écurie ou un maréchal-ferrant, les meilleurs soldats partent à cheval, et les cavaliers ennemis aussi sont montés ;
+  - les arbalétriers et les cavaliers des grandes compagnies de mercenaires prennent leur place dans les rangs.
+- **Revoir les batailles** : la fiche de la caserne liste les dernières batailles. Le bouton « Revoir » rejoue le combat vu de haut, depuis le contact entre les deux armées, avec pause, vitesse ×3 et retour au début.
+- **Complexes religieux** : un sanctuaire (chapelle, église, cathédrale, monastère) peut s'agrandir en trois niveaux. Chaque niveau ajoute un vrai bâtiment autour de lui, pave la cour et trace une enceinte basse. Le style suit la foi :
+  - chrétiens : parvis et calvaire, cloître, salle capitulaire (l'abbaye) ;
+  - islam : fontaine aux ablutions, minaret, madrasa ;
+  - judaïsme : jardin de la cour, maison d'étude, bain rituel ;
+  - bouddhisme : grande porte laquée, pagode à étages, dortoir des moines ;
+  - spiritualité bantoue : bois sacré, case du guérisseur, enclos des initiés ;
+  - traditions d'Afrique de l'Ouest : bois sacré, autel des ancêtres, case des masques.
+- **Effets de chaque niveau** : ferveur +0,15 par jour, rayon de foi +15 %, attractivité +2, un peu de prestige, et des pèlerins plus nombreux. Les habitants sont fiers du grand sanctuaire.
+
 ## Version 0.31 — arènes, batailles, mercenaires et climat
 
 - **Arènes propres à chaque culture**, une par ville, visibles seulement dans le menu de leur culture :
