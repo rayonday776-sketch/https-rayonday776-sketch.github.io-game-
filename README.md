@@ -3,6 +3,41 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
+## Version 0.31 — arènes, batailles, mercenaires et climat
+
+- **Arènes propres à chaque culture**, une par ville, visibles seulement dans le menu de leur culture :
+  - Europe : le **Colisée**, où des gladiateurs s'affrontent, épée et bouclier contre trident ;
+  - Afrique de l'Ouest : l'**arène de lutte**, au son des tambours, où le premier qui touche le sol perd ;
+  - Afrique bantoue : la **cour du bâton et des tambours** ;
+  - Asie : l'**arène de sumo**, où l'on gagne en poussant l'autre hors du cercle ;
+  - monde arabe : l'**hippodrome de la fantasia**, avec des courses de chevaux.
+- **De vrais combats** :
+  - la lice et les arènes accueillent un tableau de 4 ou 8 combattants, avec premier tour, demi-finale et finale ;
+  - chaque duel est animé : attaques, parades, coups encaissés, chutes, étincelles et poussière ;
+  - un bandeau donne les noms, la phase du tournoi et un bouton pour aller voir le combat, et des barres de vie s'affichent au-dessus des combattants ;
+  - au tournoi, les joutes se font en trois passes : les lances se brisent, et un cavalier désarçonné finit le combat à pied.
+- **Jeux des villes voisines** : on peut inviter les champions des villes voisines. Leurs habitants viennent à pied payer leur place, et une ville dont le champion gagne en est fière.
+- **Statues et bijoux visibles** : les statues produites par les ateliers sont dressées sur les places, en l'honneur du champion, du seigneur, d'un travailleur infatigable ou des fondateurs. Les notables, les champions et les mariées portent des bijoux (collier et boucle d'oreille).
+- **L'acier sert aux soldats** : un soldat armé reçoit une lame d'acier, qui le rend plus fort et plus résistant.
+- **Marchands d'art** :
+  - un marchand itinérant achète les bijoux et les statues à bon prix ;
+  - une nouvelle destination, la Cour de Sérénie, les réclame aussi ;
+  - les Foires de Champrel achètent l'acier.
+- **Compagnies de mercenaires** :
+  - trois tailles : petite bande (3 hommes), compagnie franche (6) et grande compagnie (12, avec cavaliers et arbalétriers) ;
+  - on les engage depuis la caserne ou le marchand d'armes ;
+  - chacune reçoit une mission : garder la ville, escorter les caravanes (risque de brigands divisé par 3), prendre d'assaut un camp de brigands, ou former l'avant-garde des batailles.
+- **Batailles rangées animées** : attaquer une région rivale ouvre un champ de bataille où fantassins, archers et cavaliers s'affrontent.
+  - Une armée qui perd 70 % de ses hommes prend la fuite.
+  - On peut accélérer la bataille, sauter au résultat ou sonner la retraite.
+  - Les morts et les blessés sont nos vrais habitants.
+  - Face à une invasion, trois choix : livrer bataille en rase campagne, défendre la ville, ou payer un tribut.
+- **Climat** :
+  - **pluie et orages** : la pluie fait pousser les champs et aide à éteindre les feux ; pendant un orage, la foudre peut frapper un clocher ou une maison ;
+  - **marées** : sur les cartes de bord de mer, la mer monte et descend deux fois par jour. La grande marée basse permet de ramasser des coquillages ; la grande marée haute abîme les réserves du rivage ;
+  - **séismes** : l'écran tremble, des murs se lézardent, des feux se déclarent, des habitants sont blessés ;
+  - **volcan** : sur les cartes de montagne, le plus haut sommet fume. Quand il entre en éruption, il projette des braises, couvre la ville de cendres, abîme les récoltes, puis rend les champs plus fertiles.
+
 ## Version 0.30 — frontières raccordées et villes liées
 
 - **Frontières raccordées** : une nouvelle ville bâtie à côté d'une ville existante prolonge son terrain. Rivières, forêts, montagnes et rochers continuent de l'autre côté de la frontière, puis rejoignent peu à peu le paysage propre à la région. Une rivière venue de la voisine rejoint nos eaux ou finit dans un étang ; une rivière coupée de notre côté est reliée à celle d'en face.
