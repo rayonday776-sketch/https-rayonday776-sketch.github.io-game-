@@ -5,9 +5,21 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.36.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.37.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.37 — le royaume, la fluidité, la guerre lisible
+
+- **Panneau Royaume** (bouton « Royaume » ou touche K) : toutes vos villes et colonies d’un coup d’œil (habitants, moral, jours de vivres, sans-emploi, chantiers, soldats, malades) avec les alertes en tête (famine, moral, maladie, ville en première ligne). Depuis chaque ligne : gouverner la ville, envoyer ou faire venir une ressource (10 à 100), y envoyer deux colons sans emploi ou en faire venir deux, lever une armée.
+- **Équilibrage des vivres** : une case à cocher dans le panneau Royaume. Chaque jour, les villes qui ont plus de 15 jours de vivres en envoient aux villes qui en ont moins de 5 (jusqu’à 30 par jour et par ville), avec convoi visible.
+- **Fluidité en ×10** : la simulation se coupe en pas plus longs quand on accélère et s’arrête à temps pour ne jamais geler l’image ; si l’ordinateur ne suit pas, la vitesse réelle s’affiche en orange (« réel ×6 »). Le calcul des chemins sait d’avance quand une case est inatteignable, l’eau ne s’anime qu’à l’écran, la sauvegarde automatique attend un moment calme. Les trajets longs déjà calculés sont réutilisés quelques secondes. Sur une grande ville (288 habitants, 206 bâtiments) : 55 images par seconde en ×10 et pire image divisée par deux environ.
+- **Maréchalerie** (onglet Élevage) : le maréchal-ferrant fait la tournée des enclos du rayon, soigne les bêtes malades en un jour, empêche la contagion d’un enclos à l’autre et repère souvent la maladie avant qu’elle ne se déclare.
+- **Malades visibles dans la rue** : de jour, les malades prennent l’air devant leur porte, teint pâle et gouttes de sueur (les pestiférés restent cloîtrés).
+- **Tous les métiers** : chaque travailleur va désormais à la réserve la plus proche **qu’il peut atteindre à pied** (un entrepôt isolé ne bloque plus personne) ; un entrepôt inatteignable ne fait plus marquer les chantiers « inaccessibles » ; les habitants se faufilent entre deux bâtiments qui se touchent par le coin.
+- **Filons pour le long terme** : environ 15 fois plus de minerai par filon — maigre 1 500 à 2 500, moyen 3 000 à 5 000, riche 6 000 à 9 000 (l’or et l’argent restent plus rares). Une mine tient désormais des dizaines de jours, voire des saisons entières. Les parties en cours sont converties au chargement, en gardant la même part restante.
+- **Statues variées** : chaque statue a son sujet (homme debout, femme drapée — pour une femme honorée —, cavalier pour un champion, lion couché, les deux fondateurs côte à côte, saint auréolé), sa matière (marbre, bronze vert-de-gris, pierre, bronze doré) et son socle (bas, haute colonne, gradins, bassin de fontaine qui coule). Les statues déjà dressées reçoivent les leurs.
+- **Guerre lisible** : à la déclaration de guerre, à l’approche d’une armée et sur la fiche du rival, une barre « Vos forces · Leurs forces », le détail (soldats armés, en armure, vétérans, tours, muraille, armées en campagne, soldats dans vos autres villes), un verdict et des conseils concrets. À la déclaration de guerre, on peut acheter la paix sur-le-champ.
 
 ## Correctifs 0.36b — bâtisseurs, maladies visibles, rival à votre mesure
 

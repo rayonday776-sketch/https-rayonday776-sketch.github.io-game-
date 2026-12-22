@@ -1,0 +1,44 @@
+---
+name: royaume-dev
+description: Méthode de travail sur « Royaume », le city-builder médiéval en un seul index.html (Canvas 2D, isométrique pixel art). À utiliser pour toute modification du jeu : nouvelle fonctionnalité, correctif, équilibrage, performance, nouvelle version.
+---
+
+# Royaume — méthode de développement
+
+## Le projet
+- Tout le jeu tient dans `index.html` : CSS, polices en base64 (`<style id="fonts">`), un seul gros `<script>` final. Pas de build, pas de dépendance.
+- À côté : `sw.js` (cache hors ligne, nom `royaume-vX.YY`), `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `README.md` (une section par version, la plus récente en haut).
+- Le joueur est francophone : textes du jeu, chroniques, README et messages en français, avec apostrophes typographiques (’) dans les chaînes du jeu.
+- Inspiration de genre (Foundation, Hallmoot pour les mécaniques) ; ne jamais recréer un jeu existant (nom, personnages, graphismes).
+
+## Repères dans le code
+- État : `G` (sauvegardé). `N=160` cases de côté, `DAY=150` secondes simulées par jour, `clock()=G.day+G.time`.
+- Boucle : `frame()` → `simStep(dt)` (pas de 1/20 s, 1/10 s à partir de ×5, budget de temps par image) → `updateTex()` + `render()`.
+- Minuteries de `simStep` : `slowTick` (1 s), `accH` (3 s), aube via `DAYQ`, `combatTick` (0,25 s), `nbTick` pour les villes voisines (échange `G` avec `nbSwap`).
+- Chemins : `findPath(s,t)` (A*, 8 directions), précédé de `canReach` (composantes connexes `walkComps`, en cache). `walk(i)`, `dgOK`, `dgP` pour les diagonales.
+- Recherches rapides : `vById`, `getB` (Map en cache). Ne pas faire `G.villagers.find` dans une boucle chaude.
+- Réserves : `sourceFor` / `storeFor` → la plus proche atteignable à pied (`nearestR`).
+- Bâtiments : `DEF` (nom, catégorie, coût, `kind` qui choisit le comportement dans `work(v,b)`), formes dans la table des modèles (`parts`, `ex`), noms de métier et couleurs dans les tables qui suivent `CATS`, enseignes dans `SIGN`.
+- Monde : `G.world` (`cells`, `own` 'p'/'r'/'d', `c.city` = ville empaquetée, `rival`), `cityName`, `cityPop`, `rTake`/`rGive` pour prendre ou donner dans n’importe quelle ville du joueur.
+- Dialogues : `askEvent(titre, html, [{l,d,ok,f}])`. Panneau latéral : `select({...})` + branche dans `renderInfo`, actions via `data-a`.
+- Tout ce que les tests touchent doit être exporté dans `window.__R` (ligne `gamesSkip,moveWhy,houseWhy,...`).
+
+## Boucle de travail
+1. Lire le code concerné avec `grep -n -o "motif.\{0,300\}" index.html` (les lignes sont très longues ; ne jamais afficher une ligne entière).
+2. Modifier par remplacements Python exacts avec vérification d’unicité (`assert s.count(a)==1`).
+3. Vérifier la syntaxe : extraire le dernier `<script>` puis `node --check` :
+   `python3 -c "s=open('index.html').read();i=s.rindex('<script>');j=s.index('</script>',i);open('chk.js','w').write(s[i+8:j])" && node --check chk.js`
+4. Tester avec Playwright (préinstallé) : voir `scripts/smoke.js`. Lancer avec des chemins absolus : `node smoke.js "$PWD/index.html" "$SCRATCH"`. Désactiver les événements (`G.opt.events=0`) ou répondre avec `R.answerEv(0)` pour qu’une fenêtre ne mette pas le jeu en pause.
+5. Regarder une capture d’écran pour tout ce qui est visuel.
+6. Relancer les anciens tests en tâche de fond avant chaque version ; chaque test affiche `ERRS []` quand tout va bien.
+
+## Performance
+- Mesurer avant d’optimiser : grande ville de test (≈ 300 habitants, 200 bâtiments), puis `requestAnimationFrame` réel à ×10 pendant 8 s (images par seconde, pire image, vitesse de jeu réelle).
+- Coupables habituels : boucles O(n²) sur les villageois, recalcul de toute la carte, `putImageData` plein écran, sérialisation de sauvegarde. Étaler sur plusieurs ticks, mettre en cache, limiter à la zone visible.
+
+## Sortir une version
+1. `VER`, `<title>Royaume — vX.YY</title>`, texte de l’écran titre, nom du cache dans `sw.js`, nom du fichier hors ligne dans le README.
+2. Section README « Version X.YY — … » en haut.
+3. Commit sur la branche de travail, push.
+4. Mettre à jour l’artefact du jeu (fichiers `index.html`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`) en repartant de sa version en ligne.
+5. Message final en français : ce qui change, ce qui reste à vérifier, plusieurs propositions pour la suite.
