@@ -44,6 +44,8 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 - **Portes de muraille** : la muraille bloque désormais vraiment le passage ; habitants et ennemis ne la franchissent que par les portes. Les portes sont bien visibles : deux tours crénelées, un passage pavé, des battants ouverts (fermés pendant une alerte) et une bannière. Toute portion de muraille sans porte en reçoit une d’office, au plus près du centre, y compris dans les parties déjà commencées. Pour percer une porte de plus, tracez un chemin à travers la muraille (3 pierres).
 - **Menu Aménagement compact** : les cartes n’affichent plus que la première phrase de leur description (le texte complet au survol). Dès qu’un outil ou un bâtiment est choisi, le menu se réduit à une simple barre de noms pour laisser voir le terrain.
 - **Battue aux loups** : depuis la caserne, « Lancer la battue » envoie tous les soldats valides traquer les loups sur toute la carte ; ils rentrent d’eux-mêmes une fois la forêt sûre, ou sur « Rappeler les soldats ».
+- **Tourner un bâtiment sur place** : bouton « ⟳ Tourner » dans la fiche de chaque bâtiment (ou touche R quand il est sélectionné), dépendances et pièces de complexe comprises ; si la place manque, il se cale à 1 ou 2 cases. Pendant la pose ou un déplacement, un bouton « ⟳ Tourner (R) » apparaît dans la barre d’aide. Correction : une pièce de complexe se comptait elle-même et refusait toute rotation.
+- **Galeries de mine** : une mine adossée à un massif atteint les filons découverts dans ce massif, jusqu’à 12 cases à travers la roche. Le prospecteur signale les filons enfouis dans la montagne.
 
 ## Version 0.35 — convois, flottes et assauts en terre ennemie
 
