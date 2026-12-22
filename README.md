@@ -9,6 +9,15 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
 
+## Correctifs 0.36b — bâtisseurs, maladies visibles, rival à votre mesure
+
+- **Bâtisseurs** : l’ordre de la liste des chantiers est respecté à la lettre, chaque bâtisseur prenant le premier chantier qui a encore de la place (2 par chantier, 3 pour les grands). Nouveau bouton **★ Urgent** : le chantier passe devant tout et reçoit jusqu’à 8 bâtisseurs, qui l’attendent sur place si ses matériaux sont en route. « Inaccessible » n’apparaît plus que si la cabane elle-même ne peut pas y aller : un bâtisseur coincé est dégagé au lieu de bloquer le chantier pour tous. Les messages disent la vraie raison (il manque tel matériau, matériaux en route, équipes complètes).
+- **Autres métiers** : les cases réservées (arbre, rocher, buisson, poste de pêche) par un villageois mort, parti ou réaffecté sont libérées automatiquement.
+- **Maladies visibles** : une marque flotte au-dessus des maisons touchées, à la couleur de la maladie (croix rouge pour la peste), avec des miasmes et le nombre de malades ; la fiche de la maison les nomme. Les malades dehors ont le teint verdâtre.
+- **Maladie du bétail** : elle dure plusieurs jours. Les bêtes malades sont ternies, entourées de mouches et ralenties, l’enclos produit moitié moins, des bêtes meurent et la maladie peut gagner les enclos voisins. L’herboriste la soigne.
+- **Rival** : sa force suit la taille de votre royaume (selon la difficulté) au lieu de grossir sans fin. Il s’étend moins vite, ménage vos frontières au début, et chaque paix ouvre une trêve de 30 jours.
+- **Mariages entre vos villes** : la ville qui perd l’époux voit arriver un colon qui reprend son métier.
+
 ## Version 0.36 — terroirs, contrats et registre des victoires
 
 - **Régions qui se fondent les unes dans les autres** : sur la carte, les climats voisins se mélangent au lieu de se couper net.
