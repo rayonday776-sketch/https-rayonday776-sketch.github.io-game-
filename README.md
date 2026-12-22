@@ -45,7 +45,7 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 - **Menu Aménagement compact** : les cartes n’affichent plus que la première phrase de leur description (le texte complet au survol). Dès qu’un outil ou un bâtiment est choisi, le menu se réduit à une simple barre de noms pour laisser voir le terrain.
 - **Battue aux loups** : depuis la caserne, « Lancer la battue » envoie tous les soldats valides traquer les loups sur toute la carte ; ils rentrent d’eux-mêmes une fois la forêt sûre, ou sur « Rappeler les soldats ».
 - **Tourner un bâtiment sur place** : bouton « ⟳ Tourner » dans la fiche de chaque bâtiment (ou touche R quand il est sélectionné), dépendances et pièces de complexe comprises ; si la place manque, il se cale à 1 ou 2 cases. Pendant la pose ou un déplacement, un bouton « ⟳ Tourner (R) » apparaît dans la barre d’aide. Correction : une pièce de complexe se comptait elle-même et refusait toute rotation.
-- **Galeries de mine** : une mine adossée à un massif atteint les filons découverts dans ce massif, jusqu’à 12 cases à travers la roche. Le prospecteur signale les filons enfouis dans la montagne.
+- **Filons enfouis** : une mine adossée à un massif atteint par galerie (jusqu’à 20 cases) les filons découverts dans ce massif ou dans une cuvette inaccessible à pied. Quand plusieurs filons sont à portée, la fiche de la mine propose de choisir celui qu’on exploite (« (galerie) » pour ceux atteints sous la roche). L’outil Chemin peut aussi tailler un passage dans la montagne : 4 pierres par case de roche. Le prospecteur signale les filons inaccessibles et la marche à suivre.
 
 ## Version 0.35 — convois, flottes et assauts en terre ennemie
 
