@@ -40,6 +40,8 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
   - dans le menu, « Jeux et tournois » se règle une fois pour toutes : spectacle complet, accélérés ×4 ou résultat direct.
 - **Équipes de chantier** : les bâtisseurs ne se jettent plus tous sur le même chantier. Ils forment des équipes de 2 (3 pour les grands bâtiments, +1 pour le chantier prioritaire) sur les 5 premiers chantiers de la liste ; un chantier bloqué est sauté au profit du suivant, et les bras en trop renforcent ces mêmes chantiers puis empierrent les chemins. La liste des chantiers affiche « 2/2 au travail ».
 - **Maisons prioritaires** : les maisons lancées dans la zone résidentielle passaient après tous les autres chantiers et pouvaient ne jamais être bâties. Elles passent désormais toujours en premier. Quand il n’y a plus de logement libre, l’attractivité dit pourquoi aucune maison ne se lance : pas de zone, zone pleine, moins de 12 bois, pas de bâtisseur.
+- **Optimisation** : la simulation est environ 3 fois plus rapide (bâtiments et habitants retrouvés par index, animaux par grille, besoins des maisons calculés une fois). Les routines du jour ne tombent plus toutes à l’aube : elles sont étalées sur les instants suivants. La sauvegarde automatique a lieu au plus toutes les 45 secondes, et toujours quand on quitte ou cache la page. Les bâtiments terminés sont dessinés une fois dans une image en cache : rendu environ 2 fois plus rapide dans une grande ville.
+- **Portes de muraille** : chaque tracé de muraille sans chemin reçoit d’office une porte au plus près du centre. Pour percer une porte de plus dans une muraille déjà bâtie, tracez un chemin à travers (3 pierres).
 
 ## Version 0.35 — convois, flottes et assauts en terre ennemie
 
