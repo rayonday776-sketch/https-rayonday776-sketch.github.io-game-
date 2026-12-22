@@ -800,7 +800,7 @@ function L2W(type,rot,lx,ly){const d=DEF[type],w=d.w,h=d.h;switch(rot){case 1:re
 const FRONT=[[0,1],[1,0],[0,-1],[-1,0]];
 let BIX=null,BIXa=null,BIXn=-1;const getB=id=>{const A=G.buildings;if(A!==BIXa||A.length!==BIXn){BIX=new Map();for(const b of A)BIX.set(b.id,b);BIXa=A;BIXn=A.length}return BIX.get(id)};
 const ti=i=>[i%N,(i/N)|0];
-function walk(i){return(G.ter[i]!==1||G.bridge[i])&&G.bld[i]===0&&!(G.hgt&&G.hgt[i])}
+function walk(i){return(G.ter[i]!==1||G.bridge[i])&&G.bld[i]===0&&!(G.hgt&&G.hgt[i])&&!(G.wallT&&(G.wallT[i]===1||G.wallT[i]===2))}
 function doorOf(type,x,y,rot){const d=DEF[type];const p=L2W(type,rot,d.w/2-.01,d.h+.5);return[Math.floor(x+p[0]),Math.floor(y+p[1])]}
 function entry(b){const [dx,dy]=doorOf(b.type,b.x,b.y,b.rot);if(inMap(dx,dy)&&walk(idx(dx,dy)))return idx(dx,dy);const a=around(b);return a.length?a[0]:idx(clamp(dx,0,N-1),clamp(dy,0,N-1))}
 function around(b){const out=[];for(let y=b.y-1;y<=b.y+b.h;y++)for(let x=b.x-1;x<=b.x+b.w;x++){if(x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h)continue;if(inMap(x,y)&&walk(idx(x,y)))out.push(idx(x,y))}return out}
@@ -4060,7 +4060,7 @@ function restoreG(o){
   for(const k of TA)o[k]=o.pk&&typeof o[k]==='string'?unpackA(k,o[k],ctor[k]||Float32Array):new (ctor[k]||Float32Array)(o[k]||N*N);for(const b of o.buildings){b.busy=0;b.inb={}}
   for(const v of o.villagers)if(v.carry&&v.dest){const t=o.buildings.find(b=>b.id===v.dest);if(t&&DEF[t.type].conv&&DEF[t.type].conv.o===v.carry)v.dest=0}
   G=o;if(!G.roadV){for(let i=0;i<G.road.length;i++)if(G.road[i])G.road[i]=3;G.roadV=1}if(!G.cult)G.cult='europe';setCult(G.cult);applyRelig();thumbsReset();rnd=mulberry(o.seed+o.day);if(!G.animals||!G.animals.length)initAnimals();if(!G.regions)computeRegions();G.chron=G.chron||[];G.foes=(G.foes||[]).map(f=>({...f,path:null}));G.camps=G.camps||[];G.car=(G.car||[]).map(c=>({...c,path:null}));G.diff=G.diff||{lvl:2,freq:1};G.clim=G.clim||'tempere';G.mapT=G.mapT||'classique';techInit();if(G.buildings.some(b=>b.type==='house'&&b.level>1))G.tech.etage=G.tech.etage||1;if(G.buildings.some(b=>b.type==='house'&&b.level>2))G.tech.urbanisme=G.tech.urbanisme||1;G.opt=G.opt||{revolt:1,feud:1,war:1,events:1};if(G.founded&&!G.world)setTimeout(initWorld,0);if(!G.quarters)computeQuarters();for(const r of FOOD)if(G.diet[r]===undefined)G.diet[r]=1;G.tourney=null;for(const v of G.villagers)ensureBrain(v);for(const a of G.animals)a.hunted=0;if(G.diet&&G.diet.meat===undefined)G.diet.meat=1;if(G.v<6){G.v=6;G.relig=null;G.piety=0;G.tithe=0;G.mass=null;G.lastMass=null;G.fest=0;G.beerOK=false}
-  if(o.cam){cam.x=o.cam.x;cam.y=o.cam.y;cam.th=cam.thT=o.cam.th;cam.Z=cam.ZT=o.cam.Z}initTex();tool=null;$('found').hidden=true;select(null);buildTabs();refreshMenu();updateHint();return true}
+  if(o.cam){cam.x=o.cam.x;cam.y=o.cam.y;cam.th=cam.thT=o.cam.th;cam.Z=cam.ZT=o.cam.Z}initTex();tool=null;$('found').hidden=true;select(null);buildTabs();refreshMenu();updateHint();safe(wallGates);return true}
 
 /* ---------------- plusieurs villes ---------------- */
 const GLOB=['v','world','gold','tech','tprog','know','res','rq','opt','diff','cult','relig','day','time','nid','chron','cur','exp','inv','vict'];
@@ -4789,19 +4789,25 @@ function cx2Day(){let mil=0,mkt=0,pal=0;for(const b of G.buildings){if(!CXT[b.ty
     else if(b.type==='castle'){pal+=l;G.prest=Math.min(100,(G.prest??30)+.1*l);if(rnd()<.2)for(const v of G.villagers)if(v.noble&&rnd()<.3)remember(v,'palais','Vit dans un palais digne de son rang',4,3)}}
   G.cxMil=mil;G.cxMkt=mkt;G.cxPal=pal}
 /* ---------------- v0.33 : murailles et sièges ---------------- */
-{const e=ZT.erase,d=ZT.demolish;delete ZT.erase;delete ZT.demolish;Object.assign(ZT,{wall:{name:'Muraille',icon:'shield',desc:'Glissez pour tracer un rempart (5 pierres par case). Là où il croise un chemin, une porte fortifiée s’ouvre ; chaque tracé sans chemin reçoit d’office une porte, au plus près du centre. Pour percer une porte de plus dans une muraille déjà bâtie, tracez simplement un chemin à travers (3 pierres). L’ennemi doit l’abattre au bélier ou l’escalader ; vos habitants passent par les poternes.'},erase:e,demolish:d})}
+{const e=ZT.erase,d=ZT.demolish;delete ZT.erase;delete ZT.demolish;Object.assign(ZT,{wall:{name:'Muraille',icon:'shield',desc:'Glissez pour tracer un rempart (5 pierres par case). Là où il croise un chemin, une porte fortifiée s’ouvre ; chaque tracé sans chemin reçoit d’office une porte, au plus près du centre. Pour percer une porte de plus dans une muraille déjà bâtie, tracez simplement un chemin à travers (3 pierres). Elle bloque le passage : habitants et ennemis ne la franchissent que par les portes. L’ennemi doit l’abattre au bélier ou l’escalader.'},erase:e,demolish:d})}
 const wallArr=()=>G.wallT||(G.wallT=new Uint8Array(N*N));
 const isWall=i=>{const t=G.wallT&&G.wallT[i];return t===2||t===3};
 const wallMax=i=>G.wallT[i]===3?200:260;
 const WMAT={europe:'stone',arabe:'sandst',asie:'stone',bantou:'log',ouest:'banco'};
 let FOEP=0;
+/* v0.36 : toute portion de muraille (d'au moins 3 cases) a au moins une porte : sinon on en perce une sur un tronçon droit, au plus près du centre */
+function wallGates(){const W=G.wallT;if(!W||!G.buildings[0])return 0;const [cx,cy]=bc(G.buildings[0]),seenW=new Uint8Array(N*N),isW=k=>W[k]===1||W[k]===2||W[k]===3||W[k]===5;let made=0;
+  for(let i=0;i<N*N;i++){if(!isW(i)||seenW[i])continue;const comp=[],st=[i];seenW[i]=1;let gate=false;
+    while(st.length){const k=st.pop();comp.push(k);if(W[k]===3||W[k]===5)gate=true;const x=k%N,y=(k/N)|0;for(let j=-1;j<=1;j++)for(let q=-1;q<=1;q++){const X=x+q,Y=y+j;if(!inMap(X,Y))continue;const m=idx(X,Y);if(!seenW[m]&&isW(m)){seenW[m]=1;st.push(m)}}}
+    if(gate||comp.length<3)continue;let best=-1,bd=1e9;for(const k of comp){const x=k%N,y=(k/N)|0,h=inMap(x-1,y)&&isW(idx(x-1,y))&&inMap(x+1,y)&&isW(idx(x+1,y)),v=inMap(x,y-1)&&isW(idx(x,y-1))&&inMap(x,y+1)&&isW(idx(x,y+1));if(!(h^v))continue;const d=Math.hypot(x+.5-cx,y+.5-cy);if(d<bd){bd=d;best=k}}
+    if(best<0)best=comp[comp.length>>1];W[best]=W[best]===1?5:3;G.road[best]=G.road[best]||1;dirty.add(best);made++}
+  return made}
 function wallDrag(tiles){const W=wallArr(),ok=tiles.filter(i=>G.ter[i]!==1&&!G.bld[i]&&!G.hgt[i]&&!G.bridge[i]&&!W[i]);if(!ok.length)return 0;const need=ok.length*5;
   if(total('stone')<need){toast(`Il faut ${need} pierres pour ${ok.length} cases de muraille (vous en avez ${Math.floor(total('stone'))}).`,1);return 0}take('stone',need);stat('c','stone',need);
   let g=0;for(const i of ok){if(G.road[i]){W[i]=5;g++}else W[i]=1;G.rock[i]=0;G.zone[i]=0;G.treeK[i]=0;G.berry[i]=0;G.crop[i]=-1;dirty.add(i)}
-  /* v0.36 : au moins une porte par tracé, au plus près du centre */
-  if(!g&&ok.length>=3&&G.buildings[0]){const [cx,cy]=bc(G.buildings[0]);const inner=ok.slice(1,-1);let best=inner[0],bd=1e9;for(const i of inner){const d=Math.hypot(i%N+.5-cx,((i/N)|0)+.5-cy);if(d<bd){bd=d;best=i}}if(best!=null){W[best]=5;G.road[best]=G.road[best]||1;g=1}}
+  {const ng=wallGates();g+=ng}
   toast(`Muraille : ${ok.length} cases en chantier${g?`, dont ${g} porte${g>1?'s':''}`:''} (−${need} pierres). Elle sera dressée demain.`);return ok.length}
-function wallDay(){const W=G.wallT;if(!W)return;let done=0,rep=0;G.wallHP=G.wallHP||{};
+function wallDay(){const W=G.wallT;if(!W)return;wallGates();let done=0,rep=0;G.wallHP=G.wallHP||{};
   for(let i=0;i<N*N;i++){const t=W[i];if(t===1||t===5){W[i]=t===1?2:3;done++}
     else if(t===4&&!G.alarm&&rep<4&&total('stone')>=4){take('stone',4);W[i]=2;rep++}}
   for(const k in G.wallHP){if(G.alarm)break;G.wallHP[k]=Math.min(wallMax(+k),G.wallHP[k]+40);if(G.wallHP[k]>=wallMax(+k))delete G.wallHP[k]}
@@ -4829,8 +4835,21 @@ function drawWall(c,i){const W=G.wallT,t=W[i],x=i%N,y=(i/N)|0,mat=WMAT[G.cult||'
     if(!scaf&&t===2)for(const s of[.25,.75]){const px=dx?(dx>0?cx+s*.5:x+s*.5):cx,py=dy?(dy>0?cy+s*.5:y+s*.5):cy;box(px-.07,py-.07,px+.07,py+.07,h,.14)}};
   const back=arms.filter(([dx,dy])=>dx*SS+dy*CC<0),front=arms.filter(a=>!back.includes(a));
   for(const a of back)armBox(a);
-  if(t===3||t===5){const hz=con(1,0)||con(-1,0);const P1=hz?[x+.02,y+.5-T-.04,x+.3,y+.5+T+.04]:[x+.5-T-.04,y+.02,x+.5+T+.04,y+.3],P2=hz?[x+.7,y+.5-T-.04,x+.98,y+.5+T+.04]:[x+.5-T-.04,y+.7,x+.5+T+.04,y+.98];
-    box(...P1,0,h+.25);box(...P2,0,h+.25);if(!scaf){box(hz?x+.02:x+.5-T,hz?y+.5-T:y+.02,hz?x+.98:x+.5+T,hz?y+.5+T:y+.98,h-.2,.3);if(G.alarm||G.foes.some(f=>f.rv||f.k==='bandit'))drawBox(c,{x0:hz?x+.3:x+.5-.05,y0:hz?y+.5-.05:y+.3,x1:hz?x+.7:x+.5+.05,y1:hz?y+.5+.05:y+.7,z0:0,hw:h-.2,wall:'plank',plain:1})}}
+  if(t===3||t===5){const hz=con(1,0)||con(-1,0)||!(con(0,1)||con(0,-1)),cx=x+.5,cy=y+.5,TT=T+.1;
+    /* passage pavé sombre sous la porte */
+    {const q=hz?[P(x+.28,cy-TT,0),P(x+.72,cy-TT,0),P(x+.72,cy+TT,0),P(x+.28,cy+TT,0)]:[P(cx-TT,y+.28,0),P(cx+TT,y+.28,0),P(cx+TT,y+.72,0),P(cx-TT,y+.72,0)];poly(c,q,'#4a3a2a','#2e2418')}
+    const shut=!scaf&&(G.alarm||G.foes.some(f=>f.rv||f.k==='bandit'));
+    const tw=hz?[[x-.04,cy-TT,x+.28,cy+TT],[x+.72,cy-TT,x+1.04,cy+TT]]:[[cx-TT,y-.04,cx+TT,y+.28],[cx-TT,y+.72,cx+TT,y+1.04]];
+    const tH=scaf?h:h+.55;
+    const parts=[];for(const r of tw)parts.push(['tw',r]);if(!scaf){parts.push(['lin',hz?[x+.28,cy-TT+.03,x+.72,cy+TT-.03]:[cx-TT+.03,y+.28,cx+TT-.03,y+.72]]);
+      if(shut)parts.push(['door',hz?[x+.28,cy-.04,x+.72,cy+.04]:[cx-.04,y+.28,cx+.04,y+.72]]);
+      else for(const k of[0,1]){const sgn=(hz?(-SS*0+CC):SS)>0?1:-1;parts.push(['door',hz?(k?[x+.66,cy,x+.71,cy+.34*sgn]:[x+.29,cy,x+.34,cy+.34*sgn]):(k?[cx,y+.66,cx+.34*sgn,y+.71]:[cx,y+.29,cx+.34*sgn,y+.34])])}}
+    const dep=r=>((r[0]+r[2])/2)*SS+((r[1]+r[3])/2)*CC;parts.sort((a,b)=>dep(a[1])-dep(b[1]));
+    for(const [k,r] of parts){const R2=[Math.min(r[0],r[2]),Math.min(r[1],r[3]),Math.max(r[0],r[2]),Math.max(r[1],r[3])];
+      if(k==='tw'){box(...R2,0,tH);if(!scaf)for(const [u,v] of[[0,0],[1,0],[0,1],[1,1]]){const px=R2[0]+.04+u*(R2[2]-R2[0]-.12),py=R2[1]+.04+v*(R2[3]-R2[1]-.12);box(px,py,px+.08,py+.08,tH,.12)}}
+      else if(k==='lin')box(...R2,h-.18,.36);
+      else drawBox(c,{x0:R2[0],y0:R2[1],x1:R2[2],y1:R2[3],z0:0,hw:h-.2,wall:'plank',plain:1})}
+    if(!scaf){const r=tw[0],fx=(r[0]+r[2])/2,fy=(r[1]+r[3])/2,a=P(fx,fy,tH+.12),b=P(fx,fy,tH+.62);seg(c,a,b,'#3a2a1a');const fl=Math.sin(animT*3+i)*.6;poly(c,[b,[b[0]+cam.Z*.32,b[1]+cam.Z*.08+fl],[b[0],b[1]+cam.Z*.16]],shut?'#c03a2a':'#2f5fa8')}}
   else if(!arms.length||arms.length>2||!(con(1,0)&&con(-1,0)||con(0,1)&&con(0,-1)))box(x+.5-T-.05,y+.5-T-.05,x+.5+T+.05,y+.5+T+.05,0,h+.12);
   for(const a of front)armBox(a);
   if(scaf){c.strokeStyle='#7a5a3a';c.lineWidth=Math.max(1,cam.Z/18);for(const [ox,oy] of[[.15,.15],[.85,.85]]){const A=P(x+ox,y+oy,0),B=P(x+ox,y+oy,.9);c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.stroke()}}
