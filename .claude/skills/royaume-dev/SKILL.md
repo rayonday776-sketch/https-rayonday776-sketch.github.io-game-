@@ -51,3 +51,10 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - **Textes sur la carte** : les dessiner sur le contexte de `labCtx()` (pleine résolution), jamais sur `ctx`, sinon ils sont flous.
 - **Architecture** : une partie de modèle peut porter `x:{corn,pil,arch,door,ban,clock,rose,cren,fin,pave…}` (voir `deco`), `base:1` (dessinée en premier), `top:1` (en dernier), `g:[x,y]` (ancre de profondeur) ; un décor `in:1` est caché par les murs.
 - **Soldats** : `isSoldier` est faux pour un habitant sans caserne ; sur une carte d'assaut le drapeau `v.sg` le remplace.
+
+## Repères ajoutés en 0.40
+
+- **Territoire** : `G.tm[case]` vaut 1 (à la ville), 0 (lisière, routes seulement), 2 (à une autre de nos villes, dessinée par elle), 3 (hors carte). Calculé par `terrFor`, tenu à jour par `terrSync`, jamais sauvegardé ; nul pendant un assaut. Le découpage unique est `regRas` (`curRas()`), partagé par la ville et la vue Royaume.
+- **Pas entre villes** : `ST()` (128 pour les nouveaux mondes, 160 pour ceux d'avant) et `MG()` (marge). Ne jamais écrire `N` pour un décalage entre villes. `W.pr` protège les terres bâties des anciennes parties.
+- **Chemins des chariots** : `rdField` (préfère les routes, pas de diagonale hors route), `nbPath(i)` (à sec) ou `nbPath(i,1)` (avec passerelles), `cvTrace` pose le chemin, `rdGate`/`rdGo` pour marchands et colons, `trPoly`/`trAt`/`trLine` pour la carte. Incrémenter `RDV` dès qu'une route change.
+- **Croissance** : `labor()` compte postes et sans-emploi, `laborPull` règle les arrivées, `growZone` ouvre des parcelles, `cityGrow` s'occupe des villes non gouvernées (`b.xw` = employés arrivés en notre absence).

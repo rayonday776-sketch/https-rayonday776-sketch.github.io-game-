@@ -5,9 +5,17 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.39.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.40.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.40 — des colons pour les emplois, des routes pour les convois, des régions pour les cartes
+
+- **La carte d’une ville a la forme de sa région.** Le contour est exactement celui de la vue Royaume : une frontière irrégulière, bornée en ville, au lieu d’un carré. On bâtit à l’intérieur ; seules les routes peuvent dépasser de quelques cases. Dans une nouvelle partie, les cartes de deux villes voisines se touchent le long de cette frontière, et rivières et forêts passent de l’une à l’autre. Les anciennes parties gardent tout ce qui est déjà bâti, peint ou tracé ; leurs frontières restent un peu plus droites.
+- **Les colons viennent pour travailler.** Les arrivées suivent les postes vides : fortes quand on cherche des bras, faibles quand tout est pourvu, nulles quand trop d’habitants sont sans emploi. Elles restent limitées chaque jour, par les logements et par les vivres. Le panneau Population montre emplois, sans-emploi, logements libres et la raison d’un arrêt ; la fiche d’un bâtiment dit pourquoi ses postes restent vides.
+- **Le bourg s’étend tout seul** quand des emplois attendent et que la zone résidentielle est pleine : l’intendant ouvre des parcelles près des maisons et des ateliers (réglage « Logements »).
+- **Vos autres villes grandissent aussi** en votre absence : elles emploient d’abord leurs sans-emploi, bâtissent des maisons avec leur bois, puis accueillent des colons. Personne ne les quitte.
+- **Le commerce suit les routes.** Plus de chariot qui coupe en diagonale à travers champs. S’il n’y a pas de route, le premier convoi trace un chemin de terre jusqu’à la ville voisine, avec une passerelle si une rivière barre le passage, et tous les suivants l’empruntent. Marchands étrangers et colons arrivent par une piste. Sur la carte du royaume, le trajet dessiné est le vrai.
 
 ## Version 0.39 — le royaume en temps réel
 
