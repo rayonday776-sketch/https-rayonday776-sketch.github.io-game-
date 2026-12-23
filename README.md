@@ -5,9 +5,17 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.46.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.47.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.47 — des armées qui marchent et campent, des gouverneurs à qui l’on donne un ordre
+
+- **L’armée ennemie se voit arriver.** Elle entre sur la carte de la ville en colonne, avec sa bannière et ses chariots, traverse le terrain et monte son camp : tentes à ses couleurs, pavillon, pieux, feu, puis échelles et engins.
+- **Rien à décider sur-le-champ.** Une ligne en haut de l’écran donne le délai avant l’assaut. Pendant le siège, vous continuez à jouer. Cliquez sur le camp pour voir ses forces et choisir : livrer bataille, sortir de nuit, payer, appeler une armée en renfort, ou tenir vos murs.
+- **Un siège qui vit.** Des fourrageurs sortent piller, la faim fait déserter, les caravanes ne passent plus. Une bataille perdue ou une retraite ne finit pas le siège. Un camp abandonné se pille.
+- **Vos armées font pareil.** Elles plantent leurs tentes devant la place ennemie. Chaque jour de siège affaiblit la garnison, qui tente des sorties et peut se rendre. Allez au camp quand vous voulez et choisissez l’assaut : bélier et échelles, bombardement, tous les engins, ou surprise de nuit par l’arrière.
+- **« Régler les doléances »** : un ordre à donner à un gouverneur, ou à tous d’un coup. Il commence par les demandes vitales, prend dans les réserves du royaume et achète ce qui manque, en laissant toujours 100 or au trésor. Il rend compte quand le cahier est vide, ou au bout de 20 jours.
 
 ## Version 0.46 — des villes qui vivent sans vous
 

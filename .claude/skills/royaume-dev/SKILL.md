@@ -117,3 +117,12 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - **Observation** : `obsSet(i)` et `nbClose` décident quelles villes se dessinent en détail.
 - **Routes** : `trSmooth` adoucit `trPoly` ; attelages `cartImg(genre,image)` / `drawCart`, navire `shipImg`.
 - Tests : t200 (jours, or, étiquette, mode ; or 1234 = royaume avancé), t201 (panneaux), t202 (colonie qui devient ville), t203 (durée, conquête), t204 (partie 0.45.1), t205 (charrettes en ville), map46 (carte des routes).
+
+## Repères ajoutés en 0.47
+
+- **Camp ennemi** : `G.host` (par ville) et ses soldats `foes` avec `st:'host', ho:1`. États march → camp → assault | battle | leave | ruin, menés par `hostTick`. L'armée du monde garde `A.sg={d0,t1}` ; `t1` = jour de l'assaut. `rivalArmyArrive` pose le siège, `rivalResolve` est l'ancien règlement immédiat (armée déjà sur place, guerre entre royaumes), `invasionAsk` sert de secours.
+- **Panneau** : `sel={host:1}`, `hostHTML`, `hostAct('sort'|'nuit'|'pay'|'see'|'aid:id')`. Bandeau `#hoB` par `hostHUD`.
+- **Nos sièges** : `siegeCamp(A,c)` pose `A.sg={c,d0,w,d}` (`w` = usure de la garnison, 0,4 au plus), `sgArmyDay` chaque jour, `armySee(A)` ouvre la carte de siège avec `SIEGE.prep`, `siegeOn('ram'|'bomb'|'tout'|'nuit')` lance l'assaut, `armyAuto(A)` le règle sans le montrer. Une armée qui assiège ne rentre jamais d'elle-même (`P.sg`).
+- **Dessin** : `campEls`, `campPush(O,C,K,vis)` (`vis` est locale à `sceneDraw`), `drawCampEl` type 18.
+- **Doléances sur ordre** : `c.gov.ord={d,ok,or,u,mis}`, `gdOrder(i)`, `gdAll()`, `gdRun(c)` chaque matin après `comDay`, `gdHTML`, `gdRealm`. Achats au prix `pxOf` +15 %, plancher `GDK`.
+- Tests : t210 (camp ennemi : attend, sort, nuit, paie, retraite, secours, ville, sauve), t211 (ordre aux gouverneurs), t212 (nos sièges : ram, nuit, bomb, attendre, auto, ville).
