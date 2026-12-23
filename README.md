@@ -5,9 +5,23 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.38.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.39.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.39 — le royaume en temps réel
+
+- **Un seul écran Royaume** (bouton « Royaume », touche M ou K, ou en dézoomant). L’ancienne carte du monde et l’ancien panneau Royaume ne font plus qu’un, avec six onglets : Régions, Économie, Commerce, Chantiers, Armées, Voisins. Le temps continue de couler : convois, routes et armées avancent sous vos yeux, et la vitesse se règle en haut à droite.
+- **Un seul commerce entre vos villes.** Envoi ponctuel, route régulière, entraide et matériaux de chantier passent tous par de vrais convois : chargement au dépôt par des porteurs, départ des chariots, trajet, déchargement, retour. On les suit en ville comme sur la carte. Rien n’apparaît plus d’un coup. Le même affichage sert au Royaume et au Bureau des expéditions (onglet « Entre nos villes »).
+- **Spécialités des villes**, tirées de ce qu’elles produisent et de leurs bâtiments : ville de pêche, agricole, forestière, de garnison, administrative… Naissante, reconnue ou renommée, une spécialité donne un bonus aux métiers concernés.
+- **Économie du royaume** : qui produit quoi, ce qui manque et où il y en a de trop, avec une route proposée en un clic, et ce qui se vend ou s’achète le mieux à l’étranger. Quatre politiques : aucune, entraide en vivres, développement intérieur, exportation.
+- **Chantiers du royaume** (onglet Chantiers). Neuf bâtiments nationaux qu’une ville seule ne peut pas bâtir : Bibliothèque nationale, Palais du Conseil, Hôtel des Monnaies, Hôtel-Dieu, Université royale, Arsenal royal, Grande Halle, Panthéon des Bâtisseurs, Grand Phare. On paie l’or et les matériaux, les travaux prennent plusieurs jours, et le bâtiment apparaît dans la ville à une place logique (quartier aisé pour la bibliothèque, loin des porcheries).
+- **Stimuler une filière** : pour le pain, la bière, le poisson, les armes… l’écran montre chaque étape, signale le maillon faible et permet d’ajouter une ferme, un moulin ou une boulangerie, qui se place toute seule, ou de verser une prime (+25 % pendant 8 jours).
+- **Place centrale** : le premier marché devient le marché central, avec une vue sur tous les stocks, la production, l’usage et les jours de réserve. Les suivants sont des succursales ; le nouvel **étal** (1 case) suffit aux petits besoins d’un coin de ville.
+- **Formation militaire** : cinq programmes (équilibré, mêlée, tir, endurance, discipline) avec des exercices visibles, des niveaux par soldat, et de grandes manœuvres.
+- **Soldats plus malins** : ils se regroupent avant d’affronter les pillards, se répartissent les cibles, gardent leur rang en bataille ; les archers reculent, les blessés se replient puis reviennent, et la garnison fait des rondes. Cinq ordres au combat : au capitaine, tenir, harceler, charger, se replier.
+- **Correctif important** : dans les assauts menés avec la garnison d’une ville, les soldats restaient figés sans combattre. Ils se battent de nouveau.
+- **Lisibilité et architecture** : tous les textes posés sur la carte sont nets (calque en pleine résolution). Les bâtiments nationaux ont colonnades, frontons, coupoles, horloges, statues et parvis ; cathédrale, églises, mairie, château, manoir et autres grands bâtiments reçoivent vitraux, corniches et flèches.
 
 ## Version 0.38 — la base militaire, le royaume gouverné par région
 

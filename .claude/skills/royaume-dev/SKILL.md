@@ -42,3 +42,12 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 3. Commit sur la branche de travail, push.
 4. Mettre à jour l’artefact du jeu (fichiers `index.html`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`) en repartant de sa version en ligne.
 5. Message final en français : ce qui change, ce qui reste à vérifier, plusieurs propositions pour la suite.
+
+## Repères ajoutés en 0.39
+
+- **Commerce entre nos villes** : tout passe par `cvSend(a,b,ressource,n,source)` ; ne jamais déplacer un stock d'une ville à l'autre directement. `cvTick` fait avancer, `cvVis` remplit `CVV` (ce qui est dessiné en ville), `drawTrade` dessine la carte.
+- **Écran Royaume** : `worldView(on,onglet)`, `renderWorld`, actions `data-kg` → `kgAct`. Plus de panneau `#realmV`.
+- **Chantiers du royaume** : `kSiteOf(type,ville)` choisit la place, `kOrder` commande, `kbTick` avance ; `b.kd` = chantier royal, `b.kw` = attend ses matériaux.
+- **Textes sur la carte** : les dessiner sur le contexte de `labCtx()` (pleine résolution), jamais sur `ctx`, sinon ils sont flous.
+- **Architecture** : une partie de modèle peut porter `x:{corn,pil,arch,door,ban,clock,rose,cren,fin,pave…}` (voir `deco`), `base:1` (dessinée en premier), `top:1` (en dernier), `g:[x,y]` (ancre de profondeur) ; un décor `in:1` est caché par les murs.
+- **Soldats** : `isSoldier` est faux pour un habitant sans caserne ; sur une carte d'assaut le drapeau `v.sg` le remplace.
