@@ -5,9 +5,19 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.43.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.44.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.44 — des soldats qui se battent vraiment, et des sièges
+
+- **Un vrai combat, homme contre homme.** Chaque soldat est articulé : il frappe, pare, contre, esquive, lève son bouclier, chancelle, tombe, se relève, recule ou s’enfuit. Neuf armes ont leur portée, leur vitesse et leurs points faibles : la lance arrête les chevaux, la masse enfonce les armures, la hache brise les boucliers. Le souffle, le moral et l’usure de l’armure comptent.
+- **L’angle compte** : +28 % de dégâts de flanc, +60 % dans le dos, et le bouclier n’y sert plus.
+- **Vous commandez la bataille.** Un panneau montre vos troupes et les leurs. Quatre plans tout prêts (de front, tenaille, marteau et enclume, défensif), ou troupe par troupe : qui attaquer, de quel côté, en quelle formation et à quelle allure. Clic sur une troupe pour la choisir, clic droit pour l’envoyer. « Au capitaine » laisse faire l’officier.
+- **Engins de siège** : bélier couvert, échelles, tour roulante, catapulte et trébuchet. L’atelier de siège les construit pour tout le royaume. Avant l’assaut, un conseil de guerre propose quatre façons d’attaquer, dont la surprise par l’arrière.
+- **Défense** : la baliste tire de gros traits, d’abord sur les engins. Les invasions peuvent venir avec bélier, échelles et catapulte. Cliquez un ennemi pour voir son arme et en faire la cible prioritaire.
+- **Armement de la caserne** : épées, lances, masses, piques, haches ou panaché, et arcs ou arbalètes.
+- **Champ de bataille choisi** : les armées se rencontrent dans un pré dégagé hors des maisons. Le récit d’une bataille montre les mêmes soldats.
 
 ## Version 0.43 — un seul monde : géographie, climat et météo
 

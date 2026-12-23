@@ -87,3 +87,12 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - **Anciennes parties** : `geoMig` ancre le monde sur les villes (`geo.fx`), `geoSeam` raccorde les lisières.
 - L'ancien `newGame(seed,clim,mapT,cult)` à quatre arguments reste pour les tests ; le jeu passe par `geoStart`.
 - Tests : t180 (type, graine), t181 (ancienne page en 4e argument).
+
+## Repères ajoutés en 0.44
+
+- **Soldat articulé** : `rigPose(p,q,w)` donne la pose, `rigImg(S,p,q,bk)` l'image (cache `RGC`), `warSpec(u)` la tenue, `warPose(u)` la pose du moment, `drawWar` le dessin.
+- **Combat** : `cbOf(u)` crée `u.cb` (arme, armure, souffle, moral, bouclier). `duel` choisit, `strike` règle parade, contre et angle, `hurt` applique. Armes dans `WPN`, dégâts dans `baseD` (facteurs différents en bataille rangée et en raid). `u.k` = ennemi, sinon habitant.
+- **Troupes** : `G.fb.gr` (groupes), ordres `g.ord`, `g.auto` = capitaine. `btInit`, `btTick`, `btAI`, `btUnit`. Temps des combats : `BTM` (secondes), jamais `clock()`.
+- **Sièges** : `ENG`, `engInit`, `engStep`, `siegePrep` (conseil) puis `siegeGo`. `BDK` = cases de rempart franchissables ; tout changement de `BDK` ou de `wallT` pendant un siège demande `WREV++`, sinon les composantes de `walkComps` sont périmées. En ville assiégée ces composantes sont à 4 voisins, comme A*.
+- **Pièges** : un défenseur dans une cour fermée est inatteignable (`engInit` le replace) ; une porte doit donner sur la place (`siegeMap`). Un nouveau `data-a` du panneau d'un bâtiment doit être ajouté à l'expression du clic de `$('info')`.
+- Tests : t190 (graine, effectif), t191 (engins, effectif, images, arrière, capitale), t192 (inv, brig, wolf), t193 (panneaux, sauvegarde ; ancienne page en 4e argument).
