@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Royaume — v0.45</title>
+<title>Royaume — v0.45.1</title>
 <meta name="claude:search" content="Royaume est un jeu de gestion et de construction de village médiéval dans le navigateur, en 2D isométrique façon pixel art avec rotation libre de la caméra. On choisit où fonder son village, on peint des zones résidentielles, on affecte bâtisseurs, bûcherons, pêcheurs, fermiers, meuniers et boulangers, on construit ponts, entrepôts et chaînes de production, et l'on traverse les saisons jusqu'à l'hiver enneigé. City-builder inspiré de Foundation.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2e2118">
@@ -319,7 +319,7 @@ body.out #bottom,body.out #quests,body.out #hint,body.out #bSites,body.out #bPro
 <div id="sys" hidden>
   <div class="panel">
     <h2>Royaume</h2>
-    <p>Chroniques d'un nouveau monde · version 0.45</p>
+    <p>Chroniques d'un nouveau monde · version 0.45.1</p>
     <button id="bResume">Reprendre</button>
     <button id="bSave">Sauvegarde rapide</button>
     <button id="bLoad">Sauvegardes…</button>
@@ -1124,7 +1124,7 @@ function discover(){if(!G.regions||rnd()>.2)return;for(const r of G.regions){if(
   r.name=nm;r.by=v.name;chron(`${v.name} baptise un lieu : « ${nm} ».`,r.k==='forest'?'wood':r.k==='rocks'?'stone':r.k==='mtn'?'mtn':r.k==='beach'?'flag':'fish');toast(`${first(v)} a baptisé « ${nm} ».`);return}}
 
 /* ---------------- affichage : masquer les noms, surligner une sélection ---------------- */
-const VIEW=Object.assign({vn:'all',rn:1,qn:1,tn:1,camps:1,bub:1,al:1,hb:'',fl:0,sign:1},(()=>{try{return JSON.parse(localStorage.getItem('royaume_view')||'{}')}catch(e){return{}}})());
+const VIEW=Object.assign({vn:'all',rn:1,qn:1,tn:1,vd:1,camps:1,bub:1,al:1,hb:'',fl:0,sign:1},(()=>{try{return JSON.parse(localStorage.getItem('royaume_view')||'{}')}catch(e){return{}}})());
 const VN={all:['Tous','#f3e6c4','Noms visibles de près, comme d’habitude.'],none:['Aucun','#f3e6c4','Seul l’habitant sélectionné garde son nom.'],imp:['Notables','#ffe28a','Nobles, chefs de faction et de clan, champions.'],
  sold:['Soldats','#f07a5a','Soldats et mercenaires.'],sick:['Malades','#a8e070','Ceux qui sont malades en ce moment.'],idle:['Sans emploi','#8ac0f0','Adultes sans métier.'],kids:['Enfants','#f0b0d0','Les moins de 14 ans.'],fam:['Famille','#d8a0ff','La famille de l’habitant sélectionné : conjoint, parents, enfants, frères et sœurs.']};
 const HB={food:'Nourriture',prod:'Production',store:'Stockage',serv:'Services',relig:'Religion',mil:'Militaire',elev:'Élevage',nob:'Noblesse',com:'Commerce',adm:'Administration',trouble:'En difficulté',noworker:'Sans ouvrier'};
@@ -1138,7 +1138,7 @@ function viewHTML(){const B=(a,v,cur,t)=>`<button data-va="${a}" data-vv="${v}" 
   return`<div class="th" style="display:flex;align-items:center"><h3 style="margin:0">Affichage</h3><button data-va="close" style="margin-left:auto">✕</button></div>
   <h4>Noms des habitants</h4><div class="row">${Object.entries(VN).map(([k,[t]])=>B('vn',k,VIEW.vn===k,t)).join('')}</div><p class="names">${VN[VIEW.vn][2]}${n?` · <b style="color:${VN[VIEW.vn][1]}">${n}</b> sur la carte, marqués d’un anneau.`:VIEW.vn==='fam'&&!(sel&&sel.v)?' Sélectionnez d’abord un habitant.':''}</p>
   <h4>Flux de marchandises</h4><div class="row">${T('fl','Montrer les trajets (dernier jour)')}</div>${VIEW.fl?flowHTML():'<p class="names">Qui porte quoi, d’où vers où : bûches vers l’entrepôt, blé vers le moulin, vivres vers le marché, paniers vers les maisons.</p>'}
-  <h4>Étiquettes de la carte</h4><div class="row">${T('rn','Lieux')}${T('qn','Quartiers')}${T('tn','Ville')}${T('camps','Camps')}${T('bub','Bulles')}${T('al','Alertes')+T('sign','Enseignes')}</div>
+  <h4>Étiquettes de la carte</h4><div class="row">${T('rn','Lieux')}${T('qn','Quartiers')}${T('tn','Ville')}${T('vd','Dessins des villes')}${T('camps','Camps')}${T('bub','Bulles')}${T('al','Alertes')+T('sign','Enseignes')}</div>
   <h4>Surligner des bâtiments</h4><div class="row">${B('hb','',!VIEW.hb,'Aucun')}${Object.entries(HB).map(([k,t])=>B('hb',k,VIEW.hb===k,t)).join('')}</div>${VIEW.hb?`<p class="names">${hn} bâtiment${hn>1?'s':''} surligné${hn>1?'s':''}, avec leur nom.</p>`:''}
   <p class="names">Touche V pour ouvrir ou fermer ce panneau. Vos réglages sont gardés.</p>`}
 function renderView(){const e=$('viewP');if(!e.hidden)e.innerHTML=viewHTML()}
@@ -4025,7 +4025,7 @@ function drawWorldMarks(c){if(!G.world||!G.founded||cam.Z>=6)return;const Wd=G.w
       if(o.sp&&o.exp&&cam.Z<2){if(o.own!=='r')lbl({wine:'vignes',spices:'épices',gold:'or'}[o.sp],x,y+16,11,'#f0c860')}}}
   if(cam.Z<2.2){
     if(g.sl){const[a,b]=P(ox+g.sl[0]*K,oy+g.sl[1]*K,0);lbl(g.sl[2],a,b,15,'rgba(220,232,245,.75)',1)}}
-  safe(()=>drawTrade(c,pt,lbl,u),'commerce');safe(()=>drawMig(c,pt,lbl,u),'colons');for(const f of PLK)f();if(cam.Z<1.7)for(const[o,x,y]of PL){const im=kTownImg((G.cult||'europe'),o.home?1:0,OWC.p),s=cam.Z<.75?1:1.5;if((o.col||[]).length||o.city||o.home||o.i===curCell())c.drawImage(im,Math.round(x-27*s),Math.round(y-9-39*s),54*s,42*s)}for(const q of PL)kgPlate(c,...q);safe(()=>drawArmies(c,pt,lbl,u),'armées');
+  safe(()=>drawTrade(c,pt,lbl,u),'commerce');safe(()=>drawMig(c,pt,lbl,u),'colons');for(const f of PLK)f();if(cam.Z<1.7&&VIEW.vd)for(const[o,x,y]of PL){const im=kTownImg((G.cult||'europe'),o.home?1:0,OWC.p),s=.5;if((o.col||[]).length||o.city||o.home||o.i===curCell())c.drawImage(im,Math.round(x-27*s),Math.round(y-9-39*s),54*s,42*s)}for(const q of PL)kgPlate(c,...q);safe(()=>drawArmies(c,pt,lbl,u),'armées');
   for(const e of(G.exp&&G.exp.list)||[]){const q=expPos(e);if(!q)continue;const Q=(x,y)=>P(ox+x*K,oy+y*K,0),[ax,ay]=Q(q.A[0],q.A[1]),[bx,by]=Q(q.B[0],q.B[1]);let[x,y]=Q(q.x,q.y);const byR=e.cell!=null&&e.cell!==e.o&&!e.ship;if(byR){const p=trAt(e.o,e.cell,q.f);[x,y]=P(p[0],p[1],0)}
     c.setLineDash([3,4]);c.lineWidth=2;c.strokeStyle='rgba(240,200,96,.8)';if(byR)trLine(c,e.o,e.cell);else{c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by)}c.stroke();c.setLineDash([]);
     if(e.cell==null){const[lx,ly]=Q(q.A[0]+(q.B[0]-q.A[0])*.78,q.A[1]+(q.B[1]-q.A[1])*.78);lbl(capF(e.dn)+' →',lx,ly-12,13,'#f0c860',1)}
@@ -4429,7 +4429,7 @@ setTimeout(()=>{if(localStorage.getItem('royaume_hint')===null){hintMin=true;upd
 $('bDiff').onclick=()=>{G.diff.lvl=(G.diff.lvl+1)%4;if(!G.diff.lvl){G.foes=[];G.camps=[];G.alarm=0}diffLabels()};$('bFreq').onclick=()=>{G.diff.freq=(G.diff.freq+1)%3;diffLabels()};
 $('bSave').onclick=()=>{const k=G.slot||SLOTS[0];toast(save(k)?`Partie sauvegardée (emplacement ${SLOTS.indexOf(k)+1}).`:'Sauvegarde impossible : espace plein, supprimez un emplacement.',!G.founded)};
 const SLOTS=['royaume_v05','royaume_s2','royaume_s3','royaume_s4','royaume_s5'],AUTO='royaume_v05_auto';
-const VER='0.45';
+const VER='0.45.1';
 function slotMeta(k){try{const m=localStorage.getItem(k+'_m');if(m)return JSON.parse(m);const s=localStorage.getItem(k);if(!s)return null;const o=JSON.parse(s);return{n:o.name,d:o.day,p:(o.villagers||[]).length,c:(CLIM[o.clim]||CLIM.tempere).n}}catch(e){return null}}
 function snapThumb(){try{const c=document.createElement('canvas');c.width=192;c.height=120;const x=c.getContext('2d');x.imageSmoothingEnabled=false;const r=Math.max(192/cv.width,120/cv.height),w=192/r,h=120/r;x.drawImage(cv,(cv.width-w)/2,(cv.height-h)/2,w,h,0,0,192,120);return c.toDataURL('image/jpeg',.72)}catch(e){return null}}
 function saveMeta(kb){const W=G.world,nc=W?W.cells.filter(c=>c.own==='p'&&(c.city||c.i===W.home)).length:1;
@@ -7354,10 +7354,10 @@ function kTownImg(cu,cap,col){const key=cu+cap+col;if(KTI[key])return KTI[key];c
   else{const H=(a,b,w=9,h=7)=>{box(a,b,w,h,'#c08850','#9a683a');for(let i=1;i<w-1;i+=3){R(a+i,b-h+1,1,1,O);R(a+i,b-h-2,1,1,'#c08850')}R(a+w/2-1,b-3,2,3,O)},Tw=(a,b,h)=>{for(let j=0;j<h;j++){const w=3+Math.round(j/h*4);R(a-w/2-1,b-h+j,w+2,1,O);R(a-w/2,b-h+j,w,1,'#c9925a');R(a+w*.15,b-h+j,w*.35,1,'#9a683a')}for(let j=3;j<h-1;j+=4){R(a-4,b-h+j,8,1,O)}R(a,b-h-2,1,2,'#f0e4c0')};if(cap){H(12,B-4,30,12);Tw(15,B-4,21);Tw(27,B-4,28);Tw(39,B-4,21);wall(B,'#b47e48',0);flag(33,B-18,11)}else{H(4,B-2);H(16,B-5,11,9);Tw(33,B-4,20);H(39,B-3);H(24,B,9,6);flag(8,B-10,9)}}
   KTI[key]=c;return c}
 /* territoires : chemins entre les villes d’un même royaume, villes, noms, fronts */
-function drawKings(c,pt,lbl,u,PL2){const Wd=G.world,seen=new Set(),z=cam.Z,sc=z<.75?1:z<2.2?1.5:2;c.setLineDash([3,3]);c.lineWidth=2;c.strokeStyle='rgba(222,196,140,.55)';c.beginPath();for(const o of Wd.cells)if(o.own==='r'&&wVis(o))for(const n of wadj(o.i)){const q=Wd.cells[n];if(n<o.i||q.own!=='r'||(q.k||1)!==(o.k||1)||!wVis(q))continue;const[a,b]=pt(o.i),[d,e]=pt(n);c.moveTo(a,b);c.quadraticCurveTo((a+d)/2+(b-e)*.12,(b+e)/2+(d-a)*.12,d,e)}c.stroke();c.setLineDash([]);
+function drawKings(c,pt,lbl,u,PL2){const Wd=G.world,seen=new Set(),z=cam.Z,sc=.5;c.setLineDash([3,3]);c.lineWidth=2;c.strokeStyle='rgba(222,196,140,.55)';c.beginPath();for(const o of Wd.cells)if(o.own==='r'&&wVis(o))for(const n of wadj(o.i)){const q=Wd.cells[n];if(n<o.i||q.own!=='r'||(q.k||1)!==(o.k||1)||!wVis(q))continue;const[a,b]=pt(o.i),[d,e]=pt(n);c.moveTo(a,b);c.quadraticCurveTo((a+d)/2+(b-e)*.12,(b+e)/2+(d-a)*.12,d,e)}c.stroke();c.setLineDash([]);
   const LBK=[],TB=Wd.cells.map(o=>[...pt(o.i),o.own==='r'||o.i===curCell()]);
-  for(const k of kLive()){const L=kCells(k).filter(wVis);if(!L.length)continue;for(const o of L){if(o.i===curCell())continue;const[x,y]=pt(o.i);if(x<-80||x>W+80||y<-60||y>H+60)continue;if(z<4.6){const im=kTownImg(k.cult,o.cap?1:0,k.col),w=im.width*sc,h=im.height*sc;c.imageSmoothingEnabled=false;c.drawImage(im,Math.round(x-w/2),Math.round(y-h+8*sc),w,h)}}
-    if(z<2.4){const cp=L.find(o=>o.cap)||L[0],[x,y]=pt(cp.i),im=kBan(k),s=1.5,nm=capF(k.n),fz=z<.8?14:16,q=hexRGB(k.col).map(v=>Math.round(v+(255-v)*.52));PL2.push(()=>{const w=nm.length*fz*.44+24,bad=(X,Y)=>{let n=0;const hit=(a,b,p,r,v)=>{const ox=Math.min(X+w/2,p+r)-Math.max(X-w/2,p-r),oy=Math.min(Y+10,b)-Math.max(Y-10,a);if(ox>0&&oy>0)n+=ox*oy*v};for(const[a,b,cap]of TB){hit(b+6,b+24,a,48,3);if(cap)hit(b-34*sc,b+6,a,24*sc,1)}for(const[a,b,v]of LBK)hit(b-10,b+10,a,v,3);return n};let bx=x,yy=y+32,bv=1e9;for(const[dx,dy]of[[0,32],[0,-46*sc],[0,48],[-60,34],[60,34],[-90,40],[90,40],[-110,0],[110,0],[-70,-46*sc],[70,-46*sc],[0,64],[-120,-46*sc],[120,-46*sc]]){const v=bad(x+dx,y+dy)+Math.hypot(dx,dy)*2;if(v<bv){bv=v;bx=x+dx;yy=y+dy}}LBK.push([bx,yy,w/2]);const x0=bx;lbl(nm,x0+9*s,yy,fz,`rgb(${q})`,1);const tw=c.measureText(nm).width;c.drawImage(im,Math.round(x0+9*s-tw/2-16*s),Math.round(yy-8*s),13*s,15*s);if(k.war){const w2=ICONIMG.sword;if(w2&&w2.complete&&w2.naturalWidth)c.drawImage(w2,x0+9*s+tw/2+4,yy-7,14,14)}})}}
+  for(const k of kLive()){const L=kCells(k).filter(wVis);if(!L.length)continue;for(const o of L){if(o.i===curCell())continue;const[x,y]=pt(o.i);if(x<-80||x>W+80||y<-60||y>H+60)continue;if(z<4.6&&VIEW.vd){const im=kTownImg(k.cult,o.cap?1:0,k.col),w=im.width*sc,h=im.height*sc;c.imageSmoothingEnabled=false;c.drawImage(im,Math.round(x-w/2),Math.round(y-h+6),w,h)}}
+    if(z<2.4){const cp=L.find(o=>o.cap)||L[0],[x,y]=pt(cp.i),im=kBan(k),s=1,nm=capF(k.n),fz=z<.8?14:16,q=hexRGB(k.col).map(v=>Math.round(v+(255-v)*.52));PL2.push(()=>{const w=nm.length*fz*.44+24,bad=(X,Y)=>{let n=0;const hit=(a,b,p,r,v)=>{const ox=Math.min(X+w/2,p+r)-Math.max(X-w/2,p-r),oy=Math.min(Y+10,b)-Math.max(Y-10,a);if(ox>0&&oy>0)n+=ox*oy*v};for(const[a,b,cap]of TB){hit(b+6,b+24,a,48,3);if(cap)hit(b-34*sc,b+6,a,24*sc,1)}for(const[a,b,v]of LBK)hit(b-10,b+10,a,v,3);return n};let bx=x,yy=y+32,bv=1e9;for(const[dx,dy]of[[0,30],[0,-46*sc],[0,48],[-60,34],[60,34],[-90,40],[90,40],[-110,0],[110,0],[-70,-46*sc],[70,-46*sc],[0,64],[-120,-46*sc],[120,-46*sc]]){const v=bad(x+dx,y+dy)+Math.hypot(dx,dy)*2;if(v<bv){bv=v;bx=x+dx;yy=y+dy}}LBK.push([bx,yy,w/2]);const x0=bx;lbl(nm,x0+9*s,yy,fz,`rgb(${q})`,1);const tw=c.measureText(nm).width;c.drawImage(im,Math.round(x0+9*s-tw/2-16*s),Math.round(yy-8*s),13*s,15*s);if(k.war){const w2=ICONIMG.sword;if(w2&&w2.complete&&w2.naturalWidth)c.drawImage(w2,x0+9*s+tw/2+4,yy-7,14,14)}})}}
   /* les fronts des guerres lointaines */
   for(const q in Wd.kr||{})if(Wd.kr[q].w&&z<3){const[a,b]=q.split('-').map(Number);for(const o of Wd.cells)if(o.own==='r'&&(o.k||1)===a&&wVis(o)&&!seen.has(q)){const n=wadj(o.i).find(i=>Wd.cells[i].own==='r'&&(Wd.cells[i].k||1)===b);if(n==null)continue;seen.add(q);const[x,y]=pt(o.i),[X,Y]=pt(n),im=ICONIMG.sword,f=1+Math.sin(animT*4)*.08;if(im&&im.complete&&im.naturalWidth){c.fillStyle='rgba(120,20,14,.75)';c.beginPath();c.arc((x+X)/2,(y+Y)/2,10*f,0,7);c.fill();c.drawImage(im,(x+X)/2-7*f,(y+Y)/2-7*f,14*f,14*f)}}}}
 /* une armée sur la carte : une petite troupe à la mode de son pays, sous sa bannière */

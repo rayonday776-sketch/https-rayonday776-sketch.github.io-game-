@@ -5,7 +5,7 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.45.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.45.1.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
 
@@ -20,6 +20,7 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 - **Ambassadeurs** : un habitant en poste dans une cour adoucit le roi, facilite les accords et prévient avant une guerre.
 - **Ligue contre le plus fort** : un royaume qui grossit trop, le vôtre compris, voit les autres s’unir contre lui.
 - **Une carte plus vivante** : couleurs, frontières, blasons, noms et villes dessinées dans le style de chaque culture, armées avec leurs soldats et leur bannière, routes entre les villes d’un même royaume, fronts des guerres lointaines. De près, les villes voisines ont l’architecture de leur peuple.
+- **0.45.1** : dessins des villes et blasons bien plus petits sur la carte, et un bouton pour les masquer (Affichage → Dessins des villes).
 - **Commerce** : chaque royaume connu devient une destination de caravane, avec ses propres achats et ventes.
 - **Anciennes parties** : votre rival garde ses terres et sa guerre en cours ; les autres royaumes apparaissent autour.
 
