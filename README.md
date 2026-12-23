@@ -5,9 +5,19 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.47.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.48.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.48 — les armées marchent sous vos yeux
+
+- **Une vraie colonne en route.** Une armée suit la route entre deux villes, homme par homme : bannière en tête, fantassins, archers, cavaliers, chariots derrière. On la voit avancer à tous les niveaux de zoom, de la vue des îles jusqu’à la rue.
+- **Suivre une armée.** Une ligne en haut de l’écran donne l’effectif, la destination et l’heure d’arrivée de chaque troupe en marche, la vôtre ou l’ennemie. « Suivre » y attache la caméra.
+- **Cliquer sur la troupe** ouvre sa fiche : soldats, tireurs, cavaliers, vivres. Vos armées peuvent faire halte, repartir ou faire demi-tour depuis l’endroit où elles sont.
+- **Le siège se voit de loin.** Le camp se dresse devant la ville assiégée, sur la carte aussi. L’armée ennemie entre chez vous là où sa colonne était, sans disparaître.
+- **Les armées vont plus vite** : environ un jour et quart d’une ville à sa voisine, contre deux auparavant.
+- **Un bilan à la fin de chaque combat** : victoire ou défaite, morts de chaque côté, et qui tient la place. Une garnison qui capitule le dit clairement.
+- **Corrigé** : les convois de votre ville n’apparaissent plus au milieu de la ville que vous assiégez.
 
 ## Version 0.47 — des armées qui marchent et campent, des gouverneurs à qui l’on donne un ordre
 

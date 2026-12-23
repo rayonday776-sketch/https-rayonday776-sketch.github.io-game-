@@ -126,3 +126,13 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - **Dessin** : `campEls`, `campPush(O,C,K,vis)` (`vis` est locale à `sceneDraw`), `drawCampEl` type 18.
 - **Doléances sur ordre** : `c.gov.ord={d,ok,or,u,mis}`, `gdOrder(i)`, `gdAll()`, `gdRun(c)` chaque matin après `comDay`, `gdHTML`, `gdRealm`. Achats au prix `pxOf` +15 %, plancher `GDK`.
 - Tests : t210 (camp ennemi : attend, sort, nuit, paie, retraite, secours, ville, sauve), t211 (ordre aux gouverneurs), t212 (nos sièges : ram, nuit, bomb, attendre, auto, ville).
+
+## Repères ajoutés en 0.48
+
+- **Colonnes** : `avFrame()` (à chaque image, avant le décor) remplit `AVO` (éléments à dessiner), `AVC` (hommes par armée, faux `foes` lissés par `avTo`) et `AVP` (tête de colonne). Position = `avG(A)` sur `trPoly` ; `A.mt` = heure du dernier `armyMove`.
+- **Arrêts** : `avStop(A)` = part de l'étape où la troupe s'arrête ; `avEnt(a,b)` = entrée dans la carte gouvernée. `A.halt` = halte. `avRoute(A,to)` calcule un nouveau chemin depuis l'endroit où l'armée se trouve (route ou siège).
+- **Dessin** : sous `LOWZ`, `drawArmies` sur le calque des repères ; au-dessus, `avPush` (type 19 de `sceneDraw`) et `avOut` hors de la carte. `miniMan`, `miniBan`, `miniCamp` sous le zoom 12 ; `drawFoe` ensuite.
+- **Suivi** : `avFollow(id)`, `fA`, `avCam`. Fiche `sel={mar:id}`, `avHTML`, `avAct('av:f|h|r|c:id')`.
+- **Bilan** : `warCard(win,titre,texte,{us,dead,them,killed},choix)`.
+- Pendant un assaut, `G` est la carte de siège mais `G.world` reste le vrai monde : tout calque lié au monde doit tester `G.siegeMap`.
+- Tests : t220 (armées à tous les zooms), t221 (suivi, fiche, demi-tour, siège vu de loin).
