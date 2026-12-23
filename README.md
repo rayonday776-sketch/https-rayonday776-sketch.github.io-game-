@@ -5,9 +5,21 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.40.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.41.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.41 — un gouvernement, des charges, des chantiers bien placés
+
+- **Un gouvernement** (Royaume, onglet Conseil). Chacun des neuf bâtiments nationaux donne une charge à pourvoir. Vous nommez un habitant de sa ville ; ses étoiles viennent de son âge, de ses études, de son métier et de son caractère, et montent avec le temps passé en charge. Il touche des gages, a une loyauté, peut démissionner ou mourir. Sans titulaire, le bâtiment garde seulement son ancien effet.
+  - **Hôtel des Monnaies** : le maître des monnaies envoie chaque matin des convois là où il manque quelque chose. On choisit la priorité et la réserve que chaque ville garde. Si personne n’a de surplus, il dit quoi bâtir et où.
+  - **Arsenal royal** : 30 soldats en plus des casernes, solde réduite de moitié, forges qui arment les recrues, conscription possible dans les autres villes.
+  - **Université royale** : une seconde recherche avance en même temps, et une cinquième époque de recherches s’ouvre.
+  - **Palais du Conseil** : titulaires, gouverneurs et seigneurs votent tous les 5 jours sur trois édits, selon leur caractère. Vous suivez le vote ou vous imposez, au prix de leur loyauté. Onze édits de 12 jours : taille, franchise, corvée, foire, aumône, quarantaine, semailles, mécénat, terre d’accueil, ban, routes.
+  - **Bibliothèque nationale** : un domaine de recherche favorisé et des manuscrits réguliers. **Hôtel-Dieu** : soins, prévention ou quarantaine. **Grande Halle** : un grenier royal qui secourt la ville affamée, et une foire du royaume. **Panthéon** : de grandes figures honorées, avec un avantage permanent chacune. **Grand Phare** : pêche, négoce ou escorte.
+- **Vingt nouvelles recherches** (43 en tout), dont dix réservées à l’Université royale. Plusieurs anciennes sont renforcées, dont la charpente, l’assolement, l’outillage et le studium.
+- **Emplacements proposés bien plus malins** : jamais sur une route, une zone, un champ ou contre un voisin, toujours une porte accessible à pied. Jusqu’à trois emplacements au choix, expliqués et visibles sur la carte avant de payer. Les demandes des habitants suivent les mêmes règles.
+- **Chantiers royaux et chantiers de la ville reliés** : commander un bâtiment déjà en chantier reprend ce chantier au lieu d’en ouvrir un second, et on peut confier un chantier en attente au royaume. Ce qui s’achève en votre absence reçoit des ouvriers et compte enfin dans la production.
 
 ## Version 0.40 — des colons pour les emplois, des routes pour les convois, des régions pour les cartes
 

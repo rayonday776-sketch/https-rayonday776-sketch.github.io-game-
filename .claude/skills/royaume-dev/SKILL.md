@@ -58,3 +58,13 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - **Pas entre villes** : `ST()` (128 pour les nouveaux mondes, 160 pour ceux d'avant) et `MG()` (marge). Ne jamais écrire `N` pour un décalage entre villes. `W.pr` protège les terres bâties des anciennes parties.
 - **Chemins des chariots** : `rdField` (préfère les routes, pas de diagonale hors route), `nbPath(i)` (à sec) ou `nbPath(i,1)` (avec passerelles), `cvTrace` pose le chemin, `rdGate`/`rdGo` pour marchands et colons, `trPoly`/`trAt`/`trLine` pour la carte. Incrémenter `RDV` dès qu'une route change.
 - **Croissance** : `labor()` compte postes et sans-emploi, `laborPull` règle les arrivées, `growZone` ouvre des parcelles, `cityGrow` s'occupe des villes non gouvernées (`b.xw` = employés arrivés en notre absence).
+
+## Repères ajoutés en 0.41
+
+- **Emplacements** : tout placement automatique passe par `siteCtx()` + `siteOK(X,type,x,y,rot,lv)` (jamais route, zone, champ ; porte accessible). `kSiteOf` met en cache et donne `.alts` ; `drawPrev` dessine l'aperçu dans `render`.
+- **Chantiers reliés** : `kOrder` reprend un chantier local du même type ; `kAdopt(i,id)` confie un chantier au royaume. Les bâtiments finis hors de notre présence portent `b.kn=1` et leur production passe par `kProd` (`o.kp`).
+- **Gouvernement** : `OFF[k]` décrit les neuf charges, `G.world.min[k]` leur titulaire, `mL(k)` ses étoiles (0 = vacant ou pas de bâtiment). Chaque matin `govDayAll` (dans `rbDay`) et `mintDay` (dans `realmBalance`). Actions `gv:` traitées par `govAct`, dans le Royaume comme dans la fiche du bâtiment.
+- **Effets** : passer par `govMul(type)` (métiers), `saleMul`, `sickMul`, `bldMul`, `armyMul`, `cvSlow`, `colMul`, `govTax` ; ne pas ajouter de `rbHas` épars.
+- **Recherches** : `m:['types',x]` = bonus de production, `r:1` = demande l'Université royale.
+- **Soldats** : `isBk(type)` = caserne ou arsenal royal ; ne plus tester `type==='barracks'` pour un garnisaire.
+- **Édits** : `EDIT[k]`, `edOn(k)`, `G.world.ed[k]` = jour de fin.
