@@ -5,9 +5,16 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.37.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.38.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.38 — la base militaire, le royaume gouverné par région
+
+- **La caserne devient une base militaire.** On pose d’abord la caserne, puis, dans l’ordre qu’on veut et à moins de 9 cases, les bâtiments de la base : armurerie, forge d’armures, cour d’exercice, champ de tir à l’arc, tours de guet (jusqu’à 4), marchand d’armes, réfectoire, infirmerie, donjon. Chacun a un vrai rôle et ses propres employés (l’armurerie et la forge d’armures travaillent 30 % plus vite dans la base). Le panneau de la caserne montre la base pièce par pièce, avec un bouton « Poser dans la base ». Les anciennes listes de dépendances qui affichaient « undefined » ont disparu, et l’ancienne « armurerie » décorative des parties en cours devient une vraie armurerie.
+- **Tout le personnel de la base compte comme soldats.** Armuriers, forgerons, guetteurs, marchands d’armes… prennent les armes dès que l’alarme sonne (+20 points de vie pendant l’attaque), touchent une solde, et pèsent dans la force du royaume. Ils restent à leur poste pendant les campagnes. Niveau de la base = nombre de bâtiments différents (jusqu’à 3) : +10 points de vie par niveau pour les soldats, +15 avec un donjon.
+- **Gouverner par région.** Chaque région reçoit une *vocation*, appliquée par son intendant ou son gouverneur quand vous êtes ailleurs : **Grenier** (vivres +30 %), **Ateliers** (bois, pierre, métaux, outils +30 %), **Garnison** (un sans-emploi s’engage à la caserne tous les 3 jours), **Comptoir** (0,3 or par habitant et par jour) ou **Équilibrée**. Le gouverneur se nomme et se règle directement depuis le Royaume.
+- **Nouvel écran du Royaume** (touche K). Un grand écran avec blason, chiffres du royaume (régions, habitants, force, or, revenu des régions), une carte du pays où chaque région porte la couleur et l’emblème de sa vocation, les alertes (vivres, moral, maladie, frontière, gouverneur déloyal), une fiche détaillée de la région choisie (jauges, vocation, gouverneur, échanges, colons, armée) et, en bas, l’équilibrage des vivres et les routes commerciales. Le jeu se met en pause pendant qu’il est ouvert.
 
 ## Version 0.37 — le royaume, la fluidité, la guerre lisible
 
