@@ -68,3 +68,10 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - **Recherches** : `m:['types',x]` = bonus de production, `r:1` = demande l'Université royale.
 - **Soldats** : `isBk(type)` = caserne ou arsenal royal ; ne plus tester `type==='barracks'` pour un garnisaire.
 - **Édits** : `EDIT[k]`, `edOn(k)`, `G.world.ed[k]` = jour de fin.
+
+## Repères ajoutés en 0.42
+
+- **Attrait et arrivées** : `cityAttr(i)` (note et détail), `cityFlow(i)` (colons par jour, frein en clair), `cityGrow(c)` chaque matin, `migGo`/`migTick` pour les groupes en route (`W.mig`), `colGrow` pour les colonies. `HWANT` force `spawnHouse` à bâtir. Historique des habitants : `c.ph`.
+- **Régner sans ville** : `isOut()` (`G.world.out`). Une ville reste toujours chargée dans `G` ; elle suit alors les mêmes règles que les autres (`outDay`, `stew()` tout automatique, `outEvent` règle les événements locaux sauf ceux de `EVK`). Dans la fiche de région, distinguer `here` (gouvernée) et `host` (chargée).
+- **Gouverneurs** : `gvPool`/`gvName`/`gvAll`, projets dans `gvPlan`/`gvBuild` avec budget `GBUD[g.bud]`. Le moral des villes non gouvernées (`o.hapBG`) ne fait que monter, vers `cityMor`.
+- Tests : t170 (blocage d'origine), t171 (règne sans ville), t172 (`etablie`, `long`, `sans`).

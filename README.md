@@ -5,9 +5,18 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.41.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.42.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.42 — des villes qui attirent, un royaume sans ville attitrée
+
+- **Les villes non gouvernées attirent enfin des colons.** Chacune a une note d’attrait sur 100, détaillée dans sa fiche : moral, vivres, travail, chantiers en cours, bâtiments neufs, services, bâtiments nationaux, gouverneur, impôts, édits. Un chantier attire dès qu’il est ordonné. Les arrivées ralentissent quand trop d’habitants sont sans travail ou quand les vivres baissent, et la fiche dit toujours pourquoi.
+- **On les voit venir** : les groupes de colons marchent sur la carte du royaume. La fiche montre la courbe des habitants sur 15 jours, et la liste des régions le gain de la semaine.
+- **Accueil réglable par ville** : portes fermées, accueil naturel ou encouragé (le trésor aide). Un bouton finance des maisons. L’intendant ouvre aussi les postes que les ateliers peuvent encore tenir.
+- **Les colonies grandissent sans gouverneur**, et une colonie de 4 colons peut devenir une ville sans que vous vous y rendiez.
+- **Ne diriger que le royaume** (Royaume, onglet Régions). Vous ne gouvernez plus aucune ville : la vue du royaume devient votre écran, et chaque ville suit son gouverneur, son intendant et vos ordres. On peut descendre observer une ville, ou en reprendre une à tout moment. Les petites affaires locales sont réglées sur place ; guerre, sécession et révolte vous reviennent.
+- **Gouverneurs pour toutes les villes**, capitale comprise, choisis parmi les habitants du lieu ou envoyés d’ailleurs. Un bouton en nomme partout. Chacun peut attendre vos ordres, bâtir prudemment ou bâtir beaucoup, avec un plafond de dépense, et note ses raisons. Le moral monte avec les services et un bon gouverneur. Sans gouverneur, l’intendant tient la ville.
 
 ## Version 0.41 — un gouvernement, des charges, des chantiers bien placés
 
