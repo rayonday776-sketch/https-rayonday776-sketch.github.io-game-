@@ -5,9 +5,23 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.44.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.45.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.45 — des royaumes voisins, et une vraie diplomatie
+
+- **Quatre à sept royaumes** se partagent le monde, chacun avec sa culture, son roi, son caractère, ses rivaux et sa mémoire. Les rois vieillissent et meurent ; leur héritier peut tout changer. Les royaumes s’étendent, s’allient et se font la guerre sans vous.
+- **Six façons de combattre** : cavalerie légère, mur de boucliers, maîtres archers, maîtres de siège, embuscade, gens de mer. Leurs troupes, leurs armes et leur tactique changent en bataille et en siège, et chaque fiche donne la parade.
+- **Une guerre a un but et une fin.** L’ennemi veut une région, un tribut, vous soumettre ou laver un affront. Les batailles font bouger le score, le temps et le coût lassent les deux camps, et la guerre s’arrête toujours, au plus tard après 36 jours.
+- **Table de paix** : choisissez ce que vous demandez et ce que vous offrez (rançon, tribut, région, vassalité). La jauge montre tout de suite si le roi accepterait, et pourquoi.
+- **Payer sert enfin à quelque chose** : la paix achetée garantit 40 jours de trêve. Rompre sa parole coûte 28 points de renom et tous les royaumes s’en souviennent.
+- **Accords** : traité de commerce, pacte de non-agression, alliance défensive ou offensive, mariage entre maisons, protection d’un petit royaume, vassaux. L’attitude de chaque roi est expliquée ligne par ligne.
+- **Ambassadeurs** : un habitant en poste dans une cour adoucit le roi, facilite les accords et prévient avant une guerre.
+- **Ligue contre le plus fort** : un royaume qui grossit trop, le vôtre compris, voit les autres s’unir contre lui.
+- **Une carte plus vivante** : couleurs, frontières, blasons, noms et villes dessinées dans le style de chaque culture, armées avec leurs soldats et leur bannière, routes entre les villes d’un même royaume, fronts des guerres lointaines. De près, les villes voisines ont l’architecture de leur peuple.
+- **Commerce** : chaque royaume connu devient une destination de caravane, avec ses propres achats et ventes.
+- **Anciennes parties** : votre rival garde ses terres et sa guerre en cours ; les autres royaumes apparaissent autour.
 
 ## Version 0.44 — des soldats qui se battent vraiment, et des sièges
 

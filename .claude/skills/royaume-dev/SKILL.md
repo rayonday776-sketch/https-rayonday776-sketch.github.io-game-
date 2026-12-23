@@ -96,3 +96,14 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - **Sièges** : `ENG`, `engInit`, `engStep`, `siegePrep` (conseil) puis `siegeGo`. `BDK` = cases de rempart franchissables ; tout changement de `BDK` ou de `wallT` pendant un siège demande `WREV++`, sinon les composantes de `walkComps` sont périmées. En ville assiégée ces composantes sont à 4 voisins, comme A*.
 - **Pièges** : un défenseur dans une cour fermée est inatteignable (`engInit` le replace) ; une porte doit donner sur la place (`siegeMap`). Un nouveau `data-a` du panneau d'un bâtiment doit être ajouté à l'expression du clic de `$('info')`.
 - Tests : t190 (graine, effectif), t191 (engins, effectif, images, arrière, capitale), t192 (inv, brig, wolf), t193 (panneaux, sauvegarde ; ancienne page en 4e argument).
+
+## Repères ajoutés en 0.45
+
+- **Royaumes** : `G.world.ks`, créés ou migrés par `ksFix(W)`. `kOf(case)` donne le propriétaire (`c.k`), `kById`, `kLive`, `kSel` (celui du panneau). `W.rival` est un accès de compatibilité vers le royaume le plus urgent : dans du nouveau code, utiliser un royaume explicite.
+- **Attitude** : `kWhy(k)` liste les raisons, `kAim` en fait la somme, `k.att` y tend. Tout acte passe par `kMem(k,texte,valeur,durée)` ; un refus passe par `kNo`.
+- **Guerre contre nous** : `kDeclares` (eux), `kDeclare` (nous), `kWarDay`, `kScore`, fin par `kPeace(k,termes,raison)`. Termes dans `PT`, calcul `kTermV` contre `kLim`. Prise d'une région : toujours `kTake`.
+- **Entre eux** : `kP(a,b)` (relation), `kWorldWars`, `kMarchAA`, `kClashAA` ; une armée `side:'r'` avec `tk` vise un autre royaume, pas nous. `leagueDay` gère la ligue.
+- **Doctrines** : `DOC`, `docMix` (composition), `docArm` (armes, couleurs), `kAmbush` (troupe `emb`, soldats `hid`).
+- **Couleurs** : `kCol(case)` sur la carte, `kBc(k)` au combat, car nos soldats sont en rouge.
+- **Dessin** : `kBan` (blason), `kTownImg` (petite ville par culture), `drawKings`, `drawTroop`.
+- Tests : t195 (graine, jours, culture, non), t196 (doctrine, field ou siege, nombre), t197 (graine, oui/non/paie, soldats : fréquence des guerres sur 320 jours), t198 (partie 0.44), t199 (mariage, trahison, invasion).
