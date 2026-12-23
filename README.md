@@ -5,9 +5,18 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.48.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.49.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.49 — de vraies villes, et le choix à la conquête
+
+- **21 plans de villes**, du hameau à la capitale : village-rue, village rond, bastide, bourg du château, cité en damier, capitale en étoile… Chacun a ses rues, sa place de marché, son église, ses ateliers, son enceinte et ses portes ; les maisons bordent les rues et se serrent vers le centre, les fermes et leurs champs en lanières entourent les murs, quelques toits suivent les routes au-dehors. Le plan est tourné ou retourné selon le lieu, et s’adapte au terrain.
+- **Des villes habitées.** Les gens vont au travail, au marché et rentrent chez eux, enfants et gardes compris. Pendant un assaut, ils courent s’abriter.
+- **La même ville partout.** Celle que vous voyez depuis la carte est celle que vous assiégez, puis celle que vous gardez, rue pour rue.
+- **À la prise d’une ville, vous choisissez** : la garder avec ses murs (défendue, mais rancunière), la garder en abattant les murs (des pierres, moins de rancune, ville ouverte), ou la raser (butin, renom −8 ; quatre colons repartent de zéro au milieu des ruines).
+- **Une ville gardée** devient une ville du royaume : ses bâtiments dans le style de son pays, environ les deux tiers de ses habitants, leurs métiers et des vivres. La rancune passe en 25 jours.
+- **Garnisons à la mesure des places** : plus la ville est grande, plus elle a de défenseurs.
 
 ## Version 0.48 — les armées marchent sous vos yeux
 

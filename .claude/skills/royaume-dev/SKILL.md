@@ -136,3 +136,14 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - **Bilan** : `warCard(win,titre,texte,{us,dead,them,killed},choix)`.
 - Pendant un assaut, `G` est la carte de siège mais `G.world` reste le vrai monde : tout calque lié au monde doit tester `G.siegeMap`.
 - Tests : t220 (armées à tous les zooms), t221 (suivi, fiche, demi-tour, siège vu de loin).
+
+## Repères ajoutés en 0.49
+
+- **Plans** : `TPL` (s taille 0 à 4, n nom, st rues, sq place, w enceinte, k bâtiments repères, h maisons, f fermes). `townSpec(c)` choisit le plan, l'orientation et le lieu une seule fois et les garde dans `c.tw={p,o,x,y,s}`. `townLay(tw,{no})` pose tout sur la carte courante `G`, de façon déterministe : même résultat en vue voisine (`wildTown`), en siège (`siegeMap`) et après conquête (`townFound`).
+- `townSpec` a besoin de `G.world` et d'un `G.tm` ; dans `siegeMap` on les pose le temps de l'appel.
+- **Habitants** : `townFolk(n,_,gardes)` ; en siège, `SIEGE.civ` animés par `sgFolk` avec `nbLife`, jamais dans `G.villagers`.
+- **Conquête** : `cqMark` (dans `kTake` et `attackOutcome`) remplit `W.cq` ; `cqCh(c)` donne les choix, `cqDo(c,'keep'|'open'|'raze')` applique ; `cqTick` pose la question si aucun bilan ne l'a fait. `c.keep={cu,no,d}` jusqu'à la fondation, `c.ruin` = culture de la ville rasée. `G.occ` = rancune.
+- **Culture d'un bâtiment** : `b.cu`, et `G.wcu` pour les murs. `cultModel` garde un cache par culture (`CMU`).
+- **Ruines** : `wallT` 6, franchissable et constructible, `drawRuin`.
+- Tests : t230 (planche des plans : de, à, zoom), t231 (assaut puis choix 0, 1, 2 et numéro du plan), t232 (capitulation : r ou d, choix).
+- Ville prise mais choix en attente : `cqOn(c)` garde son plan, sa culture et ses habitants. Appeler `attackOutcome` avant `warCard`, car la carte s’affiche tout de suite avec les choix de `cqCh`.
