@@ -107,3 +107,13 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - **Couleurs** : `kCol(case)` sur la carte, `kBc(k)` au combat, car nos soldats sont en rouge.
 - **Dessin** : `kBan` (blason), `kTownImg` (petite ville par culture), `drawKings`, `drawTroop`.
 - Tests : t195 (graine, jours, culture, non), t196 (doctrine, field ou siege, nombre), t197 (graine, oui/non/paie, soldats : fréquence des guerres sur 320 jours), t198 (partie 0.44), t199 (mariage, trahison, invasion).
+
+## Repères ajoutés en 0.46
+
+- **Communes** : `comNeeds(c)` (besoins triés, urgence 3 à 0), `comDay(c)` chaque matin, `comDo(c,g,aide)` exécute, `comEnd` archive. Cahier `c.dol`, réponses `c.dolH`, interdits temporaires `c.ns`, réglage `c.cm` ou `W.cm` (0 vous, 1 urgences, 2 commune). Ne tourne que si `comOn(c)`.
+- Les chantiers de commune sont dans `kL()` avec `com:1` et ne comptent pas dans `kLn()`. Le gouverneur lit la même liste par `gvPlan`.
+- `kSite(type,F)` : `F={x,y,r}` cherche autour d'un point (puits, marché). `kFields` étend les labours de proche en proche. `comStreet(b)` relie une porte au réseau sans couper parcelle ni champ ; `zoneFree` ignore une parcelle traversée par une rue.
+- **Terres** : `terrCost(i)`, `terrJoin(i)`, `terrPay(c)` ; colonies par `srcPlan`, `colFound`, choix dans `KG.src` ; `folkSend(a,b)` entre deux villes quelconques. `W.mig` avec `vu:1` est décoratif, avec `pp` transporte des personnes.
+- **Observation** : `obsSet(i)` et `nbClose` décident quelles villes se dessinent en détail.
+- **Routes** : `trSmooth` adoucit `trPoly` ; attelages `cartImg(genre,image)` / `drawCart`, navire `shipImg`.
+- Tests : t200 (jours, or, étiquette, mode ; or 1234 = royaume avancé), t201 (panneaux), t202 (colonie qui devient ville), t203 (durée, conquête), t204 (partie 0.45.1), t205 (charrettes en ville), map46 (carte des routes).

@@ -5,9 +5,20 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.45.1.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.46.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.46 — des villes qui vivent sans vous
+
+- **Les communes.** Une ville que vous ne gouvernez pas tient un **cahier de doléances** : un habitant réclame ce qui manque (toits, eau, vivres, bois, puis marché, herboriste, école, travail) et la ville y répond avec ses propres réserves.
+- **Des quartiers et des champs tracés.** Parcelles, rues qui relient chaque porte, labours d’un seul tenant autour des fermes, puits au cœur des maisons qui en sont loin, ateliers bruyants à l’écart. L’immigration remplit enfin des logements et des emplois.
+- **À vous de régler** : la commune décide, elle ne traite que les urgences, ou rien ne se bâtit sans votre accord. Par ville ou pour tout le royaume. « Accorder » fait compléter par le royaume ce qui manque sur place ; un refus pèse sur l’attrait de la ville.
+- **Un gouverneur** bâtit avec l’or du trésor ce que les habitants demandent. Une colonie de huit colons fonde sa ville d’elle-même quand vous ne dirigez que le royaume.
+- **Fonder une colonie** : choisissez la ville qui fournit les colons, le bois, les planches et les vivres, d’un bloc ou ligne par ligne.
+- **Chaque terre coûte plus cher que la précédente**, et plus encore loin de la capitale (20 or pour la première colonie, 140 à quatre régions, 500 à dix). Une région conquise se paie aussi, moitié moins : faute d’or, ses habitants grondent.
+- **Routes et charrettes** : tracés fins et sinueux, marchandises qui coulent dans le bon sens, et de vrais attelages (cheval, roues, conducteur) bâchés ou chargés de troncs, de pierres ou de sacs.
+- **Observer une ville éloignée** la montre maintenant en détail, où qu’elle soit.
 
 ## Version 0.45 — des royaumes voisins, et une vraie diplomatie
 
