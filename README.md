@@ -5,9 +5,22 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.49.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.50.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.50 — un plan pour chacune de vos villes, et une vue du royaume qui respire
+
+- **Vos villes grandissent selon un plan.** Douze dessins, du bourg à la capitale : bastide, cité ronde, ville haute et ville basse, capitale en étoile… Les rues, les maisons et les bâtiments s’ouvrent du centre vers l’extérieur, à mesure que les habitants arrivent.
+- **Le plan s’adapte au terrain.** Le jeu essaie chaque dessin dans huit orientations, évite l’eau et les hauteurs, et reprend les rues que vous avez déjà tracées. Rien de ce qui est bâti n’est détruit.
+- **Les colonies et les communes s’en chargent.** Une nouvelle colonie choisit son plan dès sa fondation, une ville que vous ne gouvernez pas l’adopte le lendemain matin. Une ville conquise et gardée continue le sien.
+- **Vous décidez pour la vôtre.** Vue du royaume, fiche de la ville, « Plan de la ville » : proposer un plan, choisir parmi 12, tourner le dessin, l’adopter ou s’en passer. Le tracé s’affiche sur la carte avant toute décision, et le panneau Affichage permet de le garder à l’écran.
+- **Une enceinte en un ordre.** Elle monte un peu chaque jour, 5 pierres par pan de mur, avec ses portes au passage des rues. Si la pierre manque, une ville mieux pourvue en envoie. Les communes de frontière ou de plus de 70 habitants la réclament dans leurs doléances.
+- **Les rues suivent la population** : terre battue, puis pavés à 35 habitants, puis belles chaussées à 70.
+- **La carte d’abord.** Dans la vue du royaume, un rail d’onglets remplace la grande colonne de gauche. Chaque panneau s’ouvre et se referme d’un clic, l’en-tête tient sur une ligne, et la fiche d’une région n’apparaît que si vous la choisissez.
+- **Une fiche en cinq onglets** : Ville, Habitants, Plan, Demandes, Échanges, au lieu d’une longue page à faire défiler. La région choisie reste visible à côté.
+- **Sur téléphone**, les onglets passent en bas de l’écran et la fiche des régions, absente jusqu’ici, s’ouvre au-dessus.
+- **Emplacements** : les nouveaux bâtiments prennent la place prévue par le plan, les fermes et les bois restent hors du bourg. Les bâtiments du royaume cherchent plus loin quand la ville est close de murs.
 
 ## Version 0.49 — de vraies villes, et le choix à la conquête
 

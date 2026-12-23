@@ -147,3 +147,13 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - **Ruines** : `wallT` 6, franchissable et constructible, `drawRuin`.
 - Tests : t230 (planche des plans : de, à, zoom), t231 (assaut puis choix 0, 1, 2 et numéro du plan), t232 (capitulation : r ou d, choix).
 - Ville prise mais choix en attente : `cqOn(c)` garde son plan, sa culture et ses habitants. Appeler `attackOutcome` avant `warCard`, car la carte s’affiche tout de suite avec les choix de `cqCh`.
+
+## Repères ajoutés en 0.50
+
+- **Plan d'une ville du joueur** : `c.pdv={p,o,x,y,c:[x,y,rot du centre],r rayon ouvert,w enceinte ordonnée,wn,wt,wd,d}` sur la région ; `0` = sans plan choisi, `undefined` = jamais décidé. `c.pl` est la pluie de la région : ne pas s'en servir.
+- `twStr` trace les rues (partagé avec `townLay`) ; `plMk(pl,flat)` donne rues `M`, maisons `H`, bâtiments repères `K`, lots `C`, `ht`, `RS`, `ring`, `gates`. `plCur(c)` = version en cache pour la ville du contexte, `plIn(i,f)` pour lire une ville sans la modifier, `inCity` pour la modifier.
+- **Croissance** : `plGrow` (depuis `zoneGrow`), `plOff`/`plRot` (parcelles et orientation), `plSite` (depuis `kSite`), `plLink` (depuis `comStreet`), `plDay` chaque matin (adoption automatique des communes, rues, pavés, `plWallDay`), `plHaul` (convoi de pierre).
+- **Choix** : `plFit(plans,orientations)` note le terrain, `plAuto`, `plAdopt`. Écran : `plHTML`, `plAct`, `plRealm`, `drawPlan`, `KG.pv`, `VIEW.pl`.
+- Les variables lues par `wallGates` ou le chargement au démarrage doivent être déclarées tôt (près de `VER`), sinon l'ouverture d'une partie existante échoue.
+- Tests : t240 (croissance : jours, nom, plan, avancé), t241 (panneaux, enceinte, sauvegarde), t241b (emplacements avec et sans murs), t242 (sauvegarde 0.49).
+- **Vue du royaume** : `#world` = rail `.kgtabs` + panneau `.kgpan` ; `#kgR` = fiche. État `KG.op` (panneau ouvert), `KG.sh` (fiche ouverte), `KG.sp` (onglet de la fiche : ville, croi, plan, bes, ech). Toutes les sections de la fiche sont dans la page, `.kgp.on` seule est visible : un test au clic réel doit d'abord ouvrir le bon onglet. `kgPad()` mesure la place prise par les panneaux, `kgAim(x,y,Z)` centre la carte dans le reste. Écran de 900 points ou moins : un seul panneau à la fois. Tests : t243 (clics réels, 3 écrans), rv.js (captures).
