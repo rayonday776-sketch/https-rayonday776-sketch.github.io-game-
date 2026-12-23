@@ -5,9 +5,20 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.42.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.43.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.43 — un seul monde : géographie, climat et météo
+
+- **Six types de monde** au choix avant de fonder : continent, archipel, péninsule, désert, toundra, tropiques. La carte entière s’affiche ; un clic sur une région y installe votre capitale, avec son climat et ses ressources.
+- **Une géographie d’un seul tenant.** Mers, chaînes de montagnes, lacs et fleuves sont calculés pour tout le monde, puis chaque carte de ville en est une fenêtre. Un fleuve qui sort d’une ville entre dans la suivante, une plage donne sur la même mer.
+- **Un climat qui s’explique** : froid au nord, chaud au sud, plus froid en altitude, pluie du côté du vent et sécheresse derrière les montagnes. Deux nouveaux climats, désertique et toundra. Sols, arbres et neige changent case par case, sans ligne nette entre deux régions.
+- **Frontières naturelles** : dans un nouveau monde, les régions s’arrêtent aux fleuves, aux crêtes et aux bras de mer.
+- **Les terres voisines sont dessinées comme une ville** : relief, forêts, cerfs, colonies, villages des rebelles et du royaume rival.
+- **Une météo qui voyage.** Les fronts naissent au large et suivent le vent d’une région à l’autre : pluie, orage, neige ou vent de sable selon l’endroit. On voit les nuages et leurs ombres. La température est affichée près de la date, et la fiche d’une région donne son climat et le temps qui arrive. Les pluies reçues changent un peu les récoltes de chaque ville.
+- **Convois et armées** passent en bateau quand leur route traverse la mer.
+- **Anciennes parties** : le monde se construit autour de vos villes, qui gardent leur carte. Le lendemain, on vous propose de raccorder le relief libre entre villes voisines, sans toucher aux bâtiments, champs, routes et murailles.
 
 ## Version 0.42 — des villes qui attirent, un royaume sans ville attitrée
 

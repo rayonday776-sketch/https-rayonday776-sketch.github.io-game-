@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Royaume — v0.42</title>
+<title>Royaume — v0.43</title>
 <meta name="claude:search" content="Royaume est un jeu de gestion et de construction de village médiéval dans le navigateur, en 2D isométrique façon pixel art avec rotation libre de la caméra. On choisit où fonder son village, on peint des zones résidentielles, on affecte bâtisseurs, bûcherons, pêcheurs, fermiers, meuniers et boulangers, on construit ponts, entrepôts et chaînes de production, et l'on traverse les saisons jusqu'à l'hiver enneigé. City-builder inspiré de Foundation.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2e2118">
@@ -131,9 +131,10 @@ button.on{background:#6e4f2c;border-color:var(--gold)}
 #hint{position:fixed;left:8px;bottom:8px;padding:8px 12px;font-size:14px;color:var(--dim);max-width:340px}
 #hint b{color:var(--ink);font-weight:500}
 #hint{cursor:pointer}#hint.min{max-width:none;padding:4px 10px}
-#found{position:fixed;left:50%;top:92px;transform:translateX(-50%);padding:12px 18px;width:min(520px,92vw);text-align:center}
+#found{position:fixed;left:8px;top:92px;padding:12px 16px;width:min(500px,94vw);max-height:calc(100vh - 104px);overflow:auto;text-align:left}
+.fcb{display:flex;flex-wrap:wrap;gap:6px}.fcm{display:flex;gap:14px;margin:8px 0}.fcm canvas{width:288px;height:288px;flex:none;border:2px solid var(--edge);border-radius:4px;cursor:pointer;image-rendering:pixelated}.fcr p{white-space:nowrap}.fcr button{margin-top:8px}@media(max-width:560px){.fcm{flex-direction:column}.fcm canvas{width:min(288px,80vw);height:auto}}
 #found p{margin:2px 0;color:var(--dim)}
-#fstats{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin-top:8px;font:20px "Jersey 10",monospace}
+#fstats{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font:20px "Jersey 10",monospace}
 #info .tech{background:rgba(0,0,0,.18);border-radius:4px;padding:3px 6px;margin:3px 0}#info .tech.done{opacity:.55}#info .tech.cur{outline:1px solid #7aa8d8}#info .tech.lockd{opacity:.7}#info .tech small{display:block;opacity:.8}
 #info .lg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px}#info .lg i{display:inline-block;width:12px;height:3px;margin-right:4px;vertical-align:middle;border-radius:2px}#info .chain>p{margin:7px 0 2px;font-size:13px}#info .cr{display:flex;flex-wrap:wrap;align-items:center;gap:3px}#info .cn{display:inline-flex;flex-direction:column;padding:2px 5px;border-radius:4px;font-size:12px;line-height:1.15;background:rgba(0,0,0,.22)}#info .cn small{font-size:10px;opacity:.85}#info .cn.b{border:1px solid #7fae4a}#info .cn.b.warn{border-color:#e8a070}#info .cn.b.off{border-color:#6a5a4a;opacity:.6}#info .ar{opacity:.6}
 #bSites{position:fixed;right:8px;bottom:140px;width:auto;padding:4px 10px;font:18px 'Jersey 10',monospace;color:#e8d8b0;cursor:pointer}#bSites b{color:#f0c860}
@@ -201,7 +202,7 @@ body.out #bottom,body.out #quests,body.out #hint,body.out #bSites,body.out #bPro
 #viewP{position:fixed;right:8px;bottom:248px;width:300px;padding:10px 12px;max-height:calc(100vh - 330px);overflow:auto;z-index:4}#viewP h4{margin:6px 0 3px;color:#f0c860}#viewP .row{flex-wrap:wrap;gap:3px}#viewP button{width:auto;padding:0 7px;font:16px 'Jersey 10',monospace;height:24px;line-height:22px}#viewP button.on{background:#6a5426;color:#ffe28a;border-color:#ffe28a}
 #bWorld{position:fixed;right:8px;bottom:248px;width:auto;padding:4px 14px;font:22px 'Jersey 10',monospace;color:#f0c860;cursor:pointer}
 .dots{letter-spacing:1px;color:#f0c860}
-#fclim{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}#fclim button{width:auto;padding:2px 10px;font:18px 'Jersey 10',monospace}#fclim button.on{outline:2px solid #f0c860}#fclim p{width:100%;margin:2px 0 0;font-size:14px;text-align:center}
+#fclim{margin-top:8px}body:has(#found:not([hidden])) #hint{display:none}#fclim button{width:auto;padding:2px 10px;font:18px 'Jersey 10',monospace}#fclim button.on{outline:2px solid #f0c860}#fclim p{margin:4px 0;font-size:14px}#fclim b{color:var(--ink)}
 #info .tr{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0;padding-bottom:4px;border-bottom:1px dashed rgba(255,255,255,.1)}#info .tr small{width:100%;opacity:.7}#info .tp{padding:1px 6px;border:1px solid rgba(255,255,255,.15);border-radius:3px;font-size:14px}#info .tp.me{border-color:#f0c860;color:#f0c860}#info .tp.dead{opacity:.55}
 #saves{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:6}#saves .panel{width:min(880px,96vw);max-height:92vh;overflow:auto;padding:14px 18px}
 .svH{display:flex;align-items:center}.svH h2{flex:1;margin:0;font:42px/1 "Jersey 10",monospace;color:var(--gold);font-weight:400}.svH button{width:40px;min-height:36px;font:22px "Jersey 10",monospace}
@@ -313,7 +314,7 @@ body.out #bottom,body.out #quests,body.out #hint,body.out #bSites,body.out #bPro
 <div id="sys" hidden>
   <div class="panel">
     <h2>Royaume</h2>
-    <p>Chroniques d'un nouveau monde · version 0.42</p>
+    <p>Chroniques d'un nouveau monde · version 0.43</p>
     <button id="bResume">Reprendre</button>
     <button id="bSave">Sauvegarde rapide</button>
     <button id="bLoad">Sauvegardes…</button>
@@ -408,6 +409,7 @@ function buildSprites(){
     for(let y=8;y<22;y++){s(7,y,B);s(8,y,'#5e3e26');s(9,y,D)}
     const br=[[8,9,-1,-1,6],[8,10,1,-1,6],[8,12,-1,-1,5],[8,13,1,-1,4],[6,6,0,-1,3],[11,6,1,-1,3],[4,7,-1,-1,2]];
     for(const [x0,y0,dx,dy,l] of br)for(let k=0;k<l;k++){const X=x0+dx*k,Y=y0+dy*k;s(X,Y,k%2?D:B);if(hash2(X,Y,n)>.55)s(X,Y-1,'#eef3f5')}}))];
+  SPR.palm=[0,1,2].map(n=>mk(17,24,s=>{const cx=8,top=7+n%2,ln=n===1?-1:1;for(let y=top;y<24;y++){const o=Math.round(Math.sin((y-top)/17*1.7)*2.2*ln);s(cx+o,y,y%3?'#8a6238':'#5e3e22');s(cx+o+1,y,'#6e4a2a')}for(let k=0;k<7;k++){const a=-Math.PI*(k/6)*1.24+.38;for(let q=1;q<8;q++){const x=Math.round(cx+Math.cos(a)*q),y=Math.round(top+Math.sin(a)*q*.72+q*q*.075);s(x,y,q<3?'#3a6a2a':(q+k)%2?'#5c9438':'#447a2e');if(q>2)s(x,y+1,'#2c5422')}}s(cx,top+1,'#c08a3a');s(cx+1,top+1,'#8a5a22')}));
   SPR.stump=mk(6,4,s=>{for(let x=1;x<5;x++){s(x,0,'#b08a5a');s(x,1,'#6a4528');s(x,2,'#5a3a22');s(x,3,'#3a2616')}s(0,2,'#3a2616');s(5,2,'#3a2616')});
   SPR.rock=[0,1,2].map(n=>blob(13,9,(x,y)=>{const a=((x-6)/6)**2+((y-5)/4)**2<1;const b=((x-3)/3)**2+((y-6)/2.6)**2<1;return a||b||(n===2&&((x-10)/2.6)**2+((y-6.5)/2.2)**2<1)},
     (x,y)=>{const l=-(x-6)*.08-(y-4)*.16+(hash2(x,y,n+21)-.5)*.4;return l>.35?'#c9c3b4':l>0?'#a39d90':l>-.4?'#857f74':'#6c675e'},'#3e3a35'));
@@ -799,13 +801,14 @@ const modelOf=b=>{const m=modelOf0(b);if(!b.look||!m)return m;return lookModel(m
 
 /* ---------------- carte ---------------- */
 const TA=['hgt','ter','fert','tint','wdep','treeK','treeG','rock','berry','berryG','wear','road','zone','crop','bld','fish','bridge','wallT'];
-function newGame(seed,clim,mapT,cult){
+function newGame(seed,clim,mapT,cult,geo,gi){
   rnd=mulberry(seed);cult=CULTS[cult]?cult:'europe';setCult(cult);
   const A=()=>new Float32Array(N*N),U=()=>new Uint8Array(N*N);
   const g={v:6,st:{p:{},c:{}},hist:[],diet:{berries:1,fish:1,meat:1,bread:1,eggs:1,milk:1,cheese:1,salted:1},immig:1,reqc:0,animals:[],furOK:false,chron:[],regions:null,foes:[],camps:[],car:[],prest:30,diff:{lvl:2,freq:1},relig:null,piety:0,tithe:0,mass:null,lastMass:null,fest:0,beerOK:false,seed,founded:false,cult,name:pick(CULTS[cult].towns),
     roadV:1,clim:clim||'tempere',mapT:MAPS[mapT]?mapT:'classique',tech:{},tprog:{},know:0,res:null,opt:{revolt:1,feud:1,war:1,events:1},world:null,spring:null,quarters:[],hgt:U(),ter:U(),fert:A(),tint:A(),wdep:U(),treeK:U(),treeG:A(),rock:U(),berry:U(),berryG:A(),wear:A(),road:U(),zone:U(),wallT:U(),crop:A().fill(-1),bld:new Int32Array(N*N),fish:A(),bridge:U(),
     buildings:[],villagers:[],gold:50,time:.27,day:1,nid:1,quests:[],tier:0,starving:0,cold:false,variety:1};
-  G=g;const C=CLIM[g.clim],s=seed%1000,lakes=Array.from({length:C.lakes},()=>[12+rnd()*(N-24),10+rnd()*(N*.5)]);
+  G=g;if(geo){g.geo=geo;g.geoI=gi;geoFill(g,geo,gi);g.quests=QUESTS.map(()=>0);cam.x=N/2;cam.y=N/2;cam.Z=cam.ZT=15;WTK='';safe(terrSync,'territoire');initTex();initAnimals();computeRegions();applyRelig();return}
+  const C=CLIM[g.clim],s=seed%1000,lakes=Array.from({length:C.lakes},()=>[12+rnd()*(N-24),10+rnd()*(N*.5)]);
   const MT=g.mapT,side=rnd()*4|0,UV=(x,y)=>[[y,x],[x,N-1-y],[N-1-y,N-1-x],[N-1-x,y]][side],sea=MT==='plage'||MT==='lagune',seaL=N*(MT==='lagune'?.62:.8),beach=new Uint8Array(N*N),isle=new Uint8Array(N*N);
   if(MT==='source')g.spring=[Math.round(N*.35+rnd()*N*.3)+.5,Math.round(N*.35+rnd()*N*.3)+.5];const stream=new Uint8Array(N*N);
   if(g.spring){let [x,y]=g.spring,a=rnd()*6.28;for(let k=0;k<600;k++){a+=(rnd()-.5)*.45;const px=x|0,py=y|0;x+=Math.cos(a)*.5;y+=Math.sin(a)*.5;if(!inMap(x|0,y|0))break;stream[idx(x|0,y|0)]=1;stream[idx(x|0,py)]=1}}
@@ -1091,7 +1094,7 @@ function computeRegions(){const R=[],seen=new Uint8Array(N*N);
   for(let i=0;i<N*N;i++){if(G.ter[i]!==1||seen[i])continue;const q=[i],cells=[];seen[i]=1;while(q.length){const k=q.pop();cells.push(k);const x=k%N,y=(k/N)|0;for(const [dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(!inMap(X,Y))continue;const j=idx(X,Y);if(G.ter[j]===1&&!seen[j]){seen[j]=1;q.push(j)}}}
     if(cells.length<8)continue;let x0=N,x1=0,y0=N,y1=0;for(const k of cells){const x=k%N,y=(k/N)|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
     const river=Math.max(x1-x0,y1-y0)>40,edge=x0===0||y0===0||x1===N-1||y1===N-1,sp=G.spring&&cells.includes(idx(G.spring[0]|0,G.spring[1]|0));
-    R.push({k:sp?'spring':cells.length>1500&&edge&&(G.mapT==='plage'||G.mapT==='lagune')?(G.mapT==='lagune'?'lagoon':'sea'):river?'river':'lake',cells})}
+    R.push({k:sp?'spring':cells.length>1500&&edge&&seaT(G.mapT)?(G.mapT==='lagune'?'lagoon':'sea'):river?'river':'lake',cells})}
   {const C=8,M=Math.ceil(N/C),g=new Uint8Array(M*M),sn=new Uint8Array(M*M);for(let cy=0;cy<M;cy++)for(let cx=0;cx<M;cx++){let t=0;for(let y=cy*C;y<Math.min(N,cy*C+C);y++)for(let x=cx*C;x<Math.min(N,cx*C+C);x++)if(G.ter[idx(x,y)]===2)t++;g[cy*M+cx]=t>=C*C*.3}
     for(let c0=0;c0<M*M;c0++){if(!g[c0]||sn[c0])continue;const q=[c0],cs=[];sn[c0]=1;while(q.length){const k=q.pop();cs.push(k);const x=k%M,y=(k/M)|0;for(const [dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=M||Y>=M)continue;const j=Y*M+X;if(g[j]&&!sn[j]){sn[j]=1;q.push(j)}}}
       if(cs.length>=3)R.push({k:'beach',cells:cs.map(k=>idx(Math.min(N-1,(k%M)*C+C/2),Math.min(N-1,((k/M)|0)*C+C/2)))})}}
@@ -1683,7 +1686,7 @@ function alleyScan(){if(!G)return;const isH=k=>{const id=G.bld[k];if(!id)return 
 /* 1 = mer ou lagune, 2 = rivière, 3 = lac ou étang */
 function waterKinds(){WK=new Uint8Array(N*N);const seen=new Uint8Array(N*N);for(let i=0;i<N*N;i++){if(G.ter[i]!==1||seen[i])continue;const q=[i],cells=[];seen[i]=1;let x0=N,x1=0,y0=N,y1=0;
   while(q.length){const k=q.pop();cells.push(k);const x=k%N,y=(k/N)|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);for(const o of[1,-1,N,-N]){const j=k+o;if(j<0||j>=N*N||(o===1&&x===N-1)||(o===-1&&x===0))continue;if(G.ter[j]===1&&!seen[j]){seen[j]=1;q.push(j)}}}
-  const big=cells.length>1500&&(x0===0||y0===0||x1===N-1||y1===N-1)&&(G.mapT==='plage'||G.mapT==='lagune'),k=big?1:Math.max(x1-x0,y1-y0)>40?2:3;for(const c of cells)WK[c]=k}}
+  const big=cells.length>1500&&(x0===0||y0===0||x1===N-1||y1===N-1)&&seaT(G.mapT),k=big?1:Math.max(x1-x0,y1-y0)>40?2:3;for(const c of cells)WK[c]=k}}
 /* distance (en cases) d’un point à la plus proche case voisine vérifiant f */
 function edgeD(fx,fy,f){const cx=Math.floor(fx),cy=Math.floor(fy);let d=9;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const X=cx+dx,Y=cy+dy;if(!inMap(X,Y)||!f(idx(X,Y)))continue;
   const ex=dx<0?fx-cx:dx>0?cx+1-fx:0,ey=dy<0?fy-cy:dy>0?cy+1-fy:0;const e=dx&&dy?Math.hypot(ex,ey):dx?ex:ey;if(e<d)d=e}return d}
@@ -1697,40 +1700,301 @@ const C_GR1=rgbOf('#7e9c4c'),C_GR2=rgbOf('#58873a'),C_AUT=rgbOf('#a89a4e'),C_SNO
 const MAPS={classique:{n:'Rivière',d:'Une rivière traverse la plaine, quelques lacs et montagnes.'},plage:{n:'Côte',d:'La mer borde un côté de la carte : longues plages, pêche en mer, port marchand.'},
  vallee:{n:'Vallée',d:'Une rivière au fond d’une vallée fertile, entre deux chaînes de montagnes.'},source:{n:'Source',d:'Pas de grande rivière : une source jaillit et nourrit un ruisseau. Ses abords sont fertiles et donnent l’eau aux maisons proches.'},
  chaines:{n:'Chaînes de montagnes',d:'De longues crêtes barrent la carte : beaucoup de minerai, peu de place, des cols à trouver.'},lagune:{n:'Lagune',d:'Un cordon de sable ferme une large lagune semée d’îles : on peut s’y établir et les relier par des ponts. Poissons en abondance.'}};
+Object.assign(MAPS,{ile:{n:'Île',d:'Une île entourée de mer : tout arrive par bateau.'},lacs:{n:'Lacs',d:'Des lacs aux eaux poissonneuses parsèment la région.'},plaine:{n:'Plaine',d:'De grandes étendues ouvertes, sans grand cours d’eau.'}});
 const MP=()=>MAPS[G.mapT]||MAPS.classique;
 const CLIM={
  tempere:{n:'Tempéré',d:'Quatre saisons, forêts, lacs et quelques montagnes. L’équilibre.',cov:.07,edge:1,tree:1,lakes:3,heat:1,snow:1,peak:4,crop:[1,1.2,1,0],sick:1,ore:1,fert:0,g:['#7e9c4c','#58873a'],seas:['Printemps','Été','Automne','Hiver']},
  montagne:{n:'Montagnard',d:'Hautes montagnes, pins et lacs froids. Hivers rudes : deux fois plus de bois de chauffage. Mines riches.',cov:.18,edge:1.5,tree:1.1,pine:.85,lakes:4,heat:2,snow:1,peak:3,crop:[.85,1.05,.85,0],sick:1,ore:1.8,fert:-.05,g:['#6e9050','#4f7a3c'],seas:['Printemps','Été','Automne','Hiver']},
  aride:{n:'Méditerranéen',d:'Terres sèches et peu de forêts. L’été brûle baies et champs, mais l’hiver est doux et sans neige : on cultive même un peu.',cov:.09,edge:1,tree:.45,pine:.25,lakes:2,heat:.5,snow:0,peak:4,crop:[1.2,.7,1,.4],sick:.8,ore:1,fert:-.12,g:['#a8a45c','#84884a'],seas:['Printemps','Été','Automne','Hiver doux']},
- tropical:{n:'Tropical',d:'Forêts denses, eaux poissonneuses et jamais de froid. Une saison sèche remplace l’hiver ; les maladies circulent plus vite.',cov:.04,edge:.8,tree:1.35,pine:.05,lakes:4,heat:0,snow:0,peak:9,crop:[1.2,1.2,1,0],sick:1.6,ore:.8,fert:.1,g:['#5f9a3c','#3f7a2a'],seas:['Saison des pluies','Saison verte','Saison chaude','Saison sèche']}};
+ tropical:{n:'Tropical',d:'Forêts denses, eaux poissonneuses et jamais de froid. Une saison sèche remplace l’hiver ; les maladies circulent plus vite.',cov:.04,edge:.8,tree:1.35,pine:.05,lakes:4,heat:0,snow:0,peak:9,crop:[1.2,1.2,1,0],sick:1.6,ore:.8,fert:.1,g:['#5f9a3c','#3f7a2a'],seas:['Saison des pluies','Saison verte','Saison chaude','Saison sèche']},
+ desert:{n:'Désertique',d:'Sable, roche et soleil. On ne cultive qu’au bord de l’eau ; l’hiver est la bonne saison.',cov:.08,edge:1,tree:.12,pine:0,lakes:1,heat:.3,snow:0,peak:9,crop:[1.1,.45,.9,.9],sick:.9,ore:1.2,fert:-.3,g:['#dcc68a','#c9ad6c'],seas:['Printemps','Été brûlant','Automne','Hiver doux']},
+ toundra:{n:'Toundra',d:'Herbes rases, mousses et longs hivers. Une seule belle saison pour les champs, beaucoup de bois à brûler.',cov:.1,edge:1.2,tree:.5,pine:.97,lakes:4,heat:2.6,snow:1,peak:2,crop:[.6,1.1,.45,0],sick:1,ore:1.3,fert:-.12,g:['#939c78','#7c8a62'],seas:['Dégel','Été court','Automne','Grand hiver']}};
 for(const k in CLIM){CLIM[k].G1=rgbOf(CLIM[k].g[0]);CLIM[k].G2=rgbOf(CLIM[k].g[1])}
 const CL=()=>CLIM[(G&&G.clim)||'tempere']||CLIM.tempere;
 const vmap=s=>s===3&&!CL().snow?2:s,vSI=()=>vmap(seasonIdx());
 let SB=[1,1,0],seasT=0;
-function seasonBlend(){if(!G||!G.day)return[1,1,0];const s=seasonIdx(),a=vmap(s),b=vmap((s+1)%4),d=((G.day-1)%SD)+G.time,Wd=1.4,f=clamp((d-(SD-Wd))/Wd,0,1);return[a,b,a===b?0:f]}
+function seasonBlend(){if(!G||!G.day)return[1,1,0];const s=seasonIdx(),a=s,b=(s+1)%4,d=((G.day-1)%SD)+G.time,Wd=1.4,f=clamp((d-(SD-Wd))/Wd,0,1);return[a,b,a===b?0:f]}
 let tsi=new Uint8Array(N*N);
-let THR=null,THRg=null;
-function thrOf(i){if(THRg!==G.tint){const v=new Float32Array(N*N);for(let k=0;k<N*N;k++)v[k]=G.tint[k]*.65+hash2(k%N,(k/N)|0,77)*.35;const o=Array.from(v.keys()).sort((a,b)=>v[a]-v[b]);THR=new Float32Array(N*N);o.forEach((k,r)=>THR[k]=r/(N*N));THRg=G.tint}return THR[i]}
-const tileSI=i=>SB[2]>0&&thrOf(i)<SB[2]?SB[1]:SB[0];
+/* ================= v0.43 : une seule terre — géographie, climat et météo du monde entier =================
+   Un monde se calcule d'un bloc : côtes, chaînes de montagnes, vent et pluies, ruissellement (donc fleuves et lacs), température.
+   Chaque carte de ville n'est qu'une fenêtre dans ce monde : deux régions voisines se touchent forcément juste. */
+const GQ=4,GP=64;
+const WTY={
+ continent:{n:'Continent',d:'Du froid du nord aux terres sèches du sud. Des chaînes de montagnes, de grands fleuves et l’océan à l’ouest.',T:[.2,.8],H:.5,ch:6,lk:.05,rv:1},
+ archipel:{n:'Archipel',d:'Des îles grandes et petites sous un climat doux. Beaucoup de rivages, peu de terres : on voyage par mer.',T:[.5,.76],H:.62,ch:5,lk:.055,rv:1.6},
+ peninsule:{n:'Péninsule',d:'Une terre longue entourée d’eau sur trois côtés, avec une épine de montagnes. Pluies à l’ouest, soleil à l’est.',T:[.42,.76],H:.52,ch:5,lk:.05,rv:1.1},
+ desert:{n:'Désert',d:'Sable et roche, chaleur et rares pluies. La vie suit un grand fleuve venu des montagnes du nord.',T:[.7,.92],H:.06,ch:6,lk:.1,rv:.62},
+ toundra:{n:'Toundra',d:'Terres froides, lacs par dizaines et longs hivers. La taïga couvre le sud, la glace n’est jamais loin au nord.',T:[.05,.36],H:.5,ch:5,lk:.026,rv:1},
+ tropiques:{n:'Tropiques',d:'Jungles épaisses, fleuves larges et chaleur toute l’année. Une saison sèche remplace l’hiver.',T:[.78,.92],H:.8,ch:5,lk:.055,rv:1.1}};
+/* domaines climatiques : centre en température et en humidité */
+const BIO=[['toundra',.1,.45],['montagne',.3,.58],['tempere',.5,.56],['aride',.71,.3],['desert',.86,.05],['tropical',.86,.8]];
+const bioW=(T,H)=>{const w=BIO.map(b=>Math.exp(-((T-b[1])**2/.016+(H-b[2])**2/.05))+1e-7),s=w.reduce((a,b)=>a+b,0);return w.map(v=>v/s)};
+const bioK=(T,H)=>{const w=bioW(T,H);let b=0;for(let k=1;k<6;k++)if(w[k]>w[b])b=k;return BIO[b][0]};
+const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+const GEOC=new Map();
+/* par = {t:type, s:graine, st:pas entre villes, fx:[villes déjà bâties dont le terrain fait foi]} */
+function geoMake(par){const key=par.t+':'+par.s+':'+par.st+':'+(par.fx||[]).map(f=>f.i).join('.');let G0=GEOC.get(key);if(G0)return G0;
+  const ty=WTY[par.t]||WTY.continent,st=par.st,sd=(par.s>>>0)%100000,D=WN*st,S=(D+2*GP)/GQ,M=S*S,r=mulberry((par.s>>>0)+4242),F=()=>new Float32Array(M),L=F(),Mt=F(),E=F(),Te=F(),Hu=F();
+  const X0=gx=>(gx+.5)*GQ-GP,ph=r()*100;
+  /* 1. terres et mers */
+  const sea={W:0,E:0,N:0,S:0},T0=par.t;if(T0==='continent'){sea.W=.075;sea[r()<.5?'S':'E']=.05}else if(T0==='peninsule'){sea.W=.12;sea.E=.12;sea.S=.09}else if(T0==='desert'){sea[r()<.5?'W':'E']=.06}else if(T0==='toundra'){sea.N=.06;if(r()<.6)sea.W=.05}else if(T0==='tropiques'){sea.E=.07;sea.S=.07}
+  const isl=[];if(T0==='archipel')for(let j=0;j<4;j++)for(let i=0;i<4;i++)if(r()<.86)isl.push([(i+.2+r()*.6)/4,(j+.2+r()*.6)/4,.075+r()*r()*.13]);
+  const cen=[];for(let j=0;j<WN;j++)for(let i=0;i<WN;i++)cen.push([(i+.5)*st+(hash2(i,j,sd+71)-.5)*st*.34,(j+.5)*st+(hash2(i,j,sd+73)-.5)*st*.34,.75+hash2(i,j,sd+75)*.4,hash2(i,j,sd+77)*3.14,1+hash2(i,j,sd+79)*.9]);
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const k=y*S+x,X=X0(x),Y=X0(y),u=X/D,v=Y/D;let l=1.2;
+    if(isl.length){l=-.75;for(const[a,b,q]of isl){const d=Math.hypot(u-a,v-b)/q;l=Math.max(l,(1-d)*.8)}l=Math.min(1,l)+(fbm(X/70,Y/70,sd+1)-.5)*1.5+(fbm(X/26,Y/26,sd+2)-.5)*.6}
+    else{const f=(d,w)=>(d-w)/.13;if(sea.W)l=Math.min(l,f(u,sea.W));if(sea.E)l=Math.min(l,f(1-u,sea.E));if(sea.N)l=Math.min(l,f(v,sea.N));if(sea.S)l=Math.min(l,f(1-v,sea.S));l+=(fbm(X/95,Y/95,sd+1)-.5)*(T0==='toundra'?2.4:1.7)+(fbm(X/32,Y/32,sd+2)-.5)*.6}
+    /* chaque région garde une terre où vivre : une île au large si la mer l’a prise */
+    const ci=clamp((X/st)|0,0,WN-1),cj=clamp((Y/st)|0,0,WN-1),c=cen[cj*WN+ci],ex=X-c[0]+(fbm(X/40,Y/40,sd+4)-.5)*60,ey=Y-c[1]+(fbm(X/40,Y/40,sd+5)-.5)*60,ca=Math.cos(c[3]),sa=Math.sin(c[3]),dd=Math.hypot((ex*ca+ey*sa)/c[4],(ey*ca-ex*sa)*c[4]**.5)/(st*.27*c[2]);l=Math.max(l,(1-dd*dd)*.45+(fbm(X/24,Y/24,sd+3)-.5)*1.1-.04);L[k]=clamp(l,-1,1.2)}
+  /* 2. chaînes de montagnes : des échines qui serpentent, avec des cols */
+  const chain=(x,y,a,n,w,am)=>{const P=[];for(let k=0;k<n;k++){P.push([x,y,am*(.76+.24*Math.sin(k*.7+ph+x*.01))*Math.min(1,Math.min(k+1,n-k)/4),w*(.8+r()*.5)]);a+=(r()-.5)*.5;x+=Math.cos(a)*18;y+=Math.sin(a)*18}
+    for(const[px,py,am2,wd]of P){const R=wd*2.4,x0=Math.max(0,((px-R+GP)/GQ)|0),x1=Math.min(S-1,((px+R+GP)/GQ)|0),y0=Math.max(0,((py-R+GP)/GQ)|0),y1=Math.min(S-1,((py+R+GP)/GQ)|0);
+      for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){const X=X0(i)+(fbm(i*.12,j*.12,sd+11)-.5)*26,Y=X0(j)+(fbm(i*.12,j*.12,sd+12)-.5)*26,d=((X-px)**2+(Y-py)**2)/(wd*wd),h=am2*Math.exp(-d*1.1),k=j*S+i;if(h>Mt[k])Mt[k]=h}}};
+  const nC=ty.ch;if(T0==='peninsule')chain(D*(.42+r()*.16),D*.03,Math.PI/2,Math.round(D/20),17,1.05);
+  if(T0==='desert')chain(D*.02,D*(.1+r()*.08),.05,Math.round(D/19),19,1.1);
+  for(let k=T0==='peninsule'||T0==='desert'?1:0;k<nC;k++){const a=r()*6.28;chain(D*(.2+.6*((k*.37+r()*.4)%1)),D*(.18+.64*((k*.61+r()*.4)%1)),a,12+(r()*Math.round(D/42)|0),16+r()*9,.92+r()*.25)}
+  for(let k=0;k<M;k++){const x=k%S,y=(k/S)|0,X=X0(x),Y=X0(y),q=1-Math.abs(fbm(X/38,Y/38,sd+14)*2-1);let m=Mt[k]*(.6+.62*q)+Math.max(0,fbm(X/58,Y/58,sd+15)-.63)*2.2;
+    const ci=clamp((X/st)|0,0,WN-1),cj=clamp((Y/st)|0,0,WN-1),c=cen[cj*WN+ci],dc=Math.hypot(X-c[0],Y-c[1])/(st*.19);m*=1-.78*Math.exp(-dc*dc);Mt[k]=m*sm(L[k]*2.2+.15)}
+  /* 3. villes déjà bâties : leur terrain fait foi et déborde doucement sur les alentours */
+  const fx=(par.fx||[]).map(f=>{const n=N/GQ,a=f.a,Lc=new Float32Array(n*n),Mc=new Float32Array(n*n),Wc=new Uint8Array(n*n),at=(i,j)=>a[clamp(j,0,n-1)*n+clamp(i,0,n-1)];for(let j=0;j<n;j++)for(let i=0;i<n;i++){let s=0,m=0;for(let q=-1;q<=1;q++)for(let p=-1;p<=1;p++){const ch=+at(i+p,j+q),w=p||q?1:2;s+=(ch===1?-1:1)*w;m+=(ch>2?.4+(ch-3)*.14+.09:.12)*w}Lc[j*n+i]=s/10*.42;Mc[j*n+i]=m/10;Wc[j*n+i]=+at(i,j)===2?1:0}
+    const cx=f.i%WN,cy=(f.i/WN)|0;return{...f,n,Lc,Mc,Wc,x0:cx*st-((N-st)>>1),y0:cy*st-((N-st)>>1),cx:(cx+.5)*st,cy:(cy+.5)*st}});
+  const wt=(f,X,Y)=>{const q=Math.max(Math.abs(X-f.cx),Math.abs(Y-f.cy))/(st/2);return sm((1.85-q)/1.05)},carv=F();
+  if(fx.length){for(let y=0;y<S;y++)for(let x=0;x<S;x++){const k=y*S+x,X=X0(x),Y=X0(y);let sw=0,mw=0,l=0,m=0;for(const f of fx){const w0=wt(f,X,Y);if(w0<=0)continue;const w=w0*w0,jx=(fbm(X/18,Y/18,sd+21)-.5)*14,jy=(fbm(X/18,Y/18,sd+22)-.5)*14,o=Math.max(Math.abs(X-f.cx),Math.abs(Y-f.cy))>N/2?1:0,i=clamp(((X+jx*o-f.x0)/GQ)|0,0,f.n-1),j=clamp(((Y+jy*o-f.y0)/GQ)|0,0,f.n-1),q=j*f.n+i;l+=f.Lc[q]*w;m+=f.Mc[q]*w;sw+=w;mw=Math.max(mw,w);if(f.Wc[q]&&w0>.6)carv[k]=1}
+      if(sw>0){L[k]=l/sw*mw+L[k]*(1-mw);Mt[k]=m/sw*mw+Mt[k]*(1-mw)}}
+    /* une mer enfermée dans les terres s’ouvre vers le large */
+    const see=new Uint8Array(M),q=[];for(let k=0;k<M;k++){const x=k%S,y=(k/S)|0;if((x===0||y===0||x===S-1||y===S-1)&&L[k]<0){see[k]=1;q.push(k)}}for(let h=0;h<q.length;h++){const k=q[h],x=k%S;for(const o of[x<S-1?1:0,x>0?-1:0,S,-S]){const j=k+o;if(o&&j>=0&&j<M&&!see[j]&&L[j]<0){see[j]=1;q.push(j)}}}
+    for(const f of fx){let n=0,sx=0,sy=0,op=0;for(let j=0;j<f.n;j++)for(let i=0;i<f.n;i++)if(+f.a[j*f.n+i]===1){n++;sx+=i;sy+=j;if(see[(((f.y0+j*GQ+GP)/GQ)|0)*S+(((f.x0+i*GQ+GP)/GQ)|0)])op=1}if(n<60||op)continue;sx/=n;sy/=n;
+      let a=Math.atan2(sy-f.n/2,sx-f.n/2),X=f.x0+sx*GQ,Y=f.y0+sy*GQ;const B=[];for(let k=0;k<200&&X>-GP&&Y>-GP&&X<D+GP&&Y<D+GP;k++){B.push([X,Y]);let ax=Math.cos(a),ay=Math.sin(a);for(const o of fx)if(o!==f){const dx=X-o.cx,dy=Y-o.cy,d=Math.hypot(dx,dy);if(d<st*1.1){ax+=dx/d*(1.2-d/st);ay+=dy/d*(1.2-d/st)}}a=Math.atan2(ay,ax)+(r()-.5)*.25;X+=Math.cos(a)*10;Y+=Math.sin(a)*10}
+      B.forEach(([bx,by],b)=>{const R=26+b*.7;for(let j=Math.max(0,((by-R*1.6+GP)/GQ)|0);j<Math.min(S,(by+R*1.6+GP)/GQ);j++)for(let i=Math.max(0,((bx-R*1.6+GP)/GQ)|0);i<Math.min(S,(bx+R*1.6+GP)/GQ);i++){const k=j*S+i,XX=X0(i),YY=X0(j);let w=0;for(const o of fx)w=Math.max(w,wt(o,XX,YY)*(o===f?.6:1));const d=Math.hypot(XX-bx,YY-by)/R+(fbm(XX/20,YY/20,sd+23)-.5)*.7;L[k]=Math.min(L[k],L[k]*w+(1-w)*(d*d*.5-.34));if(L[k]<0)Mt[k]=0}})}}
+  /* 4. relief, puis vent et pluies : l’air se charge en mer, se vide sur les versants au vent, arrive sec derrière */
+  for(let k=0;k<M;k++){const x=k%S,y=(k/S)|0,X=X0(x),Y=X0(y);E[k]=L[k]<0?L[k]*.4:.05+Math.min(1,L[k])*.1+(fbm(X/44,Y/44,sd+31)-.5)*.2+Mt[k]*.95-carv[k]*.07;if(L[k]>=0&&E[k]<.004)E[k]=.004}
+  const wd=T0==='tropiques'||(T0==='desert'&&sea.E)?-1:1,sl=(r()-.5)*.7,Q=F();
+  for(let n=0;n<S;n++){const x=wd>0?n:S-1-n;for(let y=0;y<S;y++){const k=y*S+x;if(!n){Q[k]=.75;continue}const yu=clamp(y-sl,0,S-1.01),y0=yu|0,t=yu-y0,u=(y0*S+x-wd);let q=Q[u]*(1-t)+Q[u+S]*t;const up=Math.max(0,E[k]-Math.max(0,E[y*S+x-wd]));
+      if(L[k]<0){q+=(1-q)*.09;Hu[k]=.6}else{const rn=q*(.006+up*1.7);q-=rn;q+=(.34-q)*.007;Hu[k]=(q-.52)*.55+Math.min(.3,rn*7)}Q[k]=q}}
+  const blur=(A,n)=>{for(let q=0;q<n;q++){const B=A.slice();for(let y=1;y<S-1;y++)for(let x=1;x<S-1;x++){const k=y*S+x;A[k]=(B[k]*2+B[k-1]+B[k+1]+B[k-S]+B[k+S])/6}}};blur(Hu,5);
+  for(let k=0;k<M;k++){const x=k%S,y=(k/S)|0,X=X0(x),Y=X0(y),v=clamp(Y/D,-.05,1.05);let T=ty.T[0]+(ty.T[1]-ty.T[0])*v+(fbm(X/130,Y/130,sd+41)-.5)*.16,H=ty.H+Hu[k]*(T0==='desert'?.35:1)+(fbm(X/80,Y/80,sd+42)-.5)*.34;
+    if(fx.length){let sw=0,mw=0,t=0,h=0;for(const f of fx){const q=Math.max(Math.abs(X-f.cx),Math.abs(Y-f.cy))/(st/2),w=sm((2.7-q)/1.9)**2;if(w<=0)continue;t+=f.T*w;h+=f.H*w;sw+=w;mw=Math.max(mw,w)}if(sw>0){T=t/sw*mw+T*(1-mw);H=h/sw*mw+H*(1-mw)}}
+    Te[k]=clamp(T-Math.max(0,Mt[k]-.2)*.3,0,1);Hu[k]=clamp(H,0,1)}
+  /* 5. ruissellement : on remplit les cuvettes (lacs), l’eau descend de proche en proche et grossit (fleuves) */
+  const Wf=F().fill(9),don=new Uint8Array(M),ord=new Int32Array(M);let on=0;const hk=new Int32Array(M+1);let hn=0;
+  const push=k=>{let i=++hn;while(i>1&&Wf[hk[i>>1]]>Wf[k]){hk[i]=hk[i>>1];i>>=1}hk[i]=k},pop1=()=>{const t=hk[1],k=hk[hn--];let i=1;while(i*2<=hn){let j=i*2;if(j<hn&&Wf[hk[j+1]]<Wf[hk[j]])j++;if(Wf[hk[j]]>=Wf[k])break;hk[i]=hk[j];i=j}hk[i]=k;return t};
+  for(let k=0;k<M;k++){const x=k%S,y=(k/S)|0;if(L[k]<0||x===0||y===0||x===S-1||y===S-1){Wf[k]=E[k]+(L[k]<0?0:.12);don[k]=1;push(k)}}
+  const O8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]],rec=new Int32Array(M).fill(-1);
+  while(hn){const k=pop1(),x=k%S,y=(k/S)|0;ord[on++]=k;for(const[a,b]of O8){const i=x+a,j=y+b;if(i<0||j<0||i>=S||j>=S)continue;const q=j*S+i;if(don[q])continue;don[q]=1;Wf[q]=Math.max(E[q],Wf[k]+1e-5*(1+hash2(i,j,sd+51)));rec[q]=k;push(q)}}
+  for(let k=0;k<M;k++){if(L[k]<0||rec[k]<0)continue;const x=k%S,y=(k/S)|0;let b=rec[k],bs=(Wf[k]-Wf[b])/(b%S!==x&&((b/S)|0)!==y?1.41:1);for(const[a,c]of O8){const i=x+a,j=y+c;if(i<0||j<0||i>=S||j>=S)continue;const q=j*S+i,s=(Wf[k]-Wf[q])/(a&&c?1.41:1)*(1+(hash2(i,j,sd+53)-.5)*.3);if(s>bs&&Wf[q]<Wf[k]){bs=s;b=q}}rec[k]=b}
+  const acc=F(),lake=F();for(let k=0;k<M;k++){acc[k]=L[k]<0?0:.12+Hu[k]*1.15+(carv[k]?.6:0);const X=X0(k%S),Y=X0((k/S)|0),c=cen[clamp((Y/st)|0,0,WN-1)*WN+clamp((X/st)|0,0,WN-1)],dc=Math.hypot(X-c[0],Y-c[1])/(st*.3);lake[k]=L[k]<0?-.02:clamp(Wf[k]-E[k]-ty.lk-.09*Math.exp(-dc*dc*dc),-.03,.08)}
+  for(let n=on-1;n>=0;n--){const k=ord[n];if(rec[k]>=0&&L[k]>=0)acc[rec[k]]+=acc[k]}
+  const thr=170/ty.rv*(T0==='desert'?.55:1),px=k=>X0(k%S)+(hash2(k%S,(k/S)|0,sd+61)-.5)*2.4,py=k=>X0((k/S)|0)+(hash2(k%S,(k/S)|0,sd+62)-.5)*2.4,rv=[];
+  for(let k=0;k<M;k++)if(acc[k]>thr&&L[k]>=0&&rec[k]>=0){const w=Math.min(2.7,.62+.2*Math.sqrt(acc[k]/thr-1)+(L[rec[k]]<0?.35:0));rv.push([px(k),py(k),px(rec[k]),py(rec[k]),w,acc[k]/thr,k])}
+  /* fraîcheur des rives : le fleuve verdit ses bords, même au désert */
+  const wet=F();for(const s of rv){const gx=((s[0]+GP)/GQ)|0,gy=((s[1]+GP)/GQ)|0;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const a=gx+i,b=gy+j;if(a<0||b<0||a>=S||b>=S)continue;const v=Math.max(0,1-Math.hypot(i,j)/(2.2+s[4]*.5));if(v>wet[b*S+a])wet[b*S+a]=v}}
+  for(let k=0;k<M;k++)if(lake[k]>0){const x=k%S,y=(k/S)|0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=x+i,b=y+j;if(a<0||b<0||a>=S||b>=S)continue;const v=Math.max(0,1-Math.hypot(i,j)/2.6);if(v>wet[b*S+a])wet[b*S+a]=v}}
+  for(let k=0;k<M;k++)Hu[k]=clamp(Hu[k]+wet[k]*(Hu[k]<.3?.34:.1),0,1);
+  G0={key,t:par.t,sd,st,S,D,L,M:Mt,E,T:Te,H:Hu,lake,wet,acc,rv,wd,sl,sea,seeN:0};
+  /* 6. portrait de chaque région */
+  G0.c=cen.map((c,i)=>{const cx=i%WN,cy=(i/WN)|0;let n=0,se=0,mt=0,lk=0,t=0,h=0,rn=0,wo=0;for(let Y=cy*st+2;Y<(cy+1)*st;Y+=GQ)for(let X=cx*st+2;X<(cx+1)*st;X+=GQ){const k=(((Y+GP)/GQ)|0)*S+(((X+GP)/GQ)|0);n++;if(L[k]<0){se++;continue}if(Mt[k]>.44)mt++;if(lake[k]>0)lk++;t+=Te[k];h+=Hu[k];if(acc[k]>thr)rn=Math.max(rn,acc[k]/thr)}
+    const ld=Math.max(1,n-se);se/=n;mt/=ld;lk/=ld;t/=ld;h/=ld;const mtp=se>.6?'ile':se>.09?(T0==='tropiques'&&se>.3||se>.42?'lagune':'plage'):mt>.2?(rn>1.5&&mt<.34?'vallee':'chaines'):rn>0?(mt>.08&&rn>1.5?'vallee':'classique'):lk>.05?'lacs':'plaine';
+    return{se,mt,lk,T:t,H:h,rn,clim:bioK(t,h),map:mtp}});
+  if(GEOC.size>5)GEOC.clear();GEOC.set(key,G0);return G0}
+/* lecture lissée d’un champ du monde, en cases */
+function gAt(g,A,X,Y){const S=g.S,x=clamp((X+GP)/GQ-.5,0,S-1.001),y=clamp((Y+GP)/GQ-.5,0,S-1.001),i=x|0,j=y|0,u=x-i,v=y-j,k=j*S+i;return(A[k]*(1-u)+A[k+1]*u)*(1-v)+(A[k+S]*(1-u)+A[k+S+1]*u)*v}
+/* trace les fleuves dans une fenêtre : f(case, distance au bord de l’eau) */
+function gRivers(g,x0,y0,w,h,step,out,ex){const sd=g.sd;for(const s of g.rv){const mx=Math.max(s[0],s[2]),nx=Math.min(s[0],s[2]),my=Math.max(s[1],s[3]),ny=Math.min(s[1],s[3]);if(mx<x0-14||nx>x0+w*step+14||my<y0-14||ny>y0+h*step+14)continue;
+    const n=Math.ceil(Math.hypot(s[2]-s[0],s[3]-s[1])/(step*.5));for(let q=0;q<=n;q++){const t=q/n,X=s[0]+(s[2]-s[0])*t,Y=s[1]+(s[3]-s[1])*t,wx=(X+(vnoise(X/19,Y/19,sd+81)-.5)*11-x0)/step,wy=(Y+(vnoise(X/19,Y/19,sd+82)-.5)*11-y0)/step,W=s[4]/step,R=W+ex/step;
+      for(let j=Math.floor(wy-R);j<=wy+R;j++)for(let i=Math.floor(wx-R);i<=wx+R;i++){if(i<0||j<0||i>=w||j>=h)continue;const d=(Math.hypot(i+.5-wx,j+.5-wy)-W)*step,k=j*w+i;if(d<out[k])out[k]=d}}}return out}
+/* relief fin d’une case : 0 plat, 1 à 4 paliers */
+const gLv=m=>m>.8?4:m>.66?3:m>.53?2:m>.41?1:0;
+const gM=(g,X,Y)=>{const m=gAt(g,g.M,X,Y);return m<.16?m:m*(.8+.4*fbm(X/9,Y/9,g.sd+91))+(fbm(X/20,Y/20,g.sd+92)-.5)*.13+(vnoise(X/2.6,Y/2.6,g.sd+93)-.5)*.05};
+const gL=(g,X,Y)=>gAt(g,g.L,X,Y)+(vnoise(X/7,Y/7,g.sd+94)-.5)*.07+(vnoise(X/2.7,Y/2.7,g.sd+95)-.5)*.02;
+const gK=(g,X,Y)=>gAt(g,g.lake,X,Y)+(vnoise(X/4,Y/4,g.sd+96)-.5)*.008;
+/* part de forêt selon le climat */
+const gWood=(T,H)=>clamp((H-.1)*1.6,0,1)*clamp((T-.05)*7,0,1);
+/* la forêt couvre-t-elle cette case ? 0 rien, 1 bois dense, 2 arbre isolé */
+function gTree(g,X,Y,T,H){const f=gWood(T,H),fo=fbm(X/11,Y/11,g.sd+11),q=hash2(X,Y,g.sd+12);if(f<=0)return q<.004?2:0;return fo>.75-.31*f?(q<.3+.62*f?1:0):q<.012+.03*f?2:0}
+/* ---- une carte de ville = une fenêtre du monde ---- */
+const seaT=t=>t==='plage'||t==='lagune'||t==='ile';
+const geoPar=()=>G?(G.world?G.world.geo:G.geo)||null:null,geoOf=()=>{const p=geoPar();return p?geoMake(p):null};
+const geoI=()=>G.geoI!=null?G.geoI:G.world?curCell():0;
+const geoXY=()=>{const i=geoI();return[i%WN,(i/WN)|0]};
+/* une case du monde : tout ce qu’elle porte, tiré de sa seule position. rv = distance au fleuve */
+const GTO={ter:0,sea:0,beach:0,lv:0,T:0,H:0,fert:0,tint:0,tree:0,pine:0,rock:0,berry:0,dep:0};
+function geoTile(g,ix,iy,rv,full){const o=GTO,sd=g.sd,X=ix+.5,Y=iy+.5,l=gL(g,X,Y),T=gAt(g,g.T,X,Y),H=gAt(g,g.H,X,Y);o.ter=0;o.sea=0;o.beach=0;o.lv=0;o.tree=0;o.pine=0;o.rock=0;o.berry=0;o.T=T;o.H=H;o.tint=fbm(X/6,Y/6,sd+40);o.fert=.05;
+  if(l<0){o.ter=1;o.sea=1;o.dep=clamp(-l*11,0,1);return o}
+  const lk=gK(g,X,Y);if(lk>0||rv<=0){o.ter=1;o.dep=lk>0?clamp(lk*22,.1,.9):clamp(-rv*.3,.05,.6);return o}
+  if(l<.016+.045*vnoise(X/9,Y/9,sd+38)){o.ter=2;o.beach=1;if(full&&hash2(ix,iy,sd+39)<.03)o.rock=6+(hash2(ix,iy,sd+36)*6|0);return o}
+  const h=hash2(ix,iy,sd+30),m=rv<2.4||l<.05?0:gM(g,X,Y),lv=gLv(m);
+  o.fert=clamp(fbm(X/9,Y/9,sd+5)*1.5-.24+(H-.5)*.42+Math.max(0,1-rv/9)*.26-Math.max(0,.27-T)*1.3-(H<.2?.22:0),0,1);
+  if((rv<1.15||lk>-.004)&&h<.82){o.ter=2;return o}
+  if(lv){o.lv=lv;return o}
+  if(m>.33&&h<.26){o.rock=12+(hash2(ix,iy,sd+36)*18|0);return o}
+  if(full&&fbm(X/7,Y/7,sd+21)>.69&&h<.6){o.rock=12+(hash2(ix,iy,sd+36)*18|0);return o}
+  const oa=H<.36&&T>.52&&rv<8,t=gTree(g,ix,iy,T,H)||(oa&&fbm(X/6,Y/6,sd+23)>.44&&hash2(ix,iy,sd+19)<.62*(1-rv/9)?1:0);if(t){o.tree=t;const p=T<.2?.97:T<.34?.82:T<.6?.5:T<.76?.3:.06;o.pine=hash2(ix,iy,sd+13)<p*(.6+fbm(X/11,Y/11,sd+11)*.8)?1:T>.7&&(H<.34||rv<7&&H<.6||l<.16)?3:2;return o}
+  if(full&&oa&&hash2(ix,iy,sd+14)<.03){o.berry=1;return o}
+  if(full&&H>.24){const fo=fbm(X/11,Y/11,sd+11);if(fo>.4&&fo<.62&&hash2(ix,iy,sd+14)<.055)o.berry=1}
+  return o}
+const winXY=(g,i)=>[(i%WN)*g.st-((N-g.st)>>1),((i/WN)|0)*g.st-((N-g.st)>>1)];
+function geoFill(o,par,i){const g=geoMake(par),[x0,y0]=winXY(g,i),rv=gRivers(g,x0,y0,N,N,1,new Float32Array(N*N).fill(99),9);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=y*N+x,q=geoTile(g,x0+x,y0+y,rv[k],1);o.ter[k]=q.ter;o.hgt[k]=q.lv;o.fert[k]=q.fert;o.tint[k]=q.tint;o.rock[k]=q.rock;o.berry[k]=q.berry;o.berryG[k]=q.berry;o.treeK[k]=q.tree?q.pine:0;o.treeG[k]=q.tree?(hash2(x0+x,y0+y,g.sd+15)<.15?.6:1):0}
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=y*N+x;if(o.ter[k]!==1)continue;let land=9;for(let r=1;r<=3&&land===9;r++)for(let j=-r;j<=r&&land===9;j++)for(let q=-r;q<=r;q++){const X=x+q,Y=y+j;if(inMap(X,Y)&&o.ter[Y*N+X]!==1){land=r;break}}o.wdep[k]=land===9?3:land-1;o.fish[k]=2+hash2(x0+x,y0+y,g.sd+16)*2}}
+/* climat de chaque case de la ville affichée (0-255), jamais sauvegardé : il se recalcule depuis le monde */
+const CLW=new WeakMap();
+function cliA(){const k=G.tint;if(!k)return null;let c=CLW.get(k);if(c!==undefined)return c;const g=geoOf();if(!g){return null}const[x0,y0]=winXY(g,geoI()),T8=new Uint8Array(N*N),H8=new Uint8Array(N*N);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){T8[y*N+x]=gAt(g,g.T,x0+x+.5,y0+y+.5)*255;H8[y*N+x]=gAt(g,g.H,x0+x+.5,y0+y+.5)*255}c={T:T8,H:H8};CLW.set(k,c);return c}
+/* couleurs du sol : un nuancier continu température × humidité, au lieu d’une couleur par climat */
+let BLUT=null;function bLut(){if(BLUT)return BLUT;BLUT=new Float32Array(32*32*6);for(let t=0;t<32;t++)for(let h=0;h<32;h++){const w=bioW((t+.5)/32,(h+.5)/32),o=(t*32+h)*6;BIO.forEach((b,k)=>{const C=CLIM[b[0]];for(let q=0;q<3;q++){BLUT[o+q]+=C.G1[q]*w[k];BLUT[o+3+q]+=C.G2[q]*w[k]}})}return BLUT}
+/* saison d’une case : la neige suit le froid, pas les frontières */
+const SNOWT=.62,ICET=.06,seaOf=(s,T)=>T<ICET?3:s===3?(T<SNOWT?3:T<.7?2:1):s===2&&T>.72?1:s;
+const THRW=new WeakMap();
+function thrOf(i){const inv=SB[0]===3?1:0;let e=THRW.get(G.tint);if(!e)THRW.set(G.tint,e=[null,null]);let R=e[inv];if(!R){const A=cliA(),v=new Float32Array(N*N);for(let k=0;k<N*N;k++)v[k]=G.tint[k]*.5+hash2(k%N,(k/N)|0,77)*.3+(A?A.T[k]/255*(inv?-2.6:2.6):0);const o=Array.from(v.keys()).sort((a,b)=>v[a]-v[b]);R=new Float32Array(N*N);o.forEach((k,r)=>R[k]=r/(N*N));e[inv]=R}return R[i]}
+const tileSI=i=>{const s=SB[2]>0&&thrOf(i)<SB[2]?SB[1]:SB[0],A=cliA();return A?seaOf(s,A.T[i]/255+(hash2(i,9,9)-.5)*.05):vmap(s)};
+/* cimes enneigées : plus il fait froid, plus la neige descend */
+const capAt=(lv,T)=>T-lv*.05<.11;
+const mtnCap=(i,lv,sI)=>{const A=cliA();return A?sI===3||capAt(lv,A.T[i]/255):lv>=CL().peak||sI===3&&CL().snow};
+const MTC=[['','#7f8a58','#8a8470','#9a9488','#aaa59c'],['','#a09a66','#a49a7e','#aea692','#b8b2a4'],['','#6a9444','#76885a','#8a857a','#9a958c'],['','#b89a68','#b08f64','#b89a74','#c4aa88']];
+const mtnHue=i=>{const A=cliA();if(!A)return CL()===CLIM.tropical?2:CL()===CLIM.aride?1:CL()===CLIM.desert?3:0;const T=A.T[i]/255,H=A.H[i]/255;return H<.22?3:T>.6&&H<.46?1:T>.72?2:0};
+/* ---- le monde vu de loin : mêmes règles que les villes, un point pour deux cases ---- */
+let WST=null;
+function worldStat(){const g=geoOf(),S=g.D/WTP;if(WST&&WST.key===g.key)return WST;const M=S*S,cd=new Uint8Array(M),A=new Float32Array(M*3),T8=new Uint8Array(M),tn=new Float32Array(M),B=bLut(),rv=gRivers(g,0,0,S,S,WTP,new Float32Array(M).fill(99),8);
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const k=y*S+x,ix=x*WTP,iy=y*WTP,o=geoTile(g,ix,iy,rv[k]-.4,0);T8[k]=o.T*255;tn[k]=o.tint;let c;
+    if(o.ter===1){const t=o.dep;cd[k]=o.sea?(t>.35?1:2):t>.34?1:4;c=o.sea?[91-45*t,151-58*t,173-45*t]:[86-26*t,146-34*t,176-28*t]}
+    else if(o.ter===2){cd[k]=3;c=[205,182,132]}
+    else if(o.lv){cd[k]=5;const m0=gM(g,ix+.5,iy+.5),m1=gM(g,ix-2.5,iy-2.5),H=o.H,h=hexRGB(MTC[H<.22?3:o.T>.6&&H<.46?1:o.T>.72?2:0][o.lv]),f=m1>m0?.72:1.02;c=[h[0]*f,h[1]*f,h[2]*f];if(capAt(o.lv,o.T)){cd[k]=7;c=[236*f+10,240*f+8,242*f+6]}}
+    else{const t=clamp(o.fert*.8+o.tint*.4-.2,0,1),b=(clamp(o.T*32|0,0,31)*32+clamp(o.H*32|0,0,31))*6;c=[B[b]+(B[b+3]-B[b])*t,B[b+1]+(B[b+4]-B[b+1])*t,B[b+2]+(B[b+5]-B[b+2])*t];if(o.tree===1){cd[k]=o.pine===1?8:6;const f=o.pine===1?.6:.68;c=[B[b+3]*f,B[b+4]*f,B[b+5]*f]}else if(o.rock){cd[k]=9;c=[134,126,114]}}
+    A[k*3]=c[0];A[k*3+1]=c[1];A[k*3+2]=c[2]}
+  return WST={key:g.key,S,cd,A,T8,tn}}
+function seasCol(cd,r,g,b,T,tn,h,s,out){const z=seaOf(s,T);if(cd===0||cd===6||cd===8||cd===9){if(z===2){const a=cd===8||cd===9?.08:cd===6?.6:.45+tn*.3,C=cd===6?[178,112,48]:C_AUT;r+=(C[0]-r)*a;g+=(C[1]-g)*a;b+=(C[2]-b)*a}else if(z===3){const a=cd===8?.34:cd===6?.55:.93;r+=(233-r)*a;g+=(239-g)*a;b+=(242-b)*a}}
+  else if(cd===5&&z===3){r+=(236-r)*.8;g+=(240-g)*.8;b+=(242-b)*.8}else if(cd===3&&z===3){r+=(230-r)*.7;g+=(236-g)*.7;b+=(240-b)*.7}else if(cd===4&&z===3){r+=(196-r)*.75;g+=(219-g)*.75;b+=(228-b)*.75}
+  const q=(h-.5)*(cd===1||cd===2||cd===4?7:12);out[0]=r+q;out[1]=g+q;out[2]=b+q}
+function buildWorldTex(){const St=worldStat(),S=St.S,cv=WT&&WT.width===S?WT:document.createElement('canvas');cv.width=cv.height=S;const x2=cv.getContext('2d'),im=x2.createImageData(S,S),D=im.data,si=worldSI(),o3=[0,0,0],A=St.A,par=geoPar(),[cx,cy]=geoXY();
+  for(let k=0,M=S*S;k<M;k++){const x=k%S,y=(k/S)|0;seasCol(St.cd[k],A[k*3],A[k*3+1],A[k*3+2],St.T8[k]/255,St.tn[k],hash2(x,y,91),si,o3);const o=k*4;D[o]=o3[0];D[o+1]=o3[1];D[o+2]=o3[2];const e=Math.min(x,y,S-1-x,S-1-y);D[o+3]=e>13?255:clamp((e+(vnoise(x/5,y/5,93)-.5)*9)/9,0,1)*255}
+  /* villes d’avant ce monde : leur bord déteint sur les alentours */
+  if(par.fx&&par.fx.length){const ec=cityEdgeCols(),st=par.st,ox=cx*st-((N-st)>>1),oy=cy*st-((N-st)>>1),BL=14,a0=Math.max(0,((ox-BL)/WTP)|0),a1=Math.min(S,((ox+N+BL)/WTP)|0),b0=Math.max(0,((oy-BL)/WTP)|0),b1=Math.min(S,((oy+N+BL)/WTP)|0);
+    for(let py=b0;py<b1;py++)for(let px=a0;px<a1;px++){const X=px*WTP+1,Y=py*WTP+1,lx=X-ox,ly=Y-oy,dx=lx<0?-lx:lx>N?lx-N:0,dy=ly<0?-ly:ly>N?ly-N:0,d=Math.sqrt(dx*dx+dy*dy);if(d>=BL)continue;const sv=d/BL+(vnoise(X*.07,Y*.07,88)-.5)*.8;if(sv>=.5)continue;const jw=d*.9,e=(clamp(ly+(vnoise(X*.11,Y*.11,89)-.5)*jw*2|0,0,N-1)*N+clamp(lx+(vnoise(X*.11,Y*.11,90)-.5)*jw*2|0,0,N-1))*4,o=(py*S+px)*4,v=(hash2(px,py,92)-.5)*10;if(ec[e+3]){D[o]=ec[e]+v;D[o+1]=ec[e+1]+v;D[o+2]=ec[e+2]+v}}}
+  x2.putImageData(im,0,0);WT=cv}
+/* de loin, les arbres et les cimes d’une ville restent visibles : une couche peinte, refaite chaque jour */
+const LOL=new WeakMap();
+function lowLayer(){const k=G.tint;if(!k)return null;const key=G.day+':'+worldSI()+':'+(SB[2]>.5?1:0);let e=LOL.get(k);if(e&&(e.key===key||performance.now()-e.at<900))return e.cv;const cv=e?e.cv:document.createElement('canvas');cv.width=cv.height=N;const x2=cv.getContext('2d'),im=x2.createImageData(N,N),D=im.data,A=cliA(),B=bLut(),s=worldSI(),o3=[0,0,0];
+  for(let i=0;i<N*N;i++){if(G.tm&&G.tm[i]>1)continue;const lv=G.hgt[i],tr=G.treeK[i]&&G.treeG[i]>.4?G.treeK[i]:0;if(!lv&&!tr)continue;const T=A?A.T[i]/255:.5,H=A?A.H[i]/255:.5,x=i%N;let c,cd;
+    if(lv){const f=x&&G.hgt[i-1]>lv||i>=N&&G.hgt[i-N]>lv?.72:1.02,h=hexRGB(MTC[mtnHue(i)][Math.min(4,lv)]);cd=capAt(lv,T)?7:5;c=cd===7?[236*f+10,240*f+8,242*f+6]:[h[0]*f,h[1]*f,h[2]*f]}
+    else{const b=(clamp(T*32|0,0,31)*32+clamp(H*32|0,0,31))*6,f=tr===1?.6:.68;cd=tr===1?8:6;c=[B[b+3]*f,B[b+4]*f,B[b+5]*f]}
+    seasCol(cd,c[0],c[1],c[2],T,G.tint[i],hash2(x,(i/N)|0,91),s,o3);const o=i*4;D[o]=o3[0];D[o+1]=o3[1];D[o+2]=o3[2];D[o+3]=255}
+  x2.putImageData(im,0,0);LOL.set(k,{key,cv,at:performance.now()});return cv}
+function drawLow(c,dx,dy){if(cam.Z>=LOWZ+1)return;const cv=safe(lowLayer);c.imageSmoothingEnabled=false;if(!cv)return;c.globalAlpha=clamp(LOWZ+1-cam.Z,0,1);c.drawImage(cv,dx,dy,N,N);c.globalAlpha=1}
+/* ---- terres sauvages alentour : dessinées comme une ville, avec arbres, bêtes et hameaux ---- */
+let NBIM=null,NB32=null,NBJ=null;
+const wildOn=c=>!c.city&&wVis(c)&&!!geoPar()&&!(G.opt&&G.opt.nbd===0)&&!G.siegeMap;
+function wildTm(i){const R=curRas(),cx=i%WN,cy=(i/WN)|0,t=new Uint8Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const X=cx*R.st-R.M+x,Y=cy*R.st-R.M+y,p=X>>1,q=Y>>1;if(p<0||q<0||p>=R.S||q>=R.S){t[y*N+x]=3;continue}const o=R.a[q*R.S+p];t[y*N+x]=o===i||o<0&&((X/R.st)|0)===cx&&((Y/R.st)|0)===cy?1:3}return t}
+function wildEnt(c){const sg=(c.own||'-')+':'+(c.own==='p'?Math.min(12,(c.col||[]).length):c.cap?'c':''),e0=NBC[c.i];if(e0&&e0.wild&&e0.par===geoPar()&&e0.sg===sg)return e0;
+  const A=()=>new Float32Array(N*N),U=()=>new Uint8Array(N*N),o={geoI:c.i,wild:1,seed:c.i,clim:c.clim,mapT:c.mt,name:c.n,hgt:U(),ter:U(),fert:A(),tint:A(),wdep:U(),treeK:U(),treeG:A(),rock:U(),berry:U(),berryG:A(),wear:A(),road:U(),zone:U(),wallT:U(),crop:A().fill(-1),bld:new Int32Array(N*N),fish:A(),bridge:U(),buildings:[],villagers:[],animals:[],foes:[],camps:[],car:[],pilg:[],quarters:[],resv:new Int32Array(N*N),mass:null,req:null,tourney:null,founded:true,diet:{},ap:{on:0}};
+  geoFill(o,geoPar(),c.i);o.tm=wildTm(c.i);const ref={villagers:o.villagers,buildings:o.buildings},e=NBC[c.i]={ref,o,tex:null,key:'',i:c.i,rv:0,wild:1,par:geoPar(),sg};
+  const cc=G.world.cells[curCell()],dx=(c.x-cc.x)*ST(),dy=(c.y-cc.y)*ST(),r0=rnd;rnd=mulberry(c.i*977+(geoPar().s|0));try{nbWith(e,dx,dy,()=>{if(c.own&&(c.own!=='p'||(c.col||[]).length))safe(()=>wildTown(c),'hameau');initAnimals();G.animals=G.animals.filter(a=>G.tm[tileOf(a)]===1).slice(0,14)});ref.villagers=o.villagers;ref.buildings=o.buildings}finally{rnd=r0}
+  return e}
+/* quelques toits, un champ et des gens là où quelqu’un vit : colonie, rebelles, royaume rival */
+function wildTown(c){const R=c.own==='r',n=c.own==='p'?clamp(Math.ceil(c.col.length/2),1,6):R?(c.cap?16:9):5;let s=-1;const c0=N/2|0;for(let r=0;r<56&&s<0;r+=2)for(let k=0;k<20&&s<0;k++){const a=k/20*6.28,x=Math.round(c0+Math.cos(a)*r),y=Math.round(c0+Math.sin(a)*r);if(!inMap(x+6,y+5)||x<4||y<4)continue;let ok=1;for(let j=-2;j<6&&ok;j++)for(let i=-3;i<7;i++){const t=idx(x+i,y+j);if(G.ter[t]===1||G.hgt[t]||G.tm[t]!==1){ok=0;break}}if(ok)s=idx(x,y)}
+  if(s<0)return;const[sx,sy]=ti(s);for(let j=-7;j<=7;j++)for(let i=-7;i<=7;i++)if(inMap(sx+i,sy+j)&&i*i+j*j<50){const t=idx(sx+i,sy+j);G.treeK[t]=0;G.rock[t]=0;G.berry[t]=0}
+  const put=(t,r0,r1)=>{for(let r=r0;r<r1;r++)for(let k=0;k<18;k++){const a=rnd()*6.28,x=Math.round(sx+Math.cos(a)*r),y=Math.round(sy+Math.sin(a)*r),q=rnd()*4|0;if(inMap(x,y)&&canPlace(t,x,y,q)){const b=place(t,x,y,q,true);b.stock=b.stock||{};return b}}};
+  if(R)put(c.cap?'castle':'barracks',0,5);put('well',1,4);for(let k=0;k<n;k++){const h=put('house',2,11);if(h)h.level=R&&rnd()<.4?2:1}if(R){put('chapel',3,10);put('market',3,10);put('tower',5,12)}
+  if(n>2){const f=put('farm',5,13);if(f)for(let j=-4;j<=5;j++)for(let i=-4;i<=5;i++){const x=f.x+i,y=f.y+j;if(inMap(x,y)){const t=idx(x,y);if(G.ter[t]===0&&!G.hgt[t]&&!G.bld[t]&&!G.treeK[t]&&(i+j)%5){G.zone[t]=2;G.crop[t]=.3+rnd()*.6}}}}
+  const B=G.buildings;for(const b of B){const e=entry(b);if(B[0]&&b!==B[0]){const p=findPath(e,entry(B[0]));if(p&&p.length<26)for(const t of p)if(!G.bld[t]&&G.ter[t]!==1)G.road[t]=1}}
+  for(let k=0;k<Math.min(10,n+2);k++){const h=pick(B);if(!h)break;const e=entry(h),v=spawnVillager(e%N+.5,((e/N)|0)+.5);v.home=h.type==='house'?h.id:0;v.path=null}}
+/* texture des voisines en petites tranches : plus d’à-coup au changement de saison */
+function nbJob(NBS){const now=performance.now();if(NBJ&&(!NBS.some(n=>n.e===NBJ.e)||NBJ.e.key===NBJ.key))NBJ=null;
+  if(!NBJ){const [mx,my]=[cam.x,cam.y];let b=null,bd=1e9;for(const nb of NBS){const k=nbTexKey(nb.e);if(nb.e.key===k&&nb.e.tex)continue;const d=Math.hypot(nb.dx+N/2-mx,nb.dy+N/2-my)+(nb.e.tex?400:0);if(d<bd){bd=d;b={e:nb.e,nb,key:k,y:0}}}if(!b)return;NBJ=b;if(!NBIM){NBIM=new ImageData(N*T,N*T);NB32=new Uint32Array(NBIM.data.buffer)}}
+  const J=NBJ,e=J.e;if(!e.buf){e.buf=document.createElement('canvas');}
+  nbWith(e,J.nb.dx,J.nb.dy,()=>{texImg=NBIM;tex32=NB32;SB=seasonBlend();if(!J.y){tsi=new Uint8Array(N*N);wl=new Uint8Array(N*N);for(let i=0;i<N*N;i++)wl[i]=G.wear[i]>5?2:G.wear[i]>2?1:0;waterKinds();ALLEY=new Uint8Array(N*N);if(G.buildings.length>1)alleyScan();J.s={tsi,wl,WK,ALLEY}}else{tsi=J.s.tsi;wl=J.s.wl;WK=J.s.WK;ALLEY=J.s.ALLEY}
+    const bdg=e.tex?4:9;while(J.y<N&&performance.now()-now<bdg){for(let x=0;x<N;x++)drawTile(J.y*N+x,0);J.y++}});
+  if(J.y>=N){if(!e.tex){e.tex=document.createElement('canvas');e.tex.width=e.tex.height=N*T;e.ctx=e.tex.getContext('2d')}e.ctx.putImageData(NBIM,0,0);e.img=NBIM;e.t32=NB32;e.tsi=J.s.tsi;e.wl=J.s.wl;e.WK=J.s.WK;e.AL=J.s.ALLEY;e.key=J.key;e.buf=null;NBJ=null}}
+/* ---- anciennes parties : un monde bâti autour des villes existantes ---- */
+const cityArr=(o,k,C)=>typeof o[k]==='string'?unpackA(k,o[k],C):o[k];
+function geoAnchor(i,o,clim,mt){const t=cityArr(o,'ter',Uint8Array),h=cityArr(o,'hgt',Uint8Array),n=N/GQ,sea=new Uint8Array(N*N);if(seaT(mt)){const seen=new Uint8Array(N*N);for(let s=0;s<N*N;s++){if(t[s]!==1||seen[s])continue;const q=[s];seen[s]=1;for(let a=0;a<q.length;a++){const k=q[a],x=k%N;for(const d of[x<N-1?1:0,x>0?-1:0,N,-N]){const j=k+d;if(d&&j>=0&&j<N*N&&t[j]===1&&!seen[j]){seen[j]=1;q.push(j)}}}if(q.length>900)for(const k of q)sea[k]=1}}
+  let a='';for(let y=0;y<n;y++)for(let x=0;x<n;x++){let s=0,w=0,m=0;for(let j=0;j<GQ;j++)for(let q=0;q<GQ;q++){const k=(y*GQ+j)*N+x*GQ+q;if(sea[k])s++;else if(t[k]===1)w++;m+=h[k]||0}a+=s>7?1:m>12?Math.min(6,2+Math.max(1,Math.round(m/16))):w>3?2:0}
+  const b=BIO.find(b=>b[0]===clim)||BIO[2];return{i,a,T:b[1],H:b[2]}}
+function geoMig(){const W=G.world;if(!W||W.geo)return 0;const cur=curCell(),h=W.cells[W.home],hc=h.i===cur?G.clim:(h.city&&h.city.clim)||h.clim,fx=[];
+  for(const c of W.cells){const o=c.i===cur?G:c.own==='p'&&c.city;if(!o||!o.ter)continue;o.geoI=c.i;fx.push(geoAnchor(c.i,o,o.clim||c.clim,o.mapT||c.mt))}
+  W.geo={t:hc==='tropical'?'tropiques':hc==='desert'?'desert':hc==='toundra'?'toundra':hc==='aride'?'peninsule':'continent',s:(geoSeed()*7919+5)>>>0,st:ST(),fx};G.geoI=cur;geoCells();CLW.delete(G.tint);WST=null;WTK='';WGEO=null;return 1}
+/* chaque région décrite par le monde ; une ville bâtie garde son climat et sa carte */
+function geoCells(){const W=G.world,g=geoMake(W.geo),cur=curCell();for(const c of W.cells){const q=g.c[c.i];c.T=+q.T.toFixed(3);c.H=+q.H.toFixed(3);if(c.city||c.i===cur||c.home&&W.geo.fx)continue;c.clim=q.clim;c.mt=q.map;c.res=geoRes(g,c.i);const sea=seaT(q.map),r=hash2(c.i,7,g.sd);if(!c.shaped||W.geo.fx)c.sp=sea&&(q.clim==='tropical'||r<.14)?'spices':(q.clim==='aride'||q.clim==='tempere'&&q.T>.52)&&q.mt<.2&&r<.42?'wine':q.mt>.12&&r>.62?'gold':null}}
+function geoRes(g,i){const q=g.c[i],r=hash2(i,5,g.sd)-.5;return{wood:clamp(Math.round(gWood(q.T,q.H)*3.3-q.mt+r*.6),0,3),fert:clamp(Math.round(2.5-Math.abs(q.T-.55)*4.2+(q.H-.4)*1.6+(q.rn>0?.7:0)-q.mt*2+r*.6),0,3),ore:clamp(Math.round(q.mt*9+.3+r),0,3),game:clamp(Math.round(gWood(q.T,q.H)*2.4+.4+r),0,3),fish:seaT(q.map)?3:q.rn>1.2||q.lk>.03?2:q.rn>0?1:0}}
+/* rapprocher deux villes anciennes : le liseré non bâti reprend le relief commun du monde */
+function geoSeamN(){const W=G.world,p=W&&W.geo;if(!p||!p.fx||p.fx.length<2||p.sm)return 0;return p.fx.some(a=>p.fx.some(b=>a!==b&&Math.abs(a.i%WN-b.i%WN)<=1&&Math.abs(((a.i/WN)|0)-((b.i/WN)|0))<=1))?1:0}
+function geoSeam(){const W=G.world,p=W.geo;let n=0;const cur=curCell(),st=ST(),ids=p.fx.map(f=>f.i);
+  for(const i of ids){const o=i===cur?G:W.cells[i].city;if(!o)continue;const nb=ids.filter(j=>j!==i&&Math.abs(j%WN-i%WN)<=1&&Math.abs(((j/WN)|0)-((i/WN)|0))<=1);if(!nb.length)continue;const R=curRas(),S={};for(const k of [...STK,'zone','road','bld','wallT','bridge'])S[k]=cityArr(o,k,NBCT[k]||Float32Array);
+    const F={};for(const k of STK)F[k]=new (NBCT[k]||Float32Array)(N*N);geoFill(F,p,i);
+    const D=new Uint8Array(N*N).fill(99),q=[],cx=i%WN,cy=(i/WN)|0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const X=(cx*st-R.M+x)>>1,Y=(cy*st-R.M+y)>>1,own=X<0||Y<0||X>=R.S||Y>=R.S?i:R.a[Y*R.S+X];let e=nb.includes(own);if(!e&&!R.M)for(const j of nb){const ax=j%WN-cx,ay=((j/WN)|0)-cy;if((!ax||(ax>0?x===N-1:x===0))&&(!ay||(ay>0?y===N-1:y===0)))e=1}if(e){D[y*N+x]=0;q.push(y*N+x)}}
+    for(let h=0;h<q.length;h++){const k=q[h],x=k%N;if(D[k]>26)continue;for(const d of[x<N-1?1:0,x>0?-1:0,N,-N]){const j=k+d;if(d&&j>=0&&j<N*N&&D[j]>D[k]+1){D[j]=D[k]+1;q.push(j)}}}
+    const P=new Uint8Array(N*N);for(let k=0;k<N*N;k++)if(S.bld[k]||S.zone[k]||S.wallT[k]||S.bridge[k]||S.road[k]){const x=k%N,y=(k/N)|0,r=S.bld[k]||S.zone[k]?4:2;for(let j=-r;j<=r;j++)for(let a=-r;a<=r;a++)if(inMap(x+a,y+j))P[(y+j)*N+x+a]=1}
+    for(let k=0;k<N*N;k++){if(P[k]||D[k]>26)continue;const x=k%N,y=(k/N)|0;if(D[k]/26+(fbm(x/9,y/9,p.s%997+i)-.5)*1.3>.72)continue;let dif=0;for(const a of STK){if(S[a][k]!==F[a][k])dif=1;S[a][k]=F[a][k]}n+=dif}
+    if(i===cur){initTex();computeRegions();invalReach()}else{const c=W.cells[i].city;for(const k of STK)c[k]=packA(k,S[k]);delete NBC[i]}}
+  p.sm=1;CLW.delete(G.tint);WTK='';NBP={};return n}
+/* ---- température du jour, en degrés ---- */
+const degAt=(T,d=clock())=>{const p=((d-1)%(4*SD))/(4*SD);return-8+38*T+14*(1-.72*T)*Math.cos(6.283*(p-.34))};
+function cityT(i=geoI()){const g=geoOf();if(!g)return[.5,.5];const q=g.c[i];return[q.T,q.H]}
+const degNow=()=>Math.round(degAt(cityT()[0])+3*Math.sin((G.time-.35)*6.283));
+/* ---- météo : des fronts naissent en mer, suivent le vent et passent d’une région à l’autre ---- */
+const WXN={rain:'pluie',storm:'orage',snow:'neige',sable:'vent de sable',brume:'brume'};
+function wxWorld(dt){const W=G.world,g=geoOf();if(!W||!g||G.siegeMap)return;const X=W.wx||(W.wx={F:[],id:1,nx:0}),d=dt/DAY,now=clock(),D=g.D;
+  for(const f of X.F){f.x+=f.vx*d;f.y+=f.vy*d;f.t-=d;f.q+=((gAt(g,g.L,f.x,f.y)<0?1:clamp(gAt(g,g.H,f.x,f.y)*1.5,.25,1))-f.q)*d*1.4}
+  X.F=X.F.filter(f=>f.t>0&&f.x>-260&&f.x<D+260&&f.y>-260&&f.y<D+260);
+  if(now>=X.nx){X.nx=now+.55+rnd()*.9;if(X.F.length<5){const s=seasonIdx(),r=70+rnd()*75,v=190+rnd()*130;X.F.push({id:X.id++,x:g.wd>0?-r*(.6+rnd()):D+r*(.6+rnd()),y:rnd()*D,vx:g.wd*v,vy:(rnd()-.5)*110+g.sl*60,r,q:.9,st:rnd()<(s===1?.42:s===3?.12:.22)?1:0,t:5+rnd()*2,h:rnd()*1e6|0})}}}
+/* temps qu’il fait en un point du monde */
+function wxAt(x,y,T,H){const X=G.world&&G.world.wx;if(!X)return null;let b=null,bv=0;const dry=T>.74&&seasonIdx()===3?.55:1;for(const f of X.F){const d=Math.hypot(f.x-x,f.y-y)/(f.r*clamp(.35+f.q*.8,.4,1.1)*clamp(.5+H*1.1,.55,1.15)*dry);if(d<1&&1-d>bv){bv=1-d;b=f}}if(!b)return null;
+  return{f:b,v:bv,k:degAt(T)<2.5?'snow':H<.2&&T>.6?'sable':b.st?'storm':'rain'}}
+const cellXY=i=>{const s=ST();return[((i%WN)+.5)*s,(((i/WN)|0)+.5)*s]};
+let wxCk=0;
+function wxLocal(dt){if((wxCk+=dt)<.4)return;wxCk=0;const W=G.world;if(!W||!geoPar()||G.day<2||G.siegeMap)return;const[T,H]=cityT(),q=wxAt(...cellXY(geoI()),T,H),wx=G.wx=G.wx||{},now=clock();
+  if(!q){if(wx.fr){wx.fr=0;wx.until=Math.min(wx.until,now+.01)}return}
+  if(!wx.fr||wx.k!==q.k){wx.from=now-.001;wx.lt=2;if(wx.said!==q.f.id+q.k){wx.said=q.f.id+q.k;const g=geoOf(),o=g.wd>0?'l’ouest':'l’est';if(q.k==='storm')chron(`Un orage venu de ${o} gronde sur ${G.name}.`,'x');else if(q.k==='sable'){chron(`Un vent de sable venu de ${o} balaie ${G.name}.`,'x');toast('Vent de sable : on se couvre le visage.',1)}}}
+  wx.k=q.k;wx.fr=q.f.id;wx.until=now+.03;if(q.k!=='sable')wx.rd=1;wx.v=q.v}
+/* chaque matin : ce qu’il a plu sur nos villes, pour les récoltes */
+function wxDay(){const W=G.world;if(!W||!geoPar())return;for(const c of W.cells)if(c.own==='p'){const[T,H]=cityT(c.i),q=wxAt(...cellXY(c.i),T,H);c.pl=clamp((c.pl??.5)*.82+(q&&q.k!=='sable'?.18:0)+.012,0,1)}
+  const p=geoPar();if(!p.as&&geoSeamN()){p.as=1;askEvent('Le monde retrouve son unité','Vos terres font désormais partie d’un même monde, avec ses mers, ses fleuves et ses montagnes. Vos géomètres proposent de raccorder le relief entre vos villes voisines : seuls les terrains libres de la lisière changent. Bâtiments, champs, routes et murailles ne bougent pas.',[{l:'Raccorder les lisières',f:()=>{const n=geoSeam();toast(n?`${n} cases de lisière raccordées.`:'Vos lisières se raccordaient déjà.')}},{l:'Garder mes cartes telles quelles',d:'Le fondu entre les villes reste seulement visuel.',f:()=>{}}])}
+  if(G.wx&&G.wx.k==='sable'&&G.wx.fr)for(const v of G.villagers)if(rnd()<.2)remember(v,'sable','Du sable jusque dans la soupe',-2,1)}
+const wxMul=(c,r)=>['wheat','berries','veg'].includes(r)?.88+.26*(c.pl??.5):1;
+/* ce qui arrive sur une région : [genre, jours] */
+function wxNext(i){const X=G.world&&G.world.wx,g=geoOf();if(!X||!g)return null;const[T,H]=cityT(i),[x,y]=cellXY(i),q=wxAt(x,y,T,H);if(q)return[q.k,0];let b=null;for(const f of X.F){const v2=f.vx*f.vx+f.vy*f.vy,t=((x-f.x)*f.vx+(y-f.y)*f.vy)/v2;if(t<=0||t>f.t||t>3)continue;const d=Math.hypot(f.x+f.vx*t-x,f.y+f.vy*t-y);if(d<f.r*.75&&(!b||t<b[1]))b=[degAt(T)<2.5?'snow':H<.2&&T>.6?'sable':f.st?'storm':'rain',t]}return b}
+const climTxt=i=>{const[T,H]=cityT(i);return`${CLIM[bioK(T,H)].n.toLowerCase()}, ${Math.round(-8+38*T)} °C en moyenne, ${Math.round((90+H*1500)/10)*10} mm de pluie par an`};
+function wxHTML(i){if(!geoPar())return'';const n=wxNext(i),c=G.world.cells[i],[T]=cityT(i),d=Math.round(degAt(T));return`<p class="names"><b>Climat</b> : ${climTxt(i)}. Aujourd’hui ${d} °C, ${n?n[1]<=0?WXN[n[0]]:`temps clair, ${WXN[n[0]]} dans ${n[1]<.4?'quelques heures':n[1]<1.3?'un jour':Math.round(n[1])+' jours'}`:'temps clair'}.${c.own==='p'&&c.pl!=null?c.pl>.62?' <span style="color:#9fd07a">Terres bien arrosées : récoltes plus belles.</span>':c.pl<.2?' <span style="color:#e8a070">La terre manque d’eau : récoltes plus maigres.</span>':'':''}</p>`}
+/* nuages : quelques bouffées de pixels, assemblées en fronts */
+let CLS=null;function cloudS(){if(CLS)return CLS;CLS=[0,1].map(dk=>[0,1,2].map(n=>{const w=128,h=72,cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d'),im=x.createImageData(w,h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const d=Math.hypot((i-w/2)/(w/2),(j-h/2)/(h/2)),v=fbm(i*.06,j*.085,n*31+7)*1.2-d*d*.75;if(v<.14)continue;const lo=fbm(i*.06+.18,j*.085+.3,n*31+7)*1.2-d*d*.75>v-.005&&j>h*.3||v<.2,o=(j*w+i)*4,c=dk?(lo?[92,100,116]:[134,142,156]):(lo?[196,206,218]:[238,243,247]);im.data[o]=c[0];im.data[o+1]=c[1];im.data[o+2]=c[2];im.data[o+3]=clamp((v-.14)*900,30,225)}x.putImageData(im,0,0);return cv}));return CLS}
+function wxPuffs(f,cb){const n=Math.round(12+f.r/6);for(let k=0;k<n;k++){const a=hash2(f.h,k,1)*6.283,r=Math.sqrt(hash2(f.h,k,2))*f.r*.82;cb(f.x+Math.cos(a)*r+Math.sin(animT*.12+k)*5,f.y+Math.sin(a)*r*.9,(.7+hash2(f.h,k,3)*.6)*f.r*.4,k)}}
+const wxOff=()=>{const c=G.world.cells[curCell()],s=ST();return[-c.x*s+MG(),-c.y*s+MG()]};
+/* beau temps : petits nuages qui dérivent */
+function wxFair(cb){const g=geoOf();if(!g)return;const D=g.D+300,t=clock();for(let k=0;k<13;k++){const v=60+hash2(k,3,3)*70,x=((hash2(k,1,3)*D+t*v*g.wd)%D+D)%D-150,y=hash2(k,2,3)*g.D;cb(x,y,26+hash2(k,4,3)*34,k)}}
+function drawShade(c){if(!G.world||!geoPar()||G.siegeMap||cam.Z<2.4)return;const X=G.world.wx,[ox,oy]=wxOff(),S=cloudS(),R=W/cam.Z+H/cam.Z;c.globalAlpha=.1;const one=(x,y,r,k)=>{x+=ox;y+=oy;if(Math.abs(x-cam.x)>R+r||Math.abs(y-cam.y)>R+r)return;c.globalCompositeOperation='multiply';c.drawImage(S[1][k%3],x-r,y-r*.65,r*2,r*1.3)};wxFair(one);if(X)for(const f of X.F)wxPuffs(f,one);c.globalCompositeOperation='source-over';c.globalAlpha=1}
+function drawClouds(c){if(!G.world||!geoPar()||G.siegeMap||cam.Z>=5)return;const X=G.world.wx,[ox,oy]=wxOff(),S=cloudS(),al=clamp((5-cam.Z)/2.6,0,1);
+  const D=geoOf().D,one=(x,y,r,k,dk,al2)=>{if(x<0||y<0||x>D||y>D)return;const[sx,sy]=P(x+ox,y+oy,0),w=r*2*cam.Z*1.25,h=w*.56;if(sx<-w||sx>W+w||sy<-h||sy>H+h)return;c.globalAlpha=al*al2;c.drawImage(S[dk][k%3],Math.round(sx-w/2),Math.round(sy-h/2-cam.Z*8),Math.round(w),Math.round(h))};
+  c.save();wxFair((x,y,r,k)=>one(x,y,r,k,0,.34));if(X)for(const f of X.F){const st=f.st?1:0,g=geoOf(),T=gAt(g,g.T,f.x,f.y),sn=degAt(T)<2.5;wxPuffs(f,(x,y,r,k)=>one(x,y,r,k,sn?0:k%3&&!st?0:1,.6));
+    c.globalAlpha=al*.8;c.fillStyle=sn?'#f4f8fb':'#9fc0dc';const u=Math.max(1,Math.round(cam.Z*1.2));for(let k=0;k<26;k++){const a=hash2(f.h,k,7)*6.283,r=Math.sqrt(hash2(f.h,k,8))*f.r*.7,fx=f.x+Math.cos(a)*r,fy=f.y+Math.sin(a)*r,[sx,sy]=P(fx+ox,fy+oy,0);if(fx<0||fy<0||fx>D||fy>D)continue;const q=(animT*(sn?.5:1.6)+hash2(f.h,k,9))%1;c.fillRect(Math.round(sx),Math.round(sy-cam.Z*6+q*cam.Z*12),u,sn?u:u*3)}
+    if(st&&hash2(animT*3|0,f.id,4)<.06){const[sx,sy]=P(f.x+ox,f.y+oy,0);c.globalAlpha=al;c.strokeStyle='#fff6c8';c.lineWidth=2;c.beginPath();let x=sx+(hash2(animT*3|0,f.id,5)-.5)*f.r*cam.Z,y=sy-cam.Z*10;c.moveTo(x,y);for(let q=0;q<4;q++){x+=(hash2(q,animT*3|0,6)-.5)*14;y+=cam.Z*5;c.lineTo(x,y)}c.stroke()}}
+  c.restore()}
+/* ---- choisir son monde avant de fonder ---- */
+let WPV=null,WPVK='';
+function worldPrev(par){const g=geoMake(par);if(WPVK===g.key&&WPV)return WPV;const S=192,q=g.D/S,cv=document.createElement('canvas');cv.width=cv.height=S;const x2=cv.getContext('2d'),im=x2.createImageData(S,S),rv=gRivers(g,0,0,S,S,q,new Float32Array(S*S).fill(99),0),B=bLut();
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const k=y*S+x,o=geoTile(g,(x*q)|0,(y*q)|0,rv[k]-1.4,0);let c;if(o.ter===1)c=o.sea?[91-45*o.dep,151-58*o.dep,173-45*o.dep]:[76,134,182];else if(o.ter===2)c=[214,196,140];else if(o.lv){const f=gM(g,x*q-5,y*q-5)>gM(g,x*q,y*q)?.75:1.02,h=capAt(o.lv,o.T)?[238,242,244]:hexRGB(MTC[o.H<.22?3:o.T>.6&&o.H<.46?1:o.T>.72?2:0][o.lv]);c=h.map(v=>v*f)}
+    else{const b=(clamp(o.T*32|0,0,31)*32+clamp(o.H*32|0,0,31))*6,f=o.tree===1?.72:1;c=[B[b+3]*f,B[b+4]*f,B[b+5]*f]}const i=k*4;im.data[i]=c[0];im.data[i+1]=c[1];im.data[i+2]=c[2];im.data[i+3]=255}
+  x2.putImageData(im,0,0);WPV=cv;WPVK=g.key;return cv}
+/* bonne terre de départ : de l’eau, du bois, du plat, un climat vivable */
+function geoHome(par){const g=geoMake(par);let b=14,bs=-9;for(let i=0;i<WN*WN;i++){const x=i%WN,y=(i/WN)|0,q=g.c[i],R=geoRes(g,i),s=(x>0&&x<5&&y>0&&y<5?1:0)+(q.se<.5?1:-1)+(q.rn>0||q.lk>.02?1:0)+Math.min(2,R.wood)*.5+R.fert*.5-(q.mt>.4?1:0)-Math.abs(q.T-.5)*1.5+hash2(i,3,g.sd)*.8;if(s>bs){bs=s;b=i}}return b}
+const geoNew=(t,s)=>({t:WTY[t]?t:'continent',s:s>>>0||1,st:STN});
+function geoStart(t,cult,s,i){const par=geoNew(t,s||(Math.random()*1e9)|0),h=i??geoHome(par),q=geoMake(par).c[h];newGame(par.s,q.clim,q.map,cult,par,h);return par}
 const HU=.75;
-function mtnTop(lv,sI){const C=CL();if(lv>=C.peak||(sI===3&&C.snow))return'#eef2f4';return(C===CLIM.tropical?['','#6a9444','#76885a','#8a857a','#9a958c']:C===CLIM.aride?['','#a09a66','#a49a7e','#aea692','#b8b2a4']:['','#7f8a58','#8a8470','#9a9488','#aaa59c'])[Math.min(4,lv)]}
-function drawMtn(c,i,sI){const x=i%N,y=(i/N)|0,lv=G.hgt[i],z=lv*HU,H=(X,Y)=>inMap(X,Y)&&!(G.tm&&G.tm[idx(X,Y)]===3)?G.hgt[idx(X,Y)]:0;c.lineWidth=1;
+function mtnTop(lv,sI,i){return mtnCap(i,lv,sI)?'#eef2f4':MTC[mtnHue(i)][Math.min(4,lv)]}
+function drawMtn(c,i,sI){const MH=mtnHue(i),x=i%N,y=(i/N)|0,lv=G.hgt[i],z=lv*HU,H=(X,Y)=>inMap(X,Y)&&!(G.tm&&G.tm[idx(X,Y)]===3)?G.hgt[idx(X,Y)]:0;c.lineWidth=1;
   for(const [dx,dy,a,b] of[[1,0,[x+1,y],[x+1,y+1]],[-1,0,[x,y+1],[x,y]],[0,1,[x+1,y+1],[x,y+1]],[0,-1,[x,y],[x+1,y]]]){if(dx*SS+dy*CC<=0)continue;const zl=H(x+dx,y+dy),zn=zl*HU;if(zn>=z)continue;
     const sh=(.72+.28*Math.max(0,-(dx*LS[0]+dy*LS[1])))*(.94+hash2(i,dx+3,dy+3)*.1),col=`rgb(${126*sh|0},${114*sh|0},${100*sh|0})`;poly(c,[P(a[0],a[1],zn),P(b[0],b[1],zn),P(b[0],b[1],z),P(a[0],a[1],z)],col,col);
     {const zm=zn+(z-zn)*.32;poly(c,[P(a[0],a[1],zn),P(b[0],b[1],zn),P(b[0],b[1],zm),P(a[0],a[1],zm)],'rgba(30,22,14,.16)','rgba(30,22,14,.16)');
      for(let q=0;q<2;q++)if(hash2(i,dx*7+q,dy*5)<.7){const t=.18+hash2(i,q,dx+dy+9)*.64,ex=a[0]+(b[0]-a[0])*t,ey=a[1]+(b[1]-a[1])*t,z1=z-(z-zn)*(.05+hash2(i,q,4)*.2),z2=z1-(z-zn)*(.25+hash2(i,q,5)*.35);seg(c,P(ex,ey,z1),P(ex+(hash2(i,q,6)-.5)*.12,ey,z2),'rgba(36,26,18,.42)')}
-     const tcS=mtnTop(lv,sI);if(tcS==='#eef2f4'){const zs=z-HU*.16;poly(c,[P(a[0],a[1],zs),P(b[0],b[1],zs),P(b[0],b[1],z),P(a[0],a[1],z)],'#e4eaee','#e4eaee');for(let q=0;q<3;q++){const t=.15+q*.3+hash2(i,q,12)*.1,ex=a[0]+(b[0]-a[0])*t,ey=a[1]+(b[1]-a[1])*t;seg(c,P(ex,ey,zs),P(ex,ey,zs-HU*(.08+hash2(i,q,13)*.2)),'#dfe6ea')}}
-     else if(lv<=2&&CL()!==CLIM.aride){const zs=z-HU*.09,gc=CL()===CLIM.tropical?'#5a8a38':'#6c8846';poly(c,[P(a[0],a[1],zs),P(b[0],b[1],zs),P(b[0],b[1],z),P(a[0],a[1],z)],gc,gc);for(let q=0;q<3;q++){const t=.1+q*.33+hash2(i,q,14)*.15,ex=a[0]+(b[0]-a[0])*t,ey=a[1]+(b[1]-a[1])*t;seg(c,P(ex,ey,zs),P(ex,ey,zs-HU*(.05+hash2(i,q,15)*.14)),gc)}}}
+     const tcS=mtnTop(lv,sI,i);if(tcS==='#eef2f4'){const zs=z-HU*.16;poly(c,[P(a[0],a[1],zs),P(b[0],b[1],zs),P(b[0],b[1],z),P(a[0],a[1],z)],'#e4eaee','#e4eaee');for(let q=0;q<3;q++){const t=.15+q*.3+hash2(i,q,12)*.1,ex=a[0]+(b[0]-a[0])*t,ey=a[1]+(b[1]-a[1])*t;seg(c,P(ex,ey,zs),P(ex,ey,zs-HU*(.08+hash2(i,q,13)*.2)),'#dfe6ea')}}
+     else if(lv<=2&&MH!==1&&MH!==3){const zs=z-HU*.09,gc=MH===2?'#5a8a38':'#6c8846';poly(c,[P(a[0],a[1],zs),P(b[0],b[1],zs),P(b[0],b[1],z),P(a[0],a[1],z)],gc,gc);for(let q=0;q<3;q++){const t=.1+q*.33+hash2(i,q,14)*.15,ex=a[0]+(b[0]-a[0])*t,ey=a[1]+(b[1]-a[1])*t;seg(c,P(ex,ey,zs),P(ex,ey,zs-HU*(.05+hash2(i,q,15)*.14)),gc)}}}
     for(let k=zl+1;k<lv;k++){const zz=k*HU;seg(c,P(a[0],a[1],zz),P(b[0],b[1],zz),'rgba(40,30,20,.3)')}
     const m1=P(a[0]+(b[0]-a[0])*.3,a[1]+(b[1]-a[1])*.3,z-HU*.4),m2=P(a[0]+(b[0]-a[0])*.7,a[1]+(b[1]-a[1])*.7,z-HU*.75);c.fillStyle='rgba(50,40,30,.25)';const u=Math.max(1,Math.round(cam.Z/ZREF));c.fillRect(Math.round(m1[0]),Math.round(m1[1]),u*2,u);c.fillRect(Math.round(m2[0]),Math.round(m2[1]),u,u)}
-  const tc=mtnTop(lv,sI);poly(c,[P(x,y,z),P(x+1,y,z),P(x+1,y+1,z),P(x,y+1,z)],tc,tc);
+  const tc=mtnTop(lv,sI,i);poly(c,[P(x,y,z),P(x+1,y,z),P(x+1,y+1,z),P(x,y+1,z)],tc,tc);
   for(const [dx,dy,a,b] of[[1,0,[x+1,y],[x+1,y+1]],[-1,0,[x,y+1],[x,y]],[0,1,[x+1,y+1],[x,y+1]],[0,-1,[x,y],[x+1,y]]])if(dx*SS+dy*CC>0&&H(x+dx,y+dy)<lv)seg(c,P(a[0],a[1],z),P(b[0],b[1],z),'rgba(255,255,255,.22)');
-  if(lv<=2&&CL()!==CLIM.aride&&hash2(i,8,3)<.2){const tr=CL()===CLIM.tropical?SPR.oak[0]:sI===3&&CL().snow?SPR.pineW:SPR.pine;spr(c,tr[hash2(i,3,1)*3|0],x+.5,y+.5,z,.85)}
+  if(lv<=2&&MH!==1&&MH!==3&&hash2(i,8,3)<.2){const tr=MH===2?SPR.oak[0]:sI===3?SPR.pineW:SPR.pine;spr(c,tr[hash2(i,3,1)*3|0],x+.5,y+.5,z,.85)}
   const u=Math.max(1,Math.round(cam.Z/ZREF)),snowT=tc==='#eef2f4';for(let k=0;k<7;k++){const [px,py]=P(x+.1+hash2(i,k,9)*.8,y+.1+hash2(i,k,10)*.8,z),hv=hash2(i,k,11);
-    c.fillStyle=snowT?(hv<.5?'rgba(150,170,190,.35)':'rgba(255,255,255,.7)'):hv<.45?'rgba(60,50,40,.25)':hv<.75?'rgba(255,250,235,.16)':lv<=2&&CL()!==CLIM.aride?'rgba(90,130,60,.45)':'rgba(40,32,24,.3)';c.fillRect(Math.round(px),Math.round(py),u*(hv>.6?3:2),u)}
+    c.fillStyle=snowT?(hv<.5?'rgba(150,170,190,.35)':'rgba(255,255,255,.7)'):hv<.45?'rgba(60,50,40,.25)':hv<.75?'rgba(255,250,235,.16)':lv<=2&&MH!==1&&MH!==3?'rgba(90,130,60,.45)':'rgba(40,32,24,.3)';c.fillRect(Math.round(px),Math.round(py),u*(hv>.6?3:2),u)}
   if(!snowT&&hash2(i,21,3)<.35){const [qx,qy]=P(x+.25+hash2(i,22,3)*.5,y+.25+hash2(i,23,3)*.5,z);c.fillStyle='rgba(40,30,22,.35)';c.fillRect(Math.round(qx),Math.round(qy),u*4,u);c.fillRect(Math.round(qx+u*3),Math.round(qy+u),u*3,u)}}
 function nearMtn(x,y,w,h){for(let j=y-1;j<=y+h;j++)for(let i=x-1;i<=x+w;i++)if(inMap(i,j)&&G.hgt[idx(i,j)])return true;return false}
-function drawTile(i,fr,sI){if(sI===undefined)sI=tileSI(i);tsi[i]=sI;if(G.tm&&G.tm[i]>1){const X0=(i%N)*T,Y0=((i/N)|0)*T;for(let q=0;q<T;q++)tex32.fill(0,(Y0+q)*N*T+X0,(Y0+q)*N*T+X0+T);return}const x=i%N,y=(i/N)|0,win=sI===3,sg=diagSegs(x,y);
+function drawTile(i,fr,sI){if(sI===undefined)sI=tileSI(i);tsi[i]=sI;if(G.tm&&G.tm[i]>1){const X0=(i%N)*T,Y0=((i/N)|0)*T;for(let q=0;q<T;q++)tex32.fill(0,(Y0+q)*N*T+X0,(Y0+q)*N*T+X0+T);return}const x=i%N,y=(i/N)|0,win=sI===3,sg=diagSegs(x,y),CA=cliA(),BL2=CA&&bLut();
   for(let py=0;py<T;py++)for(let px=0;px<T;px++){const X=x*T+px,Y=y*T+py,h=hash2(X,Y,7);
     const jx=Math.floor(x+(px+.5)/T+(hash2(X,Y,11)-.5)*.7),jy=Math.floor(y+(py+.5)/T+(hash2(X,Y,17)-.5)*.7);
     const j=idx(clamp(jx,0,N-1),clamp(jy,0,N-1));let r,g,b;
@@ -1751,11 +2015,11 @@ function drawTile(i,fr,sI){if(sI===undefined)sI=tileSI(i);tsi[i]=sI;if(G.tm&&G.t
     else if(G.ter[j]===2){[r,g,b]=C_SAND;let f=.92+h*.14;const fx=x+(px+.5)/T+(hash2(X,Y,11)-.5)*.7,fy=y+(py+.5)/T+(hash2(X,Y,17)-.5)*.7,wd=edgeD(fx,fy,isWat);
       if(wd<.42){f*=.8+wd*.35;if(wd<.12){r-=6;g-=2;b+=8}}else if((X*2+Y+((hash2(x,y,5)*5)|0))%7===0)f*=.93;else if((X*2+Y+((hash2(x,y,5)*5)|0))%7===1)f*=1.04;
       r*=f;g*=f;b*=f;if(h>.994&&wd<1.2){r=238;g=228;b=214}else if(h<.006){r=150;g=128;b=96}}
-    else if(G.hgt&&G.hgt[j]){const lv=G.hgt[j],C=CL();if(lv>=C.peak||(win&&C.snow)){[r,g,b]=C_SNOW}else{[r,g,b]=C_ROCK;const f=.9+lv*.08;r*=f;g*=f;b*=f}const Hn=(X,Y)=>inMap(X,Y)?G.hgt[idx(X,Y)]:0,sh=clamp((Hn(x-1,y)+Hn(x,y-1)-Hn(x+1,y)-Hn(x,y+1))*.07,-.2,.2);r*=1-sh;g*=1-sh;b*=1-sh;const f2=.92+h*.14;r*=f2;g*=f2;b*=f2;tex32[Y*N*T+X]=pk(r,g,b);continue}
-    else{const C1=CL().G1,C2=CL().G2,t=clamp(G.fert[i]*.8+G.tint[i]*.4-.2,0,1);r=C1[0]+(C2[0]-C1[0])*t;g=C1[1]+(C2[1]-C1[1])*t;b=C1[2]+(C2[2]-C1[2])*t;
+    else if(G.hgt&&G.hgt[j]){const lv=G.hgt[j];if(mtnCap(j,lv,sI)){[r,g,b]=C_SNOW}else{[r,g,b]=hexRGB(MTC[mtnHue(j)][Math.min(4,lv)]);const f=.9+lv*.03;r*=f;g*=f;b*=f}const Hn=(X,Y)=>inMap(X,Y)?G.hgt[idx(X,Y)]:0,sh=clamp((Hn(x-1,y)+Hn(x,y-1)-Hn(x+1,y)-Hn(x,y+1))*.07,-.2,.2);r*=1-sh;g*=1-sh;b*=1-sh;const f2=.92+h*.14;r*=f2;g*=f2;b*=f2;tex32[Y*N*T+X]=pk(r,g,b);continue}
+    else{const t=clamp(G.fert[i]*.8+G.tint[i]*.4-.2,0,1);let dz=0;if(CA){const bq=(clamp((CA.T[i]+(h-.5)*9)/8|0,0,31)*32+clamp((CA.H[i]+(hash2(X,Y,13)-.5)*11)/8|0,0,31))*6;r=BL2[bq]+(BL2[bq+3]-BL2[bq])*t;g=BL2[bq+1]+(BL2[bq+4]-BL2[bq+1])*t;b=BL2[bq+2]+(BL2[bq+5]-BL2[bq+2])*t;dz=CA.H[i]<52&&CA.T[i]>150?1:0;if(dz){const w=Math.sin(X*.12+Y*.34+vnoise(X/22,Y/22,51)*7);if(w>.55){r+=10;g+=8;b+=4}else if(w<-.72){r-=12;g-=11;b-=9}}}else{const C1=CL().G1,C2=CL().G2;r=C1[0]+(C2[0]-C1[0])*t;g=C1[1]+(C2[1]-C1[1])*t;b=C1[2]+(C2[2]-C1[2])*t}
       if(sI===2){const a=.45+G.tint[i]*.3;r+=(C_AUT[0]-r)*a;g+=(C_AUT[1]-g)*a;b+=(C_AUT[2]-b)*a}
       if(h>.93){r+=18;g+=20;b+=6}else if(h<.1){r-=14;g-=12;b-=8}
-      if(sI<2&&h>.996){r=230;g=220;b=120}else if(sI<2&&h>.993){r=220;g=120;b=150}else if(sI===2&&h>.99){r=200;g=110;b=40}
+      if(dz){if(h>.997){r=150;g=134;b=100}}else if(sI<2&&h>.996){r=230;g=220;b=120}else if(sI<2&&h>.993){r=220;g=120;b=150}else if(sI===2&&h>.99){r=200;g=110;b=40}
       if(G.zone[i]!==2&&!G.road[i]){const Hn=(X,Y)=>inMap(X,Y)?G.hgt[idx(X,Y)]:0;if(Hn(x-1,y)||Hn(x+1,y)||Hn(x,y-1)||Hn(x,y+1)){const g2=hash2(X,Y,31);if(g2>.72){const v=g2>.9?150:118;r=v;g=v-6;b=v-14}else if(g2<.08){r*=.8;g*=.8;b*=.8}}
         if(sI!==3){const nw=k=>G.ter[k]===1&&WK[k]>=2;if(nw(i-1)||nw(i+1)||nw(i-N)||nw(i+N)){const rd=hash2(X,Y,41);if(rd>.62&&(py%3)!==0){r=58;g=96+rd*20;b=40}else if(rd>.55&&rd<=.62){r=160;g=140;b=70}}}}}
     if(G.zone[i]===2&&G.ter[i]!==1){[r,g,b]=C_SOIL;const row=(Y%3===0);const f=(G.crop[i]>=0?.86:1)*(row?.8:1)*(.95+h*.1);r*=f;g*=f;b*=f}
@@ -2033,9 +2297,9 @@ function drawAlerts(c){const u=Math.max(1,Math.round(cam.Z/16));for(const b of G
 function render(){BCB=0;safe(terrSync,'territoire');safe(cvVis,'convois');
   CC=Math.cos(cam.th);SS=Math.sin(cam.th);VW=W/2;VH=H/2;LIGHTS=[];
   computeVIS();SB=seasonBlend();const c=ctx,sI=vSI();c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;c.fillStyle=G&&G.world&&G.founded?'#1e1810':'#1c2718';c.fillRect(0,0,W,H);
-  groundTf(c);if(G.world&&G.founded)drawWorldGround(c);else{c.fillStyle='#3a2c1e';c.fillRect(-.6,-.6,N+1.2,N+1.2)}c.drawImage(tex,0,0,N,N);const LOWV=cam.Z<LOWZ,NBS=safe(nbVisible)||[];for(const nb of NBS)safe(()=>nbGround(c,nb,LOWV));if(!G.siegeMap){drawTerr(c,G.tm,0,0);if(G.world)for(const nb of NBS)drawTerr(c,nb.e.o.tm,nb.dx,nb.dy)}
+  groundTf(c);if(G.world&&G.founded&&geoPar()||G.geo)drawWorldGround(c);else{c.fillStyle='#3a2c1e';c.fillRect(-.6,-.6,N+1.2,N+1.2)}c.imageSmoothingEnabled=cam.Z<LOWZ+.6;c.drawImage(tex,0,0,N,N);drawLow(c,0,0);const LOWV=cam.Z<LOWZ,NBS=safe(nbVisible)||[];if(NBS.length)safe(()=>nbJob(NBS),'voisines');for(const nb of NBS)safe(()=>nbGround(c,nb,LOWV));if(!G.siegeMap){drawTerr(c,G.tm,0,0);if(G.world)for(const nb of NBS)drawTerr(c,nb.e.o.tm,nb.dx,nb.dy)}
   if(LOWV){for(const b of G.buildings){const d=DEF[b.type];c.fillStyle=b.built<1?'rgba(214,196,150,.7)':b.type.startsWith('house')?'#b4543a':({food:'#c9a052',prod:'#7b5a3d',store:'#a0784a',serv:'#6a8aa8',relig:'#e0d8c8',mil:'#5f6b78',elev:'#9a7834',nob:'#9a5ac0',com:'#d4a84a',adm:'#4f6b8a'}[d.cat]||'#8a6a4a');c.fillRect(b.x+.1,b.y+.1,b.w-.2,b.h-.2)}}
-  if(G.world&&G.founded)drawWorldOver(c);
+  if(G.world&&G.founded){safe(()=>drawShade(c),'nuages');drawWorldOver(c)}
   const showFert=tool&&tool.z==='field';
   for(const i of VIS){if(G.zone[i]===1){c.fillStyle='rgba(120,190,255,.16)';c.fillRect(i%N,(i/N)|0,1,1)}
     if(showFert&&G.ter[i]!==1&&!G.bld[i]){const f=G.fert[i];c.fillStyle=`rgba(${f<.5?220:80+(1-f)*200|0},${f>.5?200:90+f*200|0},60,.28)`;c.fillRect(i%N,(i/N)|0,1,1)}}
@@ -2049,12 +2313,12 @@ function render(){BCB=0;safe(terrSync,'territoire');safe(cvVis,'convois');
   const s=cam.Z/ZREF,u=Math.max(1,Math.round(s));
   {const nbB=NBS.filter(nb=>nb.dx*SS+nb.dy*CC<0);for(const nb of nbB)safe(()=>nbScene(c,nb,LOWV,s,u));sceneDraw(c,LOWV,s,u,true);for(const nb of NBS)if(!nbB.includes(nb))safe(()=>nbScene(c,nb,LOWV,s,u))}
   drawArrows(c);if(VIEW.fl&&!LOWV)drawFlows(c);
-  drawFires(c);drawSickMarks(c);drawBubbles(c);drawBirds(c);if(G.world&&G.founded)safe(()=>drawPrev(c),'aperçu');{const l=labCtx();drawLabels(l);safe(()=>nbLabels(l,NBS));drawWorldMarks(l);safe(()=>cvLabels(l),'convois')}
+  drawFires(c);drawSickMarks(c);drawBubbles(c);drawBirds(c);if(G.world&&G.founded)safe(()=>drawPrev(c),'aperçu');if(G.world&&G.founded)safe(()=>drawClouds(c),'nuages');{const l=labCtx();drawLabels(l);safe(()=>nbLabels(l,NBS));drawWorldMarks(l);safe(()=>cvLabels(l),'convois')}
   if(G.founded&&cam.Z>8&&VIEW.al)drawAlerts(c);
   for(const p of SMOKE){const [sx,sy]=P(p.x,p.y,p.z+p.t*.6);c.fillStyle=`rgba(220,220,215,${.5*(1-p.t/3)})`;const w=Math.max(1,Math.round((1+p.t)*s));c.fillRect(Math.round(sx+Math.sin(p.t*2)*2*s),Math.round(sy),w,w)}
   for(const p of SPLASH){const [sx,sy]=P(p.x,p.y,Math.sin(Math.min(1,p.t/.6)*Math.PI)*.35);if(p.t<.6){c.fillStyle='#d8e4ea';c.fillRect(Math.round(sx),Math.round(sy),2*u,u)}
     const [rx,ry]=P(p.x,p.y,0);c.strokeStyle=`rgba(230,240,245,${.6*(1-p.t/1.2)})`;c.lineWidth=1;c.beginPath();c.ellipse(rx,ry,(1+p.t*4)*s,(.5+p.t*2)*s,0,0,Math.PI*2);c.stroke()}
-  for(let k=0,kn=Math.round(80*(SB[0]===3?(SB[1]===3?1:1-SB[2]):SB[1]===3?SB[2]:0));k<kn;k++){const fx=(hash2(k,1,9)*W+animT*(8+k%5)*2)%W,fy=(hash2(k,2,9)*H+animT*(14+k%7)*2)%H;c.fillStyle='rgba(255,255,255,.8)';c.fillRect(fx|0,fy|0,k%3?1:2,k%3?1:2)}
+  for(let k=0,kn=CL().snow&&!G.siegeMap?(wxOn('snow')?Math.round(120+(G.wx.v||0)*200):geoPar()?0:Math.round(80*(SB[0]===3?1-SB[2]:SB[1]===3?SB[2]:0))):0;k<kn;k++){const fx=(hash2(k,1,9)*W+animT*(8+k%5)*2)%W,fy=(hash2(k,2,9)*H+animT*(14+k%7)*2)%H;c.fillStyle='rgba(255,255,255,.8)';c.fillRect(fx|0,fy|0,k%3?1:2,k%3?1:2)}
   if(G.founded)safe(()=>wxScreen(c));
   const n=night();if(n>0){c.globalCompositeOperation='multiply';c.fillStyle=`rgb(${255-n*175|0},${255-n*160|0},${255-n*95|0})`;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';
     for(const L of LIGHTS){if(L.glow){const g=c.createRadialGradient(L.glow[0],L.glow[1],0,L.glow[0],L.glow[1],L.r);g.addColorStop(0,`rgba(255,180,80,${.45*n})`);g.addColorStop(1,'rgba(255,180,80,0)');c.globalCompositeOperation='lighter';c.fillStyle=g;c.fillRect(L.glow[0]-L.r,L.glow[1]-L.r,L.r*2,L.r*2);c.globalCompositeOperation='source-over'}
@@ -2074,7 +2338,7 @@ function sceneDraw(c,LOWV,s,u,full){
       const nx=X+dx,ny=Y+dy;if(inMap(nx,ny)&&G.ter[idx(nx,ny)]===1&&!G.bridge[idx(nx,ny)])O.push([depth((a[0]+b[0])/2,(a[1]+b[1])/2),3,'rail',0,0,[a,b]])}continue}
     if(!G.treeK[i]&&!G.rock[i]&&!G.berry[i])continue;if(!vis(x,y))continue;
     const vv=hash2(i,3,1)*3|0,ts=tileSI(i),ox=(hash2(i,5,1)-.5)*.35,oy=(hash2(i,6,1)-.5)*.35;
-    if(G.treeK[i]){const g=G.treeG[i];O.push([depth(x+ox,y+oy),0,g<.15?SPR.stump:(G.treeK[i]===1?pineS(ts):oakS(ts))[vv],x+ox,y+oy,g<.15?1:.35+.65*g])}
+    if(G.treeK[i]){const g=G.treeG[i];O.push([depth(x+ox,y+oy),0,g<.15?SPR.stump:(G.treeK[i]===1?pineS(ts):G.treeK[i]===3?SPR.palm:oakS(ts))[vv],x+ox,y+oy,g<.15?1:.35+.65*g])}
     else if(G.rock[i])O.push([depth(x,y),0,rockS(ts)[vv],x+ox,y+oy,.55+Math.min(1,G.rock[i]/20)*.5]);
     else O.push([depth(x,y),0,ts===3?SPR.bushW:G.berryG[i]>=1?SPR.bushR:ts===2?SPR.bushA:SPR.bush,x+ox,y+oy,1])}
   if(cam.Z>=10)for(const i of VIS){const al=ALLEY[i];if(!al)continue;const x=i%N,y=(i/N)|0,hh=hash2(i,71,5);if(!vis(x+.5,y+.5))continue;
@@ -2089,9 +2353,9 @@ function sceneDraw(c,LOWV,s,u,full){
     if(b.boatW<0)continue;const [wx,wy]=ti(b.boatW),t=animT*.15+b.id,bxp=wx+.5+Math.cos(t)*.25,byp=wy+.5+Math.sin(t*1.3)*.25;if(vis(bxp,byp))O.push([depth(bxp,byp),12,b,bxp,byp,t])}
   if(G.wallT&&!LOWV)for(const i of VIS)if(G.wallT[i]){const x=i%N+.5,y=((i/N)|0)+.5;if(vis(x,y))O.push([depth(x,y),14,i])}
   for(const v of G.villagers)if(!v.inside&&!v.fight&&vis(v.x,v.y))O.push([depth(v.x,v.y)+.01,2,v]);
+  if(full||G.wild)for(const a of G.animals)if(vis(a.x,a.y))O.push([depth(a.x,a.y)+.01,5,a]);
   if(full){for(const q of CVV)if(vis(q.x,q.y))O.push(q.pv?[depth(q.x,q.y)+.01,2,q.v]:[depth(q.x,q.y)+.01,16,q]);
   for(const q of NBCV)if(vis(q.x,q.y))O.push(q.w?[depth(q.x,q.y)+.01,2,q.v]:[depth(q.x,q.y)+.01,10,q]);
-  for(const a of G.animals)if(vis(a.x,a.y))O.push([depth(a.x,a.y)+.01,5,a]);
   for(const f of G.foes)if(vis(f.x,f.y))O.push([depth(f.x,f.y)+.01,6,f]);for(const cp of G.camps)if(vis(cp.x,cp.y))O.push([depth(cp.x,cp.y),7,cp]);for(const q of G.car||[])if(vis(q.x,q.y))O.push([depth(q.x,q.y)+.01,10,q]);for(const q of moored())if(vis(q.x,q.y))O.push([depth(q.x,q.y)+.01,10,q]);for(const q of G.pilg||[])if(q.st!=='wait'&&q.st!=='pray'&&vis(q.x,q.y))O.push([depth(q.x,q.y)+.01,15,q]);
   if(tool&&(tool.b||tool.found)&&hover>=0)O.push([1e9,4]);
   if(G.req&&!LOWV){const[w,h]=fpOf(G.req.t,G.req.rot);O.push([depth(G.req.x+w/2,G.req.y+h/2),13])}}
@@ -2887,7 +3151,7 @@ function qName(q,others){const used=new Set(others.map(o=>o.name).filter(Boolean
   if(nc(b=>DEF[b.type].cat==='mil')>=2)c.push('Quartier de la Garnison');if(nc(b=>DEF[b.type].cat==='prod')>=3)c.push('Quartier des Artisans');if(nb('fountain')||nb('aqueduct'))c.push('Quartier des Fontaines');
   if(nb('church')||nb('chapel')||nb('cathedral'))for(const s of QREL[G.relig]||QREL.catho)c.push(s);if(nb('manor')||nb('castle'))c.push('Haute-Ville','Quartier du Château');if(nb('market'))c.push('Quartier du Marché');if(nb('port'))c.push('Quartier du Port');
   if(nb('tavern'))c.push('Quartier de la Taverne');if(nb('mill'))c.push('Quartier du Moulin');if(nb('well'))c.push('Quartier du Puits');if(nb('lists'))c.push('Quartier des Joutes');if(nb('cemetery'))c.push('Quartier des Cyprès');
-  if(nearWater(Math.floor(q.x)-3,Math.floor(q.y)-3,6,6,2))c.push(G.mapT==='plage'||G.mapT==='lagune'?'Quartier des Marins':'Bord-de-l’Eau');
+  if(nearWater(Math.floor(q.x)-3,Math.floor(q.y)-3,6,6,2))c.push(seaT(G.mapT)?'Quartier des Marins':'Bord-de-l’Eau');
   const jc={};for(const id of q.h){const h=getB(id);if(h)for(const r of h.residents){const t=jobType(vById(r)||{});if(t!=='none'&&JOB[t])jc[t]=(jc[t]||0)+1}}const top=Object.entries(jc).sort((a,b)=>b[1]-a[1])[0];if(top&&top[1]>=2)c.push('Rue des '+JOB[top[0]]+'s');
   for(const n of c.concat((QCULT[G.cult]||QFALL).slice().sort(()=>rnd()-.5)))if(!used.has(n))return n;return'Quartier '+(others.length+1)}
 function qRenameCult(){if(G.qnV===G.cult+G.relig)return;const bad=new Set([...QSAINT.map(s=>'Quartier '+s),...Object.values(QCULT).flat(),...Object.values(QREL).flat()].filter(n=>!(QCULT[G.cult]||QFALL).includes(n)&&!(QREL[G.relig]||[]).includes(n)));const qs=G.quarters||[];for(const q of qs)if(q.name&&bad.has(q.name)&&!q.own)q.name=qName(q,qs.filter(o=>o!==q));G.qnV=G.cult+G.relig}
@@ -3600,7 +3864,7 @@ function renderHier(){const el=$('hier');if(el.hidden)return;const L=G.lord&&vBy
   el.innerHTML=`<div class="th"><h3>Hiérarchie du royaume</h3><div class="row"><button data-ha="close">Fermer</button></div></div><div class="hc">${crown}</div><h3 style="margin-top:10px">Factions</h3><div class="fcs">${cards||'<p class="names">Pas encore de factions : elles naissent avec les métiers.</p>'}</div>
    <p class="names">La satisfaction d’une faction pèse sur la loyauté de ses membres. Mécontente, elle envoie son chef présenter une requête. Le chef est le plus expérimenté et le plus respecté ; il garde sa place tant qu’on ne le surpasse pas nettement.</p>`}
 /* ---------------- monde en échiquier ---------------- */
-const WN=6,OWC={p:'#338ced',r:'#e76624',d:'#d28e05'},WCOL={tempere:'#5f7f3a',montagne:'#7a8a8e',aride:'#b49a5a',tropical:'#3a7a46'};
+const WN=6,OWC={p:'#338ced',r:'#e76624',d:'#d28e05'},WCOL={tempere:'#5f7f3a',montagne:'#7a8a8e',aride:'#b49a5a',tropical:'#3a7a46',desert:'#d8bc7c',toundra:'#8e9878'};
 const WPRE=['Comté','Val','Marche','Plaine','Terres','Baronnie','Pays','Haute-Vallée'];
 const WNAM=['d’Aubrac','des Saules','de Brumeval','d’Ormeaux','de Rocheclaire','des Fougères','de Vertbois','du Lys','de Hautefage','des Genêts','de Belcombe','d’Argentière','de Morlaix','des Aulnes','de Combe-Noire','du Serein','de Fontfroide','des Cigales','de Mirabel','d’Escarène','de Saint-Aubin','des Landes','de Pierrelatte','du Mistral','de Corail','des Palmes','de Sablonne','du Ponant','de Clairbois','de Montrouge','des Brumes','de Valrose','du Roc','de Sombreval','des Vignes','d’Ambre'];
 const RIVK=['le Royaume d’Ostrevant','la Principauté de Morvane','le Duché de Valtaire','le Royaume de Castelbrun','la Marche de Kervan'];
@@ -3610,7 +3874,7 @@ const wadjN=i=>{const x=i%WN,y=(i/WN)|0;return[[1,0],[-1,0],[0,1],[0,-1]].filter
 const wadj=i=>{const x=i%WN,y=(i/WN)|0;return[[1,0],[-1,0],[0,1],[0,-1]].filter(([a,b])=>x+a>=0&&x+a<WN&&y+b>=0&&y+b<WN).map(([a,b])=>(y+b)*WN+x+a)};
 const wOwnedAdj=(i,o)=>wadj(i).some(n=>G.world.cells[n].own===o);
 const mkPerson=()=>{const m=rnd()<.5;return{name:pick(m?NM:NF)+' '+pick(SURN),male:m,age:18+(rnd()*25|0),traits:rollTraits()}};
-function initWorld(){if(!G.founded)return;const r=mulberry((G.seed|0)+99),P=a=>a[r()*a.length|0],cells=[],names=WNAM.slice().sort(()=>r()-.5),hx=2+(r()*2|0),hy=2+(r()*2|0);
+function initWorld(){if(!G.founded)return;const r=mulberry((G.seed|0)+99),P=a=>a[r()*a.length|0],cells=[],names=WNAM.slice().sort(()=>r()-.5),hx=G.geo?G.geoI%WN:2+(r()*2|0),hy=G.geo?(G.geoI/WN)|0:2+(r()*2|0);
   for(let y=0;y<WN;y++)for(let x=0;x<WN;x++){const lat=y/(WN-1),clim=lat<.2?(r()<.6?'montagne':'tempere'):lat<.7?(r()<.8?'tempere':'montagne'):lat<.9?(r()<.6?'aride':'tempere'):(r()<.6?'tropical':'aride');
     const coast=x===0||(y===WN-1&&r()<.6),ridge=x+y===5&&!coast,mt=coast?(r()<.3?'lagune':'plage'):ridge?'chaines':P(['classique','classique','vallee','source','chaines']);
     const c={i:cells.length,x,y,n:P(WPRE)+' '+names[cells.length],clim,mt,own:null,col:[],exp:0};
@@ -3618,10 +3882,11 @@ function initWorld(){if(!G.founded)return;const r=mulberry((G.seed|0)+99),P=a=>a
       ore:clamp(Math.round(({chaines:2.6,vallee:1.2}[mt]||.4)+(clim==='montagne'?.8:0)+r()-.5),0,3),game:clamp(Math.round(1.4+r()*1.6-(clim==='aride'?.8:0)),0,3),fish:coast?3:['classique','vallee'].includes(mt)?1:0};
     c.sp=coast&&clim==='tropical'?'spices':(clim==='aride'||(clim==='tempere'&&lat>.6))&&r()<.45?'wine':mt==='chaines'&&r()<.3?'gold':coast&&r()<.15?'spices':null;cells.push(c)}
   const home=cells[hy*WN+hx];Object.assign(home,{own:'p',home:1,clim:G.clim,mt:G.mapT,n:G.name,exp:1});home.shaped=1;if(home.sp==='gold'&&!G.dep)G.goldVein=1;
-  {const TI={montagne:0,tempere:1,aride:2,tropical:3},TK=['montagne','tempere','aride','tropical'];for(let it=0;it<4;it++)for(const c of cells){if(c.home)continue;for(const n of wadjN(c.i)){const o=cells[n],d=TI[o.clim]-TI[c.clim];if(Math.abs(d)>1){c.clim=TK[TI[c.clim]+Math.sign(d)];break}}}}
-  const rc=cells[(hy<3?WN-1:0)*WN+(hx<3?WN-1:0)];rc.own='r';rc.cap=1;
+  if(!G.geo){const TI={montagne:0,tempere:1,aride:2,tropical:3},TK=['montagne','tempere','aride','tropical'];for(let it=0;it<4;it++)for(const c of cells){if(c.home)continue;for(const n of wadjN(c.i)){const o=cells[n],d=TI[o.clim]-TI[c.clim];if(Math.abs(d)>1){c.clim=TK[TI[c.clim]+Math.sign(d)];break}}}}
+  const rc=G.geo?cells.slice().sort((a,b)=>Math.hypot(b.x-hx,b.y-hy)-Math.hypot(a.x-hx,a.y-hy))[0]:cells[(hy<3?WN-1:0)*WN+(hx<3?WN-1:0)];rc.own='r';rc.cap=1;
   const rcu=P(Object.keys(CULTS).filter(k=>k!==(G.cult||'europe'))),RC=CULTS[rcu];
   G.world={cells,home:home.i,rival:{n:P(RC.rival),cult:rcu,ruler:P(RC.nm)+' '+P(['le Hardi','le Sombre','le Juste','l’Ancien','le Fier','le Roux']),str:14,att:0,war:0,treaty:0,next:G.day+5,emb:G.day+8},sel:home.i,conv:{},st:STN,gs:G.seed|0};
+  if(G.geo){G.world.geo=G.geo;delete G.geo;geoCells();home.res=geoRes(geoOf(),home.i);if(home.sp==='gold'&&!G.dep)G.goldVein=1}else safe(geoMig,'géographie');WTK='';
   for(const r0 of G.rivals||[])worldDissident(r0)}
 function worldDissident(r0){const W=G.world,h=W.cells[W.home];const fr=W.cells.filter(c=>!c.own).sort((a,b)=>Math.hypot(a.x-h.x,a.y-h.y)-Math.hypot(b.x-h.x,b.y-h.y))[0];if(!fr)return;
   Object.assign(fr,{own:'d',dn:r0.n,leader:r0.leader,att:-20,exp:1,col:Array.from({length:r0.pop||3},mkPerson)})}
@@ -3701,7 +3966,7 @@ function worldAct(a){const W=G.world,c=W.cells[W.sel],rv=W.rival;if(a.startsWith
   else if(a==='attack'){if(!soldiers().length)return toast('Aucun soldat disponible.',1);if(c.own==='r'&&!rv.war){rv.war=1;rv.wd=G.day;rv.atk=G.day+3;rv.treaty=0;rv.att=Math.min(rv.att,-60)}
     attackCell(c)}
   else if(a==='reconcile'){if(G.gold<25)return toast('Il faut 25 or.',1);G.gold-=25;if((c.att||0)>-30){c.own='p';c.d=G.day;chron(`Les dissidents de ${c.dn} acceptent de revenir dans le giron de ${G.name} : ${c.n} devient notre colonie.`,'heart');toast(`${c.dn} se rallie à nous !`)}else{c.att=(c.att||0)+15;toast(`${c.dn} refuse encore, mais l’or a adouci les cœurs.`)}}}
-function wCell(c){const W=G.world,v=wVis(c),bg=v?WCOL[c.clim]:'#1a120c',coast=v&&(c.mt==='plage'||c.mt==='lagune');
+function wCell(c){const W=G.world,v=wVis(c),bg=v?WCOL[c.clim]:'#1a120c',coast=v&&seaT(c.mt);
   const ri=c.exp?[c.res.ore>=2?'mtn':null,c.res.fert>=2?'wheat':null,c.res.wood>=2?'wood':null,c.res.fish>=2?'fish':null,c.sp?{wine:'wine',spices:'spice',gold:'gold'}[c.sp]:null].filter(Boolean).slice(0,4):[];
   return`<div class="wc${W.sel===c.i?' sel':''}" data-w="${c.i}" style="background:${coast?`linear-gradient(90deg,#3f6c9e 0 24%,${bg} 24%)`:bg};${c.own?'border-color:'+OWC[c.own]:''}" title="${v?c.n:'Terres inconnues'}">
    ${c.own?`<span class="ow" style="background:${OWC[c.own]}"></span>`:''}${v?`<b>${c.home?G.name:c.own==='d'?c.dn:wShort(c.n)}</b>`:'<b style="opacity:.5">?</b>'}${c.mt==='chaines'&&v?`<div style="position:absolute;right:3px;bottom:14px;opacity:.7">▲▲</div>`:''}<div class="ri">${ri.map(k=>ic(k)).join('')}</div></div>`}
@@ -3709,38 +3974,16 @@ const wShort=n=>n.split(' ').slice(1).join(' ').replace(/^(des |de |du |d’)/,'
 
 /* ---- carte continue du monde ---- */
 const WS=16,WM=WN*WS,WSC=5;let WGEO=null;
-function wGeo(){const W=G.world,sd=geoSeed(),RS=curRas(),key=RS.key+':'+W.home;if(WGEO&&WGEO.key===key)return WGEO;
+function wGeo(){const W=G.world,sd=geoSeed(),RS=curRas(),key=RS.key+':'+W.home+geoOf().key;if(WGEO&&WGEO.key===key)return WGEO;
   const cen=W.cells.map(c=>[(c.x+.5+(hash2(c.x,c.y,sd+3)-.5)*.5)*WS,(c.y+.5+(hash2(c.x,c.y,sd+5)-.5)*.5)*WS]);
   const reg=new Int8Array(WM*WM),edge=new Float32Array(WM*WM),ter=new Uint8Array(WM*WM),nz=new Float32Array(WM*WM);
   {const q=wkt()/TR,at=(x,y)=>{const o=RS.a[clamp((y+.5)*q|0,0,RS.S-1)*RS.S+clamp((x+.5)*q|0,0,RS.S-1)];return o>=0?o:clamp(y/WS|0,0,WN-1)*WN+clamp(x/WS|0,0,WN-1)};
    for(let y=0;y<WM;y++)for(let x=0;x<WM;x++){const k=y*WM+x,r=at(x,y);reg[k]=r;edge[k]=at(x-2,y)===r&&at(x+2,y)===r&&at(x,y-2)===r&&at(x,y+2)===r?4:1;nz[k]=fbm(x*.18,y*.18,sd+23)}}
-  // côtes : mer à l'ouest, baies au sud
-  const cf=px=>{const f=px/WS-.5,i=clamp(Math.floor(f),0,WN-1),j=clamp(i+1,0,WN-1),t=clamp(f-i,0,1),co=n=>{const c=W.cells[(WN-1)*WN+n];return(c.mt==='plage'||c.mt==='lagune')?1:0};return co(i)*(1-t)+co(j)*t};
-  const lagW=py=>{const f=py/WS-.5,i=clamp(Math.floor(f),0,WN-1),j=clamp(i+1,0,WN-1),t=clamp(f-i,0,1),co=n=>W.cells[n*WN].mt==='lagune'?1:0;return co(i)*(1-t)+co(j)*t};
-  for(let y=0;y<WM;y++)for(let x=0;x<WM;x++){const k=y*WM+x,t1=5+fbm(0,y*.12,sd+31)*5,t2=(4+fbm(x*.12,0,sd+37)*6)*cf(x),e1=x-t1,e2=(WM-1-y)-t2,lg=lagW(y)>.5;
-    if(e1<0||e2<0)ter[k]=1;else if(lg&&e1<1.5)ter[k]=2;else if(lg&&e1<4.5)ter[k]=3;else if(Math.min(e1-(lg?4.5:0),e2)<1.6)ter[k]=2}
-  // rivières : des sources et vallées vers la mer
-  const rr=mulberry(sd+41);for(const c of W.cells.filter(c=>c.mt==='source'||c.mt==='vallee').slice(0,4)){let x=cen[c.i][0]|0,y=cen[c.i][1]|0;for(let st=0;st<220;st++){const k=y*WM+x;if(ter[k]===1||ter[k]===3)break;if(!ter[k])ter[k]=4;const r=rr();if(r<.55)x--;else if(r<.8)y+=(y<WM*.75?1:-1)*(rr()<.6?1:-1);else y++;x=clamp(x,0,WM-1);y=clamp(y,0,WM-1)}}
-  // montagnes
-  const mtn=[];for(let y=3;y<WM-1;y+=4)for(let x=2;x<WM-2;x+=5){const ox=x+(hash2(x,y,sd+51)*3|0),k=y*WM+ox,c=W.cells[reg[k]];if(ter[k])continue;const p=c.mt==='chaines'?.75:c.clim==='montagne'?.45:c.res.ore>=2?.2:0;if(hash2(x,y,sd+53)<p&&edge[k]>2)mtn.push([ox,y,reg[k]])}
+  const GG=geoOf(),mtn=[],KW=GG.D/WM,rvw=gRivers(GG,0,0,WM,WM,KW,new Float32Array(WM*WM).fill(99),0);let sl=null,sb=0;for(let y=0;y<WM;y++)for(let x=0;x<WM;x++){const k=y*WM+x,l=gAt(GG,GG.L,(x+.5)*KW,(y+.5)*KW);if(l<0)ter[k]=1;else if(rvw[k]<=0)ter[k]=4;else if(l<.03)ter[k]=2}
+  for(let y=8;y<WM-6;y+=3)for(let x=9;x<WM-9;x+=3){let n=0;for(let j=-4;j<=4;j+=2)for(let i=-10;i<=10;i+=2){const X=x+i,Y=y+j;if(X>=0&&X<WM&&Y>=0&&Y<WM&&ter[Y*WM+X]===1)n++}if(n>sb){sb=n;sl=[x,y]}}
   const ctr=W.cells.map(()=>[0,0,0]);for(let k=0;k<WM*WM;k++)if(ter[k]!==1&&ter[k]!==3&&edge[k]>3){const o=ctr[reg[k]];o[0]+=k%WM;o[1]+=(k/WM)|0;o[2]++}
-  WGEO={key,reg,edge,ter,nz,mtn,ctr:ctr.map((o,i)=>o[2]?[o[0]/o[2],o[1]/o[2]]:cen[i])};return WGEO}
-const WPAL={tempere:[[93,138,60],[104,146,67],[59,97,40]],montagne:[[124,133,102],[134,141,112],[77,94,69]],aride:[[196,164,99],[205,176,110],[150,128,72]],tropical:[[62,122,58],[71,132,65],[38,88,40]]};
+  WGEO={key,reg,edge,ter,nz,mtn,sl:sb>24?[...sl,(sl[0]<WM*.3?'Mer du Ponant':sl[0]>WM*.7?'Mer du Levant':sl[1]<WM*.3?'Mer boréale':sl[1]>WM*.7?'Mer du Sud':'Mer intérieure')]:null,ctr:ctr.map((o,i)=>o[2]?[o[0]/o[2],o[1]/o[2]]:cen[i])};return WGEO}
 const hexRGB=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-/* v0.36 : fondu entre climats voisins — chaque pixel mélange les régions proches selon leur distance */
-const CSNOW={tempere:1,montagne:1,aride:0,tropical:0};let WBL=null;
-function wBlend(){const W=G.world,g=wGeo(),key=g.key+':'+W.cells.map(c=>c.clim[0]+c.res.wood+(c.res.ore>=2?'o':c.res.ore)+(c.mt==='chaines'?'c':'')).join('');if(WBL&&WBL.key===key)return WBL;
-  const sd=geoSeed(),M=WM*WM,P=new Float32Array(M*9),sn=new Float32Array(M),fr=new Float32Array(M),mp=new Float32Array(M),dry=new Float32Array(M),TAU=WS*.3;
-  const cen=W.cells.map(c=>[(c.x+.5+(hash2(c.x,c.y,sd+3)-.5)*.5)*WS,(c.y+.5+(hash2(c.x,c.y,sd+5)-.5)*.5)*WS]);
-  const cf=W.cells.map(c=>{const p=WPAL[c.clim]||WPAL.tempere;return{p:[...p[0],...p[1],...p[2]],sn:CSNOW[c.clim]||0,fr:(c.clim==='aride'?.2:.3)+c.res.wood*.075,mp:c.mt==='chaines'?.62:c.clim==='montagne'?.45:c.res.ore>=2?.25:c.res.ore>=1?.12:0,dry:c.clim==='aride'?1:0}});
-  for(let y=0;y<WM;y++)for(let x=0;x<WM;x++){const k=y*WM+x,wx=x+(fbm(x*.07,y*.07,sd+11)-.5)*14,wy=y+(fbm(x*.07,y*.07,sd+17)-.5)*14,gx=Math.floor(wx/WS),gy=Math.floor(wy/WS),ds=[];let dm=1e9;
-    for(let j=gy-1;j<=gy+1;j++)for(let i=gx-1;i<=gx+1;i++){if(i<0||j<0||i>=WN||j>=WN)continue;const n=j*WN+i,d=Math.hypot(wx-cen[n][0],wy-cen[n][1]);ds.push([n,d]);if(d<dm)dm=d}
-    let ws=0;const acc=new Float32Array(13);for(const[n,d]of ds){const w=Math.exp(-(d-dm)/TAU);if(w<.02)continue;ws+=w;const o=cf[n];for(let q=0;q<9;q++)acc[q]+=o.p[q]*w;acc[9]+=o.sn*w;acc[10]+=o.fr*w;acc[11]+=o.mp*w;acc[12]+=o.dry*w}
-    for(let q=0;q<9;q++)P[k*9+q]=acc[q]/ws;sn[k]=acc[9]/ws;fr[k]=acc[10]/ws;mp[k]=acc[11]/ws;dry[k]=acc[12]/ws}
-  WBL={key,P,sn,fr,mp,dry};return WBL}
-// échantillon bilinéaire du fondu en coordonnées WM (fractionnaires)
-function wBlAt(B,gx,gy,out){const x=clamp(gx-.5,0,WM-1.001),y=clamp(gy-.5,0,WM-1.001),xi=x|0,yi=y|0,tx=x-xi,ty=y-yi,x1=Math.min(WM-1,xi+1),y1=Math.min(WM-1,yi+1),k00=yi*WM+xi,k10=yi*WM+x1,k01=y1*WM+xi,k11=y1*WM+x1,a=(1-tx)*(1-ty),b=tx*(1-ty),c=(1-tx)*ty,d=tx*ty;
-  for(let q=0;q<9;q++)out[q]=B.P[k00*9+q]*a+B.P[k10*9+q]*b+B.P[k01*9+q]*c+B.P[k11*9+q]*d;out[9]=B.sn[k00]*a+B.sn[k10]*b+B.sn[k01]*c+B.sn[k11]*d;out[10]=B.fr[k00]*a+B.fr[k10]*b+B.fr[k01]*c+B.fr[k11]*d;out[11]=B.mp[k00]*a+B.mp[k10]*b+B.mp[k01]*c+B.mp[k11]*d;out[12]=B.dry[k00]*a+B.dry[k10]*b+B.dry[k01]*c+B.dry[k11]*d;return out}
 /* ---- monde continu : le terrain des 36 régions autour de la ville ---- */
 const WTP=2,wkt=()=>ST()/WS;let WT=null,WTK='',WOV=null,WOK='',WSEG=null,WSEGK='',wPrev=null;
 const ZMIN=()=>G&&G.siegeMap?8:G&&G.world&&G.founded?.35:3;
@@ -3754,29 +3997,6 @@ function edgeCols0(){const cv=document.createElement('canvas');cv.width=cv.heigh
 // saison des tuiles du bord de la ville : la texture du monde se recolle quand le bord change de saison
 function edgeSeas(){if(typeof tsi==='undefined'||!tsi)return'';let a=[0,0,0,0];for(let k=0;k<N;k+=6)for(const i of[k,(N-1)*N+k,k*N,k*N+N-1])a[tsi[i]&3]++;return a.map(v=>Math.round(v/12)).join('')}
 function worldSI(){const b=SB||seasonBlend();return b[2]>.5?b[1]:b[0]}
-function buildWorldTex(){const Wd=G.world,g=wGeo(),sd=geoSeed(),cc=Wd.cells[curCell()],si=worldSI(),K=wkt(),S=WN*ST()/WTP;
-  const cv=WT&&WT.width===S?WT:document.createElement('canvas');cv.width=cv.height=S;const x2=cv.getContext('2d'),im=x2.createImageData(S,S),D=im.data;
-  const ec=cityEdgeCols(),ox=cc.x*ST()-MG(),oy=cc.y*ST()-MG(),BL=44,WB=wBlend(),bo=new Float32Array(13),terAt=(a,b)=>g.ter[clamp(b|0,0,WM-1)*WM+clamp(a|0,0,WM-1)];
-  for(let py=0;py<S;py++)for(let px=0;px<S;px++){const X=px*WTP+1,Y=py*WTP+1,h=hash2(px,py,sd+91);
-    const gx=X/K+(vnoise(X*.03,Y*.03,sd+81)-.5)*2.4+(vnoise(X*.11,Y*.11,sd+82)-.5)*.8,gy=Y/K+(vnoise(X*.03,Y*.03,sd+83)-.5)*2.4+(vnoise(X*.11,Y*.11,sd+79)-.5)*.8;
-    const k=clamp(gy|0,0,WM-1)*WM+clamp(gx|0,0,WM-1),t=g.ter[k],c=Wd.cells[g.reg[k]];let col,land=false,forest=false;
-    if(t===1){const sh=terAt(gx+1.1,gy)!==1||terAt(gx-1.1,gy)!==1||terAt(gx,gy+1.1)!==1||terAt(gx,gy-1.1)!==1,n=vnoise(X*.04,Y*.04,sd+84);
-      col=sh?(h<.07?[122,170,198]:[72,126,168]):(n<.42?[42,80,124]:[49,92,138]);if(!sh&&h<.012)col=[100,144,184]}
-    else if(t===2)col=h<.5?[216,196,138]:[206,186,128];
-    else if(t===3||t===4)col=h<.1?[128,176,204]:[76,134,182];
-    else{land=true;wBlAt(WB,gx,gy,bo);const P=[[bo[0],bo[1],bo[2]],[bo[3],bo[4],bo[5]],[bo[6],bo[7],bo[8]]],f=fbm(X*.035,Y*.035,sd+85),fr=bo[10],mp=bo[11]<.03?0:bo[11];
-      let m=0;if(mp){const q=fbm(X*.02,Y*.02,sd+86);m=(1-Math.abs(2*q-1))*mp*1.55}
-      if(m>.55){const q2=fbm((X-4)*.02,(Y-4)*.02,sd+86),m2=(1-Math.abs(2*q2-1))*mp*1.55;col=m2>m?[96,92,88]:[148,144,134];if(h<.1)col=col.map(v=>v-14);if(m>.8&&(c.clim==='montagne'||c.mt==='chaines'||bo[9]>.5&&m>.9))col=m2>m?[200,206,210]:[238,240,236]}
-      else if(f<fr){forest=true;col=h<.3?P[2].map(v=>v-14):h>.92?P[2].map(v=>v+16):P[2]}
-      else{const f2=vnoise(X*.08,Y*.08,sd+87);col=f2<.45?P[0]:P[1];if(h<.035)col=P[2];if(m>.36)col=mixC(col,[132,126,110],.45)}}
-    if(land&&si===3&&bo[9]>.02){const q=vnoise(X*.05,Y*.05,sd+89)*.7+h*.3,s9=bo[9]*1.15;if(q<s9-.08)col=h<.1?col:mixC(col,[228,234,238],forest?.55:.8);else if(q<s9+.1)col=mixC(col,[214,222,224],forest?.25:.4)}
-    else if(land&&si===1&&bo[12]>.05&&!forest&&vnoise(X*.06,Y*.06,sd+93)<bo[12]*.8)col=mixC(col,[196,170,104],.3*bo[12]);
-    else if(land&&si===2&&forest)col=mixC(col,h<.5?[176,108,46]:[196,140,58],.55);
-    const lx=X-ox,ly=Y-oy,dx=lx<0?-lx:lx>N?lx-N:0,dy=ly<0?-ly:ly>N?ly-N:0,d=Math.sqrt(dx*dx+dy*dy);
-    if(d<BL){const sv=d/BL+(vnoise(X*.07,Y*.07,sd+88)-.5)*.75;if(sv<.5){const e=(clamp(ly|0,0,N-1)*N+clamp(lx|0,0,N-1))*4,v=(h-.5)*10;if(ec[e+3])col=[ec[e]+v,ec[e+1]+v,ec[e+2]+v];
-}}
-    const o=(py*S+px)*4;D[o]=col[0];D[o+1]=col[1];D[o+2]=col[2];D[o+3]=255}
-  x2.putImageData(im,0,0);WT=cv}
 function buildWorldOv(){const Wd=G.world,g=wGeo(),R=curRas(),S=R.S,q=TR/wkt(),cv=WOV||document.createElement('canvas');cv.width=cv.height=S;const x=cv.getContext('2d'),im=x.createImageData(S,S),D=im.data,vis=Wd.cells.map(c=>!!wVis(c)),RGBc=Wd.cells.map(c=>c.own?hexRGB(OWC[c.own]):null),near=Wd.cells.map(c=>c.i===curCell()||nbDet(c.i));
   for(let py=0;py<S;py++)for(let px=0;px<S;px++){const n=R.a[py*S+px],k=Math.min(WM-1,(py*q)|0)*WM+Math.min(WM-1,(px*q)|0),i=n>=0?n:((py*TR/R.st)|0)*WN+((px*TR/R.st)|0),o=(py*S+px)*4;if(!vis[i]){const f=g.nz[k];D[o]=40+f*14;D[o+1]=31+f*10;D[o+2]=21+f*6;D[o+3]=g.ter[k]===1?175:235}
     else if(n>=0&&RGBc[n]&&g.ter[k]!==1){const c=RGBc[n];D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=near[n]?22:46}else if(n<0){D[o]=26;D[o+1]=20;D[o+2]=12;D[o+3]=70}}
@@ -3787,8 +4007,8 @@ function worldSegs(){const g=wGeo(),R=curRas(),S=R.S,q=TR/wkt(),out=[],sea=(x,y)
 let WPT={},WPTK='';
 const WGL={CASTLE:'x.x.x/xoxox/xooox/xoxox/xxxxx',TOWER:'.x.../.xoo./.xox./.x.../xxx..',HOUSE:'..x../.xox./xooox/xowox/xxxxx',FLAG:'xoo./xooo/xoo./x.../x...',HUT:'..x../.xox./xooox/xxxxx'};
 function wGlyph(c,m,x,y,col,u){const rows=m.split('/');for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){const ch=rows[j][i];if(ch==='.')continue;c.fillStyle=ch==='x'?'#1a1008':ch==='o'?col:'#f3e6c4';c.fillRect(Math.round(x+(i-rows[j].length/2)*u),Math.round(y+j*u),u,u)}}
-function drawWorldGround(c){if(!G.world||!G.founded)return;const key=(G.seed|0)+':'+curCell()+':'+worldSI()+':'+G.world.home+':'+edgeSeas()+':'+(G.tms||'');if(!WT||WTK!==key){WTK=key;buildWorldTex()}
-  const cc=G.world.cells[curCell()];c.imageSmoothingEnabled=false;c.drawImage(WT,-cc.x*ST()+MG(),-cc.y*ST()+MG(),WN*ST(),WN*ST())}
+function drawWorldGround(c){const g=geoOf();if(!g)return;const key=g.key+':'+geoI()+':'+worldSI()+(geoPar().fx?':'+edgeSeas()+':'+(G.tms||''):'');if(!WT||WTK!==key){WTK=key;buildWorldTex()}
+  const[x,y]=geoXY();c.imageSmoothingEnabled=false;c.drawImage(WT,-x*g.st+((N-g.st)>>1),-y*g.st+((N-g.st)>>1),g.D,g.D)}
 function drawWorldOver(c){if(!G.world||!G.founded)return;const Wd=G.world,cc=Wd.cells[curCell()],ok=Wd.cells.map(o=>(wVis(o)?1:0)+(o.own||'-')+(nbDet(o.i)?'d':'')).join('')+curCell();if(!WOV||WOK!==ok){WOK=ok;buildWorldOv()}
   const ox=-cc.x*ST()+MG(),oy=-cc.y*ST()+MG(),Z=cam.Z,fa=Z<1.6?1:clamp(1-(Z-1.6)/8,.55,1);c.imageSmoothingEnabled=true;c.globalAlpha=fa;c.drawImage(WOV,ox,oy,WN*ST(),WN*ST());c.globalAlpha=1;c.imageSmoothingEnabled=false;
   const ba=clamp((5-Z)/2.5,0,1);if(ba<=0)return;const sk=curRas().key;if(!WSEG||WSEGK!==sk){WSEGK=sk;WSEG=worldSegs();WPTK=''}
@@ -3807,7 +4027,7 @@ function drawWorldMarks(c){if(!G.world||!G.founded||cam.Z>=6)return;const Wd=G.w
     if(o.own==='p'&&(cam.Z<2.6||!cur)&&!(cam.Z>=3.4))PL.push([o,x,y,cur]);else if(cam.Z<2.6||!cur){const nm=o.home?capName():o.own==='d'?o.dn:wShort(o.n);lbl((cur?'★ ':'')+nm,x,y+(cur?-0:4)+(o.own&&!cur?2:0),o.home?17:14,cur||o.home?'#ffe9a8':o.exp?'#f3e6c4':'#cbbd9c');
       if(o.sp&&o.exp&&cam.Z<2)lbl({wine:'vignes',spices:'épices',gold:'or'}[o.sp],x,y+16,11,'#f0c860')}}
   if(cam.Z<2.2){const rv=Wd.rival,rc=Wd.cells.filter(o=>o.own==='r'&&wVis(o));if(rc.length&&!rv.dead){let sx=0,sy=0;for(const o of rc){const[x,y]=pt(o.i);sx+=x;sy+=y}lbl(capF(rv.n),sx/rc.length,sy/rc.length+22,15,'#f0a070',1)}
-    const[a,b]=P(ox+3*K,oy+WM*K*.5,0);lbl('Mer occidentale',a,b,15,'rgba(220,232,245,.7)',1)}
+    if(g.sl){const[a,b]=P(ox+g.sl[0]*K,oy+g.sl[1]*K,0);lbl(g.sl[2],a,b,15,'rgba(220,232,245,.75)',1)}}
   safe(()=>drawTrade(c,pt,lbl,u),'commerce');safe(()=>drawMig(c,pt,lbl,u),'colons');for(const q of PL)kgPlate(c,...q);safe(()=>drawArmies(c,pt,lbl,u),'armées');
   for(const e of(G.exp&&G.exp.list)||[]){const q=expPos(e);if(!q)continue;const Q=(x,y)=>P(ox+x*K,oy+y*K,0),[ax,ay]=Q(q.A[0],q.A[1]),[bx,by]=Q(q.B[0],q.B[1]);let[x,y]=Q(q.x,q.y);const byR=e.cell!=null&&e.cell!==e.o&&!e.ship;if(byR){const p=trAt(e.o,e.cell,q.f);[x,y]=P(p[0],p[1],0)}
     c.setLineDash([3,4]);c.lineWidth=2;c.strokeStyle='rgba(240,200,96,.8)';if(byR)trLine(c,e.o,e.cell);else{c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by)}c.stroke();c.setLineDash([]);
@@ -3874,7 +4094,7 @@ function updateHUD(){
   if(total('wheat')||cnt('farm'))h+=it('wheat',R('wheat'),tr(['wheat']),'Blé','','wheat');if(total('flour')||cnt('mill'))h+=it('flour',R('flour'),tr(['flour']),'Farine','','flour');
   h+=`<div data-ad="1" style="display:contents">`+it('gold',Math.floor(G.gold),'','Or — cliquez pour l’administration : impôts, budget, solde','click')+'</div>'+`<div data-rs="1" style="display:contents">`+it('book',G.res?Math.min(99,Math.floor((G.tprog[G.res]||0)/TECH[G.res].c*100))+'%':'—','',G.res?`Recherche : ${TECH[G.res].n} — cliquez pour l’arbre des savoirs`:'Aucune recherche en cours — cliquez pour choisir quoi étudier',G.res?'click':'click full')+'</div>';$('resbar').innerHTML=h;
   const hh=Math.floor(G.time*24),mm=Math.floor(G.time*24*60)%60;
-  $('date').innerHTML=`Jour ${G.day} (${['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'][(G.day-1)%7]}) · ${season()}${winter()?' '+ic('snow'):''}<small>An ${Math.floor((G.day-1)/(4*SD))+1} · ${String(hh).padStart(2,'0')}h${String(mm).padStart(2,'0')}${speed>=2&&SIMR<speed*.8?` · <span title="L’ordinateur n’arrive pas à suivre : le jeu tourne à cette vitesse réelle" style="color:#e8a070">réel ×${Math.max(1,Math.round(SIMR))}</span>`:''}</small>`;
+  $('date').innerHTML=`Jour ${G.day} (${['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'][(G.day-1)%7]}) · ${season()}${winter()?' '+ic('snow'):''}<small>An ${Math.floor((G.day-1)/(4*SD))+1}${geoPar()?` · <span title="${climTxt(geoI())}">${degNow()} °C${G.wx&&G.wx.fr&&WXN[G.wx.k]?', '+WXN[G.wx.k]:''}</span>`:''} · ${String(hh).padStart(2,'0')}h${String(mm).padStart(2,'0')}${speed>=2&&SIMR<speed*.8?` · <span title="L’ordinateur n’arrive pas à suivre : le jeu tourne à cette vitesse réelle" style="color:#e8a070">réel ×${Math.max(1,Math.round(SIMR))}</span>`:''}</small>`;
   $('sun').firstChild.style.width=(G.time*100)+'%';
   $('vname').textContent=G.name;$('tier').textContent=`${atHome()?'':'Colonie · '}${TIERS[G.tier][0]} · ${G.villagers.filter(v=>!v.job&&v.age>=14&&!v.noble).length} sans emploi`;
   const act=QUESTS.map((q,k)=>[q,k]).filter(([q,k])=>!G.quests[k]).slice(0,3);
@@ -4207,7 +4427,7 @@ setTimeout(()=>{if(localStorage.getItem('royaume_hint')===null){hintMin=true;upd
 $('bDiff').onclick=()=>{G.diff.lvl=(G.diff.lvl+1)%4;if(!G.diff.lvl){G.foes=[];G.camps=[];G.alarm=0}diffLabels()};$('bFreq').onclick=()=>{G.diff.freq=(G.diff.freq+1)%3;diffLabels()};
 $('bSave').onclick=()=>{const k=G.slot||SLOTS[0];toast(save(k)?`Partie sauvegardée (emplacement ${SLOTS.indexOf(k)+1}).`:'Sauvegarde impossible : espace plein, supprimez un emplacement.',!G.founded)};
 const SLOTS=['royaume_v05','royaume_s2','royaume_s3','royaume_s4','royaume_s5'],AUTO='royaume_v05_auto';
-const VER='0.42';
+const VER='0.43';
 function slotMeta(k){try{const m=localStorage.getItem(k+'_m');if(m)return JSON.parse(m);const s=localStorage.getItem(k);if(!s)return null;const o=JSON.parse(s);return{n:o.name,d:o.day,p:(o.villagers||[]).length,c:(CLIM[o.clim]||CLIM.tempere).n}}catch(e){return null}}
 function snapThumb(){try{const c=document.createElement('canvas');c.width=192;c.height=120;const x=c.getContext('2d');x.imageSmoothingEnabled=false;const r=Math.max(192/cv.width,120/cv.height),w=192/r,h=120/r;x.drawImage(cv,(cv.width-w)/2,(cv.height-h)/2,w,h,0,0,192,120);return c.toDataURL('image/jpeg',.72)}catch(e){return null}}
 function saveMeta(kb){const W=G.world,nc=W?W.cells.filter(c=>c.own==='p'&&(c.city||c.i===W.home)).length:1;
@@ -4248,11 +4468,15 @@ function offlineHTML(){try{const d=new DOMParser().parseFromString(SRC0,'text/ht
 $('bOff').onclick=()=>{const html=offlineHTML(),name=`royaume-v${VER}.html`;if(DLNS){DLNS.save({filename:name,data:html}).then(()=>toast('Jeu enregistré : ouvrez le fichier pour jouer hors ligne.')).catch(()=>toast('Téléchargement annulé.',1));return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Jeu téléchargé : ouvrez le fichier pour jouer hors ligne.')};
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-function climUI(){const el=$('fclim');if(!el)return;el.innerHTML=`<p><b>Climat</b></p>`+Object.keys(CLIM).map(k=>`<button data-c="${k}" class="${G.clim===k?'on':''}">${CLIM[k].n}</button>`).join('')+`<p>${CL().d}</p><p><b>Carte</b></p>`+
-    Object.keys(MAPS).map(k=>`<button data-m="${k}" class="${G.mapT===k?'on':''}">${MAPS[k].n}</button>`).join('')+`<p>${MP().d}</p><p><b>Culture</b></p>`+
-    Object.keys(CULTS).map(k=>`<button data-u="${k}" class="${(G.cult||'europe')===k?'on':''}">${CULTS[k].n}</button>`).join('')+`<p>${CU().d}</p>`;
-  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(G.founded)return;const c=b.dataset.c||G.clim,m=b.dataset.m||G.mapT,u=b.dataset.u||G.cult;newGame((Math.random()*1e9)|0,c,m,u);localStorage.setItem('royaume_clim',c);localStorage.setItem('royaume_map',m);localStorage.setItem('royaume_cult',u);tool={found:true};climUI()})}
-function startNew(){newGame((Math.random()*1e9)|0,localStorage.getItem('royaume_clim')||'tempere',localStorage.getItem('royaume_map')||'classique',localStorage.getItem('royaume_cult')||'europe');climUI();select(null);openCat=null;tool={found:true};$('found').hidden=false;buildTabs();refreshMenu();updateHint()}
+function climUI(){const el=$('fclim');if(!el)return;const g=G.geo&&geoOf(),h=G.geoI,q=g&&g.c[h];if(!g){el.innerHTML='';return}const R=geoRes(g,h),dots3=v=>'●'.repeat(v)+'○'.repeat(3-v);
+  el.innerHTML=`<p><b>Quel monde ?</b></p><div class="fcb">${Object.keys(WTY).map(k=>`<button data-w="${k}" class="${g.t===k?'on':''}">${WTY[k].n}</button>`).join('')}</div><p>${WTY[g.t].d}</p>
+   <div class="fcm"><canvas id="fmap" width="288" height="288" title="Cliquez une région pour vous y installer"></canvas><div class="fcr"><p><b>${MAPS[q.map].n}</b> · ${CLIM[q.clim].n.toLowerCase()}</p><p>${Math.round(-8+38*q.T)} °C, ${Math.round((90+q.H*1500)/10)*10} mm de pluie</p><p>Bois ${dots3(R.wood)}</p><p>Terre ${dots3(R.fert)}</p><p>Minerai ${dots3(R.ore)}</p><p>Gibier ${dots3(R.game)}</p><p>Poisson ${dots3(R.fish)}</p><button data-r="1">Autre monde</button></div></div>
+   <p>${CLIM[q.clim].d}</p><p><b>Culture</b></p><div class="fcb">${Object.keys(CULTS).map(k=>`<button data-u="${k}" class="${(G.cult||'europe')===k?'on':''}">${CULTS[k].n}</button>`).join('')}</div><p>${CU().d}</p>`;
+  const cv=$('fmap'),c=cv.getContext('2d'),z=48;c.imageSmoothingEnabled=false;c.drawImage(worldPrev(G.geo),0,0,288,288);c.strokeStyle='rgba(20,14,8,.28)';c.lineWidth=1;for(let k=1;k<WN;k++){c.beginPath();c.moveTo(k*z+.5,0);c.lineTo(k*z+.5,288);c.moveTo(0,k*z+.5);c.lineTo(288,k*z+.5);c.stroke()}const X=h%WN*z,Y=((h/WN)|0)*z;c.strokeStyle='#1a1008';c.lineWidth=5;c.strokeRect(X+2,Y+2,z-4,z-4);c.strokeStyle='#ffe28a';c.lineWidth=2.5;c.strokeRect(X+2,Y+2,z-4,z-4);
+  const go=(t,s,i,u)=>{geoStart(t,u,s,i);tool={found:true};try{localStorage.setItem('royaume_monde',t);localStorage.setItem('royaume_cult',u)}catch(e){}thumbsReset();climUI()};
+  cv.onclick=e=>{if(G.founded)return;const r=cv.getBoundingClientRect(),i=clamp((e.clientX-r.left)/r.width*WN|0,0,WN-1),j=clamp((e.clientY-r.top)/r.height*WN|0,0,WN-1);go(g.t,G.geo.s,j*WN+i,G.cult)};
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(G.founded)return;const d=b.dataset;if(d.w)go(d.w,0,null,G.cult);else if(d.r)go(g.t,0,null,G.cult);else if(d.u)go(g.t,G.geo.s,h,d.u)})}
+function startNew(){geoStart(localStorage.getItem('royaume_monde')||'continent',localStorage.getItem('royaume_cult')||'europe');climUI();select(null);openCat=null;tool={found:true};$('found').hidden=false;buildTabs();refreshMenu();updateHint()}
 
 /* ---------------- sauvegarde ---------------- */
 const QS={fert:[0,1],tint:[0,1],treeG:[0,1],berryG:[0,1],wear:[0,12],crop:[-1,1],fish:[0,4]};
@@ -4272,7 +4496,7 @@ function restoreG(o){
   const ctor={hgt:Uint8Array,ter:Uint8Array,wdep:Uint8Array,treeK:Uint8Array,rock:Uint8Array,berry:Uint8Array,road:Uint8Array,zone:Uint8Array,bld:Int32Array,bridge:Uint8Array,wallT:Uint8Array};
   for(const k of TA)o[k]=o.pk&&typeof o[k]==='string'?unpackA(k,o[k],ctor[k]||Float32Array):new (ctor[k]||Float32Array)(o[k]||N*N);for(const b of o.buildings){b.busy=0;b.inb={}}
   for(const v of o.villagers)if(v.carry&&v.dest){const t=o.buildings.find(b=>b.id===v.dest);if(t&&DEF[t.type].conv&&DEF[t.type].conv.o===v.carry)v.dest=0}
-  G=o;if(!G.roadV){for(let i=0;i<G.road.length;i++)if(G.road[i])G.road[i]=3;G.roadV=1}if(!G.cult)G.cult='europe';setCult(G.cult);applyRelig();thumbsReset();rnd=mulberry(o.seed+o.day);if(!G.animals||!G.animals.length)initAnimals();if(!G.regions)computeRegions();G.chron=G.chron||[];G.foes=(G.foes||[]).map(f=>({...f,path:null}));G.camps=G.camps||[];G.car=(G.car||[]).map(c=>({...c,path:null}));G.diff=G.diff||{lvl:2,freq:1};G.clim=G.clim||'tempere';G.mapT=G.mapT||'classique';techInit();if(G.buildings.some(b=>b.type==='house'&&b.level>1))G.tech.etage=G.tech.etage||1;if(G.buildings.some(b=>b.type==='house'&&b.level>2))G.tech.urbanisme=G.tech.urbanisme||1;G.opt=G.opt||{revolt:1,feud:1,war:1,events:1};if(G.founded&&!G.world)setTimeout(initWorld,0);if(!G.quarters)computeQuarters();for(const r of FOOD)if(G.diet[r]===undefined)G.diet[r]=1;G.tourney=null;for(const v of G.villagers)ensureBrain(v);for(const a of G.animals)a.hunted=0;if(G.diet&&G.diet.meat===undefined)G.diet.meat=1;if(G.v<6){G.v=6;G.relig=null;G.piety=0;G.tithe=0;G.mass=null;G.lastMass=null;G.fest=0;G.beerOK=false}
+  G=o;if(!G.roadV){for(let i=0;i<G.road.length;i++)if(G.road[i])G.road[i]=3;G.roadV=1}if(!G.cult)G.cult='europe';setCult(G.cult);applyRelig();thumbsReset();rnd=mulberry(o.seed+o.day);if(!G.animals||!G.animals.length)initAnimals();if(!G.regions)computeRegions();G.chron=G.chron||[];G.foes=(G.foes||[]).map(f=>({...f,path:null}));G.camps=G.camps||[];G.car=(G.car||[]).map(c=>({...c,path:null}));G.diff=G.diff||{lvl:2,freq:1};G.clim=G.clim||'tempere';G.mapT=G.mapT||'classique';techInit();if(G.buildings.some(b=>b.type==='house'&&b.level>1))G.tech.etage=G.tech.etage||1;if(G.buildings.some(b=>b.type==='house'&&b.level>2))G.tech.urbanisme=G.tech.urbanisme||1;G.opt=G.opt||{revolt:1,feud:1,war:1,events:1};if(G.founded&&!G.world)setTimeout(initWorld,0);else if(G.world){if(G.world.st===undefined)safe(terrSync,'territoire');safe(geoMig,'géographie');if(G.geoI==null)G.geoI=curCell()}if(!G.quarters)computeQuarters();for(const r of FOOD)if(G.diet[r]===undefined)G.diet[r]=1;G.tourney=null;for(const v of G.villagers)ensureBrain(v);for(const a of G.animals)a.hunted=0;if(G.diet&&G.diet.meat===undefined)G.diet.meat=1;if(G.v<6){G.v=6;G.relig=null;G.piety=0;G.tithe=0;G.mass=null;G.lastMass=null;G.fest=0;G.beerOK=false}
   if(o.cam){cam.x=o.cam.x;cam.y=o.cam.y;cam.th=cam.thT=o.cam.th;cam.Z=cam.ZT=o.cam.Z}G.tm=null;safe(terrSync,'territoire');initTex();tool=null;$('found').hidden=true;select(null);buildTabs();refreshMenu();updateHint();safe(wallGates);return true}
 
 /* ---------------- plusieurs villes ---------------- */
@@ -4297,15 +4521,15 @@ const TERR={wine:{b:'vigne',n:'vignobles',d:'On peut y planter un Vignoble qui d
 function terroirHTML(c){if(!c||!c.res)return'';const R=c.res,q=(v,a)=>a[clamp(v,0,3)],t=[];
   t.push(q(R.wood,['presque pas d’arbres','forêts clairsemées','bois ordinaires','forêts épaisses']));t.push(q(R.fert,['sols pauvres (−22 % aux champs)','sols médiocres (−8 %)','bonnes terres (+6 %)','terres grasses (+20 %)']));
   t.push(q(R.ore,['gisements maigres (−30 %)','gisements modestes (−10 %)','gisements corrects (+10 %)','gisements riches (+40 %)']));
-  return`<p class="names"><b>Terroir</b> : ${t.join(', ')}.${c.sp?` <b style="color:#f0c860">Spécialité : ${TERR[c.sp].n}.</b> ${TERR[c.sp].d}`:''}${c.own==='p'&&!c.city&&!c.home?' Ces traits façonneront la ville qu’on y fondera.':''}</p>`}
+  return`<p class="names"><b>Terroir</b> : ${t.join(', ')}.${c.sp?` <b style="color:#f0c860">Spécialité : ${TERR[c.sp].n}.</b> ${TERR[c.sp].d}`:''}${c.own==='p'&&!c.city&&!c.home?' Ces traits façonneront la ville qu’on y fondera.':''}</p>${G.world?wxHTML(c.i):''}`}
 function newCityFrom(tc,glob){tc.seed=tc.seed||((Math.random()*1e9)|0);
-  newGame(tc.seed,CLIM[tc.clim]?tc.clim:'tempere',MAPS[tc.mt]?tc.mt:'classique',glob.cult);G.nid=glob.nid;G.name=wShort(tc.n)||tc.n;G.world=glob.world;G.cur=tc.i;terrSync();const TT=G.tm;{const k=safe(()=>stitchBorders(tc));if(k)tc.stitch=k}G.world=null;safe(()=>regionShape(tc),'terroir');
+  newGame(tc.seed,CLIM[tc.clim]?tc.clim:'tempere',MAPS[tc.mt]?tc.mt:'classique',glob.cult,glob.world.geo,tc.i);const gz=G.geo;delete G.geo;G.nid=glob.nid;G.name=wShort(tc.n)||tc.n;G.world=glob.world;G.cur=tc.i;terrSync();const TT=G.tm;{const k=safe(()=>stitchBorders(tc));if(k)tc.stitch=k}G.world=null;if(gz){G.geo=gz;G.depMul=[.7,.9,1.1,1.4][tc.res.ore]??1;if(tc.sp==='gold')G.goldVein=1;G.dep=null;tc.shaped=1}else safe(()=>regionShape(tc),'terroir');
   let spot=null;const cx=N/2|0,cy=N/2|0;
   for(let r=0;r<70&&!spot;r+=2){const n=Math.max(8,r*3);for(let k=0;k<n&&!spot;k++){const a=k/n*Math.PI*2,x=Math.round(cx+Math.cos(a)*r),y=Math.round(cy+Math.sin(a)*r);let ok=true;
     for(let j=y-3;j<y+8&&ok;j++)for(let i=x-4;i<x+10;i++){if(!inMap(i,j)){ok=false;break}const t=idx(i,j);if(G.ter[t]===1||G.hgt[t]||G.rock[t]||TT&&TT[t]!==1){ok=false;break}}if(ok)spot=[x,y]}}
   if(!spot)spot=[cx,cy];found(spot[0],spot[1]);
   const v0=G.villagers[0],px=v0?v0.x:spot[0]+1,py=v0?v0.y:spot[1]+4;G.villagers=[];spawnPersons([...tc.col,...(tc.add||[])],px,py);tc.add=[];
-  const nid=G.nid;Object.assign(G,glob);G.nid=Math.max(nid,glob.nid);terrSync();cam.x=spot[0]+3;cam.y=spot[1]+2;applyRelig();thumbsReset()}
+  const nid=G.nid;delete G.geo;Object.assign(G,glob);G.nid=Math.max(nid,glob.nid);terrSync();cam.x=spot[0]+3;cam.y=spot[1]+2;applyRelig();thumbsReset()}
 function goCity(i){const W=G.world,cur=curCell();if(i===cur||SIEGE)return;const tc=W.cells[i];if(!tc||tc.own!=='p')return;
   if(G.alarm)return toast('Impossible de partir pendant une attaque.',1);
   if(!tc.home&&!tc.city&&tc.col.length<2)return toast('Il faut au moins 2 colons pour bâtir une ville.',1);
@@ -4334,7 +4558,7 @@ function apFoodCap(o){const wi=winter()&&CLIM[o.clim]&&CLIM[o.clim].snow;let cap
 function cityDay(c){const o=c.city,H=(o.hist||[]).slice(0,5),log={},ap=o.ap||(o.ap={on:1,buy:10}),pop=cityPop(c),notes=[];
   const wi=winter()&&CLIM[o.clim]&&CLIM[o.clim].snow;o.hapBG=o.hapBG??60;
   if(H.length){const net={};for(const h of H){for(const r in h.p||{})net[r]=(net[r]||0)+h.p[r]/H.length;for(const r in h.c||{})net[r]=(net[r]||0)-h.c[r]/H.length}
-    for(const r in net){let q=net[r];if(q>0)q*=vocMul(c,r)*awayMul(c,r);if(r==='wheat'&&wi&&q>0)q*=.2;if(ap.on&&q<0&&!FOOD.includes(r)&&r!=='wood')continue;q=Math.floor(q+rnd());if(!q)continue;
+    for(const r in net){let q=net[r];if(q>0)q*=vocMul(c,r)*awayMul(c,r)*wxMul(c,r);if(r==='wheat'&&wi&&q>0)q*=.2;if(ap.on&&q<0&&!FOOD.includes(r)&&r!=='wood')continue;q=Math.floor(q+rnd());if(!q)continue;
       if(q>0){const a=sAdd(o,r,q);if(a)log[r]=a}}}
   // l’intendant : chantiers terminés, ateliers de vivres pourvus, achats de secours
   if(ap.on){for(const b of o.buildings)if(b.built<1&&!b.kd&&Object.keys(b.need||{}).every(r=>((b.got||{})[r]||0)>=b.need[r])){b.built=Math.min(1,b.built+(b.type==='house'?.55:.35));if(b.built>=1){b.kn=1;b.doneD=G.day;kStaff(o,b)}if(b.built>=1)notes.push(`chantier achevé (${DEF[b.type]?DEF[b.type].name.toLowerCase():b.type})`)}
@@ -4351,7 +4575,7 @@ function cityDay(c){const o=c.city,H=(o.hist||[]).slice(0,5),log={},ap=o.ap||(o.
   o.apLog=[{d:G.day,t:notes.join(' · ')},...(o.apLog||[])].filter(e=>e.t).slice(0,4);
   o.bg={day:G.day,log,pop:cityPop(c)}}
 function cityRef(i){if(i===curCell())return'cur';const c=G.world.cells[i];return c&&c.own==='p'&&c.city?c.city:null}
-function livingDay(){const W=G.world;if(!W)return;for(const c of W.cells)if(c.own==='p'&&c.city&&c.i!==curCell()){cityDay(c);safe(()=>cityGrow(c),'croissance');}else if(c.own==='p'&&!c.home&&!c.city&&c.i!==curCell()&&(c.col||[]).length)safe(()=>colGrow(c),'croissance');safe(popLog,'habitants');safe(outDay,'ville confiée');for(const c of realmCities())if(c.gov)safe(()=>gvBuild(c),'gouverneur');safe(routesDay);safe(nbAid);safe(realmBalance);safe(vocDay);safe(trainAway,"formation");safe(rbDay,"bâtiments du royaume")}
+function livingDay(){const W=G.world;if(!W)return;for(const c of W.cells)if(c.own==='p'&&c.city&&c.i!==curCell()){cityDay(c);safe(()=>cityGrow(c),'croissance');}else if(c.own==='p'&&!c.home&&!c.city&&c.i!==curCell()&&(c.col||[]).length)safe(()=>colGrow(c),'croissance');safe(wxDay,'pluies');safe(popLog,'habitants');safe(outDay,'ville confiée');for(const c of realmCities())if(c.gov)safe(()=>gvBuild(c),'gouverneur');safe(routesDay);safe(nbAid);safe(realmBalance);safe(vocDay);safe(trainAway,"formation");safe(rbDay,"bâtiments du royaume")}
 /* ===== v0.38 : gouverner par région — chaque région reçoit une vocation que son intendant ou son gouverneur applique en votre absence ===== */
 const VOC={eq:{n:'Équilibrée',ic:'flag',c:'#8aa0b8',d:'Aucune spécialité : chaque filière tourne normalement.'},
  grenier:{n:'Grenier',ic:'wheat',c:'#d8b84a',d:'Vivres +30 %, matériaux −10 %. Pour nourrir le royaume.'},
@@ -4387,7 +4611,7 @@ const NBC={},NBV=new WeakMap(),NBOUT=['wood','stone','hunt','fish','farm','berry
 const NBCT={hgt:Uint8Array,ter:Uint8Array,wdep:Uint8Array,treeK:Uint8Array,rock:Uint8Array,berry:Uint8Array,road:Uint8Array,zone:Uint8Array,bld:Int32Array,bridge:Uint8Array,wallT:Uint8Array};
 function nbEnt(c){let e=NBC[c.i];if(e&&e.ref===c.city)return e;const src=c.city,o={...src};
   for(const k of TA)o[k]=typeof src[k]==='string'?unpackA(k,src[k],NBCT[k]||Float32Array):new (NBCT[k]||Float32Array)(src[k]||N*N);
-  o.resv=new Int32Array(N*N);o.foes=[];o.camps=[];o.car=[];o.pilg=[];o.animals=[];o.mass=null;o.req=null;o.tourney=null;o.villagers=src.villagers||[];o.buildings=src.buildings||[];
+  o.geoI=c.i;o.resv=new Int32Array(N*N);o.foes=[];o.camps=[];o.car=[];o.pilg=[];o.animals=[];o.mass=null;o.req=null;o.tourney=null;o.villagers=src.villagers||[];o.buildings=src.buildings||[];
   e=NBC[c.i]={ref:src,o,tex:null,key:'',i:c.i,rv:0};return e}
 /* bascule tout le contexte de rendu et de chemin sur la ville voisine, le temps d’un appel */
 function nbSwap(e,dx,dy){const S={G,tex,texCtx,texImg,tex32,WK,ALLEY,wl,tsi,VIS,x:cam.x,y:cam.y,d:dirty.size?[...dirty]:null},o=e.o;o.villagers=e.ref.villagers||[];o.buildings=e.ref.buildings||[];
@@ -4402,13 +4626,13 @@ const nbOn=()=>!!(G&&G.world&&G.founded&&!(G.opt&&G.opt.nbd===0));
 function nbDet(i){if(!nbOn())return false;const Wd=G.world,cc=Wd.cells[curCell()],c=Wd.cells[i];return!!(cc&&c&&c.i!==cc.i&&c.own==='p'&&c.city&&c.city.buildings&&Math.abs(c.x-cc.x)<=1&&Math.abs(c.y-cc.y)<=1)}
 function nbVisible(){NBVIS=[];if(!nbOn())return NBVIS;if(NBW!==G.world||NBWC!==curCell()){NBW=G.world;NBWC=curCell();NBCV=[];NBP={}}const Wd=G.world,cc=Wd.cells[curCell()];if(!cc)return NBVIS;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   for(const [sx,sy] of[[0,0],[W,0],[0,H],[W,H]]){const [x,y]=S2W(sx,sy);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
-  for(const c of Wd.cells){if(c.i===cc.i||c.own!=='p'||!c.city||!c.city.buildings)continue;const ax=c.x-cc.x,ay=c.y-cc.y;if(Math.abs(ax)>1||Math.abs(ay)>1)continue;const dx=ax*ST(),dy=ay*ST();
-    if(dx+N<x0-2||dx>x1+2||dy+N<y0-2||dy>y1+2)continue;const e=nbEnt(c),t=terrFor(c.i);if(e.o.tm!==t){e.o.tm=t;e.rv++}NBVIS.push({c,e,dx,dy})}
+  for(const c of Wd.cells){const wl2=c.i!==cc.i&&!c.city&&cam.Z>=1.6&&wildOn(c);if(!wl2&&(c.i===cc.i||c.own!=='p'||!c.city||!c.city.buildings))continue;const ax=c.x-cc.x,ay=c.y-cc.y;if(Math.abs(ax)>1||Math.abs(ay)>1)continue;const dx=ax*ST(),dy=ay*ST();
+    if(dx+N<x0-2||dx>x1+2||dy+N<y0-2||dy>y1+2)continue;if(wl2){const e0=NBC[c.i];if(!(e0&&e0.wild&&e0.par===geoPar())){if(performance.now()-NBBT<120)continue;NBBT=performance.now()}NBVIS.push({c,e:wildEnt(c),dx,dy});continue}const e=nbEnt(c),t=terrFor(c.i);if(e.o.tm!==t){e.o.tm=t;e.rv++}NBVIS.push({c,e,dx,dy})}
   return NBVIS}
 const LOWCOL={food:'#c9a052',prod:'#7b5a3d',store:'#a0784a',serv:'#6a8aa8',relig:'#e0d8c8',mil:'#5f6b78',elev:'#9a7834',nob:'#9a5ac0',com:'#d4a84a',adm:'#4f6b8a'};
-function nbGround(c,nb,LOWV){const e=nb.e,now=performance.now();
-  if(!e.tex||(e.key!==nbTexKey(e)&&now-NBBT>500)){NBBT=now;nbWith(e,nb.dx,nb.dy,()=>nbBuildTex(e));e.key=nbTexKey(e)}
-  c.drawImage(e.tex,nb.dx,nb.dy,N,N);
+function nbGround(c,nb,LOWV){const e=nb.e;
+  if(!e.tex)return;
+  c.imageSmoothingEnabled=cam.Z<LOWZ+.6;c.drawImage(e.tex,nb.dx,nb.dy,N,N);c.imageSmoothingEnabled=false;if(cam.Z<LOWZ+1)nbWith(e,nb.dx,nb.dy,()=>{const cv=lowLayer();if(cv){c.globalAlpha=clamp(LOWZ+1-cam.Z-0,0,1);c.drawImage(cv,nb.dx,nb.dy,N,N);c.globalAlpha=1}});
   if(LOWV)for(const b of e.o.buildings){const d=DEF[b.type];if(!d)continue;c.fillStyle=b.built<1?'rgba(214,196,150,.7)':b.type.startsWith('house')?'#b4543a':(LOWCOL[d.cat]||'#8a6a4a');c.fillRect(b.x+nb.dx+.1,b.y+nb.dy+.1,b.w-.2,b.h-.2)}
   if(sel&&sel.nb&&sel.nb.i===nb.c.i&&sel.nb.id){const b=e.o.buildings.find(x=>x.id===sel.nb.id);if(b){c.strokeStyle='#ffe28a';c.lineWidth=.08;c.strokeRect(b.x+nb.dx,b.y+nb.dy,b.w,b.h)}}}
 function nbScene(c,nb,LOWV,s,u){if(LOWV||!nb.e.tex)return;const mv=[];
@@ -4416,8 +4640,8 @@ function nbScene(c,nb,LOWV,s,u){if(LOWV||!nb.e.tex)return;const mv=[];
     for(const v of G.villagers){const st=NBV.get(v);if(st&&st.hid){v.inside=true;mv.push([v,0])}else if(st&&st.p){v.path=st.p;v.walk=st.w;mv.push([v,1])}}
     sceneDraw(c,LOWV,s,u,false)}finally{for(const [v,k] of mv){if(k)v.path=null;else v.inside=false}}})}
 function nbLabels(c,NBS){if(!VIEW.tn||cam.Z>=14||cam.Z<2.6)return;c.textAlign='center';c.textBaseline='bottom';c.lineJoin='round';const txt=(t,x,y,sz,col)=>{c.font=`${sz}px "Jersey 10", monospace`;c.lineWidth=3;c.strokeStyle='rgba(26,18,12,.9)';c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y)};
-  for(const nb of NBS){const o=nb.e.o,b0=o.buildings[0];if(!b0)continue;const [x,y]=bc(b0),[sx,sy]=P(x+nb.dx,y+nb.dy,2.2);txt(o.name,Math.round(sx),Math.round(sy),cam.Z<8?16:14,'#f0c860');
-    if(cam.Z>=3.5)txt(`${cityPop(nb.c)} habitants${nbLinked(curCell(),nb.c.i)?' · route directe':''}`,Math.round(sx),Math.round(sy)+13,11,'#e8dcc0')}}
+  for(const nb of NBS){const o=nb.e.o,b0=o.buildings[0];if(!b0||nb.e.wild&&cam.Z<4.6)continue;const [x,y]=bc(b0),[sx,sy]=P(x+nb.dx,y+nb.dy,2.2);txt(o.name,Math.round(sx),Math.round(sy),cam.Z<8?16:14,'#f0c860');
+    if(nb.e.wild){const w=nb.c;txt(w.own==='p'?`${(w.col||[]).length} colons`:w.own==='r'?'Terres '+rvDu(G.world.rival.n):w.own==='d'?'Terres rebelles':'',Math.round(sx),Math.round(sy)+15,12,w.own==='p'?'#cfe0ff':'#ffc0a8')}else if(cam.Z>=3.5)txt(`${cityPop(nb.c)} habitants${nbLinked(curCell(),nb.c.i)?' · route directe':''}`,Math.round(sx),Math.round(sy)+13,11,'#e8dcc0')}}
 /* la vie des voisins : chacun va au travail, flâne et rentre dormir */
 function nbNear(x,y,r){for(let k=0;k<8;k++){const i=Math.floor(x+(rnd()*2-1)*r),j=Math.floor(y+(rnd()*2-1)*r);if(inMap(i,j)&&walk(idx(i,j)))return idx(i,j)}return-1}
 function nbLife(dt){const tm=G.time,night=tm>.8||tm<.22,now=clock();let bud=4;
@@ -4433,7 +4657,7 @@ function nbLife(dt){const tm=G.time,night=tm>.8||tm<.22,now=clock();let bud=4;
     if(goal<0||goal===here){s.hid=goal===here?inn:0;s.nx=now+.03+rnd()*.05;continue}
     if(bud<=0){s.nx=now+.004;continue}bud--;s.hid=0;
     const p=findPath(here,goal);if(p&&p.length&&p.length<260){s.p=p;s.i=0;s.inn=inn;s.w=0}s.nx=now+.02+rnd()*.04}}
-function nbTick(dt){for(const nb of NBVIS){if(!nb.e.tex||nb.c.city!==nb.e.ref)continue;nbWith(nb.e,nb.dx,nb.dy,()=>nbLife(dt))}
+function nbTick(dt){for(const nb of NBVIS){if(!nb.e.tex||!nb.e.wild&&nb.c.city!==nb.e.ref)continue;nbWith(nb.e,nb.dx,nb.dy,()=>{if(G.villagers.length)nbLife(dt);if(nb.e.wild)updateAnimals(dt)})}
   for(const q of NBCV){const p=q.pts[q.pi];if(!p){q.done=1;continue}const dx=p[0]-q.x,dy=p[1]-q.y,d=Math.hypot(dx,dy),k=inMap(Math.floor(q.x),Math.floor(q.y))?tileOf(q):-1,st=(q.w?1.35:1.5)*dt*(k>=0&&G.road[k]?RSP[G.road[k]]:1.2);
     const sx=dx*CC-dy*SS;if(Math.abs(sx)>.01)q.fx=sx>0?1:-1;if(d<=st){q.x=p[0];q.y=p[1];q.pi++}else{q.x+=dx/d*st;q.y+=dy/d*st}if(q.w){q.v.x=q.x;q.v.y=q.y;q.v.fx=q.fx;q.v.walk+=dt}}
   if(NBCV.some(q=>q.done)){const dn=NBCV.filter(q=>q.done);NBCV=NBCV.filter(q=>!q.done);for(const q of dn)if(q.cb)safe(q.cb,'convoi')}}
@@ -4470,7 +4694,7 @@ function nbAid(){const W=G.world;if(!W||!W.links)return;const cur=curCell();
 /* passer d’une ville à l’autre sans que la caméra ne saute */
 function nbGo(i){const Wd=G.world,cc=Wd.cells[curCell()],tc=Wd.cells[i];if(!tc)return;const ax=(tc.x-cc.x)*ST(),ay=(tc.y-cc.y)*ST(),x=cam.x,y=cam.y,Z=cam.Z,th=cam.thT;
   goCity(i);if(curCell()!==i)return;cam.x=x-ax;cam.y=y-ay;cam.xT=null;cam.yT=null;cam.Z=cam.ZT=Z;cam.th=cam.thT=th;NBP={}}
-function nbPick(x,y){for(const nb of NBVIS){const lx=x-nb.dx,ly=y-nb.dy;if(lx<0||ly<0||lx>=N||ly>=N)continue;const k=idx(Math.floor(lx),Math.floor(ly));if(MG()&&nb.e.o.tm&&nb.e.o.tm[k]!==1)continue;const id=nb.e.o.bld[k];return{nb:{i:nb.c.i,id}}}return null}
+function nbPick(x,y){for(const nb of NBVIS){if(nb.e.wild)continue;const lx=x-nb.dx,ly=y-nb.dy;if(lx<0||ly<0||lx>=N||ly>=N)continue;const k=idx(Math.floor(lx),Math.floor(ly));if(MG()&&nb.e.o.tm&&nb.e.o.tm[k]!==1)continue;const id=nb.e.o.bld[k];return{nb:{i:nb.c.i,id}}}return null}
 function nbLinkHTML(i,B){const cur=curCell();if(!wadj(cur).includes(i))return'';const W=G.world,lk=W.links&&W.links[lkK(cur,i)],nm=cityName(i);
   if(lk)return`<p class="names" style="margin-top:6px"><b>Route directe</b> vers ${nm} depuis le jour ${lk.d} : les routes commerciales y portent 50 % de plus, et la ville qui a faim reçoit des vivres de l’autre. Attractivité +3.</p>`;
   const P=nbPath(i)||nbPath(i,1);if(!P)return`<p class="names" style="margin-top:6px">Pas de passage praticable vers ${nm} : bâtissez un pont ou dégagez la frontière.</p>`;const k=nbRoadCost(P);
@@ -4813,20 +5037,20 @@ function campaignArmy(){return soldiers().filter(v=>!v.assault&&!(v.comp&&compOf
 /* ---------------- v0.31 : climat — pluie, orage, marées, séisme, volcan ---------------- */
 const wxOn=k=>{const w=G.wx;return!!(w&&w.k===k&&clock()>=w.from&&clock()<w.until)};
 const raining=()=>wxOn('rain')||wxOn('storm');
-const coastal=()=>G.mapT==='plage'||G.mapT==='lagune';
+const coastal=()=>seaT(G.mapT);
 function volcTile(){if(G.volc!==undefined)return G.volc;G.volc=null;if(G.clim!=='montagne'||!G.hgt)return null;let best=-1,bi=-1;for(let i=0;i<N*N;i++){const h=G.hgt[i];if(h>best||(h===best&&hash2(i,5,5)>.7)){best=h;bi=i}}if(best>=3)G.volc=bi;return G.volc}
-function weatherDay(){const wx=G.wx=G.wx||{},C=CL(),sI=seasonIdx();wx.k=null;if(G.day<3)return;
+function weatherDay(){const wx=G.wx=G.wx||{},C=CL(),sI=seasonIdx();if(!geoPar())wx.k=null;if(G.day<3)return;
   const snowy=sI===3&&C.snow,pr=snowy?0:G.clim==='tropical'?(sI===3?.03:.32):G.clim==='aride'?(sI===3?.18:.04):.2;
-  if(rnd()<pr){const st=rnd()<(sI===1?.35:.15);wx.k=st?'storm':'rain';wx.from=G.day+rnd()*.5;wx.until=wx.from+.25+rnd()*.55;wx.lt=0;if(st)chron('Un orage gronde sur '+G.name+'.','x')}
+  if(!geoPar()&&rnd()<pr){const st=rnd()<(sI===1?.35:.15);wx.k=st?'storm':'rain';wx.from=G.day+rnd()*.5;wx.until=wx.from+.25+rnd()*.55;wx.lt=0;if(st)chron('Un orage gronde sur '+G.name+'.','x')}
   if(G.day>12&&rnd()<(G.clim==='montagne'?.02:.008))setTimeout(()=>safe(quake),(1+rnd()*8)*1000/Math.max(1,speed));
   const vt=volcTile();if(vt!=null&&G.day>15&&rnd()<.025&&!(G.erD>G.day-12))safe(erupt);
   if(coastal()&&rnd()<.06)safe(springTide)}
-function wxTick(dt){const wx=G.wx;if(!wx)return;if(wx.shake>0)wx.shake-=dt;
+function wxTick(dt){wxWorld(dt);wxLocal(dt);const wx=G.wx;if(!wx)return;if(wx.shake>0)wx.shake-=dt;
   if(raining()){for(const b of G.buildings)if(b.fire)b.fire.heat=Math.max(0,b.fire.heat-dt*.04);
     if(wx.k==='storm'){wx.lt=(wx.lt||0)-dt;if(wx.lt<=0){wx.lt=6+rnd()*14;wx.flash=.35;if(rnd()<.2){const tall=G.buildings.filter(b=>b.built>=1&&!b.fire&&['church','chapel','cathedral','tower','castle','ax_campanile','windmill','barn','house'].includes(b.type));const b=pick(tall);if(b&&!(axN('ax_campanile')&&b.type==='ax_campanile'&&rnd()<.5)){startFire(b);chron(`La foudre frappe le bâtiment « ${DEF[b.type].name} » !`,'x');toast(`La foudre a frappé : « ${DEF[b.type].name} » brûle !`,1)}}}}}
   if(wx.flash>0)wx.flash-=dt;
   if(G.volcAct>0){G.volcAct-=dt/DAY}}
-function rainDay(){if(!G.wx||!(G.wx.k==='rain'||G.wx.k==='storm'))return;for(let i=0;i<N*N;i++)if(G.zone[i]===2&&G.crop[i]>=0&&G.crop[i]<1)G.crop[i]=Math.min(1,G.crop[i]+.04);
+function rainDay(){if(!G.wx||!(G.wx.rd||G.wx.k==='rain'||G.wx.k==='storm'))return;G.wx.rd=0;for(let i=0;i<N*N;i++)if(G.zone[i]===2&&G.crop[i]>=0&&G.crop[i]<1)G.crop[i]=Math.min(1,G.crop[i]+.04);
   for(const v of G.villagers)if(rnd()<.15)remember(v,'pluie',G.wx.k==='storm'?'L’orage a fait peur à tout le monde':'Trempé jusqu’aux os',G.wx.k==='storm'?-2:-1,1)}
 function quake(){const B=G.buildings.filter(b=>b.built>=1&&b.type!=='center'),mag=G.clim==='montagne'?1.3:1;G.wx=G.wx||{};G.wx.shake=3.5*mag;
   const hit=[];for(let k=0;k<Math.round((1+rnd()*2)*mag);k++){const b=pick(B);if(b&&!hit.includes(b))hit.push(b)}
@@ -4867,6 +5091,8 @@ function wxScreen(c){const dt=Math.min(.1,animT-wxLast);wxLast=animT;const wx=G.
   const rain=raining(),storm=wxOn('storm');
   if(rain){c.globalCompositeOperation='multiply';c.fillStyle=storm?'rgb(170,178,195)':'rgb(205,210,220)';c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';c.strokeStyle=storm?'rgba(200,215,230,.55)':'rgba(190,205,225,.45)';c.lineWidth=1;c.beginPath();
     for(let k=0,n=storm?260:150;k<n;k++){const x=(hash2(k,4,1)*W*1.2+animT*(380+k%7*30))%(W*1.2)-W*.1,y=(hash2(k,5,1)*H+animT*(700+k%5*60))%H;c.moveTo(x|0,y|0);c.lineTo((x-4)|0,(y+12)|0)}c.stroke()}
+  if(wxOn('snow')){c.globalCompositeOperation='multiply';c.fillStyle='rgb(222,228,238)';c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over'}
+  if(wxOn('sable')){c.fillStyle='rgba(206,166,96,.26)';c.fillRect(0,0,W,H);c.fillStyle='rgba(236,206,140,.55)';for(let k=0;k<210;k++){const y=(hash2(k,5,7)*H+Math.sin(animT*1.3+k)*14)%H,x=(hash2(k,4,7)*W*1.2+animT*(520+k%6*70))%(W*1.2)-W*.1;c.fillRect(x|0,y|0,10+k%4*5,k%3?1:2)}}
   if(G.wx&&G.wx.ash>G.day){c.globalCompositeOperation='multiply';c.fillStyle='rgb(190,182,172)';c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';c.fillStyle='rgba(120,115,110,.7)';for(let k=0;k<90;k++){const x=(hash2(k,8,2)*W+animT*20)%W,y=(hash2(k,9,2)*H+animT*(30+k%4*8))%H;c.fillRect(x|0,y|0,2,2)}}
   if(wx.flash>0){c.fillStyle=`rgba(255,255,255,${Math.min(.6,wx.flash*1.8)})`;c.fillRect(0,0,W,H)}
   const sk=wx.shake>0?Math.min(1,wx.shake)*6:0;cv.style.transform=sk?`translate(${(rnd()-.5)*sk|0}px,${(rnd()-.5)*sk|0}px)`:''}
@@ -4935,7 +5161,7 @@ function replayOpen(id){const H=(G.bhist||[]).find(h=>h.id===id);if(!H||!H.rec||
   el.hidden=false;$('rpT').textContent=H.title+` — jour ${H.d}`}
 function replayFrame(rdt){if(!RP)return;const R=RP,F=R.H.rec;if(R.play&&R.i<F.length-1){R.t+=rdt*R.sp;while(R.t>=.25&&R.i<F.length-1){R.t-=.25;const cur=new Set(F[R.i+1].map(u=>u[0]));for(const u of F[R.i])if(!cur.has(u[0])&&!R.dead.has(u[0]))R.dead.set(u[0],u);R.i++}}
   const cv=$('rpC');if(!cv)return;const c=cv.getContext('2d'),S=RS,a=Math.min(1,R.t/.25),A=F[R.i],B=F[Math.min(F.length-1,R.i+1)],bm=new Map(B.map(u=>[u[0],u])),X=x=>RW/2+x/10*8.5,Y=y=>RH/2+y/10*8.5;c.imageSmoothingEnabled=false;
-  const ter=(G.world&&G.world.cells[curCell()]||{}).clim||G.clim,g={tempere:['#6a8a42','#5a7a38'],montagne:['#7a8a5a','#6a7a4a'],aride:['#c8a868','#b09050'],tropical:['#4a8a3a','#3a7a2e']}[ter]||['#6a8a42','#5a7a38'];
+  const ter=(G.world&&G.world.cells[curCell()]||{}).clim||G.clim,g={tempere:['#6a8a42','#5a7a38'],montagne:['#7a8a5a','#6a7a4a'],aride:['#c8a868','#b09050'],tropical:['#4a8a3a','#3a7a2e'],desert:['#d8c084','#c4a868'],toundra:['#8e9878','#7a8664']}[ter]||['#6a8a42','#5a7a38'];
   c.fillStyle=g[0];c.fillRect(0,0,cv.width,cv.height);c.fillStyle=g[1];for(let i=0;i<150;i++)c.fillRect(((i*97)%RW)*S,((i*53)%RH)*S,2*S,S);
   const draw=(u,x,y,down)=>{const side=u[3]&32?1:0,cls=u[3]&3,f=u[3]&16?1:-1,col=side?(R.H.col||'#3a5a9e'):'#b8432f',o={col:side?col:'#c8a040',skin:'#d0a078',hair:'#3a2a20',t:animT,w:cls===1?'stick':'sword',shield:cls===0?sh(side?col:'#8a5a20',.8):null,helm:cls!==1};
     if(down)return drawFighter(c,x*S,y*S,S,f,{...o,pose:'down'});if(cls===2)return drawRider(c,x*S,y*S,S,f,{col:o.col,helm:1,lance:1,low:u[3]&8,shield:o.shield,t:animT*1.4,horse:side?'#3a2a1e':'#6a4a2a'});
@@ -5254,7 +5480,7 @@ function armyHTML(A0){const W=G.world,c=W.cells[W.sel],L=armies(),S=campaignArmy
 function drawArmies(c,pt,lbl,u){const W=G.world;for(const A of armies()){if(A.side==='r'&&!wVis(W.cells[A.at])&&!wVis(W.cells[A.to]))continue;const nx=A.path[0];let[x,y]=pt(A.at);
     if(nx!=null){const[bx,by]=pt(nx),f=clamp(A.prog,0,.98);x+=(bx-x)*f;y+=(by-y)*f;
       c.setLineDash([2,3]);c.lineWidth=2;c.strokeStyle=A.side==='p'?'rgba(120,170,240,.85)':'rgba(240,120,90,.85)';c.beginPath();c.moveTo(x,y);for(const i of A.path){const[px,py]=pt(i);c.lineTo(px,py)}c.stroke();c.setLineDash([])}
-    const col=A.side==='p'?OWC.p:OWC.r,s=u;c.fillStyle='#1a1008';c.fillRect(x-s*.5,y-12*s,s,13*s);c.fillStyle=col;c.fillRect(x+s*.5,y-12*s,6*s,4*s);c.fillStyle='#f3e6c4';c.fillRect(x+2*s,y-11*s,2*s,2*s);
+    const col=A.side==='p'?OWC.p:OWC.r,s=u;if(nx!=null&&geoPar()){const g=geoOf(),[ax,ay]=cellXY(A.at),[ex,ey]=cellXY(nx),f=clamp(A.prog,0,.98);if(gL(g,ax+(ex-ax)*f,ay+(ey-ay)*f)<0){c.fillStyle='#1a1008';c.fillRect(x-10*s,y,20*s,5*s);c.fillRect(x-8*s,y+5*s,16*s,2*s);c.fillStyle='#8a5a30';c.fillRect(x-9*s,y+s,18*s,3*s);c.fillStyle='#5e3a1e';c.fillRect(x-7*s,y+4*s,14*s,2*s)}}c.fillStyle='#1a1008';c.fillRect(x-s*.5,y-12*s,s,13*s);c.fillStyle=col;c.fillRect(x+s*.5,y-12*s,6*s,4*s);c.fillStyle='#f3e6c4';c.fillRect(x+2*s,y-11*s,2*s,2*s);
     const n=A.side==='p'?A.men.length:A.n;for(let k=0;k<Math.min(5,Math.ceil(n/3));k++){const px=x-6*s+k*3*s;c.fillStyle='#1a1008';c.fillRect(px-s,y-3*s,3*s,4*s);c.fillStyle=col;c.fillRect(px-s+1,y-3*s+1,3*s-2,2*s)}
     if(cam.Z<4)lbl(`${A.side==='p'?(A.gen?A.gen.name.split(' ')[0]:''):'⚔'} ${n}`,x+4*s,y-15*s,12,A.side==='p'?'#cfe0ff':'#ffc0a8')}}
 
@@ -5454,7 +5680,7 @@ let SIEGE=null;
 const inSiege=()=>!!SIEGE;
 /* fabrique la ville attaquée : terrain de la région, maisons, marché, fort, muraille selon ses défenses */
 function siegeMap(c,glob,dir){const W=glob.world,rv=W.rival,cult=c.own==='r'?(rv.cult||'europe'):(glob.cult||'europe');
-  newGame(((W.cells[W.home].seed||glob.nid||7)*31+c.i*977+13)>>>0,CLIM[c.clim]?c.clim:'tempere',MAPS[c.mt]?c.mt:'classique',cult);
+  newGame(((W.cells[W.home].seed||glob.nid||7)*31+c.i*977+13)>>>0,CLIM[c.clim]?c.clim:'tempere',MAPS[c.mt]?c.mt:'classique',cult,W.geo,c.i);
   G.name=c.own==='d'?c.dn:wShort(c.n)||c.n;G.siegeMap=1;G.nid=glob.nid;
   const R=c.own==='r'?(c.cap?12:9):c.fort?8:0,need=R+6;let spot=null,best=-1;
   for(let r=0;r<60&&best<1;r+=3){const n=Math.max(8,r*3);for(let k=0;k<n;k++){const a=k/n*Math.PI*2,x=Math.round(N/2+Math.cos(a)*r),y=Math.round(N/2+Math.sin(a)*r);let bad=0;
@@ -5478,7 +5704,7 @@ function siegeMap(c,glob,dir){const W=glob.world,rv=W.rival,cult=c.own==='r'?(rv
   const e0=entry(c0);if(gate!=null){const p=findPath(gate,e0);if(p)for(const t of[gate,...p])if(!G.bld[t]&&G.ter[t]!==1){G.road[t]=3;G.treeK[t]=0}}
   for(const b of G.buildings){const e=entry(b),p=findPath(e,e0);if(p&&p.length<20)for(const t of p)if(!G.bld[t]&&G.ter[t]!==1&&!(G.wallT[t]===2)){G.road[t]=G.road[t]||3}}
   G.founded=true;G.villagers=[];G.animals=[];G.camps=[];
-  const nid=G.nid;Object.assign(G,glob);G.nid=Math.max(nid,glob.nid);G.cult=cult;G.relig=null;setCult(cult);initTex();
+  const nid=G.nid;delete G.geo;Object.assign(G,glob);G.nid=Math.max(nid,glob.nid);G.cult=cult;G.relig=null;setCult(cult);initTex();
   return{cx,cy,R,gate,cult}}
 /* point d'entrée de nos troupes : un bord de la carte, du côté d'où elles viennent */
 function siegeEntry(M,dir){const L=Math.hypot(dir[0],dir[1])||1,ux=dir[0]/L,uy=dir[1]/L,s0=M.gate!=null?M.gate:nearestTile(M.cx,M.cy,6,walk);if(s0<0)return edgeTile();
@@ -5590,6 +5816,8 @@ function ctMig(){const E=G.exp,W=G.world;if(!E||!E.ct||!E.ct.some(c=>c.dest[0]==
   E.ct=E.ct.filter(c=>c.dest[0]!=='p')}
 /* ---- les mêmes convois, vus en ville : chargement au centre, route, arrivée, déchargement ---- */
 let CVE={},CVW=null,CVV=[];
+/* en mer ou sur un lac ? (coordonnées de la ville affichée) */
+const wAt=(x,y)=>{const g=geoOf();if(!g||inMap(x|0,y|0)&&G.ter[idx(x|0,y|0)]!==1)return false;const[a,b]=wxOff();return gL(g,x-a,y-b)<-.004||gK(g,x-a,y-b)>.004};
 function cvEdge(i){const W=G.world,cur=curCell(),P=wPathCells(cur,i),f=P&&P.length?P[0]:i,key=cur+':'+G.day+':'+G.buildings.length+':'+RDV+':'+f;if(CVW!==W){CVW=W;CVE={}}if(CVE[f]&&CVE[f].key===key)return CVE[f].v;let v=null;const c=G.buildings[0];
   if(c){const N1=f!==i&&W.cells[f].city&&nbDet(f)?nbPath(f):null;if(N1)v={pts:N1.mt.map(k=>[k%N+.5,((k/N)|0)+.5]),tl:N1.mt};else{const o=rdOut(entry(c),sideOf(cur,f));if(o)v={pts:o.p.map(k=>[k%N+.5,((k/N)|0)+.5]),tl:o.p}}}
   CVE[f]={key,v};return v}
@@ -5654,7 +5882,7 @@ function cvVis(){CVV=[];const W=G.world;if(!W||!G.founded||!W.cvs||!W.cvs.length
       if(ph==='load')g=out?0:null;else if(ph==='unload')g=out?null:0;else if(out!==back){const u=el/loc;g=u<=1?u:null}else{const u=(el-(T-loc))/loc;g=u>=0?1-u:null}}
     if(g==null)continue;dir=(out!==back)?1:-1;
     for(let k=0;k<c.nw;k++){const lead=dir>0?(c.nw-1-k):k,d=clamp((R.adj?.4+g*(L-(c.nw-1)*q-.4):.4+g*(L-.4))+lead*q,.2,R.L),[x,y,vx,vy]=cvAt(R,d),sx=((vx)*CC-(vy)*SS)*dir,nL=c.nw;
-      const fl=ph==='load'?clamp(f*nL-k,0,1):ph==='unload'?1-clamp(f*nL-k,0,1):back?(c.bk>0?.5:0):1,w={id:-(c.id*8+k),x,y,fx:sx>=0?1:-1,mv:ph==='road'||back,own:1,sea:0,cv:c.id,fill:fl,r:c.r,k,ph,c};CVV.push(w);
+      const fl=ph==='load'?clamp(f*nL-k,0,1):ph==='unload'?1-clamp(f*nL-k,0,1):back?(c.bk>0?.5:0):1,w={id:-(c.id*8+k),x,y,fx:sx>=0?1:-1,mv:ph==='road'||back,own:1,sea:0,cv:c.id,fill:fl,r:c.r,k,ph,c};if(wAt(x,y)){w.sea=1;w.sz=1;w.hd=Math.atan2(vy*dir,vx*dir)}CVV.push(w);
       if((ph==='load'||ph==='unload')&&nP<6&&cvPorter(w,f,nL,k,R,out===(ph==='load')))nP++}}}
 /* deux débardeurs portent les caisses entre le dépôt et le chariot en cours */
 function cvPorter(w,f,n,k,R,here){if(!here||Math.floor(clamp(f,0,.999)*n)!==k)return false;const c=G.buildings[0],[bx,by]=bc(c),dx=bx-w.x,dy=by-w.y,L=Math.hypot(dx,dy)||1,far=Math.min(L-.2,1.9),A=G.villagers.filter(v=>v.age>=16&&!v.noble&&!v.sick);if(!A.length)return false;
@@ -5707,10 +5935,20 @@ function regRas(sd,st){const W=G.world,pr=W&&W.pr||{},key=sd+':'+st+':'+Object.k
   // les terres déjà bâties d’une ville restent les siennes
   for(const i in pr){const P=typeof pr[i]==='string'?unpackA('zone',pr[i],Uint8Array):pr[i],cx=i%WN,cy=(i/WN)|0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(!P[y*N+x])continue;const X=(cx*st-M+x)>>1,Y=(cy*st-M+y)>>1;if(X>=0&&Y>=0&&X<S&&Y<S)a[Y*S+X]=+i}}
   R={a,S,st,M,key};if(RASC.size>4)RASC.clear();RASC.set(key,R);return R}
-const curRas=()=>regRas(geoSeed(),ST());
+/* monde neuf : chaque région s’étend de proche en proche depuis son centre ; fleuves, crêtes et bras de mer font les frontières */
+function geoRas(){const W=G.world,p=geoPar(),pr=W&&W.pr||{},key='g'+p.t+p.s+':'+p.st+':'+Object.keys(pr).join(',');let R=RASC.get(key);if(R)return R;const g=geoMake(p),st=p.st,S=WN*st/TR,M=(N-st)>>1,a=new Int8Array(S*S).fill(-1),co=new Uint8Array(S*S),rv=gRivers(g,0,0,S,S,TR,new Float32Array(S*S).fill(99),4),sd=g.sd;
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const X=x*TR+1,Y=y*TR+1,m=gM(g,X,Y),l=gL(g,X,Y);co[y*S+x]=Math.round(clamp(4+(vnoise(X/11,Y/11,sd+223)-.5)*5+(rv[y*S+x]<=.6?26:0)+(m>.41?6+m*16:0)+(l<0?5:l<.02?3:0)+(gK(g,X,Y)>0?7:0),2,60))}
+  const D=new Float32Array(S*S).fill(1e9),Q=[],push=(d,k)=>{(Q[d]||(Q[d]=[])).push(k)},own=new Int8Array(S*S).fill(-1);
+  for(let c=0;c<WN*WN;c++){const x=((c%WN+.5+(hash2(c%WN,(c/WN)|0,sd+3)-.5)*.1)*st/TR)|0,y=(((c/WN|0)+.5+(hash2(c%WN,(c/WN)|0,sd+5)-.5)*.1)*st/TR)|0,k=y*S+x;D[k]=0;own[k]=c;push(0,k)}
+  const w=M>6?Math.round((vnoise(3,3,1)*0+2)):1;for(let d=0;d<Q.length;d++){const q=Q[d];if(!q)continue;for(let h=0;h<q.length;h++){const k=q[h];if(D[k]!==d||a[k]>=0)continue;const c=a[k]=own[k],x=k%S,y=(k/S)|0,cx=c%WN,cy=(c/WN)|0,j2=Math.round(hash2(x>>2,y>>2,sd+9)*3);
+    for(let n=0;n<4;n++){const X=x+(n===0?1:n===1?-1:0),Y=y+(n===2?1:n===3?-1:0);if(X<0||Y<0||X>=S||Y>=S)continue;const PX=X*TR,PY=Y*TR,u=(w+j2)*TR;if(PX<cx*st-M+u&&cx>0||PY<cy*st-M+u&&cy>0||PX>=cx*st-M+N-u&&cx<WN-1||PY>=cy*st-M+N-u&&cy<WN-1)continue;const j=Y*S+X,nd=d+co[j];if(nd<D[j]){D[j]=nd;own[j]=c;push(nd,j)}}}Q[d]=null}
+  for(let k=0;k<S*S;k++)if(a[k]<0)a[k]=(((k/S)|0)*TR/st|0)*WN+((k%S)*TR/st|0);
+  for(const i in pr){const P=typeof pr[i]==='string'?unpackA('zone',pr[i],Uint8Array):pr[i],cx=i%WN,cy=(i/WN)|0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(!P[y*N+x])continue;const X=(cx*st-M+x)>>1,Y=(cy*st-M+y)>>1;if(X>=0&&Y>=0&&X<S&&Y<S)a[Y*S+X]=+i}}
+  R={a,S,st,M,key};if(RASC.size>4)RASC.clear();RASC.set(key,R);return R}
+const curRas=()=>{const p=geoPar();return p&&!p.fx&&N>p.st?geoRas():regRas(geoSeed(),ST())};
 /* territoire d’une ville : 1 à elle, 0 terres sauvages ou étrangères, 2 territoire d’une autre de nos villes (dessiné et géré par elle) */
 const LISR=4,TRC=new Map();let TRCW=null;
-const terSig=()=>{const W=G.world;return W?geoSeed()+':'+ST()+':'+curCell()+':'+Object.keys(W.pr||{}).length+':'+W.cells.map(c=>c.own==='p'&&(c.city||c.i===curCell())?c.i:'').join(','):'x'+geoSeed()};
+const terSig=()=>{const W=G.world,gp=geoPar();return(gp?gp.t+gp.s+(gp.fx?'f':''):'')+'|'+(W?geoSeed()+':'+ST()+':'+curCell()+':'+Object.keys(W.pr||{}).length+':'+W.cells.map(c=>c.own==='p'&&(c.city||c.i===curCell())?c.i:'').join(','):'x'+geoSeed())};
 function terrFor(i,pos){const W=G.world;if(TRCW!==W){TRC.clear();TRCW=W}const sg=terSig()+'/'+i;let t=TRC.get(sg);if(t)return t;const R=curRas(),cx=pos?pos[0]:i%WN,cy=pos?pos[1]:(i/WN)|0,me=cy*WN+cx,cur=curCell(),own=W?W.cells.map(c=>c.own==='p'&&(!!c.city||c.i===cur)):[];t=new Uint8Array(N*N);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const X=(cx*R.st-R.M+x)>>1,Y=(cy*R.st-R.M+y)>>1,o=X<0||Y<0||X>=R.S||Y>=R.S?me:R.a[Y*R.S+X];t[y*N+x]=o===me?1:o>=0&&own[o]&&R.M?2:0}
   // au-delà de quelques cases de lisière, le terrain n’est plus à nous : la carte prend le contour de la région
@@ -5718,7 +5956,7 @@ function terrFor(i,pos){const W=G.world;if(TRCW!==W){TRC.clear();TRCW=W}const sg
    const o4=W&&!R.M?[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>cx+a>=0&&cx+a<WN&&cy+b>=0&&cy+b<WN&&own[(cy+b)*WN+cx+a]):[];for(let k=0;k<N*N;k++){if(t[k]!==0||D[k]<=LISR+(hash2(k%N>>1,(k/N)>>1,9)*2|0))continue;const x=k%N,y=(k/N)|0;if(o4[0]&&x>N-24||o4[1]&&x<23||o4[2]&&y>N-24||o4[3]&&y<23)continue;t[k]=3}}
   t.sg=sg;if(TRC.size>24)TRC.clear();TRC.set(sg,t);return t}
 /* met à jour le territoire de la ville affichée ; ne coûte qu’une comparaison tant que rien n’a changé */
-function terrSync(){if(!G)return;if(G.siegeMap){G.tm=null;return}const W=G.world,s=terSig();if(G.tm&&G.tms===s)return;if(W&&!W.st)terrMig();const t=W?terrFor(curCell()):terrFor(-1,homePos(G.seed)),o=G.tm;G.tm=t;G.tms=W?terSig():s;
+function terrSync(){if(!G)return;if(G.siegeMap){G.tm=null;return}const W=G.world,s=terSig();if(G.tm&&G.tms===s)return;if(W&&!W.st)terrMig();const t=W?terrFor(curCell()):terrFor(-1,G.geoI!=null?[G.geoI%WN,(G.geoI/WN)|0]:homePos(G.seed)),o=G.tm;G.tm=t;G.tms=W?terSig():s;
   for(let k=0;k<N*N;k++){if(t[k]===2&&!G.bld[k]){G.treeK[k]=0;G.berry[k]=0}if((o?o[k]>1:false)!==(t[k]>1)&&tex)dirty.add(k)}invalReach();CVE={};NBP={};TPOL={}}
 /* parties d’avant la v0.40 : tout ce qui est bâti, tracé ou peint reste dans le territoire de sa ville */
 function terrMig(){const W=G.world;W.st=N;geoSeed();W.pr=W.pr||{};for(const c of W.cells){const cur=c.i===curCell(),o=cur?G:c.own==='p'&&c.city;if(!o)continue;const ar=k=>typeof o[k]==='string'?unpackA(k,o[k],NBCT[k]||Uint8Array):o[k]||[],z=ar('zone'),r=ar('road'),w=ar('wallT'),m=new Uint8Array(N*N),dot=(x,y,q)=>{for(let j=Math.max(0,y-q);j<=Math.min(N-1,y+q);j++)for(let i=Math.max(0,x-q);i<=Math.min(N-1,x+q);i++)m[j*N+i]=1};
@@ -5726,7 +5964,7 @@ function terrMig(){const W=G.world;W.st=N;geoSeed();W.pr=W.pr||{};for(const c of
 const terOK=k=>!G.tm||G.tm[k]===1;
 /* voile sur ce qui n’est pas à la ville, et tracé de la frontière */
 const TOV=new WeakMap();
-function terrLayer(t){let cv=TOV.get(t);if(cv)return cv;const q=4;cv=document.createElement('canvas');cv.width=cv.height=N*q;const x=cv.getContext('2d');for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(t[k]===0){x.fillStyle='rgba(26,20,12,.38)';x.fillRect(i*q,j*q,q,q);continue}if(t[k]!==1)continue;
+function terrLayer(t){let cv=TOV.get(t);if(cv)return cv;const q=4;cv=document.createElement('canvas');cv.width=cv.height=N*q;const x=cv.getContext('2d');for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(t[k]===0){x.fillStyle='rgba(26,20,12,.13)';x.fillRect(i*q,j*q,q,q);continue}if(t[k]!==1)continue;
     for(const[dx,dy,a,b,w,h]of[[1,0,q-1,0,1,q],[-1,0,0,0,1,q],[0,1,0,q-1,q,1],[0,-1,0,0,q,1]]){const X=i+dx,Y=j+dy;if(!inMap(X,Y)||t[Y*N+X]===1)continue;x.fillStyle=((i+j)>>1)%2?'#f0d48a':'#7a4a22';x.fillRect(i*q+a,j*q+b,w,h)}}TOV.set(t,cv);return cv}
 function drawTerr(c,t,dx,dy){if(!t||cam.Z<2.4)return;c.globalAlpha=clamp((cam.Z-2.4)/2.4,0,1);c.drawImage(terrLayer(t),dx,dy,N,N);c.globalAlpha=1}
 /* une ville nouvelle reprend, dans le recouvrement, le terrain exact de ses voisines */
@@ -6584,7 +6822,7 @@ addEventListener('error',e=>{if(G)oops(e.error||e.message,'action')});
 resize();buildSprites();buildIcons();
 if(!load('royaume_v05_auto'))startNew();else toast(`Bon retour à ${G.name}.`);
 buildTabs();setSpeed(1);updateHint();updateHUD();
-window.__R={cityAttr,cityFlow,cityGrow,cityHouses,colGrow,migTick,migIn,immSet,immOf,isOut,outOn,outOff,outCity,outEvent,gvPool,gvName,gvAll,gvPlan,gvBuild,gvFree,kFound,popD,flowHTML,askEvent,OFF,mSet,mCands,mL,minOf,vacant,mBest,mintDay,mintCfg,granDay,wGr,grTot,arsSet,arsDay,coDay,council,edDo,edOn,EDIT,wCo,wEd,panCands,panAdd,panN,govAct,govDayAll,kgGov,techMul,govMul,chairAdd,TECH,hasT,techOpen,siteCtx,siteOK,kLoc,kAdopt,kAdoptAll,kPrev,kSee,siteTxt,reqSpot,histAvg,cityDay,ST,MG,terrFor,terrSync,curRas,labor,growInfo,growZone,zoneGrow,zoneFree,cityGrow,cityLabor,colonsArrive,migration,nbPath,cvEdge,cvPath,cvTrace,trPoly,rdGate,rdField,wCellAt,nbEnt,homePos,wGeo,hpMax,get G(){return G},gamesSkip,moveWhy,houseWhy,realmOpen,realmClose,worldView,kgAct,kgFit,KG,cvSend,cvL,cvPh,cvTick,cvVis,cvStock,cvIn,get CVV(){return CVV},rtOpen,rtGo,rtRows,cvTrips,cvAct,RTF,cvSee,citySpec,specLv,SPEC,ecoData,ecoSug,ecoFar,kOrder,kSite,kSiteOf,kbTick,kL,kStim,kProd,rbHas,rbDay,RBK,kMiss,chnInfo,CHN,awayMul,jobMul,armyMove,mktMain,mkCap,mkRad,mktAct,mkUnserved,mktHTML,trGain,trOf,trAvg,trainAct,trainAway,setOrd,orders,solTick,solPick,solAI,rallySet,fbForm,startMan,ordHUD,cvAct,drillTry,drillSlot,isArcher,vocMul,vocDay,VOC,baseLink,basePieces,baseLv,isBaseMan,baseMen,baseHTML,baseAct,rectD,pStr,statuePx,statueSell,expRetAsk,expMarket,expHome,expSend,statueVar,drawStatue,depUp,depRich,forcesHTML,myForces,invasionAsk,vetFor,herdSickDay,around,walk,findPath,realmAct,realmBalance,realmCities,realmInfo,livingDay,canReach,get PFX(){return PFX},get SIMR(){return SIMR},setSpeed,nbReplace,hereReplace,rivalTarget,rivalPeace,herdInfect,houseSick,recountInb,siteMove,siteList,offlineHTML,armyRaiseFrom,awaySoldiers,rotateB,galleryVeins,mineVeins,mineVein,depInMtn,wolfHunt,wolfHTML,P,S2W,get tool(){return tool},hoverPlaceOK:()=>{const h=hoverPlace();return h?h.ok:null},hoverPlace,get hover(){return hover},canReq,regionShape,regSp,terroirHTML,TERR,VR,vWar,regOpen,regRender,betPlace,betOdds,betOpen,gamesSettle,arenaHTML,arenaDay,chName,ctRun,ctDay,ctSign,ctList,ctBonus,siegeGo,siegeAsk,siegeLeave,siegeMap,get SIEGE(){return SIEGE},attackCell,armyEnter,xoOpen,xoAct,xoFill,xoRender,wagFree,wagUsed,seaSel,seaPort,rankOf,rankName,rankAura,drillGround,drillSlot,drillTry,reviewStart,reviewEnd,garrisonDay,retireAsk,triumphAsk,ennoble,garrisonHTML,nbWith,cx2Day,CXT,armyRaise,armyGo,armyDay,armyAct,armyHTML,armyClash,armyDisband,rivalMarch,rivalArmyArrive,aStr,armies,wPathCells,wallDrag,wallDay,wallHit,siegeStart,isWall,anyWall,cxUpgrade,cxStyle,cxPieces,cxDay,cxLv,weatherDay,rainDay,quake,erupt,springTide,tideTiles,volcTile,wxTick,hireCompany,compMission,startFieldBattle,fbEnd,fbTick,attackCell,replayOpen,get RP(){return RP},invasionAsk,campaignArmy,isArcher,startTourney,gamesTick,gamesFinish,ARENA,statueDay,jewelDay,artMerchant,drawStatue,stitchBorders,nbLinkDay,nbReinf,nbMarry,nbAwayThink,nbBack,nbWalker,newCityFrom,think,nbVisible,nbReach,entry,nbEnt,nbDet,nbPath,nbRoad,nbConvoy,nbAid,nbGo,nbPick,nbInfoHTML,nbLinkHTML,nbLinked,get NBVIS(){return NBVIS},get NBCV(){return NBCV},NBV,NBC,sceneDraw,genDeposits,mineDay,mineVein,depNear,mineHTML,prosHTML,ORE,reach,edgeTile,arrivalTile,charDay,charSetup,thought,lifeHTML,life,TRAITS,HAB,doHabit,axParentAt,axHTML,axAct,axDay,fleetCap,expCap,axN,axFor,takeFood,prodHTML,renderProd,toggleProd,prodAct,pZones,pBld,pFlows,get PV(){return PV},serial,saveMeta,renderSlots,get ERRS(){return ERRS},safe,shipBuild,fleetDay,pirDay,seaSend,seaIncident,fleetHTML,fleetAct,moored,portDock,get SEF(){return SEF},set SEF(v){SEF=v},siteList,siteMove,sitesHTML,eduDay,schoolGo,eduLvl,eduHTML,applyEdu,applyDrag,setTool,setDrag:(a,b)=>{drag={tool:1,a,b}},findPath,diagSegs,admDay,admHTML,admAct,assizes,mint,invest,invDay,setCharter,bookAct,chMul,bookMul,expDests,expSend,expTick,expMarket,expHome,expHTML,expAct,expPos,expIncident,get EXF(){return EXF},set EXF(v){EXF=v},cityDay,sTotal,cityPop,apFoodCap,pxDay,pxOf,contrDay,contrAcc,contrDel,fairDay,fairGo,carHTML,startProc,endProc,pilgDay,pilgTick,relicEvent,heresyEvent,religDay,flowAgg,get FLOWS(){return FLOWS},shopFor,mktHTML,foodDays,reqDay,reqCands,reqSpot,openReq,ownerTick,get evQ(){return evQ},worldView,buildWorldTex,wCellAt,camB,get WT(){return WT},VIEW,toggleView,vMatch,roadTodo,roadWork,openChains,mkCaravan,updateCaravans,waterPath,get ALLEY(){return ALLEY},alleyScan,redrawAll,taxDay,treasuryDay,takeLoan,repayLoan,extraTax,hasAdm,UPK,stew,stewardTick,stewNeeds,stewAdvice,jobPrio,FACT,factionsDay,facRequest,facOf,openHier,appointGov,govDay,govCands,fireGov,govHTML,DIS,infect,hospiceDay,hireMercs,militaryDay,wmax,healDay,lifeDay,openTree,treeLayout,setFollow,get follow(){return follow},actOf,spawnHouse,hamletDay,houseDemand,advice,computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,tryUpgrade,hcapL,qName,qRenameCult,cityThr,thrS,DEF,thumb,fireCov,startFire,updateFires,progress,spawnFoe,combatTick,phNeed,thrTrade,thrHTML,migration,cityDay,diffLabels,housing,resB,resPts,knowParts,houseNext,modelOf,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
+window.__R={wxDay,geoRas,buildWorldTex,geoMake,geoOf,geoPar,geoStart,geoTile,geoMig,geoSeam,geoSeamN,geoHome,wxAt,wxNext,wxWorld,wxLocal,cityT,degNow,wildEnt,nbVisible,NBC,worldStat,cliA,WTY,wVis,cityAttr,cityFlow,cityGrow,cityHouses,colGrow,migTick,migIn,immSet,immOf,isOut,outOn,outOff,outCity,outEvent,gvPool,gvName,gvAll,gvPlan,gvBuild,gvFree,kFound,popD,flowHTML,askEvent,OFF,mSet,mCands,mL,minOf,vacant,mBest,mintDay,mintCfg,granDay,wGr,grTot,arsSet,arsDay,coDay,council,edDo,edOn,EDIT,wCo,wEd,panCands,panAdd,panN,govAct,govDayAll,kgGov,techMul,govMul,chairAdd,TECH,hasT,techOpen,siteCtx,siteOK,kLoc,kAdopt,kAdoptAll,kPrev,kSee,siteTxt,reqSpot,histAvg,cityDay,ST,MG,terrFor,terrSync,curRas,labor,growInfo,growZone,zoneGrow,zoneFree,cityGrow,cityLabor,colonsArrive,migration,nbPath,cvEdge,cvPath,cvTrace,trPoly,rdGate,rdField,wCellAt,nbEnt,homePos,wGeo,hpMax,get G(){return G},gamesSkip,moveWhy,houseWhy,realmOpen,realmClose,worldView,kgAct,kgFit,KG,cvSend,cvL,cvPh,cvTick,cvVis,cvStock,cvIn,get CVV(){return CVV},rtOpen,rtGo,rtRows,cvTrips,cvAct,RTF,cvSee,citySpec,specLv,SPEC,ecoData,ecoSug,ecoFar,kOrder,kSite,kSiteOf,kbTick,kL,kStim,kProd,rbHas,rbDay,RBK,kMiss,chnInfo,CHN,awayMul,jobMul,armyMove,mktMain,mkCap,mkRad,mktAct,mkUnserved,mktHTML,trGain,trOf,trAvg,trainAct,trainAway,setOrd,orders,solTick,solPick,solAI,rallySet,fbForm,startMan,ordHUD,cvAct,drillTry,drillSlot,isArcher,vocMul,vocDay,VOC,baseLink,basePieces,baseLv,isBaseMan,baseMen,baseHTML,baseAct,rectD,pStr,statuePx,statueSell,expRetAsk,expMarket,expHome,expSend,statueVar,drawStatue,depUp,depRich,forcesHTML,myForces,invasionAsk,vetFor,herdSickDay,around,walk,findPath,realmAct,realmBalance,realmCities,realmInfo,livingDay,canReach,get PFX(){return PFX},get SIMR(){return SIMR},setSpeed,nbReplace,hereReplace,rivalTarget,rivalPeace,herdInfect,houseSick,recountInb,siteMove,siteList,offlineHTML,armyRaiseFrom,awaySoldiers,rotateB,galleryVeins,mineVeins,mineVein,depInMtn,wolfHunt,wolfHTML,P,S2W,get tool(){return tool},hoverPlaceOK:()=>{const h=hoverPlace();return h?h.ok:null},hoverPlace,get hover(){return hover},canReq,regionShape,regSp,terroirHTML,TERR,VR,vWar,regOpen,regRender,betPlace,betOdds,betOpen,gamesSettle,arenaHTML,arenaDay,chName,ctRun,ctDay,ctSign,ctList,ctBonus,siegeGo,siegeAsk,siegeLeave,siegeMap,get SIEGE(){return SIEGE},attackCell,armyEnter,xoOpen,xoAct,xoFill,xoRender,wagFree,wagUsed,seaSel,seaPort,rankOf,rankName,rankAura,drillGround,drillSlot,drillTry,reviewStart,reviewEnd,garrisonDay,retireAsk,triumphAsk,ennoble,garrisonHTML,nbWith,cx2Day,CXT,armyRaise,armyGo,armyDay,armyAct,armyHTML,armyClash,armyDisband,rivalMarch,rivalArmyArrive,aStr,armies,wPathCells,wallDrag,wallDay,wallHit,siegeStart,isWall,anyWall,cxUpgrade,cxStyle,cxPieces,cxDay,cxLv,weatherDay,rainDay,quake,erupt,springTide,tideTiles,volcTile,wxTick,hireCompany,compMission,startFieldBattle,fbEnd,fbTick,attackCell,replayOpen,get RP(){return RP},invasionAsk,campaignArmy,isArcher,startTourney,gamesTick,gamesFinish,ARENA,statueDay,jewelDay,artMerchant,drawStatue,stitchBorders,nbLinkDay,nbReinf,nbMarry,nbAwayThink,nbBack,nbWalker,newCityFrom,think,nbVisible,nbReach,entry,nbEnt,nbDet,nbPath,nbRoad,nbConvoy,nbAid,nbGo,nbPick,nbInfoHTML,nbLinkHTML,nbLinked,get NBVIS(){return NBVIS},get NBCV(){return NBCV},NBV,NBC,sceneDraw,genDeposits,mineDay,mineVein,depNear,mineHTML,prosHTML,ORE,reach,edgeTile,arrivalTile,charDay,charSetup,thought,lifeHTML,life,TRAITS,HAB,doHabit,axParentAt,axHTML,axAct,axDay,fleetCap,expCap,axN,axFor,takeFood,prodHTML,renderProd,toggleProd,prodAct,pZones,pBld,pFlows,get PV(){return PV},serial,saveMeta,renderSlots,get ERRS(){return ERRS},safe,shipBuild,fleetDay,pirDay,seaSend,seaIncident,fleetHTML,fleetAct,moored,portDock,get SEF(){return SEF},set SEF(v){SEF=v},siteList,siteMove,sitesHTML,eduDay,schoolGo,eduLvl,eduHTML,applyEdu,applyDrag,setTool,setDrag:(a,b)=>{drag={tool:1,a,b}},findPath,diagSegs,admDay,admHTML,admAct,assizes,mint,invest,invDay,setCharter,bookAct,chMul,bookMul,expDests,expSend,expTick,expMarket,expHome,expHTML,expAct,expPos,expIncident,get EXF(){return EXF},set EXF(v){EXF=v},cityDay,sTotal,cityPop,apFoodCap,pxDay,pxOf,contrDay,contrAcc,contrDel,fairDay,fairGo,carHTML,startProc,endProc,pilgDay,pilgTick,relicEvent,heresyEvent,religDay,flowAgg,get FLOWS(){return FLOWS},shopFor,mktHTML,foodDays,reqDay,reqCands,reqSpot,openReq,ownerTick,get evQ(){return evQ},worldView,buildWorldTex,wCellAt,camB,get WT(){return WT},VIEW,toggleView,vMatch,roadTodo,roadWork,openChains,mkCaravan,updateCaravans,waterPath,get ALLEY(){return ALLEY},alleyScan,redrawAll,taxDay,treasuryDay,takeLoan,repayLoan,extraTax,hasAdm,UPK,stew,stewardTick,stewNeeds,stewAdvice,jobPrio,FACT,factionsDay,facRequest,facOf,openHier,appointGov,govDay,govCands,fireGov,govHTML,DIS,infect,hospiceDay,hireMercs,militaryDay,wmax,healDay,lifeDay,openTree,treeLayout,setFollow,get follow(){return follow},actOf,spawnHouse,hamletDay,houseDemand,advice,computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,tryUpgrade,hcapL,qName,qRenameCult,cityThr,thrS,DEF,thumb,fireCov,startFire,updateFires,progress,spawnFoe,combatTick,phNeed,thrTrade,thrHTML,migration,cityDay,diffLabels,housing,resB,resPts,knowParts,houseNext,modelOf,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
 requestAnimationFrame(frame);
 }
 </script>

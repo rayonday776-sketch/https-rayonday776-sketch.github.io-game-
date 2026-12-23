@@ -75,3 +75,15 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - **Régner sans ville** : `isOut()` (`G.world.out`). Une ville reste toujours chargée dans `G` ; elle suit alors les mêmes règles que les autres (`outDay`, `stew()` tout automatique, `outEvent` règle les événements locaux sauf ceux de `EVK`). Dans la fiche de région, distinguer `here` (gouvernée) et `host` (chargée).
 - **Gouverneurs** : `gvPool`/`gvName`/`gvAll`, projets dans `gvPlan`/`gvBuild` avec budget `GBUD[g.bud]`. Le moral des villes non gouvernées (`o.hapBG`) ne fait que monter, vers `cityMor`.
 - Tests : t170 (blocage d'origine), t171 (règne sans ville), t172 (`etablie`, `long`, `sans`).
+
+## Repères ajoutés en 0.43
+
+- **Monde** : `geoMake({t,s,st,fx})` (mis en cache) calcule mers, relief, climat, lacs et fleuves. `geoPar()` donne ses paramètres (`G.geo` avant la fondation, `G.world.geo` après), `geoOf()` le monde, `G.geoI` la région affichée. Rien d'autre n'est sauvegardé.
+- **Une règle par case** : `geoTile(g,x,y,rv,full)` en coordonnées du monde ; `geoFill` remplit une carte de ville, `worldStat`/`buildWorldTex` la carte de loin. Tout hasard passe par `hash2` sur ces coordonnées, sinon deux villes ne se raccordent plus.
+- **Climat par case** : `cliA()` (T, H en 0-255), `bLut()` couleurs du sol, `seaOf(s,T)` saison visible, `mtnCap`, `mtnHue`. `CL()` ne sert plus qu'aux règles de jeu de la ville.
+- **Côtes** : `seaT(mapT)`, jamais de test sur 'plage' ou 'lagune' seuls.
+- **Voisines** : `wildEnt(c)` pour une région sans ville (e.wild), textures faites en tranches par `nbJob`.
+- **Météo** : `W.wx.F` = fronts, `wxAt(x,y,T,H)`, `wxNext(i)`, `degNow()`, `c.pl` = pluies reçues, `wxMul` sur les récoltes.
+- **Anciennes parties** : `geoMig` ancre le monde sur les villes (`geo.fx`), `geoSeam` raccorde les lisières.
+- L'ancien `newGame(seed,clim,mapT,cult)` à quatre arguments reste pour les tests ; le jeu passe par `geoStart`.
+- Tests : t180 (type, graine), t181 (ancienne page en 4e argument).
