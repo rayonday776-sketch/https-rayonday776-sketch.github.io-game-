@@ -224,3 +224,13 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Sprites peints à la main : tampon `Pbf(l,h)` puis `.cv(contour)`. Arbres `treeImg(essence,variante,saison,vent)`, essence choisie par `treeSp(i)`. Plantes `DCK`, posées par `dcAt`, listées par carreau (`C.dc`).
 - Bêtes : gabarits `BQ`, squelette `bqMk(espèce,robe,pose,image)`, image gardée `bqImg`. L'allure suit la distance parcourue (`bqSt`). Espèce selon le climat : `deerSp`, `herdSp`, `wolfSp`. Dépouilles `bqDie/CARC`. Petite faune décorative `FAU/fauTick/fauDraw` (jamais sauvegardée).
 - `wildOut` chasse le gibier qui se trouve à moins de 3 cases d'un bâtiment, hors de l'écran de préférence.
+
+## Campagne du soldat, arènes (v0.59)
+- `G.hr.cp=1` = campagne. Ordre des missions `CPL`, bornes de chapitres `CPB`, `sdL()` rend `CPL` ou l'ancien `SDCH` (chez soi, `h.own`). Ne jamais lire `SDCH[h.ch]` directement ; un index s'écrit `cpI('levee')`.
+- Une mission (`SDM[k]`) : `kd` = mission de base réutilisée (bataille, defense, loups...), ou ses propres crochets `go/tk/td/gl/ta`. `nb/nf/fm` = effectifs, `tg` = cible, `pk` = choix de cible, `kg` = exige un royaume ennemi, `fin` = une défaite ouvre la fin perdue.
+- Scènes : file `h.q` de `{s:'...'}`, jouée par `cpScene()` ; après le rapport, `cpAfter`. Royaumes : `h.k1` ennemi de toujours, `h.k2` allié qui trahit, `cpKg()` = celui du moment. `kOf(c)` d'une case non ennemie rend le rival par défaut : tester `c.own==='r'` d'abord.
+- Chute et exil : `cpFall`, `cpExile`, `cpDest`, `cpMove` (déplace le héros et des gens d'une ville à l'autre), `cpHome` (retour). Veille de la dernière bataille gardée sous `sdKey()+'_veille'`.
+- Un siège ne part pas si `G.alarm` : `sdDep` efface d'abord les fuyards.
+- Arènes : `ARS2` (mesures), `arImg` (relief peint, en cache), `arDraw`. Combattants hors villageois : `gaMk`, `cbOf(u)` les accepte, `u.ga` détourne dégâts, déplacements et mort vers `gaHurt/gaMv/gaDown`. Tournoi du héros : `G.tourney.hr`, `jxIn/jxRd/gaHero/jxOut`.
+- Bêtes : `anOk` (libre et à une case de tout mur) remplace `walk` ; `anOut` sort celles qu'un chantier enferme.
+

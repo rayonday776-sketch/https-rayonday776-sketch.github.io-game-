@@ -5,9 +5,24 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.58.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.59.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.59 : la campagne du soldat
+
+Le mode Soldat raconte maintenant une histoire en cinq chapitres, de la première paillasse à la dernière plaine.
+
+- **Chapitre I, La recrue** : l'entraînement, puis l'essai des armes. On frappe avec l'épée, la lance, la hache, la masse et l'arc, et l'on choisit sa spécialité. Ensuite les voleurs en ville, la grande louve grise, le camp de brigands et son chef, qu'on peut épargner.
+- **Chapitre II, Le champion** : les grands jeux, une escarmouche, la bataille en plaine, puis le siège. La ville tombe : il faut tenir la porte pendant que les gens s'enfuient. Ceux que vous sauvez partent avec vous.
+- **Chapitre III, L'exil** : un bourg, une poignée d'hommes. On lève son escouade porte à porte, on l'entraîne, on l'équipe, et l'on reprend les terres une à une jusqu'à sa ville. À la fin, l'armée est à vous.
+- **Chapitre IV, Les deux guerres** : contre l'ennemi de toujours, dont vous choisissez les villes à prendre, puis contre l'allié qui trahit.
+- **Chapitre V, Le dernier jour** : deux fins, selon que la dernière bataille est gagnée ou perdue. Après une victoire, on peut prendre la couronne et gouverner la ville, ou rester soldat. Après une défaite, on accepte la fin ou l'on reprend à la veille.
+- **Spécialités** : chaque arme a sa technique (touche `E`, ou bouton « Technique » sur écran tactile). Tourbillon à l'épée, percée à la lance, coup de bûcheron à la hache, mur de fer à la masse, volée à l'arc.
+- **Arènes refaites** : gradins pleins, foule, drapeaux, bâche, avec un style par culture (cirque de pierre, bois laqué, terre, brique). Les tournois ne sont plus une animation : les lutteurs, cavaliers et combattants se battent vraiment, avec coups, parades et esquives. En soldat, on y combat soi-même : duel, mêlée à trois contre trois, puis champion en titre. La faveur du public donne de l'élan, et saluer la foule (`F`) la fait monter, à vos risques.
+- **Bêtes** : le gibier ne traverse plus les arènes ni aucun bâtiment, et s'écarte des chantiers.
+- **Frontières** : vues de près, elles deviennent un pointillé discret avec des bornes de pierre et des fanions.
+- **Carrières commencées avant** : elles reprennent dans la campagne au chapitre qui correspond.
 
 ## Version 0.58 : un monde vivant
 
