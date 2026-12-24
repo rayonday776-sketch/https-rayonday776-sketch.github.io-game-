@@ -5,9 +5,22 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.53.1.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.54.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.54
+
+Les factions et les royaumes étrangers vivent leur propre vie.
+
+- **Factions** : chaque faction a un conseil (chef, trésorier, porte-parole, doyen, meneur), une caisse, une cohésion et trois courants (loyaux, modérés, durs).
+- **Causes** : une faction ne se fâche que pour une vraie raison (impôt, greniers vides, solde, outils, culte...). Elle murmure, dépose une pétition, fait grève avec des pancartes, puis éclate. Régler la cause suffit à l'apaiser.
+- **Leviers** : audience, promesse à tenir, don, privilège, soutien à un rival, surveillance, arrestation. Les factions s'allient ou se détestent entre elles.
+- **Complots** : quatre étapes, des preuves à réunir, puis enquête, fouille, procès, négociation ou piège. Un roi étranger peut payer les conjurés.
+- **Royaumes étrangers** : leurs villes ont des habitants, des bâtiments et un chantier en cours, visibles sur place. Ils produisent, consomment, connaissent la famine et s'échangent des marchandises par des caravanes que l'on voit passer sur la carte.
+- **La cour** : chancelier, général, trésorier, primat et héritier ont chacun leur but et décident au conseil du roi. Un ambassadeur permet de les gagner, de les corrompre ou de pousser un général au coup d'État.
+- **Commerce** : les marchands venus d'un royaume vendent ses vrais surplus et cherchent ce qui lui manque.
+- **Couleurs** : les teintes des royaumes sont moins vives sur la carte.
 
 ## Version 0.53.1
 
