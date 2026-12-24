@@ -157,3 +157,22 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Les variables lues par `wallGates` ou le chargement au démarrage doivent être déclarées tôt (près de `VER`), sinon l'ouverture d'une partie existante échoue.
 - Tests : t240 (croissance : jours, nom, plan, avancé), t241 (panneaux, enceinte, sauvegarde), t241b (emplacements avec et sans murs), t242 (sauvegarde 0.49).
 - **Vue du royaume** : `#world` = rail `.kgtabs` + panneau `.kgpan` ; `#kgR` = fiche. État `KG.op` (panneau ouvert), `KG.sh` (fiche ouverte), `KG.sp` (onglet de la fiche : ville, croi, plan, bes, ech). Toutes les sections de la fiche sont dans la page, `.kgp.on` seule est visible : un test au clic réel doit d'abord ouvrir le bon onglet. `kgPad()` mesure la place prise par les panneaux, `kgAim(x,y,Z)` centre la carte dans le reste. Écran de 900 points ou moins : un seul panneau à la fois. Tests : t243 (clics réels, 3 écrans), rv.js (captures).
+
+## Repères ajoutés en 0.51
+
+- **Riposte** : `foeMind(f,dt)` (dans `banditAI`, avant siège et pillage), `foeStruck` (depuis `hitFoe`), `foePick`, `foeRing` (place autour de la cible). Dégâts des brigands ×.76 dans `baseD`.
+- **Places** : `sepTick(dt)` après la boucle des villageois dans `simStep`. La tolérance d'arrivée des chemins (.26 à .32) évite les blocages : ne pas la remettre à zéro.
+- **Chemins** : `pathsNew(1)` après un pont, `pathWatch` (dans `slowTick`) pour les routes, `rerouteTick(n)` étale les recalculs.
+- **Réserve** : `G.rk={w:{type:[4 qualités]},a:{casque,haubert,greves}}`. Toujours passer par `rkG()`, qui l'accorde aux totaux `weapons` et `armor` des entrepôts (une armure = trois pièces). Soldat : `wp,wq` (arme, qualité), `wpl` (choix du joueur), `nb` (n'est plus archer), `aq`, `hd/hq`, `lg/lq` ; `eqPk` les copie dans les hommes d'armée. `eqArm`, `eqArmor`, `eqPut`, `eqOff`, `eqDay`.
+- **Fiches** : `eqHTML(v)`, `rackHTML()` (`sel={rack:1}`), `mil51HTML(b)` ; boutons `data-a="q:…"` traités par `act51`. Icônes `itPic`, portraits `porIm`, silhouette `dollIm`.
+- **Troupe** : `SQ` (déclaré près de `VER`), `#trB`, `sqHUD`, `sqAct`, `sqCmd` (ordre à l'écran), `sqMove`, `sqPick(L)` (filtre par le choix du joueur, sinon tous). Ordre d'un soldat : `v.ml={x,y,a,go,t,u}` (`mlThink`, `mlTick`), cible imposée `v.lk`.
+- **Armées** : `armMen`, `armSplit`, état `AS`.
+- **Hiérarchie** : `renderHier` et onglet `HIT` (roy, arm, fac) ; cartes `hCard`, branches `hBranch`. `b.cpl` = capitaine choisi, `v.serL` = 1 nommé, -1 cassé.
+- **Ruines** : `G.ash` (rempli par `burnDown` via `ashAdd`), `ashes()` retire celles qui ont été rebâties, `ashBuild` réutilise l'ancien `id` du bâtiment, `b.rb` garde les anciens occupants jusqu'à `ashDone` (dans `complete`), `ashDay` applique `G.rbA` (0 demande, 1 maisons, 2 tout). `sel={ash:a}`, boutons `data-a="b:…"`, dessin `drawAsh` (code 21).
+- **Hameau d'une colonie** : tant qu'une région n'est pas gouvernée, `wildTown` dessine un hameau qui n'existe qu'à l'image. `goCity` appelle `wildEnt` puis `newCityFrom` pose le même hameau avec `hamFound` (`tc.hm`, plan `tc.tw`). Toute nouvelle vue fictive doit suivre la même règle. Test t258 (html, dossier, nombre de colons, go|out).
+- `sepTick` traite les combattants à chaque pas et les passants trois fois par seconde (vitesse mesurée par spd51).
+- **Envois automatiques** : tout nouvel envoi passe par `cvSend` avec un motif (`mint`, `dev`, `equil`, `grenier` respectent `cvKeep(ville, denrée)` ; `route`, `envoi`, `chantier` non). `c.hold` : 0 selon l'âge, 1 tout garder, 2 partager ; `c.fd` = jour de fondation. `cvBack` rappelle un convoi. Fiche `sel={trd:1}`, boutons `data-cv="…"`. Test t259.
+- **Piège** : les noms courts entrent vite en collision (`cvAt`, `capOf`, `SPN` existaient déjà) ; vérifier avec grep avant d'ajouter une fonction.
+- **Piège** : dans `sepTick`, un passant (`m===1`) ne doit jamais être repoussé plus vite qu'il ne marche, et `sepSlip` libère ceux qui se bloquent. Sans cela, plus de la moitié des habitants restent coincés. Lancer t257 après toute retouche.
+- **Piège** : `foeGo` qui échoue doit poser un délai (`f.nog`), sinon la recherche de chemin repart à chaque pas.
+- Tests : t256 (ruines et reconstruction), t257 (part des marcheurs bloqués, doit rester sous 1 %), t250 (raid : brigands, soldats, graine), t251 (pont), t252 (fiche, réserve, bandeau, hiérarchie ; largeur hauteur), t253 (poste, rectangle, armée, scission, sauvegarde). Dans un test, `__hire` au-delà de `b.want` fait renvoyer des soldats.

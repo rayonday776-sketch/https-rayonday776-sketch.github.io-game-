@@ -5,9 +5,26 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.50.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.51.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.51 — l’armée, homme par homme
+
+- **Les brigands se battent.** Frappés ou approchés, ils se retournent, choisissent l’adversaire le plus proche et ripostent en groupe. Ils ne continuent plus leur route sous les coups. Battus, ils prennent la fuite.
+- **Chacun sa place.** Soldats, ennemis et habitants ne se superposent plus : ils s’écartent, et plusieurs combattants entourent leur cible.
+- **Un pont ou une route sert tout de suite.** Dès que l’ouvrage existe, ceux qui sont déjà en chemin recalculent leur trajet et prennent le plus court.
+- **L’équipement d’un soldat, pièce par pièce.** Sa fiche montre sa silhouette et six emplacements : tête, main droite, main gauche, torse, jambes, monture. Chaque pièce a une qualité (commune, bonne, fine, de maître) et un effet chiffré. Un clic propose ce que la réserve contient.
+- **Une vraie réserve d’armes.** Épées, lances, masses, haches, hallebardes, arcs, arbalètes, casques, cottes et jambières sont accrochés un par un. Vous choisissez une pièce, puis le soldat qui la reçoit. Vous pouvez aussi commander un type d’arme aux armuriers.
+- **Le bandeau de troupe** (bouton « Troupe » ou touche T) : les soldats défilent avec leur portrait, leur grade, leur arme et leur santé. Vous choisissez précisément ceux que vous voulez, par clic, par plage avec Maj, ou au rectangle sur la carte.
+- **Déplacer un homme ou l’armée.** Clic droit sur la carte, ou bouton « Déplacer » : les choisis marchent en formation, tiennent la place et combattent ce qui approche. Un clic sur un ennemi ou un camp lance l’attaque.
+- **Qui part en campagne ?** L’armée levée et l’assaut d’un camp n’emmènent que les soldats choisis. Une armée en marche montre ses hommes, et peut se séparer en deux.
+- **Une hiérarchie dessinée** (touche H) en trois onglets. Royaume : seigneurie, conseil, villes, armée. Armée : maréchal, capitaines, sergents et leurs escouades, généraux en campagne, mercenaires. Factions : chefs et partisans. Vous pouvez nommer un capitaine ou un sergent depuis sa fiche.
+- **Relever un bâtiment brûlé.** Un incendie laisse des ruines noircies sur la carte. Touchez-les, ou ouvrez « Chantiers » : reconstruire, reconstruire en urgence, tout reconstruire ou déblayer. Le bâtiment revient à la même place, avec son étage et ses réglages, pour un quart de matériaux en moins, et ses anciens occupants y retournent. Un réglage relève d’office les maisons, ou tout.
+- **Fonder une ville sur un hameau** : les maisons, les champs, les rues et la palissade que la carte montrait restent en place quand vous gouvernez la région. Avant, tout disparaissait.
+- **Routes faciles à annuler.** Une fiche « Routes et convois » s’ouvre depuis le centre du village, la place centrale ou en touchant une charrette. Chaque route a un bouton « Annuler », chaque convoi un bouton « Rappeler ». La fiche d’une région au Royaume (onglet « Échanges ») les montre aussi.
+- **Une ville jeune garde ses matériaux.** Pendant ses douze premiers jours, ou tant qu’elle a moins de douze habitants, aucun convoi automatique n’emporte son bois, ses planches ou sa pierre. Ensuite, elle garde de quoi finir ses chantiers. Réglage par ville : selon ses besoins, tout garder, partager.
+- **Moins de ralentissements** : un loup dont la proie est hors d’atteinte y renonce, au lieu de recalculer son chemin sans arrêt.
 
 ## Version 0.50 — un plan pour chacune de vos villes, et une vue du royaume qui respire
 
