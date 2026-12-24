@@ -216,3 +216,11 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Missions : `sdWin` ne montre plus de carte ; il pose `h.rap` (rapport), `h.rt` (retour avec les siens), payé par `sdRapH` dans `sdOrders`. Sièges et batailles passent par `st:'depart'` puis `sdDep`. `sdArrive` ramène au bord de la ville, `sdWake` au lit après une chute.
 - Services : `SDM[k].sv`, `svGo/svTick/svDone`, incidents `SDEV`. `defense` et `assaut` (`SDAL`) arrivent par l’alerte dans `sdLife`.
 - Tests : harnais `sdw.js` (`__walk`, `__ent`, `__hot`, `__ppl`, `__card`, `__st`).
+
+## Nature : sol fin, eau, végétation, bêtes (v0.58)
+- Réglage `VIEW.gw` (0 = ancien dessin), lu par `hdOK()`. L'ancien dessin (`drawTile`, `SPR.*`) sert toujours de loin et en vue simplifiée.
+- Sol : `hdOn()` au-delà de `hdZ0()` ; carreaux de 8×8 cases à 16 points par case (`HDS` : WeakMap par texture, donc aussi pour les régions voisines), peints par `hdTile` avec un budget par image. `hdMark(i)` invalide une case (déjà appelé par `updateTex` et `redrawAll`). Contours : champs lissés entre cases (`HM`) plus bruit périodique de 256 points (`hdNz`).
+- Eau : masque `C.w` et 8 images d'écume `C.f` par carreau ; `hdWater` compose houle et reflets 7 fois par seconde et garde l'image (`HDK`). Courant : `rivF/rivD`.
+- Sprites peints à la main : tampon `Pbf(l,h)` puis `.cv(contour)`. Arbres `treeImg(essence,variante,saison,vent)`, essence choisie par `treeSp(i)`. Plantes `DCK`, posées par `dcAt`, listées par carreau (`C.dc`).
+- Bêtes : gabarits `BQ`, squelette `bqMk(espèce,robe,pose,image)`, image gardée `bqImg`. L'allure suit la distance parcourue (`bqSt`). Espèce selon le climat : `deerSp`, `herdSp`, `wolfSp`. Dépouilles `bqDie/CARC`. Petite faune décorative `FAU/fauTick/fauDraw` (jamais sauvegardée).
+- `wildOut` chasse le gibier qui se trouve à moins de 3 cases d'un bâtiment, hors de l'écran de préférence.

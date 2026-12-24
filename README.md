@@ -5,9 +5,22 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.57.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.58.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.58 : un monde vivant
+
+Le sol, l'eau, les arbres et les bêtes sont redessinés. Les montagnes n'ont pas bougé.
+
+- **Terrain** : de près, le sol est peint quatre fois plus finement. Les rives, les plages, les chemins et les bords de champs ont des contours naturels, plus d'escaliers. Pavés, terre battue, sillons, sous-bois, dunes, feuilles mortes et neige ont chacun leur matière.
+- **Eau** : des hauts-fonds clairs au large sombre, une houle qui roule, des lames qui se brisent et mouillent le sable, le courant visible dans les rivières, la glace en hiver, le reflet des arbres.
+- **Végétation** : chêne, hêtre, bouleau, saule au bord de l'eau, sapin, pin parasol, cyprès, olivier, pommier, cerisier, acacia, baobab, manguier, arbres de jungle à lianes, bananier, palmier, dattier, selon le climat. Ils changent avec les saisons et bougent au vent. Herbes, fleurs, fougères, champignons, roseaux, nénuphars, cactus, coquillages. Le blé ondule.
+- **Animaux** : cerfs, biches, faons et sangliers en forêt tempérée, rennes dans le froid, gazelles et oryx au chaud et au sec. Dans les enclos, vaches, zébus, dromadaires, moutons, béliers, chèvres, porcs et poules. Ils marchent, galopent, broutent, se couchent, dorment la nuit.
+- **Loups** : ils rôdent, courent, se tapissent, bondissent, mordent, s'assoient et hurlent à la nuit. Loups gris, noirs, grands loups blancs, chacals dans les terres sèches.
+- **Petite faune** : lapins, renards, canards, hérons, mouettes, crabes, dauphins, grenouilles, singes, lézards, papillons, libellules et lucioles. Ils fuient quand on approche.
+- **Gibier** : les cerfs ne se promènent plus entre les maisons, ils regagnent la forêt.
+- **Réglage** : touche V → « Graphismes » → « Nature » pour revenir à l'ancien dessin sur un appareil lent.
 
 ## Version 0.57 : la vie de garnison
 
