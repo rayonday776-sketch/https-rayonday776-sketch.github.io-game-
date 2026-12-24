@@ -254,3 +254,12 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - `arFgt()` : le héros se bat dans une arène, sur un pont ou sur la route. `body.sdar` cache alors tout ce qui n'est pas le combat ; un nouvel élément d'écran du mode soldat doit y être ajouté.
 - Appel : `apOn/apNear/apTick/apSnap/apDraw`. Panneau d'escouade réductible : `eqTog`, retenu dans `tcG().sq` (escadres : `tcG().nv`).
 - Noms déjà pris, y compris au milieu d'une ligne `const a=…,b=…` : `arIn`, `rtGo`, `rdCost`, `sqTog`, `h0`. Une fonction ajoutée en fin de fichier remplace en silence celle du socle : comparer tous les noms de premier niveau avant d'insérer.
+
+## Campagne racontée, foyer et accueil (v0.62)
+- Compagnons : `h.kp`, rôles `KPR` (ami, chasse, moine, chef, trans), `kpNew/kpR/kpV/kpUp`. Un texte qui dépend du genre s'écrit `{masc|fem}` (celui qui parle) ou `[masc|fem]` (le héros) et passe par `kpG`.
+- Scènes : `KPS[nom](fin, q)` avec `kpSc({p,t,r,cast,st,end})` ; mises en file dans `h.q`. Échanges de mission : `KPM[k] = {b, r}` ; les services de garnison passent par `kpSv` (appelé par `svDone`).
+- Foyer : `FYJ` métiers, `FYQ` disputes (quatre réponses, une par caractère `fyK`), `FYE` apprentissages (`c.et`), `FYV` petites histoires, `fyFest` fêtes. Tout avance dans `fyDay2`, et se raconte par `fyNews2`.
+- Armes du héros : `HWP` (énergie, force, écart, coup net) et `hwR` ; `WPN` reste la table de tout le monde.
+- Accueil : `hmOpen/hmOff/hmGo`, état `HOM`. **Les tests ouvrent `index.html#jeu`**, qui saute l'accueil. Menu en onglets : `hmSort` range les boutons ; un nouveau réglage s'ajoute à `HMW` ou dans la section `[data-ht="reg"]`.
+- Déplacement : `tcG().ms` (0 clavier, 1 suivre, 2 cliquer), état `MSI`.
+- Noms déjà pris : `HM`, `h0`.

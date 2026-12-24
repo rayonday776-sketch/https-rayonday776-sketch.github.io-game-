@@ -5,9 +5,35 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.61.1.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.62.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.62 : une campagne racontée, une vraie maison, des armes différentes
+
+**Accueil et menu**
+
+- **Un écran d'accueil** au lancement : continuer, reprendre sa carrière de soldat, nouvelle partie (bâtir un royaume ou vivre en soldat), sauvegardes, réglages, téléchargement.
+- **Le menu ☰ en trois onglets** : Partie, Réglages, Commandes. On peut revenir à l'accueil ; la partie est sauvée au passage.
+- **Se déplacer à la souris** : « Suivre la souris » (le soldat va vers le curseur) ou « Cliquer » (un clic sur le sol, une porte, quelqu'un ou un ennemi). Touche `C`, menu ou carnet. Le clavier reste toujours utilisable.
+
+**Les armes**
+
+- Chaque coup varie, avec parfois un coup net. L'épée est régulière, la hache très inégale, la lance frappe un quart plus fort en bout de pointe, la masse ignore presque les armures, l'arc tire de loin.
+- Chaque arme a son propre coût en énergie. L'épreuve d'armes rend toutes ses forces au soldat avant chaque arme : avant, seule l'épée partait reposée, et elle gagnait toujours.
+- La forge compare les cinq armes (dégâts, vitesse, énergie, armure) et permet de changer de spécialité.
+
+**La campagne**
+
+- **Cinq compagnons** entrent dans votre histoire : l'ami de la première nuit, la chasseuse, le frère, un ancien brigand, une transfuge. Chacun a son caractère, sa confiance envers vous et son aide au combat. On leur parle quand trois points flottent au-dessus d'eux.
+- **Dix-sept scènes filmées**, et un échange avant et après chaque mission. Vos choix reviennent plus tard : la grâce du chef, le soupçon de trahison, la garde de la digue, la fin.
+
+**La maison**
+
+- **Un métier pour le conjoint** : couture, herbes, four à pain, table d'hôtes ou petite classe. Il rapporte de l'or, progresse, et rend un service propre. On peut donner un coup de main.
+- **Des disputes** qui ont une cause (trop de nuits dehors, une blessure, le toit qui goutte, un anniversaire oublié, la belle-mère). Chaque caractère écoute mieux une réponse qu'une autre.
+- **Les enfants apprennent** : armes, lettres, métier, bois ou soins, avec un goût pour l'un d'eux. L'héritier en garde l'avantage.
+- **Des fêtes** : un repas à chaque saison, avec voisins et compagnons, et votre anniversaire de mariage.
 
 ## Version 0.61.1 : corrections
 
