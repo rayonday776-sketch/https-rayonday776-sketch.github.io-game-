@@ -5,9 +5,16 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.61.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.61.1.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.61.1 : corrections
+
+- **Marche** : les soldats marchent vraiment, au lieu de glisser sans bouger les jambes. Le héros, son escouade et la garnison sont concernés.
+- **Arène** : pendant les jeux et les combats de pont ou de route, l'écran ne garde que le combat. L'objectif, l'escouade, la bourse et les messages se cachent, et une ligne fine en haut donne la vie et la faveur du public. Sur téléphone, la caméra montre tout le cercle.
+- **Escouade** : le panneau se réduit d'un appui en une petite ligne, et le choix est retenu. Le panneau des escadres se réduit de la même façon.
+- **Appel du matin** : votre place est marquée au sol par une dalle claire et une flèche « Votre place ». Le personnage s'aligne seul quand il en est tout près, et l'heure ralentit pour vous laisser arriver. En retard, vous touchez la moitié de la solde au lieu de tout perdre.
 
 ## Version 0.61 : la mer, la route et le foyer
 

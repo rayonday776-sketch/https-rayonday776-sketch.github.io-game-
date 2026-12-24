@@ -249,3 +249,8 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Route : `RTE` (jamais sauvegardé), pas à pas `rtFrame` (vitesse du jeu à 0), rencontres `RTV`, poteau `vyPost`, arrivée `rtArr` → `cpMove`. `h.vo` = ville où attend la compagnie : `sdMain()` rend alors `null`.
 - Mer : `W.nav` (escadres, positions en cases du monde, `nvPos` calculée d'après l'horloge), `W.nvb` (batailles, `nvStep(dt)` à chaque pas), `k.nv` = galères au port d'un royaume. `s.st==='nav'` = galère sortie. `nvBlk(i)` = escadre qui bloque ; `cvWay` lit `nvOpen`, pas `dockAt`.
 - Routes : `W.rds['a-b']={l,to,a,b,ly}`, niveau `rdL(a,b)`, durée des convois `rdLeg`, des armées `legT`. Pavés posés en ville par `rdsLay`.
+
+## Corrections v0.61.1
+- `arFgt()` : le héros se bat dans une arène, sur un pont ou sur la route. `body.sdar` cache alors tout ce qui n'est pas le combat ; un nouvel élément d'écran du mode soldat doit y être ajouté.
+- Appel : `apOn/apNear/apTick/apSnap/apDraw`. Panneau d'escouade réductible : `eqTog`, retenu dans `tcG().sq` (escadres : `tcG().nv`).
+- Noms déjà pris, y compris au milieu d'une ligne `const a=…,b=…` : `arIn`, `rtGo`, `rdCost`, `sqTog`, `h0`. Une fonction ajoutée en fin de fichier remplace en silence celle du socle : comparer tous les noms de premier niveau avant d'insérer.
