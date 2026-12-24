@@ -5,9 +5,29 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.60.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.61.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.61 : la mer, la route et le foyer
+
+**En soldat**
+
+- **De vrais dialogues** : portrait, nom, texte qui s'écrit, réponses à choisir. Espace ou un toucher pour avancer, `1` à `9` pour répondre.
+- **Des scènes filmées** : bandes noires, caméra qui se déplace, personnages qui marchent, sous-titres. « Passer » les saute.
+- **Fonder un foyer** : on parle à quelqu'un, on se promène, on offre un cadeau, on rencontre sa famille, puis on demande sa main (l'anneau s'achète au marché). Noce filmée, maison à choisir et à meubler, souper, nuits chez soi, enfants à prénommer.
+- **Passer le flambeau** : quand un enfant est assez grand, on peut devenir lui. Il hérite de l'arme, de l'or et d'une part du renom ; vous restez en ville et on peut vous parler.
+- **Voyager à pied** : un poteau indicateur se dresse à la sortie de la ville. On marche jusqu'à une ville voisine, jour ou nuit, seul ou avec son escouade. En chemin : colporteur, embuscade, blessé, pont branlant, auberge, enfant perdu, vétéran, pèlerins, déserteur, feu de camp.
+- **Escorter un convoi** jusqu'à la ville voisine, contre paiement. **Acheter ici, vendre là-bas** : jusqu'à trois ballots, au marché.
+- **À l'abordage** : nouvelle mission volontaire à partir de Vétéran. On défend son pont, puis on prend celui des pirates.
+
+**En régnant**
+
+- **Escadres** : les galères de guerre prennent la mer. Panneau du port, ou onglet Armées du royaume : patrouiller, bloquer un port ennemi, rentrer.
+- **Blocus** : un port bloqué n'envoie et ne reçoit plus rien par mer, et un royaume bloqué ne peut plus embarquer d'armée. Les royaumes côtiers ont leurs propres galères et font de même.
+- **Batailles navales en direct** sur la carte. Quatre ordres, à changer à tout moment : tirer de loin, éperonner, aborder, rompre. Le tir arrête l'abordage, l'abordage arrête l'éperon, l'éperon coule les tireurs. Un navire abordé change de camp.
+- **Armées en mer** : nos patrouilles interceptent celles qui traversent, et les galères ennemies surprennent les nôtres.
+- **Routes du royaume** : entre deux de nos régions voisines, chemin de chars, route de pierre, puis voie royale avec son relais. Convois et armées y vont de plus en plus vite. Fiche de la région, ou onglet Commerce.
 
 ## Version 0.60 : jouable au téléphone, blessés portés
 

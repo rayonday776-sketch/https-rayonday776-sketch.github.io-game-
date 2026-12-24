@@ -240,3 +240,12 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Réglages gardés dans l'appareil sous `royaume_tact` (`tcG()`), pas dans la sauvegarde. Un nouvel élément déplaçable s'ajoute à la liste de `tcAp` et au sélecteur de `tcEd`.
 - Porter : `h.pt` = la personne portée, `p.wr` = bâtiment où elle est soignée. `bkNear/bkUse/bkPrm` passent avant les autres invites (`SDH.near.c`). Le héros n'est jamais brancardier (`brFree`).
 - Tester au téléphone : contexte Playwright `isMobile, hasTouch`, en 844×350, 667×300 et 390×700 (la barre du navigateur mange de la hauteur).
+
+## Dialogues, foyer, route, mer (v0.61)
+- Dialogue : `dlg(lignes, fin)` avec `[qui, texte]` (villageois, `'me'`, `''` = récit, `{n,im}`), `{ch:[[libellé, fn → lignes, petit]]}` ou une fonction. Ce qui doit suivre un dialogue passe par `dlAft(f)`, jamais par `setTimeout`. Touches : `dlKey`, appelé en tête de `sdKeyD`.
+- Scène filmée : `cnPlay(étapes, fin)` (`cam/cut/w/mv/pose/say/ti/fd/fx/dl/pl`). `cnClear` cherche un endroit dégagé, `v.cn=[pose,outil,t]` force une pose.
+- Foyer : `h.fy`. Maison `fyB()`, conjoint `fyO()`, enfants `fyKids()`, un jour `fyDay()`, succession `fyPass`. Les meubles s'ajoutent à `RMFU`.
+- Combat hors ville : `vbGo({type:'pont'|'route',waves,mates,end})` pose un faux terrain `G.tourney.vb` d'identifiant -77 que `getB` rend. Tout ce qui lit `G.tourney` en ville doit ignorer `.vb`. `render` s'arrête à `vbRender` quand `vbOn()`.
+- Route : `RTE` (jamais sauvegardé), pas à pas `rtFrame` (vitesse du jeu à 0), rencontres `RTV`, poteau `vyPost`, arrivée `rtArr` → `cpMove`. `h.vo` = ville où attend la compagnie : `sdMain()` rend alors `null`.
+- Mer : `W.nav` (escadres, positions en cases du monde, `nvPos` calculée d'après l'horloge), `W.nvb` (batailles, `nvStep(dt)` à chaque pas), `k.nv` = galères au port d'un royaume. `s.st==='nav'` = galère sortie. `nvBlk(i)` = escadre qui bloque ; `cvWay` lit `nvOpen`, pas `dockAt`.
+- Routes : `W.rds['a-b']={l,to,a,b,ly}`, niveau `rdL(a,b)`, durée des convois `rdLeg`, des armées `legT`. Pavés posés en ville par `rdsLay`.
