@@ -5,9 +5,22 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.52.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.53.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.53 — la guerre des autres sous vos yeux, la mer, et des villes qui suivent leur terrain
+
+- **Tout le monde fait la guerre comme vous.** Une armée étrangère marche, plante son camp, assiège, puis donne l’assaut. Rien ne se prend plus en une seconde. « Envoyer une armée » fait partir vos hommes : trajet, camp, puis assaut quand vous le décidez.
+- **Deux armées, un seul siège.** Si un royaume lié à vous assiège la même ville, les deux généraux se rencontrent : front commun, tenaille ou affamer la place, puis partage de la ville. Attaquer un ami rompt le pacte et déclare la guerre, avec une annonce visible.
+- **La mer sépare vraiment.** Sans pont ni route, il faut un quai ou un port pour embarquer : armées, convois, colons, caravanes. On voit le chargement et le bateau. L’embarcadère est un nouveau petit bâtiment (14 bois).
+- **Une armée reste dans la ville qu’elle vient de prendre.** Elle ne repart que sur votre ordre.
+- **La caserne garde les places** des soldats partis en campagne. Vous décidez si des remplaçants sont levés. **Écurie de guerre** : une annexe de la caserne qui dresse les chevaux et forme les cavaliers.
+- **Le maître marchand marchande lui-même** avec les caravanes, selon vos seuils. Vous pouvez reprendre la main.
+- **Vos villes avancent sans vous** : chantiers, nouveaux ateliers, matériaux ramassés ou achetés, emplois pour les nouveaux venus. Leur garnison chasse les brigands et les loups, et demande de l’aide aux villes voisines.
+- **Des frontières lisibles.** Une couleur franche par royaume, une double bordure pour le vôtre, et une légende en bas de la carte.
+- **39 plans de ville en plus**, dont neuf plans organiques qui se dessinent sur le terrain réel : rues sinueuses, rives suivies, chemins existants gardés, et une barricade seulement là où l’on peut entrer. Chaque plan donne un atout (négoce, défense, métiers, champs, savoir, foi, bon air, accueil) qui grandit avec la ville.
+- En vue royaume, le panneau Chantiers de la ville et l’annonce des jeux ne gênent plus.
 
 ## Version 0.52 — les blessés, les troupes au bivouac et de nouvelles formes de tracé
 

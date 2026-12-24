@@ -158,6 +158,17 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Tests : t240 (croissance : jours, nom, plan, avancé), t241 (panneaux, enceinte, sauvegarde), t241b (emplacements avec et sans murs), t242 (sauvegarde 0.49).
 - **Vue du royaume** : `#world` = rail `.kgtabs` + panneau `.kgpan` ; `#kgR` = fiche. État `KG.op` (panneau ouvert), `KG.sh` (fiche ouverte), `KG.sp` (onglet de la fiche : ville, croi, plan, bes, ech). Toutes les sections de la fiche sont dans la page, `.kgp.on` seule est visible : un test au clic réel doit d'abord ouvrir le bon onglet. `kgPad()` mesure la place prise par les panneaux, `kgAim(x,y,Z)` centre la carte dans le reste. Écran de 900 points ou moins : un seul panneau à la fois. Tests : t243 (clics réels, 3 écrans), rv.js (captures).
 
+## Repères ajoutés en 0.53
+
+- **Sièges des autres** : `rivalArmyArrive` → `A.sg` (camp, durée, assaut `kEndAA`). `aaMen` / `drawArmies` les dessinent. Déclarations et ruptures passent par `kDeclare`, qui affiche `#warB` (`warBan`).
+- **Attaquer** : `atkGo(c)` envoie une armée. `attackCell` (assaut immédiat) ne sert plus qu’aux tests. Siège à deux : `jtMeet`, `jtCamp`, `jtOn`, champ `v.al` (général allié) sur les soldats alliés.
+- **Mer** : `seaMap()` (0 terre, 1 étang, 2 mer ; `SEQ` cases par région), `seaNeed(c)`, `seaWhy`, `seaStep`, tracés dans `cvTrace`/`trPoly`. Un quai ou un port est exigé aux deux bouts, sauf débarquement militaire.
+- **Caserne** : places gardées `b.bk` (`bkKeep`, `bkHTML`), annexe `ax_warstable` (`wsDay`, `wsHTML`), monture `v.mnt`.
+- **Négoce** : `mchMd()` (0 automatique, 1 seuils, 2 manuel), `mchTick`, `mchHTML`.
+- **Villes sans le joueur** : `siteDay(c,o,notes)`, `siteFind` (ramasser puis acheter), `capDay`, `capHelp`, `brAway`, `brHere`.
+- **Carte** : `buildWorldOv` calcule la distance à la frontière (`WOV` bordures, `WFL` aplats), couleurs `KCOL`, reprise des anciennes par `kRecol`, légende `kLeg`.
+- **Plans** : `TPL` ne s’allonge que par la fin (les index sont enregistrés). Atout `T.a` (`PLA`), force `plBon(k,i)` tirée de `c.pdv.f` (`plShare`, chaque matin). Plans organiques `T.org` : `orgMk(pl)` rend rues, bâtiments et barrière à partir du terrain ; `orgCut` trouve la plus courte ligne qui ferme la ville (l’eau et la montagne sont gratuites). `pdv.rd` garde les chemins déjà présents au moment du choix, pour que le tracé reste le même. `orgDij` doit garder ses distances en Float64 : en Float32, des cases sont perdues.
+
 ## Repères ajoutés en 0.52
 
 - **Blessés et malades** : `wdPose(u)` choisit la pose dans `WDP`, `wdSpec` adapte l'équipement (`dos`, `hip`, `baton`, `cov`, `car`), `wdThink(v,home)` conduit le soldat (genou `v.kn`, arrière `v.wb`, place `v.ws` donnée par `wdSlot`). `wdHealed` puis `wdUp` jouent la guérison (`v.upT`).
