@@ -5,9 +5,24 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.62.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.63.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.63 : capitaine de navire, et les ports ennemis
+
+**Capitaine, en mode soldat** (à partir de sergent, dans une ville au bord de la mer)
+
+- **Votre galère** : au poteau de la sortie de ville, « Le quai ». On l'achète 160 or, ou 60 si vous avez déjà pris un navire à l'abordage. On engage des marins, on répare, on améliore les voiles, l'éperon et la coque.
+- **Vous tenez la barre** : clavier, manche tactile ou souris. Clic pour une volée de flèches, clic maintenu pour des flèches de feu, clic droit pour lever les boucliers, Espace pour ramer et éperonner, R pour colmater, F pour aborder. L'abordage se joue ensuite à l'épée, sur le pont.
+- **Cinq sorties** : chasser les pirates, escorter deux cogues, prendre un transport ennemi en temps de guerre, explorer le large (six rencontres, dont une tempête), ou faire voile vers une ville voisine.
+- **Un équipage qui parle** : la barreuse, le mousse et le coq. Au retour, vous partagez le butin, et leur humeur en dépend. Trop avare, ils s'en vont.
+
+**Les ports ennemis, côté royaume**
+
+- **Le port compte dans un siège** : port ouvert, la ville se ravitaille et la faim avance lentement ; une escadre en blocus l'affame deux fois et demie plus vite.
+- **Assaut par le port** : avec une escadre devant la ville, ou une armée venue par la mer, un nouveau choix au camp. Les galères ouvrent le mur côté mer et l'armée débarque.
+- **Coup de main** : l'escadre en blocus peut envoyer ses marins de nuit brûler les galères à quai, vider les entrepôts ou incendier les greniers. Une fois tous les cinq jours, avec le risque affiché.
 
 ## Version 0.62 : une campagne racontée, une vraie maison, des armes différentes
 

@@ -263,3 +263,11 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Accueil : `hmOpen/hmOff/hmGo`, état `HOM`. **Les tests ouvrent `index.html#jeu`**, qui saute l'accueil. Menu en onglets : `hmSort` range les boutons ; un nouveau réglage s'ajoute à `HMW` ou dans la section `[data-ht="reg"]`.
 - Déplacement : `tcG().ms` (0 clavier, 1 suivre, 2 cliquer), état `MSI`.
 - Noms déjà pris : `HM`, `h0`.
+
+## Capitaine et ports ennemis (v0.63)
+
+- `h.nv` : le navire du soldat (nom, coque, équipage, moral, degrés `sa/ra/co`, planches). `SEA` : la sortie en cours, jamais sauvegardée ; recharger ramène au quai. `capFrame` remplace `sdFrame`, `capRender` remplace `render`, sauf pendant l'abordage (`vbB()`), qui réutilise `vbGo`.
+- Dans `SEA`, `pz=1` met la mer en pause (dialogue, pont, prise). Toujours le remettre à 0 dans le rappel de `dlg`.
+- Un navire se dessine à tout cap avec `capDraw` (profil `cpWf`, hauteur `cpGz`). Pas d'image fixe.
+- `ptSq(i)` : notre escadre en blocus devant la région `i`. `ptDw(c)` règle la faim du siège, `ptGo()` l'assaut par le port (brèche `wallT=4` côté mer, `M.gate=null`), `ptRaid(id)` le coup de main.
+- Tests qui lisent le fichier du jeu sur le disque : ne pas leur passer `#jeu` ; ce suffixe ne sert qu'à sauter l'accueil dans l'URL.
