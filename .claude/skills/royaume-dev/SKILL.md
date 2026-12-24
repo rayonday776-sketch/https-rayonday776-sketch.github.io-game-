@@ -195,3 +195,8 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - **Piège** : `foeGo` qui échoue doit poser un délai (`f.nog`), sinon la recherche de chemin repart à chaque pas.
 - Tests : t256 (ruines et reconstruction), t257 (part des marcheurs bloqués, doit rester sous 1 %), t250 (raid : brigands, soldats, graine), t251 (pont), t252 (fiche, réserve, bandeau, hiérarchie ; largeur hauteur), t253 (poste, rectangle, armée, scission, sauvegarde). Dans un test, `__hire` au-delà de `b.want` fait renvoyer des soldats.
 - Ordre de chargement : la page charge une sauvegarde avant les modules ajoutés en fin de script. Un `const` ou `let` de premier niveau y provoque un plantage dès qu'une sauvegarde existe : utiliser `var` et des `function`.
+
+## Mode Soldat (v0.55)
+- `G.hr` est l'état de la carrière (dans `GLOB`), `sdOn()` dit si le mode est actif, le héros est le villageois `v.hero`, les compagnons ont `v.hs`.
+- Entrées : `sdUnit` en tête de `updateVillager`, `heroTake` dans `strike`, `sdFrame` dans `frame`, `sdTick` toutes les 0,25 s, missions dans `SDM` et `SDCH`.
+- Toute nouvelle fenêtre ou alerte de gestion doit rester muette dans ce mode : passer par `toast` et `askEvent`, et cacher le panneau sous `body.sold`.

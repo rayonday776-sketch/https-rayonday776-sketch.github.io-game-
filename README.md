@@ -5,9 +5,22 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.54.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.55.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.55 : vivre en soldat
+
+Un nouveau mode de jeu. On n'est plus le seigneur, on est une recrue dans un monde déjà formé.
+
+- **Commencer** : bouton « Ou vivre en soldat » sur l'écran de départ, ou menu ≡ → « Vivre en soldat ». On choisit son peuple, son nom, son arme et son monde. Dans une partie existante, la fiche d'un soldat a un bouton « Incarner ».
+- **Le monde** : une ville habitée et fortifiée, des royaumes étrangers qui ont déjà quarante jours d'histoire.
+- **Combattre** : ZQSD ou flèches pour marcher, clic pour frapper (maintenir pour un coup lourd), clic droit pour parer, Espace pour esquiver, Maj pour courir, F pour parler, R pour un bandage. Sur téléphone, un manche et des boutons. Une parade au dernier instant étourdit l'adversaire.
+- **La carrière** : entraînement, camp de brigands, défense de la ville, chef de bande, bataille rangée, sièges du village à la capitale. Huit grades, de Recrue à Connétable.
+- **Commander** : à partir de Sergent, une escouade suit vos ordres (suivre, charger, tenir, repli).
+- **Entre deux missions** : le tableau de la caserne, la forge, la taverne et les gens de la ville.
+- **La fin** : au sommet, on peut prendre la couronne et gouverner la ville en mode bâtisseur, ou rester soldat.
+- **Sauvegarde** : la carrière a la sienne, la partie de bâtisseur n'est pas touchée.
 
 ## Version 0.54
 
