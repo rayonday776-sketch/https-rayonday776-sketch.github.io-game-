@@ -200,3 +200,10 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - `G.hr` est l'état de la carrière (dans `GLOB`), `sdOn()` dit si le mode est actif, le héros est le villageois `v.hero`, les compagnons ont `v.hs`.
 - Entrées : `sdUnit` en tête de `updateVillager`, `heroTake` dans `strike`, `sdFrame` dans `frame`, `sdTick` toutes les 0,25 s, missions dans `SDM` et `SDCH`.
 - Toute nouvelle fenêtre ou alerte de gestion doit rester muette dans ce mode : passer par `toast` et `askEvent`, et cacher le panneau sous `body.sold`.
+
+## Graphismes détaillés (v0.56)
+- Réglage dans `VIEW` : `gb` bâtiments, `gv` habitants et métiers, `go` ombres (0 = simplifié). Lire par `gB()` et `gV()`. L'ancien dessin doit continuer à marcher.
+- Murs et toits : `drawBoxH`, `drawRoundH`, `drawDomeH`, `slopeH` peignent par `texPoly` (coûteux : jamais à chaque image). `bcDraw` garde l'image de chaque bâtiment, 8 ms de redessin par image au plus (`BCT`). Pendant un zoom, `bcOld` étire l'image gardée ; sans image, `GBF=1` force le dessin simple. Remparts : `drawWall` garde chaque forme de tronçon (`WLC`), `drawWall0` est le dessin réel.
+- Habitants : `hbSpec(v)` (tenue, table `TENUE`), poses `HBP`, choix du geste `hbAct`, image gardée `hbImg(F,pose,image 0-7,outil,charge)`. Charge : lettre de prise (`D` dos ou épaule, `F` devant), lettre de forme, couleur.
+- Métiers : un travailleur `inside` est dessiné à un poste près du bâtiment (`wkSlots`, `wkScene`, `wkDraw`), selon la table `MET` et le décor `prImg`. Purement visuel. Tout nouveau métier doit avoir une ligne dans `TENUE` et dans `MET`.
+- Tests : t311 (grande ville, toutes cultures), t312 et t313 (vitesse, zoom, rotation), t314 (réglage, chantiers, sélection), g1, g2, g3 (planches de bâtiments, personnages, scènes).

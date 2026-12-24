@@ -5,9 +5,18 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.55.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.56.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.56 : des bâtiments peints et des métiers à l'œuvre
+
+- **Bâtiments redessinés** : pierres, colombages, planches, torchis, tuiles, ardoises et chaume peints pixel par pixel, lucarnes, volets, bacs à fleurs, lierre, mousse, neige et ombres portées qui tournent avec le soleil. Valable pour les cinq cultures, les monuments, les maisons en chantier et les remparts.
+- **Habitants redessinés** : même gabarit que les soldats, avec une tenue par métier et par culture (toque du boulanger, casque du mineur, turban, pagne, boubou, chapeau de paille), des enfants, des anciens avec leur canne, des nobles couronnés.
+- **Charges visibles** : bûches et planches à l'épaule, sacs au dos, caisses et paniers dans les bras.
+- **Métiers visibles** : l'artisan sort travailler devant son atelier. Forgeron à l'enclume, boulanger au pétrin, tisserande au métier, brasseur à la cuve, barbier et son client, maître et ses élèves, soignant et son malade, prêtre et ses fidèles, buveurs attablés à la taverne... plus de soixante scènes animées.
+- **Réglage** : touche V → « Graphismes » : Détaillé ou Simplifié, ou séparément bâtiments, habitants et métiers, ombres.
+- **Plus fluide** : le zoom et la rotation ne redessinent plus toute la ville d'un coup. Les panneaux d'alerte au-dessus des bâtiments sont deux fois plus petits.
 
 ## Version 0.55 : vivre en soldat
 
