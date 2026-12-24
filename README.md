@@ -5,9 +5,20 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.59.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.60.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.60 : jouable au téléphone, blessés portés
+
+- **Téléphone, debout ou couché** : l'interface du soldat tient en quelques petites pièces. Une barre fine pour la vie, le souffle, l'or et les bandages ; l'objectif sur une ligne (toucher pour déplier) ; des boutons ronds rangés autour du pouce. Le manche vient sous le doigt, où qu'on touche de ce côté de l'écran. La carte montre davantage de terrain.
+- **Commandes réglables** : menu ☰ → « Commandes tactiles ». On glisse chaque élément où l'on veut, on change la taille, le fond, la distance de vue, et l'on choisit droitier ou gaucher. Le portrait et le paysage gardent chacun leur disposition.
+- **Rotation** : l'écran se recale tout seul quand on tourne le téléphone. « Plein écran » s'ajoute au menu, là où le navigateur le permet.
+- **Village au téléphone** : barre des ressources qui défile, boutons plus petits, menus compacts, et zoom à deux doigts.
+- **Plus de texte sélectionné** quand on appuie sur un bouton.
+- **Porter un blessé** : près d'un soldat à terre, « Porter » (`F`, ou toucher l'invite) le met en travers de vos épaules. On marche moins vite. Devant la caserne, l'infirmerie, l'hospice ou chez le barbier, l'invite devient « Déposer ». Ailleurs, « Poser à terre ». Frapper, parer ou esquiver le pose aussitôt.
+- **Les blessés** : à la caserne et à l'infirmerie, une liste montre qui est blessé et où. On y panse quelqu'un avec un de ses bandages, ou l'on envoie des brancardiers.
+- **Corrigé** : le jeu pouvait prendre le héros comme brancardier, et le blessé le suivait alors partout.
 
 ## Version 0.59 : la campagne du soldat
 

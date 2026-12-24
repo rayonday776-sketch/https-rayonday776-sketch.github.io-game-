@@ -234,3 +234,9 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Arènes : `ARS2` (mesures), `arImg` (relief peint, en cache), `arDraw`. Combattants hors villageois : `gaMk`, `cbOf(u)` les accepte, `u.ga` détourne dégâts, déplacements et mort vers `gaHurt/gaMv/gaDown`. Tournoi du héros : `G.tourney.hr`, `jxIn/jxRd/gaHero/jxOut`.
 - Bêtes : `anOk` (libre et à une case de tout mur) remplace `walk` ; `anOut` sort celles qu'un chantier enferme.
 
+## Téléphone et blessés (v0.60)
+- `body.ph` = petit écran tactile (`phl` en paysage), `body.sdph` = idem en mode soldat (`sdls` paysage, `gau` gaucher), `body.nofd` = village pas encore fondé. Tout est posé par `tcAp()`. Les règles CSS du téléphone vont dans ce bloc, pas dans les anciennes `@media`.
+- `PX` n'est plus une constante : `tcPX()` le choisit au redimensionnement (2 sur ordinateur, 1,5 à 1,67 au téléphone). Ne jamais le mettre en cache.
+- Réglages gardés dans l'appareil sous `royaume_tact` (`tcG()`), pas dans la sauvegarde. Un nouvel élément déplaçable s'ajoute à la liste de `tcAp` et au sélecteur de `tcEd`.
+- Porter : `h.pt` = la personne portée, `p.wr` = bâtiment où elle est soignée. `bkNear/bkUse/bkPrm` passent avant les autres invites (`SDH.near.c`). Le héros n'est jamais brancardier (`brFree`).
+- Tester au téléphone : contexte Playwright `isMobile, hasTouch`, en 844×350, 667×300 et 390×700 (la barre du navigateur mange de la hauteur).
