@@ -271,3 +271,11 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Un navire se dessine à tout cap avec `capDraw` (profil `cpWf`, hauteur `cpGz`). Pas d'image fixe.
 - `ptSq(i)` : notre escadre en blocus devant la région `i`. `ptDw(c)` règle la faim du siège, `ptGo()` l'assaut par le port (brèche `wallT=4` côté mer, `M.gate=null`), `ptRaid(id)` le coup de main.
 - Tests qui lisent le fichier du jeu sur le disque : ne pas leur passer `#jeu` ; ce suffixe ne sert qu'à sauter l'accueil dans l'URL.
+
+## Appli installable (v0.64)
+
+- **À chaque version, changer `C` dans `sw.js`** (`royaume-v` + `VER`). Sans cela, les appareils installés ne reçoivent rien. La page compare ce nom à `VER` pour annoncer la nouvelle version.
+- `sw.js` sert toujours la copie locale ; il ne va sur le réseau que pour s'installer. Il n'efface que les caches `royaume-` (l'origine github.io est partagée).
+- `a_inst` : `insApp()` (lancé comme appli), `insSite()` (page installable), `insOpen()` (carte d'installation), `insOut/insIn` (toutes les parties dans un fichier `{royaume:1,k}`).
+- Sur iPhone, l'appli a sa propre mémoire, séparée de Safari : prévoir l'import des parties.
+- Le site GitHub Pages est servi depuis `main`. Une version n'arrive chez les joueurs qu'une fois sur `main`.

@@ -3,11 +3,22 @@
 Jeu de gestion médiéval dans le navigateur, en 2D isométrique pixel art (inspiré de Foundation).
 Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
-## Jouer hors ligne
+## Installer le jeu (téléphone, tablette, ordinateur)
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.63.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
-- **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
-- **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.github.io-game-/
+
+- **iPhone, iPad** : ouvrir l'adresse dans Safari, Partager, « Sur l'écran d'accueil », Ajouter. Lancer l'appli une première fois avec Internet, jusqu'à « Prêt hors ligne ».
+- **Android, ordinateur (Chrome, Edge)** : bouton « Installer » à l'accueil du jeu.
+- **Mac (Safari)** : Fichier, « Ajouter au Dock ».
+- **Mises à jour** : téléchargées en arrière-plan. L'accueil propose « Nouvelle version prête : l'ouvrir ».
+- **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
+- **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.64.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
+
+## Version 0.64 : une vraie appli
+
+- Installation guidée selon l'appareil, icône redessinée, ouverture en plein écran.
+- Le jeu s'ouvre toujours depuis la copie de l'appareil : aucune attente, même avec un mauvais réseau.
+- Toutes les parties tiennent dans un seul fichier pour passer d'un appareil à l'autre.
 
 ## Version 0.63 : capitaine de navire, et les ports ennemis
 
