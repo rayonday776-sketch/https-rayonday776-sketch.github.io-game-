@@ -5,9 +5,21 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.51.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.52.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.52 — les blessés, les troupes au bivouac et de nouvelles formes de tracé
+
+- **Un soldat blessé ou malade reste un soldat.** Il garde sa tenue, avec des bandages à l’endroit de la blessure. Il met un genou à terre, boite, s’appuie sur sa lance ou une béquille, tousse, grelotte ou s’allonge sous une couverture. À la guérison, il se relève.
+- **Les brancardiers.** Deux camarades libres portent les blessés graves jusqu’à l’infirmerie de la caserne, ou chez eux s’il n’y en a pas. Chacun a sa place devant l’infirmerie le jour, et dort à l’intérieur la nuit.
+- **Des soldats dans une ville sans caserne.** Une armée dissoute dans une autre de vos villes garde ses hommes, ses armes et son expérience. La troupe monte un bivouac (tentes et feu), s’entraîne, patrouille et défend la ville. Elle obéit au bandeau « Troupe », attaque les camps et les régions, et repart en campagne.
+- **Dans une colonie que vous ne gouvernez pas encore**, la troupe attend aussi sur place : vous pouvez la relever depuis la fiche de la région.
+- **Dès qu’une caserne a de la place, la troupe s’y installe.** Si la caserne brûle ou est démolie, les soldats retournent au bivouac au lieu de redevenir des civils. La fiche d’un soldat permet de le rendre à la vie civile.
+- **Anciennes parties** : dans une ville sans caserne, les habitants qui portent encore leurs armes redeviennent soldats au chargement.
+- **Sept formes pour les zones, les champs et la gomme** : rectangle, cercle, losange, polygone (coin par coin), lasso, bande et pinceau. Largeur réglable pour la bande et le pinceau.
+- **Six formes pour les chemins et les murailles** : équerre, ligne droite, main levée, point par point, cadre et anneau. Un chemin peut faire une à trois cases de large.
+- L’aperçu compte les cases, et les pierres pour une muraille. Touche **R** : forme suivante. Entrée termine un polygone, clic droit retire le dernier point, Échap annule. Le jeu retient votre dernière forme.
 
 ## Version 0.51 — l’armée, homme par homme
 

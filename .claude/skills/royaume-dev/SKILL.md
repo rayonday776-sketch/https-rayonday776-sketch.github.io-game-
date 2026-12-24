@@ -158,6 +158,13 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Tests : t240 (croissance : jours, nom, plan, avancé), t241 (panneaux, enceinte, sauvegarde), t241b (emplacements avec et sans murs), t242 (sauvegarde 0.49).
 - **Vue du royaume** : `#world` = rail `.kgtabs` + panneau `.kgpan` ; `#kgR` = fiche. État `KG.op` (panneau ouvert), `KG.sh` (fiche ouverte), `KG.sp` (onglet de la fiche : ville, croi, plan, bes, ech). Toutes les sections de la fiche sont dans la page, `.kgp.on` seule est visible : un test au clic réel doit d'abord ouvrir le bon onglet. `kgPad()` mesure la place prise par les panneaux, `kgAim(x,y,Z)` centre la carte dans le reste. Écran de 900 points ou moins : un seul panneau à la fois. Tests : t243 (clics réels, 3 écrans), rv.js (captures).
 
+## Repères ajoutés en 0.52
+
+- **Blessés et malades** : `wdPose(u)` choisit la pose dans `WDP`, `wdSpec` adapte l'équipement (`dos`, `hip`, `baton`, `cov`, `car`), `wdThink(v,home)` conduit le soldat (genou `v.kn`, arrière `v.wb`, place `v.ws` donnée par `wdSlot`). `wdHealed` puis `wdUp` jouent la guérison (`v.upT`).
+- **Brancard** : `brCall` / `brTick` / `brEnd`. État sur le patient `v.br={a,b,s,to,u}`, sur les porteurs `o.brd`. Une seule civière par maladie (`v.brN`).
+- **Soldat sans caserne** : `v.gar=1`, et `isSoldier` l'accepte. Ne jamais tester `v.job` seul pour trouver un civil libre : écrire `!v.job&&!v.gar`. `garSet`, `garJoin` (entre dans une caserne qui a de la place), `garFix` (réparation d'une ancienne partie, une fois par ville, `G.garF`), `garSpot` (`G.biv`), `garLeave` / `garRaise` (armée dissoute ou levée ailleurs, `pp.sol` dans `c.col`).
+- **Formes de tracé** : `SHZ` (formes par outil), `SHD` (choix gardé dans localStorage `royaume_trace`), `shTiles(z)` rend les cases du geste en cours (résultat gardé dans `drag.L`), `shDown/shMove/shUp/shDone`. `dragTiles()` y renvoie pour res, field, erase, road et wall ; seul le pont garde l'ancien tracé. Un tracé par points a `drag.q`, un geste a `drag.p`. `shLn` produit une ligne sans trou par les côtés, ce qu'exige une muraille.
+
 ## Repères ajoutés en 0.51
 
 - **Riposte** : `foeMind(f,dt)` (dans `banditAI`, avant siège et pillage), `foeStruck` (depuis `hitFoe`), `foePick`, `foeRing` (place autour de la cible). Dégâts des brigands ×.76 dans `baseD`.

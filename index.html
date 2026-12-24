@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Royaume — v0.51</title>
+<title>Royaume — v0.52</title>
 <meta name="claude:search" content="Royaume est un jeu de gestion et de construction de village médiéval dans le navigateur, en 2D isométrique façon pixel art avec rotation libre de la caméra. On choisit où fonder son village, on peint des zones résidentielles, on affecte bâtisseurs, bûcherons, pêcheurs, fermiers, meuniers et boulangers, on construit ponts, entrepôts et chaînes de production, et l'on traverse les saisons jusqu'à l'hiver enneigé. City-builder inspiré de Foundation.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2e2118">
@@ -302,6 +302,11 @@ body.sq #bTrp{display:none}
 #info .xctr{grid-template-columns:18px minmax(0,1fr)}#info .xctr>span:last-child{grid-column:2}
 #info .xtrip.cvt{grid-template-columns:18px minmax(0,1fr) 56px}
 @media (prefers-reduced-motion:reduce){.toast{animation:none}}
+/* v0.52 : formes de tracé */
+#shB{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;padding:5px 8px;max-width:calc(100vw - 16px)}#shB[hidden]{display:none}
+#shB .shs,#shB .shw{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center}#shB button{width:auto;padding:3px 8px;font:17px "Jersey 10",monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.05}
+#shB .shs button.on{outline:2px solid #f0c860;outline-offset:-1px}#shB small{font-size:15px}#shB b{font:18px "Jersey 10",monospace}#shB #shN:empty{display:none}#shB svg{display:block}
+@media(max-width:700px){#shB{padding:4px;gap:4px 8px;width:calc(100vw - 16px)}#shB .shs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;width:100%}#shB .shs button{min-width:0;min-height:46px;padding:2px 0}#shB .shs small{font-size:13px;line-height:.95}#shB .shw button{min-height:40px;min-width:40px}}
 </style>
 </head>
 <body>
@@ -369,7 +374,7 @@ body.sq #bTrp{display:none}
 <div id="sys" hidden>
   <div class="panel">
     <h2>Royaume</h2>
-    <p>Chroniques d'un nouveau monde · version 0.51</p>
+    <p>Chroniques d'un nouveau monde · version 0.52</p>
     <button id="bResume">Reprendre</button>
     <button id="bSave">Sauvegarde rapide</button>
     <button id="bLoad">Sauvegardes…</button>
@@ -980,8 +985,8 @@ function demolish(b){if(b.type==='center')return;const d=DEF[b.type];
   if(b.built>=1){for(const r in d.cost)addAny(r,Math.floor(d.cost[r]*.5))}else for(const r in b.got)addAny(r,b.got[r]);
   for(const r in b.stock)addAny(r,b.stock[r]);
   for(let j=b.y;j<b.y+b.h;j++)for(let i=b.x;i<b.x+b.w;i++){const k=idx(i,j);G.bld[k]=0;dirty.add(k)}
-  for(const v of G.villagers){if(v.job===b.id)fire(v);if(v.home===b.id){v.home=0;v.inside=false}if(v.dest===b.id)v.dest=0}
-  G.buildings=G.buildings.filter(o=>o!==b);if(sel&&sel.b===b)select(null);toast(`${d.name} démoli.`)}
+  for(const v of G.villagers){if(v.job===b.id){if(isBk(b.type)&&!v.merc)garSet(v);else fire(v)}if(v.home===b.id){v.home=0;v.inside=false}if(v.dest===b.id)v.dest=0}
+  G.buildings=G.buildings.filter(o=>o!==b);if(sel&&sel.b===b)select(null);toast(`${d.name} démoli.`);if(isBk(b.type))garJoin()}
 const cnt=t=>G.buildings.filter(b=>b.type===t&&b.built>=1).length;
 const stores=()=>G.buildings.filter(b=>b.built>=1&&DEF[b.type].store);
 function total(r){if(r==='gold')return G.gold;let s=0;for(const b of stores())s+=b.stock[r]||0;return s}
@@ -1104,7 +1109,7 @@ function lifeDay(){const V=G.villagers.filter(v=>!v.leaving);
   for(const w of V){if(w.male||!w.spouse||w.age<18||w.age>42||w.sick)continue;const f=vById(w.spouse),h=getB(w.home);if(!f||!h||f.home!==w.home||big(h)>hcap(h)||h.residents.length>=hcap(h)+2)continue;if(rnd()<.1)birth(w,f,h)}
   for(const v of V.slice()){const h=getB(v.home);
     if(v.sick){const D=DIS[v.dis];if(D&&!v.med&&v.dis!=='rhume'&&total('remedies')>=1){take('remedies',1);v.med=1;v.sick=Math.max(1,v.sick-1)}v.sick-=hasT('chirurgie')&&v.sick>1?2:1;const risk=(v.age>=55||v.age<4?.05:.012)*(has(v,'fragile')?2:1)*(healer(h)?.3:1)*(hasT('medecine')?.5:1)*(D?D.m:1)*(v.hosp?.33:1)*(v.med?.5:1);if(rnd()<risk){die(v,D&&D.w||'de maladie');continue}
-      if(v.sick<=0){v.sick=0;v.dis='';v.med=0;v.hosp=0;v.mem=v.mem.filter(o=>o.k!=='malade');remember(v,'gueri','S’est rétabli',5,2)}continue}
+      if(v.sick<=0){v.sick=0;wdHealed(v);v.dis='';v.med=0;v.hosp=0;v.mem=v.mem.filter(o=>o.k!=='malade');remember(v,'gueri','S’est rétabli',5,2)}continue}
     let pr=.003*CL().sick*(winter()&&CL().heat?3:1)*(h&&h.needs&&!h.needs.water?2:1)*(G.starving?2:1)*(has(v,'robuste')?.4:has(v,'fragile')?2:1),src='';
     const hs=h&&G.villagers.find(o=>o.home===h.id&&o.sick&&o.dis&&!o.hosp);if(hs){pr+=.07*DIS[hs.dis].c;src=hs.dis}
     const pl=G.villagers.find(o=>o.dis==='peste'&&o.sick&&!o.hosp&&o!==v&&Math.hypot(o.x-v.x,o.y-v.y)<7);if(pl){pr+=.06;src='peste'}
@@ -1134,7 +1139,7 @@ function updateFires(dt){for(const b of G.buildings.slice()){const f=b.fire;if(!
   else if(f.dmg>=1)burnDown(b)}}
 function burnDown(b){const nm=fireName(b),ow=b.workers.slice(),or=b.residents.slice();for(let j=b.y;j<b.y+b.h;j++)for(let i=b.x;i<b.x+b.w;i++){const k=idx(i,j);G.bld[k]=0;G.wear[k]=6;dirty.add(k)}
   for(const v of G.villagers){if(v.job===b.id)fire(v);if(v.home===b.id){v.home=0;v.inside=false;remember(v,'cendres','A perdu sa maison dans un incendie',-15,6);bubble(v,'x')}if(v.dest===b.id)v.dest=0;if(v.fireB===b.id)v.fireB=0}
-  G.buildings=G.buildings.filter(o=>o!==b);safe(()=>ashAdd(b,ow,or),'ruines');if(sel&&sel.b===b)select(null);chron(`${nm[0].toUpperCase()+nm.slice(1)} a été réduit${b.type==='house'?'e':''} en cendres.`,'x');toast(`${nm[0].toUpperCase()+nm.slice(1)} est parti${b.type==='house'?'e':''} en fumée. Touchez les ruines pour ${b.type==='house'?'la':'le'} reconstruire.`,1)}
+  G.buildings=G.buildings.filter(o=>o!==b);safe(()=>ashAdd(b,ow,or),'ruines');if(isBk(b.type)){for(const id of ow){const v=vById(id);if(v&&!v.merc&&!v.leaving)garSet(v)}garJoin()}if(sel&&sel.b===b)select(null);chron(`${nm[0].toUpperCase()+nm.slice(1)} a été réduit${b.type==='house'?'e':''} en cendres.`,'x');toast(`${nm[0].toUpperCase()+nm.slice(1)} est parti${b.type==='house'?'e':''} en fumée. Touchez les ruines pour ${b.type==='house'?'la':'le'} reconstruire.`,1)}
 function drawFires(c){for(const b of G.buildings){if(!b.fire)continue;const [cx,cy]=bc(b),ps=partsOf(b),hgt=(ps[0]?ps[0].hw+(ps[0].rh||0)*.6:.6);const u=Math.max(1,Math.round(cam.Z/14));
   for(let k=0;k<7;k++){const ox=(hash2(b.id,k,3)-.5)*b.w*.7,oy=(hash2(b.id,k,4)-.5)*b.h*.7;const [sx,sy]=P(cx+ox,cy+oy,hgt*(.6+hash2(b.id,k,5)*.5));
     const f=((animT*9+k*3)|0)%3,hh=(3+f+(b.fire.heat>1?2:0))*u;c.fillStyle='#e8562a';c.fillRect(Math.round(sx-u),Math.round(sy-hh),3*u,hh);c.fillStyle='#ff9a3a';c.fillRect(Math.round(sx-u/2),Math.round(sy-hh+u),2*u,hh-u);c.fillStyle='#ffd36a';c.fillRect(Math.round(sx),Math.round(sy-hh*.6),u,Math.max(u,hh*.4))}
@@ -1180,7 +1185,7 @@ const VN={all:['Tous','#f3e6c4','Noms visibles de près, comme d’habitude.'],n
 const HB={food:'Nourriture',prod:'Production',store:'Stockage',serv:'Services',relig:'Religion',mil:'Militaire',elev:'Élevage',nob:'Noblesse',com:'Commerce',adm:'Administration',trouble:'En difficulté',noworker:'Sans ouvrier'};
 function saveView(){try{localStorage.setItem('royaume_view',JSON.stringify(VIEW))}catch(e){}}
 function vMatch(v){const k=VIEW.vn;if(k==='all'||k==='none')return false;if(k==='imp'){if(v.noble||v.champ)return true;if((G.clans||[]).some(c=>c.chief===v.id))return true;return Object.values(G.facs||{}).some(o=>o&&o.lead===v.id)}
-  if(k==='sold')return isSoldier(v)||!!v.merc||isBaseMan(v);if(k==='sick')return!!v.sick;if(k==='idle')return!v.job&&v.age>=14&&!v.noble;if(k==='kids')return v.age<14;
+  if(k==='sold')return isSoldier(v)||!!v.merc||isBaseMan(v);if(k==='sick')return!!v.sick;if(k==='idle')return!v.job&&!v.gar&&v.age>=14&&!v.noble;if(k==='kids')return v.age<14;
   if(k==='fam'){const s=sel&&sel.v;if(!s||s===v)return false;return s.spouse===v.id||(s.kids||[]).includes(v.id)||(s.parents||[]).includes(v.id)||(v.parents||[]).some(p=>(s.parents||[]).includes(p))}return false}
 function hbMatch(b){const k=VIEW.hb;if(!k||b.type==='center')return false;const d=DEF[b.type];if(k==='trouble')return b.built>=1&&!!alertOf(b);if(k==='noworker')return b.built>=1&&(d.workers||0)>0&&!b.workers.length;return d.cat===k}
 function viewHTML(){const B=(a,v,cur,t)=>`<button data-va="${a}" data-vv="${v}" class="${cur?'on':''}">${t}</button>`,T=(k,t)=>B('t',k,VIEW[k],(VIEW[k]?'✓ ':'')+t);
@@ -1252,7 +1257,7 @@ const PNAME={tete:'Tête',torse:'Torse',brasG:'Bras gauche',brasD:'Bras droit',j
 const PERM={brasG:'Bras gauche estropié',brasD:'Bras droit estropié',jambeG:'Boite (jambe gauche)',jambeD:'Boite (jambe droite)',tete:'Borgne',torse:'Souffle court'};
 function pickPart(f){const w=Object.entries(PARTS).map(([k,[,n]])=>[k,f&&f.k==='wolf'&&k.startsWith('jambe')?n*2.2:f&&f.k==='wolf'&&k==='tete'?n*.4:n]);let r=rnd()*w.reduce((s,x)=>s+x[1],0);for(const [k,n] of w){r-=n;if(r<=0)return k}return'torse'}
 function injure(v,dmg,f){v.inj=v.inj||[];const p=pickPart(f);let s=dmg>=13?2:1;if(rnd()<.2)s++;const o=v.inj.find(x=>x.p===p);if(o)o.s=Math.min(3,o.s+s);else v.inj.push({p,s:Math.min(3,s),t:0,c:f?f.k:''});
-  const x=v.inj.find(q=>q.p===p);if(x.s>=3){if(p==='tete'||p==='torse')v.hp-=12;if(!v.sick)v.sick=3;toast(`${first(v)} est gravement blessé${v.male?'':'e'} à ${PARTS[p][0]} !`,1)}return p}
+  const x=v.inj.find(q=>q.p===p);if(x.s>=3){if(p==='tete'||p==='torse')v.hp-=12;if(!v.sick){v.sick=3;v.kn=1;if(isSoldier(v)){v.foe=0;v.assault=0;interrupt(v)}}toast(`${first(v)} est gravement blessé${v.male?'':'e'} à ${PARTS[p][0]} !`,1)}return p}
 const injMax=(v,pre)=>Math.max(0,...(v.inj||[]).filter(x=>x.p.startsWith(pre)).map(x=>x.s));
 const permHas=(v,pre)=>(v.perm||[]).some(k=>k.startsWith(pre));
 function legMul(v){const s=injMax(v,'jambe');return(s>=3?.5:s>=2?.8:1)*(permHas(v,'jambe')?.72:1)*(v.trn?1+.0012*trOf(v,'e'):1)}
@@ -1384,7 +1389,7 @@ function herdSickDay(){for(const b of G.buildings){if(!b.hsick)continue;if(clock
 function randEvent(){if(G.day<4||G.alarm||G.tourney||evQ.length||rnd()>.3)return;const ok=EVENTS.map((e,i)=>i).filter(i=>i!==G.lastEv&&EVENTS[i].c());if(!ok.length)return;const i=pick(ok);G.lastEv=i;EVENTS[i].f()}
 /* ---------------- militaire, loups et brigands ---------------- */
 const clock=()=>G.day+G.time;
-const isSoldier=v=>jobType(v)==='barracks'||!!v.reinf||!!v.army||!!v.sg;
+const isSoldier=v=>jobType(v)==='barracks'||!!v.gar||!!v.reinf||!!v.army||!!v.sg;
 const combatant=v=>isSoldier(v)||(G.alarm&&isBaseMan(v))||!!v.foe||jobType(v)==='tower'||jobType(v)==='baliste'||!!v.assault;
 const hpMax=v=>eqHp(v)+(isSoldier(v)&&v.armed?140:100)+(isSoldier(v)&&hasT('armeeperm')?30:0)+(v.armor?40:0)+(v.steel?20:0)+(isSoldier(v)&&getB(v.job)&&getB(v.job).ul?20:0)+(isSoldier(v)&&getB(v.job)&&getB(v.job).type==='barracks'?10*(getB(v.job).blv||0)+(getB(v.job).bdon?15:0):0)+(G.alarm&&isBaseMan(v)?20:0)+(v.trn?Math.round(.3*trOf(v,'e')):0)+(isSoldier(v)?(v.rank==='ser'?15:getB(v.job)&&getB(v.job).capt===v.id?30:0):0);
 let ARROWS=[],accC=0;
@@ -1404,7 +1409,7 @@ function foeDie(f,src){G.foes=G.foes.filter(o=>o!==f);for(const v of G.villagers
 function hitVillager(v,dmg,f,raw){if(v.hp===undefined)v.hp=hpMax(v);if(v.armor&&!raw)dmg=Math.round(dmg*.6);dmg=Math.max(1,Math.round(dmg*cohMul(v)));v.hp-=dmg;v.hitT=.25;ensureBrain(v);if(!raw||v.hp<hpMax(v)*.5&&rnd()<.3)injure(v,dmg,f);
   if(v.hp<=0){if(G.raid&&f.k==='bandit')G.raid.dead++;die(v,f.k==='wolf'?'sous les crocs des loups':f.rv?'sous les coups des soldats ennemis':'sous les coups des brigands');return}
   if(raw&&v.fbat&&v.hp<35&&!v.sick&&rnd()<(v.armor?.09:.17)){die(v,'au combat');return}
-  if(v.hp<(isSoldier(v)?35:50)&&!v.sick){v.sick=2+(rnd()*3|0);v.foe=0;v.assault=0;remember(v,'blesse','A été blessé',-8,4);bubble(v,'x');interrupt(v)}
+  if(v.hp<(isSoldier(v)?35:50)&&!v.sick){v.sick=2+(rnd()*3|0);v.kn=1;v.foe=0;v.assault=0;remember(v,'blesse','A été blessé',-8,4);bubble(v,'x');interrupt(v)}
   else if(!combatant(v)){v.fleeU=clock()+.04;interrupt(v)}
   if(f.k==='wolf')for(const o of G.villagers){if(o===v||o.inside||o.sick||o.foe||o.age<16||o.leaving||Math.hypot(o.x-v.x,o.y-v.y)>7)continue;if(!has(o,'peureux')&&(has(o,'brave')||rnd()<.5)){o.fleeU=0;engage(o,f)}}}
 function engage(v,f,rng){v.foe=f.id;v.rng=rng||0;interrupt(v)}
@@ -1524,7 +1529,7 @@ function spawnVillager(x,y){const male=rnd()<.5;const v={id:G.nid++,name:pick(ma
   job:0,home:0,carry:null,camt:0,dest:0,pend:null,timer:0,act:'',inside:false,hair:pick(HAIR),walk:0,fx:1,happy:55,rt:-1};G.villagers.push(v);return v}
 function assignJobs(){for(const b of G.buildings)b.workers=b.workers.filter(id=>{const v=vById(id);return v&&v.job===b.id});
   for(const b of G.buildings)while(b.workers.length>b.want){const id=b.workers.pop();const v=vById(id);if(v)fire(v)}
-  const idle=G.villagers.filter(v=>!v.job&&!v.leaving&&v.age>=14&&!v.sick&&!v.noble&&!v.reinf);
+  const idle=G.villagers.filter(v=>!v.job&&!v.gar&&!v.leaving&&v.age>=14&&!v.sick&&!v.noble&&!v.reinf);
   const open=G.buildings.filter(b=>b.built>=1&&b.workers.length<b.want).sort((a,c)=>(c.req||0)-(a.req||0)||a.id-c.id);
   for(const b of open)while(b.workers.length<b.want&&idle.length){const ii=isBk(b.type)?idle.findIndex(o=>!o.vet&&o.age<50):0;if(ii<0)break;const v=idle.splice(ii,1)[0];v.job=b.id;b.workers.push(v.id);if(!v.carry){v.path=null;v.timer=0;v.onArrive=v.onDone=null}v.inside=false}}
 function wantJob(b,d){const D=DEF[b.type],mx=wmax(b);if(d>0){if(b.want>=mx){toast(`${D.name} : ${mx} postes au maximum.`,1);return}b.want++;b.req=++G.reqc;assignJobs();
@@ -1589,7 +1594,7 @@ function updateVillager(v,dt){
     if(v.timer<=0){v.timer=0;if(WACT[v.act])gainXp(v,1);const f=v.onDone;v.onDone=null;if(f)f()}return}
   if(v.gl){const g=v.gl,dx=g.x-v.x,dy=g.y-v.y,d=Math.hypot(dx,dy),st=1.1*dt;v.walk+=dt;const sx=dx*CC-dy*SS;if(Math.abs(sx)>.01)v.fx=sx>0?1:-1;if(d<=st){v.x=g.x;v.y=g.y;v.gl=null;v.act=''}else{v.x+=dx/d*st;v.y+=dy/d*st;v.act='walk'}return}
   if(v.path){const j=v.path[v.pi];if(j===undefined){v.path=null;return}const tx=j%N+.5,ty=((j/N)|0)+.5,dx=tx-v.x,dy=ty-v.y,d=Math.hypot(dx,dy);
-    const t0=tileOf(v);const sp=1.35*(G.bridge[t0]?1.6:G.road[t0]?RSP[G.road[t0]]:G.wear[t0]>5?1.35:1)*(v.carry?.85:1)*(v.foe||v.assault||v.ml?1.3:1)*legMul(v);const st=sp*dt;v.walk+=dt;
+    const t0=tileOf(v);const sp=1.35*(G.bridge[t0]?1.6:G.road[t0]?RSP[G.road[t0]]:G.wear[t0]>5?1.35:1)*(v.carry||v.brd?.85:1)*(v.foe||v.assault||v.ml?1.3:1)*legMul(v);const st=sp*dt;v.walk+=dt;
     const sx=dx*CC-dy*SS;if(Math.abs(sx)>.01)v.fx=sx>0?1:-1;
     if(d<=st||d<.26){if(d<=st){v.x=tx;v.y=ty}v.pi++;wearTile(j);if(v.pi>=v.path.length){v.path=null;v.act='';const f=v.onArrive;v.onArrive=null;if(f)f()}}
     else{v.x+=dx/d*st;v.y+=dy/d*st}return}
@@ -1602,6 +1607,7 @@ function edgeTile(){const c=G.buildings[0];if(!c){for(let k=0;k<40;k++){const s=
 
 function think(v){
   if(v.watch&&watchTry(v))return;
+  if(v.brd&&brThink(v))return;if(v.upT&&!v.sick&&wdUp(v))return;
   const t=G.time,night=t<.22||t>.86,center=G.buildings[0];
   if(v.away&&!v.leaving){nbAwayThink(v);return}
   if(v.leaving){const e=v.exitT!=null&&walk(v.exitT)?v.exitT:edgeTile(),gone=()=>{G.villagers=G.villagers.filter(o=>o!==v);if(v.exitI!=null)safe(()=>{const P=nbPath(v.exitI);if(P&&tileOf(v)===nbBorder(P))nbWalker(v,P.pts.slice(P.k),null)})};if(!goTo(v,e,gone))gone();return}
@@ -1620,6 +1626,7 @@ function think(v){
   if(v.carry){deliver(v);return}
   if(v.bask){const h=getB(v.home);if(!h)v.bask=null;else{const e=entry(h),dep=()=>{if(!v.bask)return;h.pan=h.pan||{};for(const r in v.bask)h.pan[r]=(h.pan[r]||0)+v.bask[r];v.bask=null;v.inside=true;wait(v,1.2,'rest',()=>{v.inside=false})};if(tileOf(v)===e)dep();else if(!goTo(v,e,dep))dep();return}}
   const home=getB(v.home)||center;
+  if(v.sick&&isSoldier(v)&&wdThink(v,home))return;
   if(v.sick){const e=entry(home),day=G.time>.3&&G.time<.7,out=day&&v.dis!=='peste'&&rnd()<.55;/* v0.37 : de jour, les malades prennent l'air devant leur porte (pas les pestiférés, cloîtrés) */const rest=()=>{v.inside=!out;wait(v,out?5+rnd()*3:8,'sick')};if(tileOf(v)===e)rest();else if(!goTo(v,e,rest))wait(v,4,'sick');return}
   if(t>=.7&&t<.84&&v.age>=12&&!v.carry&&!v.sick&&v.habR!==G.day&&!isSoldier(v)&&v.hab&&v.hab.length){v.habR=G.day;const k=pick(v.hab);if(k!=='taverne'&&rnd()<(k==='recueil'&&v.mourn?.7:.4)&&doHabit(v,k))return}
   if(t>=.72&&t<.86&&v.age>=16&&!v.carry&&!v.sick&&v.tavR!==G.day&&!isSoldier(v)){v.tavR=G.day;const tv=tavernFor(v);if(tv&&rnd()<(has(v,'buveur')||(v.hab||[]).includes('taverne')?.65:.28)){const e=entry(tv),go=()=>{v.inside=true;tv.vis=tv.vis||[];if(!tv.vis.includes(v.id))tv.vis.push(v.id);wait(v,10+rnd()*6,'tavern',()=>{v.inside=false})};if(tileOf(v)===e)go();else if(goTo(v,e,go))return;else{} if(v.inside)return}}
@@ -1632,6 +1639,7 @@ function think(v){
   if(v.age<14){if(schoolGo(v,t))return;wander(v,home,3,'play');return}
   const b=getB(v.job);
   if(b&&b.built>=1){work(v,b);return}
+  if(v.gar){garThink(v);return}
   wander(v,center,3,'idle')}
 function deliver(v){const t=getB(v.dest);
   if(t&&isMk(t)&&t.built>=1&&v.job===t.id){goTo(v,entry(t),()=>{if(G.buildings.includes(t)&&v.carry){t.stock[v.carry]=(t.stock[v.carry]||0)+v.camt;v.carry=null;v.camt=0}v.dest=0});return}
@@ -1739,7 +1747,7 @@ function militaryDay(){const rb={};for(const v of G.villagers.slice())if(v.merc&
   for(const v of G.villagers.slice())if(v.merc&&v.merc<=G.day&&!v.leaving){const b=getB(v.job);fire(v);if(b)b.want=Math.max(0,b.want-1);v.leaving=true;chron(`${v.name}, mercenaire, a fini son contrat et reprend la route.`,'shield')}}
 function wmax(b){const d=DEF[b.type];return b.ul&&d.up&&d.up.workers||d.workers}
 const radOf=b=>(b.ul&&DEF[b.type].up&&DEF[b.type].up.radius||DEF[b.type].radius)*(b.cx?1+.15*cxLv(b):1);
-function complete(s){s.need={};s.got={};s.doneD=G.day;if(s.rb)safe(()=>ashDone(s),'reconstruction');if(G.founded)setTimeout(alleyScan,0);if(s.type==='house'&&G.founded)setTimeout(computeQuarters,0);if(s.type==='manor'&&G.founded&&!(G.lord&&vById(G.lord)))nobleArrive(s);if(s.type!=='house')toast(`${DEF[s.type].name} : construction achevée.`)}
+function complete(s){s.need={};s.got={};s.doneD=G.day;if(isBk(s.type))setTimeout(()=>safe(garJoin,'garnison'),0);if(s.rb)safe(()=>ashDone(s),'reconstruction');if(G.founded)setTimeout(alleyScan,0);if(s.type==='house'&&G.founded)setTimeout(computeQuarters,0);if(s.type==='manor'&&G.founded&&!(G.lord&&vById(G.lord)))nobleArrive(s);if(s.type!=='house')toast(`${DEF[s.type].name} : construction achevée.`)}
 
 /* ---------------- texture du sol ---------------- */
 let tex,texCtx,texImg,tex32;const dirty=new Set();let wl=null;const WATER=[];let WK=new Uint8Array(N*N),ALLEY=new Uint8Array(N*N);
@@ -2299,18 +2307,18 @@ function drawVillager(c,v){if(v.inside)return;const [sx,sy]=P(v.x,v.y,0);
   if(follow===v.id){const k2=Math.max(1,Math.round(cam.Z/16)),yy=Math.round(sy-(cam.Z<12?9:15*k2)-4+Math.sin(animT*5)*2);c.fillStyle='#1a120c';c.fillRect(Math.round(sx)-4,yy-1,9,4);c.fillStyle='#ffe28a';c.fillRect(Math.round(sx)-3,yy,7,2);c.fillRect(Math.round(sx)-1,yy+2,3,2)}
   if(cam.Z<12&&v.fbat&&!v.sick){miniMan(c,sx,sy,{t:v.id%7,fx:v.fx,mv:v.path?1:0,cls:v.cav?'c':v.bow?'a':'i',cu:G.cult,ar:v.armor?2:1},OWC.p,1);return}
   if(cam.Z<12){const jt=jobType(v),col=v.noble?'#8a4ab0':v.age<14?'#f6efe0':jt==='none'?'#e0d4b8':SHIRT[jt],X=Math.round(sx)-1,Y=Math.round(sy)-3,sz=cam.Z<7?2:3;
-    c.fillStyle=sel&&sel.v===v?'#ffe28a':'#1a120c';c.fillRect(X-1,Y-1,sz+2,sz+2);c.fillStyle=v.sick?'#9fd07a':col;c.fillRect(X,Y,sz,sz);return}
+    c.fillStyle=sel&&sel.v===v?'#ffe28a':'#1a120c';c.fillRect(X-1,Y-1,sz+2,sz+2);c.fillStyle=v.sick?v.dis?'#9fd07a':'#e09080':col;c.fillRect(X,Y,sz,sz);return}
   if(warOn(v)){drawWar(c,v);return}
-  const k=Math.max(1,Math.round(cam.Z/16)),cav=v.cav&&v.age>=14&&isSoldier(v)&&!v.sick;if(cav)drawHorse(c,sx,sy,k,v.fx,!!v.path,'#6a4a2a',SHIRT.barracks||'#5f6b78');const x=Math.round(sx-1.5*k),y=Math.round(sy)-(cav?4*k:0);
+  const k=Math.max(1,Math.round(cam.Z/16)),cav=v.cav&&v.age>=14&&isSoldier(v)&&!v.sick;if(cav)drawHorse(c,sx,sy,k,v.fx,!!v.path,'#6a4a2a',SHIRT.barracks||'#5f6b78');const sit=v.sick&&v.act==='sick'&&!v.path&&v.age>=14,x=Math.round(sx-1.5*k)+(sit&&v.dis&&v.dis!=='rhume'&&((animT*9+v.id)|0)%2?Math.max(1,k>>1):0),y=Math.round(sy)-(cav?4*k:0)+(sit?2*k:0);
   const R=(cx,cy,w,h,col)=>{c.fillStyle=col;c.fillRect(x+cx*k,y-(cy+h)*k,w*k,h*k)};
-  const SK=v.sick?(v.dis==='peste'?'#a8a890':'#b8c896'):skinOf(v),cu=(G.cult||'europe'),pg=PAGNE[v.id%PAGNE.length];if(v.sick&&v.age>=4){const t=(animT*1.3+v.id*.37)%1;c.fillStyle='rgba(150,200,240,.9)';c.fillRect(x+(v.fx>0?3:-1)*k,y-Math.round((9+t*4)*k),k,k);if(v.act==='sick'){c.fillStyle='rgba(120,160,70,.5)';c.fillRect(x+Math.round(Math.sin(animT*3+v.id)*2*k),y-Math.round((10+((animT*.7+v.id*.2)%1)*6)*k),k,k)}}
+  const SK=v.sick?(v.dis==='peste'?'#a8a890':v.dis?'#b8c896':mixHex(skinOf(v),'#dccfc0',.3)):skinOf(v),cu=(G.cult||'europe'),pg=PAGNE[v.id%PAGNE.length];if(v.sick&&v.dis&&v.age>=4){const t=(animT*1.3+v.id*.37)%1;c.fillStyle='rgba(150,200,240,.9)';c.fillRect(x+(v.fx>0?3:-1)*k,y-Math.round((9+t*4)*k),k,k);if(v.act==='sick'){c.fillStyle='rgba(120,160,70,.5)';c.fillRect(x+Math.round(Math.sin(animT*3+v.id)*2*k),y-Math.round((10+((animT*.7+v.id*.2)%1)*6)*k),k,k)}}
   if(v.age<14){const sh2=v.male?'#7a8aa8':'#b07a8a';c.fillStyle='rgba(20,15,10,.3)';c.fillRect(x,y-k,3*k,k);const fr=v.path?((v.walk*8)|0)%2:0;
     R(fr?1:0,0,1,1,'#3a2a20');if(!fr)R(2,0,1,1,'#3a2a20');R(0,1,3,2,sh2);R(v.fx>0?1:0,3,2,2,SK);R(0,5,3,1,v.hair);R(v.fx>0?0:2,4,1,1,v.hair);
     if(sel&&sel.v===v){c.strokeStyle='#ffe28a';c.lineWidth=1;c.strokeRect(x-2*k+.5,y-8*k+.5,7*k,8*k)}return}
-  c.fillStyle='rgba(20,15,10,.3)';c.fillRect(x-k,y-k,5*k,k);
+  c.fillStyle='rgba(20,15,10,.3)';c.fillRect(x-k,y-k-(sit?2*k:0),5*k+(sit?k:0),k);
   const jt=jobType(v),mv=!!v.path,fr=mv?((v.walk*7)|0)%2:0,shirt=v.noble?'#6a3a8a':SHIRT[jt]||SHIRT.none;
-  if(fr)R(1,0,1,2,'#3a2a20');else{R(0,0,1,2,'#3a2a20');R(2,0,1,2,'#3a2a20')}
-  if(!v.male)R(0,1,3,2,sh(shirt,.8));
+  if(sit)R(v.fx>0?1:-1,2,3,1,'#3a2a20');else if(fr)R(1,0,1,2,'#3a2a20');else{R(0,0,1,2,'#3a2a20');R(2,0,1,2,'#3a2a20')}
+  if(!v.male&&!sit)R(0,1,3,2,sh(shirt,.8));
   R(0,2,3,3,shirt);R(v.fx>0?0:2,2,1,2,sh(shirt,.78));
   if(winter())R(0,4,3,1,sh(shirt,.65));
   R(v.fx>0?1:0,5,2,2,SK);R(0,7,3,1,v.hair);R(v.fx>0?0:2,5,1,2,v.hair);
@@ -2338,7 +2346,7 @@ function drawVillager(c,v){if(v.inside)return;const [sx,sy]=P(v.x,v.y,0);
   if(a==='cheer'&&((animT*4+v.id)|0)%2){R(-1,6,1,2,SK);R(3,6,1,2,SK)}
   if(a==='tend'&&((animT*3)|0)%2)R(v.fx>0?3:-1,2,1,1,SK);
   if(a==='water'){R(v.fx>0?3:-1,3,1,1,'#5a3a20');if(((animT*4)|0)%2)R(v.fx>0?4:-2,6,1,1,'#7fb8e0');else R(v.fx>0?4:-2,5,1,1,'#a8d4f0')}
-  if(v.sick&&!v.inside)R(v.fx>0?1:0,6,2,1,'#b8d890');
+  if(v.sick&&v.dis&&!v.inside)R(v.fx>0?1:0,6,2,1,'#b8d890');
   if(v.inj&&v.inj.length&&!v.inside){const x0=v.inj[0];R(x0.p==='tete'?(v.fx>0?1:0):x0.p.startsWith('bras')?(v.fx>0?0:2):1,x0.p==='tete'?7:x0.p.startsWith('jambe')?1:3,1,1,'#f4f0e6')}
   if(a==='shoot'){R(v.fx>0?3:-1,3,1,4,'#6a4422');if(((animT*2)|0)%2)R(v.fx>0?4:-3,5,2,1,'#d8cfb8')}
   if(a==='pick'||a==='sow'){if(((animT*3)|0)%2)R(v.fx>0?3:-1,2,1,1,'#e2b48a')}
@@ -2420,7 +2428,7 @@ function sceneDraw(c,LOWV,s,u,full){
   if(full||G.wild)for(const a of G.animals)if(vis(a.x,a.y))O.push([depth(a.x,a.y)+.01,5,a]);
   if(full){for(const q of CVV)if(vis(q.x,q.y))O.push(q.pv?[depth(q.x,q.y)+.01,2,q.v]:[depth(q.x,q.y)+.01,16,q]);
   for(const q of NBCV)if(vis(q.x,q.y))O.push(q.w?[depth(q.x,q.y)+.01,2,q.v]:[depth(q.x,q.y)+.01,10,q]);
-  for(const f of G.foes)if(vis(f.x,f.y))O.push([depth(f.x,f.y)+.01,6,f]);if(G.fb&&G.fb.eng)for(const e of G.fb.eng)if(vis(e.x,e.y))O.push([depth(e.x,e.y)+(e.k==='echelle'&&e.wt!=null&&e.st==='pose'?.5:0),17,e]);for(const cp of G.camps)if(vis(cp.x,cp.y))O.push([depth(cp.x,cp.y),7,cp]);if(G.ash&&G.ash.length&&!G.siegeMap)for(const a of ashes())if(vis(a.x+a.w/2,a.y+a.h/2))O.push([depth(a.x+a.w/2,a.y+a.h/2)-.4,21,a]);if(G.host&&!SIEGE)campPush(O,G.host,kById(G.host.k)||kUs(),vis);if(SIEGE&&(SIEGE.prep||SIEGE.camp))campPush(O,SIEGE.prep||SIEGE.camp,kUs(),vis);for(const q of G.car||[])if(vis(q.x,q.y))O.push([depth(q.x,q.y)+.01,10,q]);avPush(O,vis);for(const q of moored())if(vis(q.x,q.y))O.push([depth(q.x,q.y)+.01,10,q]);for(const q of G.pilg||[])if(q.st!=='wait'&&q.st!=='pray'&&vis(q.x,q.y))O.push([depth(q.x,q.y)+.01,15,q]);
+  for(const f of G.foes)if(vis(f.x,f.y))O.push([depth(f.x,f.y)+.01,6,f]);if(G.fb&&G.fb.eng)for(const e of G.fb.eng)if(vis(e.x,e.y))O.push([depth(e.x,e.y)+(e.k==='echelle'&&e.wt!=null&&e.st==='pose'?.5:0),17,e]);for(const cp of G.camps)if(vis(cp.x,cp.y))O.push([depth(cp.x,cp.y),7,cp]);if(G.ash&&G.ash.length&&!G.siegeMap)for(const a of ashes())if(vis(a.x+a.w/2,a.y+a.h/2))O.push([depth(a.x+a.w/2,a.y+a.h/2)-.4,21,a]);garPush(O,vis);if(G.host&&!SIEGE)campPush(O,G.host,kById(G.host.k)||kUs(),vis);if(SIEGE&&(SIEGE.prep||SIEGE.camp))campPush(O,SIEGE.prep||SIEGE.camp,kUs(),vis);for(const q of G.car||[])if(vis(q.x,q.y))O.push([depth(q.x,q.y)+.01,10,q]);avPush(O,vis);for(const q of moored())if(vis(q.x,q.y))O.push([depth(q.x,q.y)+.01,10,q]);for(const q of G.pilg||[])if(q.st!=='wait'&&q.st!=='pray'&&vis(q.x,q.y))O.push([depth(q.x,q.y)+.01,15,q]);
   if(tool&&(tool.b||tool.found)&&hover>=0)O.push([1e9,4]);
   if(G.req&&!LOWV){const[w,h]=fpOf(G.req.t,G.req.rot);O.push([depth(G.req.x+w/2,G.req.y+h/2),13])}}
   O.sort((a,b)=>a[0]-b[0]);if(full)safe(()=>drawWarGround(c),'combat');safe(()=>sqDraw(c),'troupe');
@@ -2451,14 +2459,14 @@ function drawToolGround(c){if(!tool)return;
     const d=DEF[tool.b];if(d.radius)ring(c,hp.x+hp.w/2,hp.y+hp.h/2,d.radius,'255,240,170');
     if(tool.b==='farm')G.buildings.filter(b=>b.type==='farm').forEach(b=>ring(c,...bc(b),7,'200,255,160'));return}
   if(tool.z==='field')G.buildings.filter(b=>b.type==='farm').forEach(b=>ring(c,...bc(b),7,'200,255,160'));
-  if(hover>=0&&!drag){const [x,y]=ti(hover);c.fillStyle='rgba(255,240,180,.35)';c.fillRect(x,y,1,1)}
+  shDraw(c);if(hover>=0&&!drag){const [x,y]=ti(hover);c.fillStyle='rgba(255,240,180,.35)';c.fillRect(x,y,1,1)}
   if(drag&&drag.tool)for(const i of dragTiles()){const z=tool.z;c.fillStyle=z==='erase'?'rgba(240,90,70,.35)':z==='res'?'rgba(120,190,255,.4)':z==='field'?'rgba(200,150,80,.45)':z==='bridge'&&G.ter[i]===1?'rgba(200,150,90,.7)':'rgba(220,200,150,.5)';c.fillRect(i%N,(i/N)|0,1,1)}}
 function drawReqGhost(c){const r=G.req;if(!r)return;const[w,h]=fpOf(r.t,r.rot);c.globalAlpha=.45+.2*Math.sin(animT*4);const fake={id:-1,type:r.t,x:r.x,y:r.y,w,h,rot:r.rot,built:1,residents:[],level:1,upg:0,stock:{},got:{},busy:0};drawBuilding(c,fake);c.globalAlpha=1}
 function drawGhost(c){const hp=hoverPlace();if(!hp)return;c.globalAlpha=.7;
   const list=hp.found?[['center',hp.x,hp.y,0],['workshop',hp.x+5,hp.y+1,0]]:[[tool.b,hp.x,hp.y,hp.rot]];
   for(const [t,x,y,rot] of list){const [w,h]=fpOf(t,rot);const fake={id:-1,type:t,x,y,w,h,rot,built:1,residents:[],level:1,upg:0,stock:{},got:{},busy:0};
     drawBuilding(c,fake);for(const e of modelOf(fake).ex){if(e.top||e.in&&fake.built>=1)continue;const ww=L2W(t,rot,e.p[0],e.p[1]);drawExtra(c,e.k,x+ww[0],y+ww[1],0)}}c.globalAlpha=1}
-function dragTiles(){if(!drag||drag.a<0||drag.b<0)return[];const [ax,ay]=ti(drag.a),[bx,by]=ti(drag.b);const out=[];
+function dragTiles(){if(!drag||drag.a<0||drag.b<0)return[];if(tool&&shG(tool.z))return shTiles(tool.z);const [ax,ay]=ti(drag.a),[bx,by]=ti(drag.b);const out=[];
   if(tool.z==='bridge'){const dx=bx-ax,dy=by-ay,m=Math.min(Math.abs(dx),Math.abs(dy)),M=Math.max(Math.abs(dx),Math.abs(dy));
     if(m>=2&&m>=M*.5){let x=ax,y=ay;out.push(idx(x,y));for(let k=0;k<m;k++){x+=Math.sign(dx);y+=Math.sign(dy);out.push(idx(x,y))}while(x!==bx){x+=Math.sign(bx-x);out.push(idx(x,y))}while(y!==by){y+=Math.sign(by-y);out.push(idx(x,y))}return out}}
   if(tool.z==='road'||tool.z==='bridge'||tool.z==='wall'){let x=ax,y=ay;out.push(idx(x,y));const horizFirst=Math.abs(bx-ax)>=Math.abs(by-ay);
@@ -2506,7 +2514,7 @@ function simStep(dt){
   if(cross(.36)&&G.day%7===RL().wd)startMass();if(cross(.5)&&G.mass)endMass();
   if(cross(.5))taxDay();
   for(const v of G.villagers.slice()){updateVillager(v,dt);flowTrack(v)}
-  safe(()=>sepTick(dt),'places');rerouteTick(4);
+  safe(()=>sepTick(dt),'places');safe(()=>brTick(dt),'brancards');rerouteTick(4);
   safe(()=>nbTick(dt),'voisins');safe(()=>wxTick(dt),'climat');
   for(const p of SMOKE)p.t+=dt;SMOKE=SMOKE.filter(p=>p.t<3);for(const p of SPLASH)p.t+=dt;SPLASH=SPLASH.filter(p=>p.t<1.2);
   pilgTick(dt);accS+=dt;if(accS>1.2){accS=0;const w=pick(WATER);if(w!==undefined&&G.fish[w]>=2&&!G.bridge[w])SPLASH.push({x:w%N+.3+rnd()*.4,y:((w/N)|0)+.3+rnd()*.4,t:0})}
@@ -3736,7 +3744,7 @@ function jobPrio(b,need){const t=b.type;if(b.doneD!=null&&G.day-b.doneD<=3&&stew
   let p=FOODB.includes(t)?7:LUXB.includes(t)?2:{workshop:8,woodcutter:6,herbalist:6,hospice:6,apothecary:5,barber:4,quarry:5,sawmill:5,market:5,barracks:4,tower:4,castle:4,chapel:4,church:4}[t]??3;
   if(need.food&&FOODB.includes(t))p=10;if(need.def&&['barracks','tower','castle'].includes(t))p=10;if(need.wood&&t==='woodcutter')p=9;return p}
 function stewLog(t){(G.stewLog=G.stewLog||[]).unshift({d:G.day,t});if(G.stewLog.length>12)G.stewLog.length=12}
-function stewMove(rec,why,need){const idle=G.villagers.some(v=>!v.job&&!v.leaving&&v.age>=14&&!v.sick&&!v.noble&&!v.merc);if(rec.want>=wmax(rec))return false;
+function stewMove(rec,why,need){const idle=G.villagers.some(v=>!v.job&&!v.gar&&!v.leaving&&v.age>=14&&!v.sick&&!v.noble&&!v.merc);if(rec.want>=wmax(rec))return false;
   if(idle){rec.want++;rec.req=++G.reqc;assignJobs();(G.stewM=G.stewM||[]).push({to:rec.id,from:0,why});stewLog(`${JOB[rec.type]||DEF[rec.type].name} : un poste ouvert pour un colon sans emploi (${STEWD[why][0].toLowerCase()}).`);return true}
   const rp=jobPrio(rec,need),don=G.buildings.filter(b=>b!==rec&&b.built>=1&&b.want>0&&b.workers.length&&jobPrio(b,need)<rp-1&&!(vById(b.workers[b.workers.length-1])||{}).merc&&b.type!=='workshop'||(b!==rec&&b.type==='workshop'&&b.workers.length>2&&!G.buildings.some(o=>o.built<1)&&jobPrio(b,need)<rp-1)).sort((a,c)=>jobPrio(a,need)-jobPrio(c,need)||c.workers.length-a.workers.length)[0];
   if(!don)return false;don.want--;rec.want++;rec.req=++G.reqc;assignJobs();(G.stewM=G.stewM||[]).push({to:rec.id,from:don.id,why});
@@ -3753,7 +3761,7 @@ function stewAdvice(){const S=stew(),need=stewNeeds();
   if(S.def===1&&need.def){const b=G.buildings.find(b=>b.type==='barracks'&&b.built>=1&&b.want<wmax(b));if(b)return`Intendant : menace sur le village ! La caserne a ${wmax(b)-b.want} postes vides (bouton + de la caserne).`}
   if(S.food===1&&need.food)return`Intendant : ${Math.floor(foodDays())} jours de vivres seulement (seuil ${S.thr}). Mettez des colons aux champs, à la pêche ou à la cueillette.`;
   if(S.wood===1&&need.wood)return'Intendant : l’hiver approche et le bois de chauffage manque. Renforcez les bûcherons.';
-  if(S.newb===1){const b=G.buildings.find(b=>b.doneD!=null&&G.day-b.doneD<=3&&b.built>=1&&b.workers.length<b.want);if(b&&!G.villagers.some(v=>!v.job&&v.age>=14&&!v.leaving&&!v.sick&&!v.noble))return`Intendant : « ${DEF[b.type].name} » attend ${b.want-b.workers.length} travailleur${b.want-b.workers.length>1?'s':''}. Retirez un poste ailleurs.`}
+  if(S.newb===1){const b=G.buildings.find(b=>b.doneD!=null&&G.day-b.doneD<=3&&b.built>=1&&b.workers.length<b.want);if(b&&!G.villagers.some(v=>!v.job&&!v.gar&&v.age>=14&&!v.leaving&&!v.sick&&!v.noble))return`Intendant : « ${DEF[b.type].name} » attend ${b.want-b.workers.length} travailleur${b.want-b.workers.length>1?'s':''}. Retirez un poste ailleurs.`}
   return''}
 const SITEWIN=5,siteCap=b=>(b.w*b.h>=16?3:2)+(b.prio?1:0);
 const siteOrd=b=>b.prio?-2e6+(b.ord??0):b.ord??(b.type==='house'?-1e6+b.id:b.id),siteList=()=>G.buildings.filter(b=>b.built<1||b.upg).sort((a,c)=>siteOrd(a)-siteOrd(c));
@@ -3960,7 +3968,7 @@ function rivalAttack(rv){const W=G.world;rv=rv||W.rival;const tg=W.cells.filter(
     if(atk>def&&!c.city){const back=c.col.filter(()=>rnd()<.5);c.own='r';c.k=rv.id;c.col=[];c.city=null;c.add=[];kScore(rv,-22);for(const pp of back)returnColonist(pp);chron(`${capF(rv.n)} prend notre colonie de ${c.n} ! ${back.length} colons rentrent au village.`,'sword');toast(`Notre colonie de ${c.n} est tombée !`,1)}
     else{rv.str=Math.max(5,rv.str-3);kScore(rv,8);chron(`Nos colons de ${c.n} repoussent une attaque ${rvDu(rv.n)}.`,'shield');toast(`${c.n} a repoussé l’ennemi !`)}return}
   {const cu=W.cells[curCell()],s=kCells(rv).sort((a,b)=>wDist(a.i,cu.i)-wDist(b.i,cu.i))[0],n=clamp(Math.round(rv.str/6),3,10),R={id:G.nid++,side:'r',k:rv.id,at:s?s.i:cu.i,fr:s?s.i:cu.i,to:cu.i,path:[],prog:0,n,sea:0,str:n*4,gen:{name:pick(CULTS[rv.cult||'europe'].nm)+' '+pick(RVEPI)}};rv.str=Math.max(5,rv.str-n*.8);armies().push(R);rivalArmyArrive(R)}}
-function returnColonist(pp){const e=edgeTile(),[x,y]=ti(e),v=spawnVillager(x+.5,y+.5);Object.assign(v,{name:pp.name,male:pp.male,age:pp.age,traits:pp.traits||rollTraits()});ensureBrain(v);return v}
+function returnColonist(pp){const e=edgeTile(),[x,y]=ti(e),v=spawnVillager(x+.5,y+.5);Object.assign(v,{name:pp.name,male:pp.male,age:pp.age,traits:pp.traits||rollTraits()});ensureBrain(v);if(pp.sol)solKit(v,pp.sol);return v}
 function battle(def){const S=soldiers(),atk=S.reduce((a,v)=>a+((v.armed?4.5:3)+(v.armor?1.5:0))*(1+.2*skLvl(v)),0)*(.75+rnd()*.5),win=atk>def;let dead=0;
   for(const v of S){if(rnd()<(win?.07:.25)){die(v,'au combat');dead++}else if(rnd()<.2)injure(v,null);else gainXp(v,15)}return{win,dead,n:S.length}}
 function worldAct(a){const W=G.world,c=W.cells[W.sel],rv=c&&c.own==='r'?kOf(c):kSel()||W.rival;if(a.startsWith('arm:')){armyAct(a);renderWorld();return}if(a.startsWith('nbroad:')){nbRoad(+a.slice(7));return}if(a==='close'){worldView(false);return}
@@ -4118,7 +4126,7 @@ function updateHUD(){
   const hh=Math.floor(G.time*24),mm=Math.floor(G.time*24*60)%60;
   $('date').innerHTML=`Jour ${G.day} (${['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'][(G.day-1)%7]}) · ${season()}${winter()?' '+ic('snow'):''}<small>An ${Math.floor((G.day-1)/(4*SD))+1}${geoPar()?` · <span title="${climTxt(geoI())}">${degNow()} °C${G.wx&&G.wx.fr&&WXN[G.wx.k]?', '+WXN[G.wx.k]:''}</span>`:''} · ${String(hh).padStart(2,'0')}h${String(mm).padStart(2,'0')}${speed>=2&&SIMR<speed*.8?` · <span title="L’ordinateur n’arrive pas à suivre : le jeu tourne à cette vitesse réelle" style="color:#e8a070">réel ×${Math.max(1,Math.round(SIMR))}</span>`:''}</small>`;
   $('sun').firstChild.style.width=(G.time*100)+'%';
-  $('vname').textContent=G.name;$('tier').textContent=`${atHome()?'':'Colonie · '}${TIERS[G.tier][0]} · ${G.villagers.filter(v=>!v.job&&v.age>=14&&!v.noble).length} sans emploi`;
+  $('vname').textContent=G.name;$('tier').textContent=`${atHome()?'':'Colonie · '}${TIERS[G.tier][0]} · ${G.villagers.filter(v=>!v.job&&!v.gar&&v.age>=14&&!v.noble).length} sans emploi`;
   const act=QUESTS.map((q,k)=>[q,k]).filter(([q,k])=>!G.quests[k]).slice(0,3);
   $('qlist').innerHTML=act.length?act.map(([q])=>`<div class="q"><b>${q.t}</b><p>${q.d}</p><span class="rw">Récompense : ${Object.entries(q.r).map(([r,n])=>qrw(r,n)+' '+rn(r)).join(', ')}</span></div>`).join(''):'<p class="q">Tous les mandats sont accomplis.</p>';
   $('advice').textContent=advice();
@@ -4154,18 +4162,18 @@ function advice(){const p=pop(),homeless=G.villagers.filter(v=>!v.home&&!v.merc)
   if(G.villagers.filter(v=>v.sick).length>=3&&!cnt('herbalist'))return'Conseiller : plusieurs villageois sont malades. Un herboriste les soignerait.';
   if(G.villagers.some(v=>v.dis==='peste')&&!cnt('hospice'))return'Conseiller : la peste ! Un hospice isolerait les malades, un apothicaire fournirait des remèdes.';
   if(G.villagers.filter(v=>v.dis&&v.sick).length>=4&&!cnt('apothecary'))return'Conseiller : beaucoup de malades. Un apothicaire préparerait des remèdes avec les baies.';
-  if(G.villagers.filter(v=>!v.job&&v.age>=14).length>3&&!sites.length)return'Conseiller : plusieurs colons sont sans emploi. Construisez de nouveaux ateliers.';
+  if(G.villagers.filter(v=>!v.job&&!v.gar&&v.age>=14).length>3&&!sites.length)return'Conseiller : plusieurs colons sont sans emploi. Construisez de nouveaux ateliers.';
   if(housing()<=p&&G.zone.reduce((s,z)=>s+(z===1),0)<12)return'Conseiller : agrandissez la zone résidentielle pour attirer des colons.';
   return''}
 function select(o){sel=o;$('info').hidden=!o;if(o)renderInfo()}
 const nameOf=id=>(G.villagers.find(v=>v.id===id)||{}).name;
 function stockList(st,cap){return RES.filter(r=>(st[r]||0)>=1).map(r=>`<div class="need"><span>${ic(RM[r][1])} ${RM[r][0]}</span><span class="px">${Math.floor(st[r])}${cap?' / '+cap:''}</span></div>`).join('')||'<p class="names">Vide</p>'}
 function actOf(v,raw){const a={walk:'Se déplace',chop:'Abat un arbre',mine:'Taille la pierre',pick:'Récolte',sow:'Sème',build:'Construit',sleep:'Dort',rest:'Se repose',serve:'Travaille',study:'Étudie',school:'À l’école',teach:'Fait la classe',chat:'Flâne au marché',idle:'Attend',shoot:'Tire à l’arc',get pray(){return'Assiste à '+RL().svc},tend:'Soigne les bêtes',recueil:'Se recueille',chat:'Bavarde',cheer:'Assiste au tournoi',fight:'Se bat',drill:'S’entraîne',hide:'Se met à l’abri',tavern:'À la taverne',pave:'Pave le chemin',collect:'Perçoit l’impôt',shop:'Fait ses courses',proc:'Suit la procession',sell:'Tient son étal',fish:'Pêche',craft:'Travaille à l’atelier',stroll:'Se promène'}[v.act]||'Réfléchit';
-  if(raw)return a;return v.inside?(v.sick?'Alité':'À l’intérieur'):({water:'Combat l’incendie',play:'Joue',sick:'Se repose, malade'}[v.act]||a)}
+  if(raw)return a;return v.inside?(v.sick?'Alité':'À l’intérieur'):({water:'Combat l’incendie',play:'Joue',sick:v.dis?'Se repose, malade':'Panse ses blessures',genou:'Blessé'+(v.male?'':'e')+', à genoux',aterre:'À terre, attend des secours',porte:'Transporté'+(v.male?'':'e')+' sur un brancard',portar:'Porte un brancard',leve:'Guéri'+(v.male?'':'e')+', se relève',bivou:'Se repose au bivouac'}[v.act]||a)}
 function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x" data-a="close" title="Fermer">✕</button>';
   if(sel.nb){el.innerHTML=h+nbInfoHTML(sel.nb);return}
   if(sel.pop){const types=[...new Set(G.buildings.filter(b=>b.built>=1&&DEF[b.type].workers).map(b=>b.type))];
-    const idle=G.villagers.filter(v=>!v.job&&!v.leaving&&v.age>=14&&!v.sick&&!v.noble).length,kids=G.villagers.filter(v=>v.age<14).length,sk=G.villagers.filter(v=>v.sick).length,lv=G.villagers.filter(v=>v.leaving).length,at=attract();
+    const idle=G.villagers.filter(v=>!v.job&&!v.gar&&!v.leaving&&v.age>=14&&!v.sick&&!v.noble).length,kids=G.villagers.filter(v=>v.age<14).length,sk=G.villagers.filter(v=>v.sick).length,lv=G.villagers.filter(v=>v.leaving).length,at=attract();
     h+=`<h3>Population</h3><p class="st">${pop()} habitants · ${housing()} places de logement</p>
     <div class="need"><span>${ic('heart')} Attractivité</span><span class="px">${at} / 100</span></div><div class="bar"><i style="width:${at}%;background:${at<30?'#c0533a':at<60?'#d8a33a':'#7fae4a'}"></i></div>
     <p class="names">${attractParts().filter(x=>x[1]).map(([k,v])=>`${k} ${v>0?'+':''}${v}`).join(' · ')}${at<30?' — trop faible, personne ne viendra.':''}</p>${growHTML()}
@@ -4198,11 +4206,11 @@ function renderInfo(){const el=$('info');if(!sel)return;let h='<button class="x"
   else if(sel.v){const v=sel.v;if(!G.villagers.includes(v)){select(null);return}const home=getB(v.home);
     const actN=actOf(v,1);
     ensureBrain(v);const lk=id=>{const o=vById(id);return o?`<a href="#" data-a="vsel" data-id="${o.id}">${o.name}</a>`:''};
-    const role=v.noble?nobleTitle(v):v.age<14?(v.age<4?'Nourrisson':'Enfant'):(JOB[jobType(v)]||'Sans emploi');
+    const role=v.noble?nobleTitle(v):v.age<14?(v.age<4?'Nourrisson':'Enfant'):(JOB[jobType(v)]||(v.gar?rankName(v)||'Soldat':'Sans emploi'));
     const fr=Object.entries(v.fr).filter(([id,n])=>n>=30&&vById(+id)&&+id!==v.spouse).sort((a,b)=>b[1]-a[1]).slice(0,3);
     h+=`<h3>${v.name}</h3><p class="st">${v.age} ans · <i class="sw" style="display:inline-block;width:10px;height:10px;background:${SHIRT[jobType(v)]||SHIRT.none}"></i> ${role}${v.sick?` · <span style="color:#b8d890">${DIS[v.dis]?DIS[v.dis].n.toLowerCase():'blessé'+(v.male?'':'e')}${v.hosp?' · soigné'+(v.male?'':'e')+' à l’hospice':''}${v.med?' · a pris un remède':''}</span>`:''}${v.merc?` · <span style="color:#e8c070">mercenaire jusqu’au jour ${v.merc}</span>`:''}${v.armor?' · en armure':''}</p>
-    <p>${v.inside?(v.sick?'Alité':'À l’intérieur'):({water:'Combat l’incendie',play:'Joue',sick:'Se repose, malade'}[v.act]||actN)}${v.carry?' · porte '+v.camt+' '+rn(v.carry):''}</p><p>Logement : ${home?(home.type==='manor'?'Manoir':'Maison n°'+home.id):'sans-abri'}${commute(v)!==null?` · trajet ${commute(v)} cases (${commute(v)<=12?'tout près':commute(v)>30?'loin : −4 bonheur':'correct'})`:''}</p>
-    ${v.age<14&&v.age>=6?`<p class="names">${v.sch&&getB(v.sch)?'Élève : '+DEF[getB(v.sch).type].name:'Ne va pas à l’école'} · ${Math.floor(v.edu||0)} jours d’instruction</p>`:eduLvl(v)?`<p class="names">${ic('book')} ${eduName(v)} : travaille ${eduLvl(v)*8} % plus vite, apprend et étudie mieux</p>`:''}${v.age>=14&&v.job?`<p>${skTitle(v)}${v.champ?` · champion${v.male?'':'ne'} ×${v.champ}`:''} <span class="names">(${(v.sk&&v.sk[jobType(v)]||0)} expérience)</span></p>${isSoldier(v)?trBars(v.trn||{})+armHTML(v):''}`:''}${v.age>=16&&v.amb&&AMB[v.amb]?`<p class="names">Ambition : <b>${AMB[v.amb].t}</b>${v.ambOk?' · '+v.ambOk+' déjà réalisée'+(v.ambOk>1?'s':''):''}</p>`:''}${v.wish&&WISH[v.wish]?`<p class="names">Souhait : <b>${WISH[v.wish].t}</b></p>`:''}
+    <p>${v.inside?(v.sick?'Alité':'À l’intérieur'):({water:'Combat l’incendie',play:'Joue',sick:v.dis?'Se repose, malade':'Panse ses blessures',genou:'Blessé'+(v.male?'':'e')+', à genoux',aterre:'À terre, attend des secours',porte:'Transporté'+(v.male?'':'e')+' sur un brancard',portar:'Porte un brancard',leve:'Guéri'+(v.male?'':'e')+', se relève',bivou:'Se repose au bivouac'}[v.act]||actN)}${v.carry?' · porte '+v.camt+' '+rn(v.carry):''}</p><p>Logement : ${home?(home.type==='manor'?'Manoir':'Maison n°'+home.id):'sans-abri'}${commute(v)!==null?` · trajet ${commute(v)} cases (${commute(v)<=12?'tout près':commute(v)>30?'loin : −4 bonheur':'correct'})`:''}</p>
+    ${v.age<14&&v.age>=6?`<p class="names">${v.sch&&getB(v.sch)?'Élève : '+DEF[getB(v.sch).type].name:'Ne va pas à l’école'} · ${Math.floor(v.edu||0)} jours d’instruction</p>`:eduLvl(v)?`<p class="names">${ic('book')} ${eduName(v)} : travaille ${eduLvl(v)*8} % plus vite, apprend et étudie mieux</p>`:''}${v.age>=14&&v.job?`<p>${skTitle(v)}${v.champ?` · champion${v.male?'':'ne'} ×${v.champ}`:''} <span class="names">(${(v.sk&&v.sk[jobType(v)]||0)} expérience)</span></p>${isSoldier(v)?trBars(v.trn||{})+armHTML(v):''}`:v.gar?garHTML(v):''}${v.age>=16&&v.amb&&AMB[v.amb]?`<p class="names">Ambition : <b>${AMB[v.amb].t}</b>${v.ambOk?' · '+v.ambOk+' déjà réalisée'+(v.ambOk>1?'s':''):''}</p>`:''}${v.wish&&WISH[v.wish]?`<p class="names">Souhait : <b>${WISH[v.wish].t}</b></p>`:''}
     <div class="traits">${v.traits.map(t=>`<span title="${TRAITS[t].d}">${TRAITS[t].n}</span>`).join('')}</div>${facLine(v)}${brainHTML(v)}
     <p class="names" style="font-style:italic;color:#e8dcc0">${thought(v)}</p><p>Humeur ${v.happy|0} %</p><div class="bar"><i style="width:${v.happy|0}%;background:${v.happy<35?'#c0533a':v.happy<60?'#d8a33a':'#7fae4a'}"></i></div>
     ${v.mem.length?v.mem.map(m=>`<div class="need"><span>${m.t}</span><span class="${m.m>0?'ok':'no'}">${m.m>0?'+':''}${m.m}</span></div>`).join(''):'<p class="names">Rien de marquant ces jours-ci.</p>'}
@@ -4368,7 +4376,7 @@ function thumb(type){const tk=type+':'+(G.cult||'europe')+':'+(G.relig||'');if(t
   const wt=G.day;G.day=1;for(const [,a] of items){if(!a)drawBuilding(x,fake);else drawExtra(x,a[0].k,a[1],a[2],0)}G.day=wt;
   Object.assign(cam,sv);[VW,VH,CC,SS]=sw;LIGHTS=sL;thumbs[tk]=c;return c}
 function costHTML(c){return Object.entries(c).map(([r,n])=>`<span class="${total(r)<n?'poor':''}">${ic(RM[r][1])} ${n}</span>`).join('')}
-function refreshMenu(){const m=$('menu');if(!openCat||!G.founded){m.hidden=true;return}m.hidden=false;m.classList.toggle('slim',!!tool);
+function refreshMenu(){safe(shBar,'tracé');const m=$('menu');if(!openCat||!G.founded){m.hidden=true;return}m.hidden=false;m.classList.toggle('slim',!!tool);
   if(openCat==='zone'){m.innerHTML=Object.entries(ZT).map(([k,z])=>`<button class="card zc${tool&&tool.z===k?' on':''}" data-z="${k}" title="${z.desc.replace(/"/g,'&quot;')}"><div class="zi"><img src="${ICON[z.icon]}" alt=""></div><b>${z.name}</b><span class="cost zd">${z.desc.split(/(?<=\.)\s/)[0]}</span></button>`).join('');return}
   const list=Object.entries(DEF).filter(([k,d])=>d.cat===openCat&&(!d.cu||d.cu===(G.cult||'europe'))&&(!d.sp||d.sp===regSp())),cntB=k=>{const a=G.buildings.filter(b=>b.type===k);return[a.filter(b=>b.built>=1).length,a.filter(b=>b.built<1).length]};
   m.innerHTML=list.map(([k,d])=>{const nf=d.relig&&!G.relig,tl=techLock(k),lock=nf||tl||(d.tier||0)>G.tier;return`<button class="card${lock?' lock':''}${tool&&tool.b===k?' on':''}" data-b="${k}" title="${d.desc}"><span data-th="${k}"></span>${(([n,c])=>n||c?`<span class="own${n?'':' s'}" title="Vous en avez ${n} en service${c?` et ${c} en chantier`:''}">${n?'✓ '+n:''}${c?(n?' ':'')+'⚒ '+c:''}</span>`:'')(cntB(k))}${lock?`<span class="lk">${nf?'Choisir la foi':tl?ic('book')+' '+TECH[tl].n:TIERS[d.tier][0]+' requis'}</span>`:''}<b>${d.name}</b><span class="cost">${costHTML(d.cost)}${d.gold?` ${ic('gold')} ${d.gold}`:''}${UPK[k]?` · <small title="Entretien par jour">−${UPK[k]}/j</small>`:''}${d.workers?` · ${ic('pop')} ${d.workers}`:''}</span></button>`}).join('');
@@ -4391,7 +4399,7 @@ function updateHint(){let h='';
   else if(tool&&tool.move)h=`<b>Déplacer : ${DEF[tool.b].name}</b> — clic : nouvel emplacement · <button data-hr="1" style="width:auto;padding:0 8px;font:16px 'Jersey 10',monospace">⟳ Tourner (R)</button> · Échap : annuler`;
   else if(tool&&tool.b)h=`<b>${DEF[tool.b].name}</b> — clic : poser le chantier · <button data-hr="1" style="width:auto;padding:0 8px;font:16px 'Jersey 10',monospace">⟳ Tourner (R)</button> · clic droit / Échap : annuler${DEF[tool.b].water?' · doit toucher l’eau':''}`;
   else if(tool&&tool.z==='demolish')h='<b>Démolir</b> — cliquez un bâtiment · Échap : annuler';
-  else if(tool)h=`<b>${ZT[tool.z].name}</b> — cliquez-glissez pour peindre · Échap : annuler`;
+  else if(tool)h=shG(tool.z)?`<b>${ZT[tool.z].name}</b>, ${SHP[shOf(tool.z)][0].toLowerCase()} — ${SHP[shOf(tool.z)][1]} <b>R</b> : forme suivante · Échap : annuler`:`<b>${ZT[tool.z].name}</b> — cliquez-glissez pour peindre · Échap : annuler`;
   else h='<b>Glisser</b> : déplacer · <b>clic droit glissé</b> : pivoter · <b>molette</b> : zoom · <b>ZQSD</b> : déplacer · <b>A/E</b> : rotation 90° · <b>Espace</b> : pause · <b>M</b> : royaume · <b>I</b> : intendant · <b>H</b> : hiérarchie · <b>C</b> : chantiers · <b>V</b> : affichage · <b>P</b> : production · <b>T</b> : troupe · <b>1-4</b> : vitesse';
   const mn=!tool&&hintMin;$('hint').classList.toggle('min',mn);if(mn)h='<b>?</b> Commandes';else if(!tool)h+=' · <span style="opacity:.7">(clic pour réduire)</span>';$('hint').innerHTML=h}
 
@@ -4400,9 +4408,10 @@ let mouse={x:0,y:0,down:-1,sx:0,sy:0,moved:false};
 const toTile=(mx,my)=>{const [x,y]=S2W(mx/PX,my/PX);return inMap(Math.floor(x),Math.floor(y))?idx(Math.floor(x),Math.floor(y)):-1};
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);mouse.down=e.button;mouse.sx=mouse.x=e.clientX;mouse.sy=mouse.y=e.clientY;mouse.moved=false;if(e.button===0&&e.shiftKey&&SQ.on&&!tool){const x=e.clientX/PX,y=e.clientY/PX;SQ.bx={x0:x,y0:y,x1:x,y1:y}}
-  if(e.button===0&&tool&&tool.z&&tool.z!=='demolish'){const t=toTile(e.clientX,e.clientY);drag={tool:1,a:t,b:t}}});
+  if(e.button===0&&tool&&tool.z&&tool.z!=='demolish'){const t=toTile(e.clientX,e.clientY);if(shG(tool.z)){drag=shDown(t);shLbl()}else drag={tool:1,a:t,b:t}}});
 cv.addEventListener('pointermove',e=>{const dx=e.clientX-mouse.x,dy=e.clientY-mouse.y;mouse.x=e.clientX;mouse.y=e.clientY;
   if(Math.hypot(e.clientX-mouse.sx,e.clientY-mouse.sy)>5)mouse.moved=true;hover=toTile(e.clientX,e.clientY);
+  if(drag&&drag.tool)shMove(hover);
   if(SQ.bx&&mouse.down===0){SQ.bx.x1=e.clientX/PX;SQ.bx.y1=e.clientY/PX;return}
   if(mouse.down===0&&drag&&drag.tool){if(hover>=0)drag.b=hover}
   else if(mouse.down===0){if(follow&&mouse.moved)setFollow(0);if(fA&&mouse.moved){fA=0;hostHUD()}const rx=-dx/PX/cam.Z,ry=-dy/PX/(cam.Z*.5);cam.xT=null;cam.x=cxC(cam.x+CC*rx+SS*ry);cam.y=cyC(cam.y-SS*rx+CC*ry)}
@@ -4410,7 +4419,8 @@ cv.addEventListener('pointermove',e=>{const dx=e.clientX-mouse.x,dy=e.clientY-mo
 cv.addEventListener('pointerup',e=>{const b=mouse.down;mouse.down=-1;
   if(SQ.bx){if(mouse.moved){sqBoxEnd();return}SQ.bx=null}
   if(!mouse.moved&&!tool&&sqOK()&&SQ.s.size&&(b===2&&(SQ.on||SQ.md)||b===0&&SQ.md==='move')){if(sqCmd(e.clientX/PX,e.clientY/PX)){if(SQ.md)sqMode('');SQ.sig='';sqHUD();return}}
-  if(b===0&&drag&&drag.tool){const n=applyDrag();const z=tool.z;drag=null;if(n&&z==='res')toast('Zone résidentielle peinte : les bâtisseurs y élèveront des maisons.');return}
+  if(b===0&&drag&&drag.q&&shUp())return;if(b===2&&!mouse.moved&&shBack())return;
+  if(b===0&&drag&&drag.tool){if(shG(tool.z)){shDone();return}const n=applyDrag();const z=tool.z;drag=null;if(n&&z==='res')toast('Zone résidentielle peinte : les bâtisseurs y élèveront des maisons.');return}
   if(b===2&&!mouse.moved&&!tool&&G.fb&&G.fb.gr&&btRight(e.clientX/PX,e.clientY/PX))return;
   if(b===2&&!mouse.moved){if(tool&&!tool.found)setTool(null);else select(null);return}
   if(b!==0||mouse.moved)return;
@@ -4444,11 +4454,11 @@ $('follow').addEventListener('click',e=>{const b=e.target.closest('[data-fa]');i
 function setFollow(id){follow=id;const el=$('follow');if(!id){el.hidden=true;return}cam.ZT=Math.max(cam.ZT,28);el.hidden=false;followHUD()}
 function followHUD(){const el=$('follow');if(!follow){el.hidden=true;return}const v=vById(follow);if(!v){setFollow(0);return}
   const role=v.noble?nobleTitle(v):v.age<14?(v.age<4?'Nourrisson':'Enfant'):(JOB[jobType(v)]||'Sans emploi'),log=(G.chron||[]).filter(e=>e.t.includes(v.name)).slice(0,2);
-  el.innerHTML=`<div class="fh"><b>Vous suivez ${v.name}</b><span>${v.age} ans · ${role}</span></div><div>${actOf(v)}${v.carry?' · porte '+v.camt+' '+rn(v.carry):''} · humeur ${v.happy|0} %${v.sick?' · malade':''}</div>${log.length?`<div class="names">${log.map(e=>`Jour ${e.d} : ${e.t}`).join('<br>')}</div>`:''}<div class="row"><button data-fa="sel">Fiche</button><button data-fa="stop">Arrêter</button></div>`}
+  el.innerHTML=`<div class="fh"><b>Vous suivez ${v.name}</b><span>${v.age} ans · ${role}</span></div><div>${actOf(v)}${v.carry?' · porte '+v.camt+' '+rn(v.carry):''} · humeur ${v.happy|0} %${v.sick?v.dis?' · malade':' · blessé'+(v.male?'':'e'):''}</div>${log.length?`<div class="names">${log.map(e=>`Jour ${e.d} : ${e.t}`).join('<br>')}</div>`:''}<div class="row"><button data-fa="sel">Fiche</button><button data-fa="stop">Arrêter</button></div>`}
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=1;const k=e.key.toLowerCase();if(k==='m'&&G.founded){toggleWorld();return}if(isOut()&&['i','c','p'].includes(k))return;if(k==='i'&&G.founded){select(sel&&sel.stew?null:{stew:1});return}if(k==='c'&&G.founded){select(sel&&sel.sites?null:{sites:1});return}if(k==='k'&&G.founded){toggleWorld();return}if(k==='v'&&G.founded){toggleView();return}if(k==='t'&&G.founded&&!e.ctrlKey&&!e.metaKey){SQ.on?sqClose():sqOpen();return}if(k==='p'&&G.founded){toggleProd();return}if(k==='h'&&G.founded){if($('hier').hidden)openHier();else $('hier').hidden=true;return}
-  if(e.code==='KeyQ')rot90(-1);if(e.code==='KeyE')rot90(1);if(e.code==='KeyR'&&tool&&tool.b)tool.r=(tool.r+1)%4;else if(e.code==='KeyR'&&!tool&&sel&&sel.b&&G.buildings.includes(sel.b)){if(rotateB(sel.b))select({b:sel.b})}
+  if(e.code==='KeyQ')rot90(-1);if(e.code==='KeyE')rot90(1);if(e.code==='KeyR'&&tool&&tool.z&&shG(tool.z)){const g=shG(tool.z),L=SHZ[g];shSet(L[(L.indexOf(shOf(tool.z))+1)%L.length])}else if(k==='enter'&&drag&&drag.q)shEnd();else if(e.code==='KeyR'&&tool&&tool.b)tool.r=(tool.r+1)%4;else if(e.code==='KeyR'&&!tool&&sel&&sel.b&&G.buildings.includes(sel.b)){if(rotateB(sel.b))select({b:sel.b})}
   if(k===' '){e.preventDefault();setSpeed(speed?0:1)}if(k==='1')setSpeed(1);if(k==='2')setSpeed(2);if(k==='3')setSpeed(5);if(k==='4')setSpeed(10);
-  if(k==='escape'){if(SQ.md){sqMode('');return}if(SQ.on&&$('hier').hidden){sqClose();return}if(!$('expM').hidden){xoClose();return}if(!$('regM').hidden){$('regM').hidden=true;return}if(!$('treeM').hidden){$('treeM').hidden=true;return}if(!$('hier').hidden){$('hier').hidden=true;return}if(!$('chainM').hidden){$('chainM').hidden=true;return}if(!$('viewP').hidden){$('viewP').hidden=true;return}if(!$('world').hidden){worldAct('close');return}if(follow){setFollow(0);return}if(tool&&!tool.found)setTool(null);else if(sel)select(null);else if(openCat){openCat=null;buildTabs();refreshMenu()}else toggleSys()}});
+  if(k==='escape'){if(SQ.md){sqMode('');return}if(SQ.on&&$('hier').hidden){sqClose();return}if(!$('expM').hidden){xoClose();return}if(!$('regM').hidden){$('regM').hidden=true;return}if(!$('treeM').hidden){$('treeM').hidden=true;return}if(!$('hier').hidden){$('hier').hidden=true;return}if(!$('chainM').hidden){$('chainM').hidden=true;return}if(!$('viewP').hidden){$('viewP').hidden=true;return}if(!$('world').hidden){worldAct('close');return}if(follow){setFollow(0);return}if(drag&&drag.q){drag=null;shBar();return}if(tool&&!tool.found)setTool(null);else if(sel)select(null);else if(openCat){openCat=null;buildTabs();refreshMenu()}else toggleSys()}});
 addEventListener('keyup',e=>{keys[e.code]=0});
 function rot90(d){const q=Math.round((cam.thT-Math.PI/4)/(Math.PI/2));cam.thT=Math.PI/4+(q+d)*Math.PI/2}
 $('rotL').onclick=()=>rot90(-1);$('rotR').onclick=()=>rot90(1);
@@ -4470,7 +4480,7 @@ const SLOTS=['royaume_v05','royaume_s2','royaume_s3','royaume_s4','royaume_s5'],
 /* plans de ville : caches lus dès l’ouverture d’une partie, donc déclarés tôt */
 const PLC={},PLR={},PLM={};let PLOFF=0,KWD=0,PLV=null;
 const SQ={on:0,s:new Set(),g:null,md:'',f:'all',bk:0,sig:'',bx:null,fx:null},EQ={sl:'',it:null};let HIT='roy';
-const VER='0.51';
+const VER='0.52';
 function slotMeta(k){try{const m=localStorage.getItem(k+'_m');if(m)return JSON.parse(m);const s=localStorage.getItem(k);if(!s)return null;const o=JSON.parse(s);return{n:o.name,d:o.day,p:(o.villagers||[]).length,c:(CLIM[o.clim]||CLIM.tempere).n}}catch(e){return null}}
 function snapThumb(){try{const c=document.createElement('canvas');c.width=192;c.height=120;const x=c.getContext('2d');x.imageSmoothingEnabled=false;const r=Math.max(192/cv.width,120/cv.height),w=192/r,h=120/r;x.drawImage(cv,(cv.width-w)/2,(cv.height-h)/2,w,h,0,0,192,120);return c.toDataURL('image/jpeg',.72)}catch(e){return null}}
 function saveMeta(kb){const W=G.world,nc=W?W.cells.filter(c=>c.own==='p'&&(c.city||c.i===W.home)).length:1;
@@ -4540,17 +4550,17 @@ function restoreG(o){
   for(const k of TA)o[k]=o.pk&&typeof o[k]==='string'?unpackA(k,o[k],ctor[k]||Float32Array):new (ctor[k]||Float32Array)(o[k]||N*N);for(const b of o.buildings){b.busy=0;b.inb={}}
   for(const v of o.villagers)if(v.carry&&v.dest){const t=o.buildings.find(b=>b.id===v.dest);if(t&&DEF[t.type].conv&&DEF[t.type].conv.o===v.carry)v.dest=0}
   G=o;if(!G.roadV){for(let i=0;i<G.road.length;i++)if(G.road[i])G.road[i]=3;G.roadV=1}if(!G.cult)G.cult='europe';setCult(G.cult);applyRelig();thumbsReset();rnd=mulberry(o.seed+o.day);if(!G.animals||!G.animals.length)initAnimals();if(!G.regions)computeRegions();G.chron=G.chron||[];G.foes=(G.foes||[]).map(f=>({...f,path:null}));G.camps=G.camps||[];G.car=(G.car||[]).map(c=>({...c,path:null}));G.diff=G.diff||{lvl:2,freq:1};G.clim=G.clim||'tempere';G.mapT=G.mapT||'classique';techInit();if(G.buildings.some(b=>b.type==='house'&&b.level>1))G.tech.etage=G.tech.etage||1;if(G.buildings.some(b=>b.type==='house'&&b.level>2))G.tech.urbanisme=G.tech.urbanisme||1;G.opt=G.opt||{revolt:1,feud:1,war:1,events:1};if(G.founded&&!G.world)setTimeout(initWorld,0);else if(G.world){if(G.world.st===undefined)safe(terrSync,'territoire');safe(geoMig,'géographie');if(G.geoI==null)G.geoI=curCell();safe(()=>ksFix(G.world),'royaumes')}if(!G.quarters)computeQuarters();for(const r of FOOD)if(G.diet[r]===undefined)G.diet[r]=1;G.tourney=null;for(const v of G.villagers)ensureBrain(v);for(const a of G.animals)a.hunted=0;if(G.diet&&G.diet.meat===undefined)G.diet.meat=1;if(G.v<6){G.v=6;G.relig=null;G.piety=0;G.tithe=0;G.mass=null;G.lastMass=null;G.fest=0;G.beerOK=false}
-  if(o.cam){cam.x=o.cam.x;cam.y=o.cam.y;cam.th=cam.thT=o.cam.th;cam.Z=cam.ZT=o.cam.Z}G.tm=null;safe(terrSync,'territoire');initTex();tool=null;$('found').hidden=true;select(null);buildTabs();refreshMenu();updateHint();safe(wallGates);return true}
+  if(o.cam){cam.x=o.cam.x;cam.y=o.cam.y;cam.th=cam.thT=o.cam.th;cam.Z=cam.ZT=o.cam.Z}G.tm=null;safe(terrSync,'territoire');safe(garFix,'garnison');initTex();tool=null;$('found').hidden=true;select(null);buildTabs();refreshMenu();updateHint();safe(wallGates);return true}
 
 /* ---------------- plusieurs villes ---------------- */
 const GLOB=['v','eng','world','gold','tech','tprog','know','res','rq','opt','diff','cult','relig','day','time','nid','chron','cur','exp','inv','vict'];
 const curCell=()=>G.world?(G.cur??G.world.home):null,atHome=()=>!G.world||curCell()===G.world.home;
 const capName=()=>atHome()?G.name:G.world.cells[G.world.home].n;
-const asPerson=v=>({name:v.name,male:v.male,age:v.age,traits:v.traits});
+const asPerson=v=>({name:v.name,male:v.male,age:v.age,traits:v.traits,...(v.gar?{sol:packSol(v)}:{})});
 function packCity(){const o={};for(const k in G)if(!GLOB.includes(k))o[k]=G[k];o.pk=1;for(const k of TA)o[k]=packA(k,G[k]);delete o.resv;delete o.tm;delete o.tms;
   o.villagers=G.villagers.map(v=>({...v,path:null,onArrive:null,onDone:null,timer:0,inside:false,rt:-1,site:0,pend:null,act:'',aim:null,fireB:0,mass:0,bub:null,foe:0}));o.foes=G.foes.map(f=>({...f,path:null}));
   o.cam={x:cam.x,y:cam.y,th:cam.thT,Z:cam.Z};o.hapBG=Math.round(G.villagers.reduce((a,v)=>a+(v.happy??60),0)/Math.max(1,G.villagers.length));o.ap=o.ap||{on:1,buy:10};o.apLog=[];return JSON.parse(JSON.stringify(o))}
-function spawnPersons(list,x,y){for(const pp of list){const v=spawnVillager(x+(rnd()-.5)*2,y+(rnd()-.5)*2);Object.assign(v,{name:pp.name,male:pp.male,age:pp.age,traits:pp.traits||v.traits})}}
+function spawnPersons(list,x,y){for(const pp of list){const v=spawnVillager(x+(rnd()-.5)*2,y+(rnd()-.5)*2);Object.assign(v,{name:pp.name,male:pp.male,age:pp.age,traits:pp.traits||v.traits});if(pp.sol)solKit(v,pp.sol)}}
 /* ===== v0.36 : terroirs — chaque région façonne la ville qu'on y fonde ===== */
 const regCell=()=>G&&G.world&&G.world.cells[curCell()];
 const regSp=()=>{const c=regCell();return c?c.sp:null};
@@ -4633,21 +4643,21 @@ function vocMul(c,r){const v=c&&c.voc;if(!v||v==='eq')return 1;const F=FOOD.incl
 function vocDay(){const W=G.world;if(!W)return;const cur=curCell();let gold=0;
   for(const c of W.cells){if(c.own!=='p'||!c.voc||c.voc==='eq'||c.i===cur)continue;const pop=c.city?cityPop(c):(c.col||[]).length;
     if(c.voc==='comptoir'){gold+=pop*.3}
-    else if(c.voc==='garnison'&&c.city&&G.day%3===0){const o=c.city,bk=o.buildings.find(b=>b.type==='barracks'&&b.built>=1&&(b.workers||[]).length<((DEF.barracks.workers)+(b.ul?4:0)));const v=bk&&o.villagers.find(x=>!x.job&&x.age>=16&&!x.noble&&!x.sick);if(v){v.job=bk.id;bk.workers.push(v.id);c.vlog=`${v.name} s’est engagé${v.male?'':'e'} à la caserne`}}}
+    else if(c.voc==='garnison'&&c.city&&G.day%3===0){const o=c.city,bk=o.buildings.find(b=>b.type==='barracks'&&b.built>=1&&(b.workers||[]).length<((DEF.barracks.workers)+(b.ul?4:0)));const v=bk&&o.villagers.find(x=>!x.job&&!x.gar&&x.age>=16&&!x.noble&&!x.sick);if(v){v.job=bk.id;bk.workers.push(v.id);c.vlog=`${v.name} s’est engagé${v.male?'':'e'} à la caserne`}}}
   W.vocAcc=(W.vocAcc||0)+gold;const gi=Math.floor(W.vocAcc);W.vocAcc-=gi;if(gi){G.gold+=gi;led('gouv',gi)}W.vocGold=gi}
 let RV=null;
 /* ===== v0.37 : gestion par région — le royaume d'un coup d'œil, envois entre villes, équilibrage des vivres ===== */
 function realmCities(){const W=G.world;if(!W)return[];const cur=curCell();return W.cells.filter(c=>c.own==='p'&&(c.i===cur||c.city||c.home||(c.col&&c.col.length))).sort((a,b)=>(b.i===cur)-(a.i===cur)||(b.home?1:0)-(a.home?1:0)||a.i-b.i)}
 function realmInfo(c){const cur=curCell(),W=G.world,rv=W.rival,front=wOwnedAdj(c.i,'r'),warF=front&&kLive().some(k=>k.war&&kAdj(c.i,k));void rv;
-  if(c.i===cur){const V=G.villagers.filter(v=>!v.leaving),p=V.length;return{kind:c.home?'capitale':'ville',here:1,pop:p,mor:Math.round(avgHappy()),fd:Math.min(99,Math.floor(foodDays())),idle:V.filter(v=>!v.job&&v.age>=14&&!v.noble&&!v.sick).length,sites:siteList().length,sol:soldiers().length,sick:V.filter(v=>v.sick).length,store:1,front,warF}}
-  if(c.city){const o=c.city,p=cityPop(c),food=FOOD.reduce((a,r)=>a+sTotal(o,r),0);return{kind:c.home?'capitale':'ville',pop:p,mor:Math.round(o.hapBG??60),fd:p?Math.min(99,Math.floor(food/p)):99,idle:o.villagers.filter(v=>!v.job&&v.age>=14&&!v.noble&&!v.sick).length,sites:o.buildings.filter(b=>b.built<1).length,sol:awaySoldiers(c).length,sick:o.villagers.filter(v=>v.sick).length,store:1,hungry:o.hungry,front,warF}}
+  if(c.i===cur){const V=G.villagers.filter(v=>!v.leaving),p=V.length;return{kind:c.home?'capitale':'ville',here:1,pop:p,mor:Math.round(avgHappy()),fd:Math.min(99,Math.floor(foodDays())),idle:V.filter(v=>!v.job&&!v.gar&&v.age>=14&&!v.noble&&!v.sick).length,sites:siteList().length,sol:soldiers().length,sick:V.filter(v=>v.sick).length,store:1,front,warF}}
+  if(c.city){const o=c.city,p=cityPop(c),food=FOOD.reduce((a,r)=>a+sTotal(o,r),0);return{kind:c.home?'capitale':'ville',pop:p,mor:Math.round(o.hapBG??60),fd:p?Math.min(99,Math.floor(food/p)):99,idle:o.villagers.filter(v=>!v.job&&!v.gar&&v.age>=14&&!v.noble&&!v.sick).length,sites:o.buildings.filter(b=>b.built<1).length,sol:awaySoldiers(c).length,sick:o.villagers.filter(v=>v.sick).length,store:1,hungry:o.hungry,front,warF}}
   return{kind:'colonie',pop:c.col.length,mor:Math.round(c.hap??55),fd:null,idle:c.col.length,sites:0,sol:0,sick:c.sick||0,gov:c.gov&&c.gov.name,front,warF}}
 function realmAct(k,i){const W=G.world;if(!W)return;const cur=curCell(),c=W.cells[i];if(k==='go'&&i===cur&&isOut()){outOff();updateHUD();return}
   if(!c||c.own!=='p'||i===cur)return;const n=cityName(i);
   if(k==='go'){if(c.city||c.home){select(null);if(wadj(cur).includes(i)&&c.city)nbGo(i);else goCity(i)}else{W.sel=i;worldView(true)}return}
-  if(k==='col'){const V=G.villagers.filter(v=>!v.job&&v.age>=14&&!v.noble&&!v.sick&&!v.leaving&&!v.spouse).concat(G.villagers.filter(v=>!v.job&&v.age>=14&&!v.noble&&!v.sick&&!v.leaving&&v.spouse)).slice(0,2);if(V.length<2)return toast('Il faut 2 habitants sans emploi ici.',1);
+  if(k==='col'){const V=G.villagers.filter(v=>!v.job&&!v.gar&&v.age>=14&&!v.noble&&!v.sick&&!v.leaving&&!v.spouse).concat(G.villagers.filter(v=>!v.job&&!v.gar&&v.age>=14&&!v.noble&&!v.sick&&!v.leaving&&v.spouse)).slice(0,2);if(V.length<2)return toast('Il faut 2 habitants sans emploi ici.',1);
     const P=wadj(cur).includes(i)?nbPath(i):null;for(const v of V){fire(v);v.leaving=true;v.exitT=P?nbBorder(P):edgeTile();v.exitI=P?i:null;if(c.city)(c.add=c.add||[]).push(asPerson(v));else c.col.push(asPerson(v))}chron(`${V.map(first).join(' et ')} partent s’installer à ${n}.`,'house');toast(`2 colons partent pour ${n}.`);return}
-  if(k==='back'){if(c.city){const o=c.city,V=o.villagers.filter(v=>!v.job&&v.age>=14&&!v.noble&&!v.sick).slice(0,2);if(V.length<2)return toast(`Il faut 2 habitants sans emploi à ${n}.`,1);for(const b of V){nbTakeOut(c,b);returnColonist(asPerson(b))}}
+  if(k==='back'){if(c.city){const o=c.city,V=o.villagers.filter(v=>!v.job&&!v.gar&&v.age>=14&&!v.noble&&!v.sick).slice(0,2);if(V.length<2)return toast(`Il faut 2 habitants sans emploi à ${n}.`,1);for(const b of V){nbTakeOut(c,b);returnColonist(asPerson(b))}}
     else{if(c.col.length<2)return;for(const pp of c.col.splice(0,2))returnColonist(pp)}chron(`Deux habitants de ${n} viennent s’installer à ${G.name}.`,'house');toast(`2 colons arrivent de ${n}.`);return}
   if(k==='army'){armyRaiseFrom(i,true);return}}
 const TRADE_R=RES.filter(r=>!['weapons'].includes(r));
@@ -4816,7 +4826,7 @@ function nbLinkDay(){const W=G.world;if(!W||!G.founded)return;const cur=curCell(
     if(rnd()<(lk?.55:.25)){const x=pick(o.villagers.filter(x=>x.age>=14));if(x){const mk=G.buildings.some(b=>b.type==='market'&&b.built>=1);nbWalker(x,P.pts.slice().reverse(),()=>{if(mk){const g=2+(rnd()*5|0)+(lk?2:0);G.gold+=g;led('trade',g);if(rnd()<.3)chron(`${x.name}, de ${o.name}, est venu${x.male?'':'e'} au marché et y a dépensé ${g} or.`,'gold')}nbWalker(x,P.pts,null)})}}
     if((G.nbMarD??-99)<G.day-6&&rnd()<.15){const a=pick(G.villagers.filter(v=>v.age>=18&&v.age<=40&&!v.spouse&&!v.noble&&!v.merc&&!v.leaving&&!v.away));const b=a&&pick(o.villagers.filter(x=>x.age>=18&&x.age<=42&&!x.spouse&&!x.noble&&x.male!==a.male));if(b){G.nbMarD=G.day;nbMarry(a,b,ni)}}}}
 function nbReinf(){if(!G.alarm||!G.world||G.reinfD===G.day)return;const cur=curCell();
-  for(const ni of wadj(cur)){const c=G.world.cells[ni];if(c.own!=='p'||!c.city||!c.city.villagers)continue;const o=c.city,bk=new Set(o.buildings.filter(b=>isBk(b.type)||b.type==='tower').map(b=>b.id)),sol=o.villagers.filter(v=>v.job&&bk.has(v.job)&&v.age>=16&&!v.sick);
+  for(const ni of wadj(cur)){const c=G.world.cells[ni];if(c.own!=='p'||!c.city||!c.city.villagers)continue;const o=c.city,bk=new Set(o.buildings.filter(b=>isBk(b.type)||b.type==='tower').map(b=>b.id)),sol=o.villagers.filter(v=>(v.gar||v.job&&bk.has(v.job))&&v.age>=16&&!v.sick);
     if(!sol.length)continue;const P=nbPath(ni);if(!P)continue;G.reinfD=G.day;const lk=nbLinked(cur,ni),n=Math.min(lk?5:3,sol.length),bt=nbBorder(P),[x,y]=ti(bt);
     for(const s of sol.slice(0,n)){const v=spawnVillager(x+.5,y+.5);Object.assign(v,{name:s.name,male:s.male,age:s.age,traits:s.traits||v.traits,merc:G.day+2,reinf:ni,exitT:bt,exitI:ni,armed:s.armed||1,armor:s.armor||0,sk:{barracks:Math.max(60,(s.sk&&s.sk.barracks)||0)},op:60});v.hp=hpMax(v)}
     chron(`La garnison de ${o.name} envoie ${n} soldats au secours ${deN(G.name)}${lk?' par la route directe':''}.`,'shield');toast(`${n} soldats de ${o.name} arrivent en renfort !`)}}
@@ -5426,7 +5436,7 @@ const solLvl=x=>x>=300?3:x>=120?2:x>=40?1:0;
 const armies=()=>G.world?(G.world.armies=G.world.armies||[]):[];
 function packSol(v){return{...eqPk(v),gw:v.gw||0,rank:v.rank||'',name:v.name,male:v.male,age:v.age,traits:v.traits,armed:v.armed||0,armor:v.armor||0,steel:v.steel||0,bow:v.bow||0,cav:v.cav||0,merc:v.merc||0,trn:v.trn||null,xp:(v.sk&&v.sk.barracks)||0}}
 function unpackSol(p,tile,keepJob){const[x,y]=ti(tile),v=spawnVillager(x+.5,y+.5);Object.assign(v,{name:p.name,male:p.male,age:p.age,traits:p.traits||rollTraits(),armed:p.armed,armor:p.armor,steel:p.steel,bow:p.bow,cav:p.cav,...eqPk(p)});v.sk=v.sk||{};v.sk.barracks=p.xp||0;if(p.trn)v.trn=p.trn;v.gw=p.gw||0;v.rank=p.rank||'';ensureBrain(v);
-  if(keepJob){const bk=G.buildings.find(b=>isBk(b.type)&&b.built>=1&&b.workers.length<wmax(b));if(bk){v.job=bk.id;bk.workers.push(v.id);bk.want=Math.max(bk.want,bk.workers.length)}}v.hp=hpMax(v);return v}
+  if(keepJob){const bk=G.buildings.find(b=>isBk(b.type)&&b.built>=1&&b.workers.length<wmax(b));if(bk){v.job=bk.id;bk.workers.push(v.id);bk.want=Math.max(bk.want,bk.workers.length)}else v.gar=1}v.hp=hpMax(v);return v}
 function wPathCells(a,b,av){if(a===b)return[];const W=G.world,prev=new Map([[a,-1]]),q=[a];while(q.length){const i=q.shift();if(i===b)break;for(const n of wadj(i))if(!prev.has(n)&&!(av&&n!==b&&av(n))){prev.set(n,i);q.push(n)}}
   if(!prev.has(b))return null;const p=[];for(let i=b;i!==a;i=prev.get(i))p.unshift(i);return p}
 function aStr(A){if(A.side==='r')return A.str;const g=A.gen||{},b=1+(g.tr==='strat'?.2:g.tr==='brave'?.1:0)+Math.min(.25,.05*(A.wins||0));
@@ -5442,9 +5452,9 @@ function armyRaise(half){const W=G.world;if(!W)return;const S=campaignArmy().fil
   for(const v of vs){A.men.push(packSol(v));fire(v);const h=getB(v.home);if(h)h.residents=h.residents.filter(id=>id!==v.id);if(sel&&sel.v===v)select(null);if(follow===v.id)setFollow(0);G.villagers=G.villagers.filter(o=>o!==v)}
   A.from=vs.map(v=>[v.x,v.y]);pickGen(A);armies().push(A);chron(`${A.men.length} soldats quittent ${G.name} sous le commandement de ${A.gen.name} (${GENT[A.gen.tr].n.toLowerCase()}), avec ${got} rations.`,'flag');toast(`Armée levée : ${A.men.length} soldats, général ${A.gen.name}.`);return A}
 /* v0.36 : lever l'armée d'une autre de vos villes (ville laissée, conservée telle quelle) */
-function awaySoldiers(c){const O=c&&c.city;if(!O||!O.buildings||!O.villagers)return[];const bk=new Set(O.buildings.filter(b=>isBk(b.type)&&b.built>=1).map(b=>b.id));
-  return O.villagers.filter(v=>(bk.has(v.job)||v.merc)&&!v.sick&&!v.leaving&&!v.noble&&v.age>=16)}
-function armyRaiseFrom(i,half){const W=G.world;if(!W)return;const c=W.cells[i];if(!c||c.own!=='p'||i===curCell()||!c.city)return toast('Choisissez une autre de vos villes sur la carte.',1);
+function awaySoldiers(c){const O=c&&c.city;if(c&&!O&&c.own==='p')return(c.col||[]).filter(p=>p.sol);if(!O||!O.buildings||!O.villagers)return[];const bk=new Set(O.buildings.filter(b=>isBk(b.type)&&b.built>=1).map(b=>b.id));
+  return O.villagers.filter(v=>(bk.has(v.job)||v.merc||v.gar)&&!v.sick&&!v.leaving&&!v.noble&&v.age>=16)}
+function armyRaiseFrom(i,half){const W=G.world;if(!W)return;const c=W.cells[i];if(c&&c.own==='p'&&i!==curCell()&&!c.city)return garRaise(c,i,half);if(!c||c.own!=='p'||i===curCell())return toast('Choisissez une autre de vos villes sur la carte.',1);
   const S=awaySoldiers(c);if(S.length<2)return toast(`Il faut au moins 2 soldats en état de marcher à ${cityName(i)}.`,1);if(armies().filter(a=>a.side==='p').length>=4)return toast('Quatre armées au plus.',1);
   const O=c.city,vs=half?S.slice().sort((a,b)=>((b.sk||{}).barracks||0)-((a.sk||{}).barracks||0)).slice(0,Math.ceil(S.length/2)):S;
   let need=vs.length*6,got=0;for(const b of O.buildings){if(need<=0)break;for(const r of FOOD){const a=Math.min(need,Math.floor((b.stock||{})[r]||0));if(a>0){b.stock[r]-=a;need-=a;got+=a}}}
@@ -5455,8 +5465,8 @@ function armyGo(A,to,ok){const W=G.world,frn=i=>{const o=W.cells[i];if(o.own!=='
   for(const k of new Set(X)){kDeclare(k);chron(`Nos troupes entrent sur les terres ${rvDu(k.n)} : c’est la guerre !`,'sword')}
   toast(`${capF(aName(A))} marche vers ${cityName(to)} (arrivée ${dayW((p.length-A.prog)/aSpd(A))}).`);hostHUD()}
 function armyDisband(A,silent){const W=G.world,c=W.cells[A.at];W.armies=armies().filter(a=>a!==A);if(A.side==='r'){const k=kById(A.k||1)||W.rival;if(!k.dead)k.str+=A.n*.8;return}
-  if(A.at===curCell()){const t=edgeTile();for(const p of A.men){const v=unpackSol(p,t,1);if(A.gen&&p.name===A.gen.name&&(p.gw||0)>=2&&!silent)safe(()=>triumphAsk(v,p.gw))}if(!silent)chron(`${capF(aName(A))} rentre à ${G.name} : ${A.men.length} soldats reprennent leur poste.`,'shield');if(A.sup>=2)addAny(FOOD.includes('bread')?'bread':FOOD[0],Math.floor(A.sup*.5))}
-  else if(c&&c.own==='p'){for(const p of A.men){const pp={name:p.name,male:p.male,age:p.age,traits:p.traits};if(c.city)(c.add=c.add||[]).push(pp);else c.col.push(pp)}if(!silent)chron(`${capF(aName(A))} se dissout à ${cityName(c.i)} : ses ${A.men.length} hommes s’y installent.`,'flag')}}
+  if(A.at===curCell()){const t=edgeTile();for(const p of A.men){const v=unpackSol(p,t,1);if(A.gen&&p.name===A.gen.name&&(p.gw||0)>=2&&!silent)safe(()=>triumphAsk(v,p.gw))}if(!silent)chron(`${capF(aName(A))} rentre à ${G.name} : ${A.men.length} soldats ${garL().length?'y prennent garnison, au bivouac faute de place en caserne':'reprennent leur poste'}.`,'shield');if(A.sup>=2)addAny(FOOD.includes('bread')?'bread':FOOD[0],Math.floor(A.sup*.5))}
+  else if(c&&c.own==='p'){garLeave(A,c);if(!silent)chron(`${capF(aName(A))} prend garnison à ${cityName(c.i)} : ${A.men.length} soldats y restent sous les armes.`,'flag')}}
 function genWin(A){const p=A.gen&&A.men.find(o=>o.name===A.gen.name);if(p)p.gw=(p.gw||0)+1}
 function armyHit(A,frac,winner){let dead=0;for(const p of A.men.slice())if(rnd()<frac){A.men=A.men.filter(o=>o!==p);dead++}else p.xp+=winner?20:10;
   if(A.gen&&!A.men.some(p=>p.name===A.gen.name)){const old=A.gen.name;pickGen(A);if(A.men.length)chron(`Le général ${old} est tombé. ${A.gen.name} prend le commandement.`,'x')}return dead}
@@ -5528,8 +5538,8 @@ function armyAct(a){const[,k,id]=a.split(':'),W=G.world,A=armies().find(o=>o.id=
   else if(k==='dis'){const c=W.cells[A.at];if(c.own!=='p')return toast('Une armée se dissout seulement sur nos terres.',1);armyDisband(A)}}
 function armyHTML(A0){const W=G.world,c=W.cells[W.sel],L=armies(),S=campaignArmy().filter(v=>!v.army).length,rv=W.rival;
   let h=`<h4 style="margin:10px 0 2px">${ic('flag')} Armées en campagne</h4><div>${sqPick(soldiers()).length<soldiers().length?A0('arm:raise:a',`Lever une armée avec les ${S} choisis`,S>=2):A0('arm:raise:h',`Lever une armée (${Math.ceil(S/2)} soldats)`,S>=2)+A0('arm:raise:a',`Lever toute l’armée (${S})`,S>=2)}${A0('arm:pick:0','Choisir les soldats',soldiers().length>1)}</div>`;
-  if(c&&c.own==='p'&&W.sel!==curCell()&&c.city){const S2=awaySoldiers(c).length;h+=`<p class="names" style="margin:4px 0 0">${cityName(W.sel)} : ${S2} soldat${S2>1?'s':''} en garnison.</p><div>${A0('arm:rfrom:h',`Lever une armée à ${cityName(W.sel)} (${Math.ceil(S2/2)})`,S2>=2)}${A0('arm:rfrom:a',`Toute sa garnison (${S2})`,S2>=2)}</div>`}
-  else if(W.cells.some((o,k)=>o.own==='p'&&k!==curCell()&&o.city&&awaySoldiers(o).length))h+=`<p class="names" style="margin:4px 0 0">Pour lever l’armée d’une autre de vos villes, sélectionnez-la sur la carte.</p>`;
+  if(c&&c.own==='p'&&W.sel!==curCell()&&(c.city||awaySoldiers(c).length)){const S2=awaySoldiers(c).length;h+=`<p class="names" style="margin:4px 0 0">${cityName(W.sel)} : ${S2} soldat${S2>1?'s':''} en garnison.</p><div>${A0('arm:rfrom:h',`Lever une armée à ${cityName(W.sel)} (${Math.ceil(S2/2)})`,S2>=2)}${A0('arm:rfrom:a',`Toute sa garnison (${S2})`,S2>=2)}</div>`}
+  else if(W.cells.some((o,k)=>o.own==='p'&&k!==curCell()&&awaySoldiers(o).length))h+=`<p class="names" style="margin:4px 0 0">Pour lever l’armée d’une autre de vos villes, sélectionnez-la sur la carte.</p>`;
   for(const A of L.filter(a=>a.side==='p')){const g=A.gen||{},days=aEat(A)?Math.floor(A.sup/aEat(A)):99;
     h+=`<div class="need" style="margin-top:4px"><span><b>${capF(aName(A))}</b> — ${A.men.length} soldats · force ${aStr(A)}${A.wins?` · ${A.wins} victoire${A.wins>1?'s':''}`:''}</span></div>
      <p class="names" style="margin:0">Général ${g.name||'—'}, ${g.tr?GENT[g.tr].n.toLowerCase()+' ('+GENT[g.tr].d+')':''}. ${A.live?'<b>Au combat.</b>':A.sg?`<b>Assiège ${cellNm(W.cells[A.sg.c])}</b> depuis ${Math.max(1,Math.ceil(clock()-A.sg.d0))} j, garnison affaiblie de ${Math.round((A.sg.w||0)*100)} %.`:A.path.length?A.halt?`En halte, vers ${cityName(A.to)}.`:`En marche vers ${cityName(A.to)}, arrivée ${dayW(avEta(A))}.`:`Stationnée à ${cityName(A.at)}.`} Vivres : <span style="color:${days<3?'#e8a070':'inherit'}">${days>=99?'∞':days+' jours'}</span>.</p>
@@ -5591,7 +5601,7 @@ function triumphAsk(v,w){const cast=G.buildings.some(b=>b.type==='castle'&&b.bui
    {l:'Organiser un triomphe (−30 or)',d:'Revue des troupes, joie et prestige',ok:G.gold>=30,f:()=>{G.gold-=30;led('solde',-30);G.prest=Math.min(100,(G.prest??30)+3);for(const o of G.villagers)remember(o,'triomphe',`A acclamé le triomphe de ${v.name}`,6,4);reviewStart(1)}},
    {l:'Anoblir le général (−40 or)',d:cast?'Il quitte l’armée et entre dans la noblesse':'Il faut un château ou un seigneur',ok:cast&&G.gold>=40,f:()=>{G.gold-=40;led('solde',-40);ennoble(v,`${w} victoires à la tête de l’armée`)}},
    {l:'Une simple poignée de main',d:'Il s’attendait à mieux',f:()=>remember(v,'ingrat','Ses victoires n’ont pas été saluées',-8,4)}])}
-function garrisonDay(){safe(eqDay,'équipement');for(const b of G.buildings){if(!isBk(b.type)||b.built<1)continue;const W=b.workers.map(vById).filter(w=>w&&!w.merc);if(!b.capt&&b.workers.length>=2){const c=b.workers.map(vById).filter(w=>w&&!w.sick).sort((p,q)=>solXp(q)+(q.armor?50:0)-solXp(p)-(p.armor?50:0))[0];if(c)b.capt=c.id}
+function garrisonDay(){safe(garJoin,'garnison');safe(eqDay,'équipement');for(const b of G.buildings){if(!isBk(b.type)||b.built<1)continue;const W=b.workers.map(vById).filter(w=>w&&!w.merc);if(!b.capt&&b.workers.length>=2){const c=b.workers.map(vById).filter(w=>w&&!w.sick).sort((p,q)=>solXp(q)+(q.armor?50:0)-solXp(p)-(p.armor?50:0))[0];if(c)b.capt=c.id}
     const rest=W.filter(w=>w.id!==b.capt).sort((p,q)=>solXp(q)-solXp(p)),ns=W.length>=3?Math.max(1,Math.floor(W.length/4)):0;
     rest.forEach((w,i)=>{const now=w.serL>0||!w.serL&&i<ns&&solXp(w)>=120;if(now&&w.rank!=='ser'){w.rank='ser';remember(w,'grade',`Promu${w.male?'':'e'} sergent${w.male?'':'e'}`,10,5);bubble(w,'shield');life(w,`Promu${w.male?'':'e'} sergent${w.male?'':'e'}`);chron(`${w.name} est promu${w.male?'':'e'} sergent${w.male?'':'e'}.`,'shield')}else if(!now&&w.rank==='ser')w.rank=''});
     for(const w of W)if(w.id===b.capt&&w.rank==='ser')w.rank='';
@@ -6039,7 +6049,7 @@ function stitchOver(tc){const W=G.world,st=ST(),orig=Uint8Array.from(G.ter),band
 const FOODW=['farm','fisher','gatherer','hunter','sheepfold','cowshed','pigsty','henhouse','mill','bakery','dairy'];
 /* emplois et bras de la ville du contexte : postes vides, postes des chantiers, sans-emploi */
 function labor(){let posts=0,soon=0,food=0;for(const b of G.buildings){const w=DEF[b.type]?DEF[b.type].workers||0:0;if(!w)continue;if(b.built>=1){const k=Math.max(0,(b.want||0)-(b.workers||[]).length);posts+=k;if(k&&FOODW.includes(b.type))food+=k}else soon+=b.want??w}
-  let idle=0,ad=0;for(const v of G.villagers){if(v.leaving||v.noble||v.merc||v.reinf||v.age<16)continue;ad++;if(!v.job&&!v.sick)idle++}
+  let idle=0,ad=0;for(const v of G.villagers){if(v.leaving||v.noble||v.merc||v.reinf||v.age<16)continue;ad++;if(!v.job&&!v.gar&&!v.sick)idle++}
   const need=posts+Math.ceil(soon*.6)-idle;return{posts,soon,food,idle,ad,need,sur:need>=0?0:-need}}
 /* envie de venir : pleine s’il y a du travail, faible sinon, nulle si trop de bras restent sans emploi */
 function laborPull(J){J=J||labor();return J.need>0?1:J.sur<=3?.45:J.sur<=J.ad*.2?.25:0}
@@ -6072,7 +6082,7 @@ function growZone(){if(homeAuto()!==2)return;const J=labor(),free=housing()-occ(
   const n=zoneGrow(clamp(Math.ceil((J.need-free)/4),2,5));if(n){chron(`${J.posts+J.soon} emplois attendent des bras : l’intendant ouvre ${n} parcelles à bâtir.`,'house');toast(`Le bourg s’étend : ${n} parcelles pour loger de nouveaux colons.`)}}
 /* bilan d’une ville du royaume, gouvernée ou non */
 function cityLabor(i){if(i===curCell()){const I=growInfo();return{posts:I.posts,free:I.free,idle:I.idle,why:I.bl||(I.need<=0?'tous les postes sont pourvus':'')}}const c=G.world.cells[i],o=c&&c.city;if(!o)return null;let posts=0;for(const b of o.buildings)if(b.built>=1&&DEF[b.type]&&DEF[b.type].workers)posts+=Math.max(0,(b.want||0)-(b.workers||[]).length);
-  const oc=o.villagers.reduce((s,v)=>s+(v.leaving||v.noble||v.merc?0:v.age<14?.5:1),0),cap=o.buildings.filter(b=>b.type==='house'&&b.built>=1).reduce((s,b)=>s+hcapL(b),0),idle=o.villagers.filter(v=>!v.job&&v.age>=16&&!v.noble&&!v.sick).length;return{posts,free:Math.max(0,Math.floor(cap-oc)),idle,why:posts?(o.gr&&o.gr.why)||'':'tous les postes sont pourvus',n:o.gr&&o.gr.d>=G.day-1?o.gr.n:0}}
+  const oc=o.villagers.reduce((s,v)=>s+(v.leaving||v.noble||v.merc?0:v.age<14?.5:1),0),cap=o.buildings.filter(b=>b.type==='house'&&b.built>=1).reduce((s,b)=>s+hcapL(b),0),idle=o.villagers.filter(v=>!v.job&&!v.gar&&v.age>=16&&!v.noble&&!v.sick).length;return{posts,free:Math.max(0,Math.floor(cap-oc)),idle,why:posts?(o.gr&&o.gr.why)||'':'tous les postes sont pourvus',n:o.gr&&o.gr.d>=G.day-1?o.gr.n:0}}
 function cityLaborHTML(i){const L=cityLabor(i);if(!L)return'';const q=L.posts-L.idle;return`<div class="rvsec"><h4>Emplois et logements</h4><div class="rvtiles"><div class="rvt"><div class="rvtv" style="color:${q>0?'#e8c060':'#fff4d8'}">${L.posts}</div><div class="rvtl">postes vides</div></div><div class="rvt"><div class="rvtv">${L.idle}</div><div class="rvtl">sans emploi</div></div><div class="rvt"><div class="rvtv" style="color:${q>L.free?'#e8a070':'#fff4d8'}">${L.free}</div><div class="rvtl">toits libres</div></div></div><p class="names">${q>0&&L.why?`Croissance freinée : ${L.why}.`:q>0?'Des colons viennent chaque jour occuper ces postes.':'Il y a assez de bras. Ordonnez un chantier pour attirer de nouveaux colons.'}</p></div>`}
 /* ---- le même affichage partout : bureau des expéditions, royaume, fiche de ville ---- */
 const cvWhen=t=>{const d=t-clock();return d<=0?'maintenant':d<1?`dans ${Math.max(1,Math.round(d*24))} h`:`jour ${Math.floor(t)}`};
@@ -6358,7 +6368,7 @@ const mSt=m=>Math.min(5,m.sk+Math.floor((G.day-(m.d||G.day))/30));
 const mL=k=>{if(!G||!G.world||!rbHas(k))return 0;const m=minOf(k);return m?mSt(m):0};
 function mSk(k,v){const O=OFF[k];let x=0;for(const j in v.sk||{})if(O.jobs.includes(j))x=Math.max(x,v.sk[j]);return clamp(Math.round(.6+(v.age>=30?.6:0)+(x>=300?2:x>=120?1.4:x>=40?.7:0)+(has(v,'sage')?1:0)+(has(v,'habile')?.8:0)+(has(v,'travailleur')?.5:0)+(has(v,'paresseux')?-.7:0)+(v.noble?.7:0)+eduLvl(v)*.7+(k==='arsenal'&&has(v,'brave')?.8:0)),1,5)}
 function mCands(k){const at=rbAt('r_'+k);if(!at||at.b.built<1)return[];const o=cityObj(at.i),bk=new Set(k==='arsenal'?[]:o.buildings.filter(b=>isBk(b.type)||b.type==='tower').map(b=>b.id)),tk=new Set(Object.values(wMin()).filter(m=>m.city===at.i).map(m=>m.vid));
-  return o.villagers.filter(v=>v.age>=20&&!v.leaving&&!v.merc&&!v.sick&&!v.away&&!v.army&&!v.reinf&&v.id!==o.lord&&!bk.has(v.job)&&!tk.has(v.id)&&v.traits).map(v=>({v,s:mSk(k,v)})).sort((a,b)=>b.s-a.s||(b.v.op??60)-(a.v.op??60)).slice(0,5)}
+  return o.villagers.filter(v=>v.age>=20&&!v.leaving&&!v.merc&&!v.sick&&!v.away&&!v.army&&!v.reinf&&!v.gar&&v.id!==o.lord&&!bk.has(v.job)&&!tk.has(v.id)&&v.traits).map(v=>({v,s:mSk(k,v)})).sort((a,b)=>b.s-a.s||(b.v.op??60)-(a.v.op??60)).slice(0,5)}
 function mSet(k,vid,quiet){const at=rbAt('r_'+k);if(!at||at.b.built<1)return 0;const o=cityObj(at.i),v=o.villagers.find(x=>x.id===vid);if(!v)return 0;const old=minOf(k);if(old&&!quiet)mOut(k,'relevé'+(old.male?'':'e')+' de sa charge');
   wMin()[k]={name:v.name,male:v.male,age:v.age,traits:(v.traits||[]).slice(),sk:mSk(k,v),vid,city:at.i,d:G.day,loy:clamp(Math.round((v.op??60)*.7+22+(has(v,'loyal')?12:0)),20,100)};
   inCity(at.i,()=>{const b=getB(at.b.id);if(!b||v.job===b.id)return;fire(v);while(b.workers.length&&b.workers.length>=wmax(b)){const w=vById(b.workers[b.workers.length-1]);if(w)fire(w);else b.workers.pop()}v.job=b.id;b.workers.unshift(v.id);b.want=Math.max(b.want||0,b.workers.length,1)});
@@ -6441,7 +6451,7 @@ function arsSet(n){const at=rbAt('r_arsenal');if(!at||at.b.built<1)return;inCity
 function moveIn(from,v,to){const p=asPerson(v),sk=v.sk,trn=v.trn;if(from===curCell()){fire(v);v.leaving=true;v.exitT=edgeTile()}else nbTakeOut(G.world.cells[from],v);
   if(to===curCell()){const n=returnColonist(p);n.sk=sk||{};if(trn)n.trn=trn;return n}let n=null;inCity(to,()=>{const c=G.buildings[0],e=entry(c);n=spawnVillager(e%N+.5,((e/N)|0)+.5);Object.assign(n,{name:p.name,male:p.male,age:p.age,traits:p.traits||rollTraits(),sk:sk||{}});if(trn)n.trn=trn;ensureBrain(n)});return n}
 function arsDay(){const s=mL('arsenal'),W=G.world,at=s&&rbAt('r_arsenal');if(at&&at.b.built>=1){const o=cityObj(at.i),ids=new Set(at.b.workers||[]);let k=s;for(const v of o.villagers){if(k<=0)break;if(!ids.has(v.id)||v.armed)continue;if(cvStock(at.i,'iron')<1||cvStock(at.i,'planks')<1)break;cvTake(at.i,'iron',1);cvTake(at.i,'planks',1);v.armed=1;if(at.i===curCell())v.hp=hpMax(v);k--}}
-  if(!at||!W.arsL||at.b.built<1)return;let k=Math.min(s,(at.b.want||0)-(at.b.workers||[]).length),n=0;for(const c of realmCities()){if(k<=0)break;if(c.i===at.i||!cityRef(c.i))continue;const o=cityObj(c.i),I=o.villagers.filter(v=>!v.job&&v.age>=16&&v.age<50&&!v.noble&&!v.sick&&!v.leaving&&!v.spouse&&!v.away);for(const v of I.slice(0,Math.max(0,I.length-2))){if(k<=0)break;const m=moveIn(c.i,v,at.i);if(!m)continue;inCity(at.i,()=>{const b=getB(at.b.id);m.job=b.id;if(!b.workers.includes(m.id))b.workers.push(m.id)});k--;n++}}
+  if(!at||!W.arsL||at.b.built<1)return;let k=Math.min(s,(at.b.want||0)-(at.b.workers||[]).length),n=0;for(const c of realmCities()){if(k<=0)break;if(c.i===at.i||!cityRef(c.i))continue;const o=cityObj(c.i),I=o.villagers.filter(v=>!v.job&&!v.gar&&v.age>=16&&v.age<50&&!v.noble&&!v.sick&&!v.leaving&&!v.spouse&&!v.away);for(const v of I.slice(0,Math.max(0,I.length-2))){if(k<=0)break;const m=moveIn(c.i,v,at.i);if(!m)continue;inCity(at.i,()=>{const b=getB(at.b.id);m.job=b.id;if(!b.workers.includes(m.id))b.workers.push(m.id)});k--;n++}}
   if(n)chron(`${n} recrue${n>1?'s':''} des autres villes rejoi${n>1?'gnent':'nt'} la garnison royale à ${cityName(at.i)}.`,'sword')}
 /* ---- Palais du Conseil : des membres qui votent, des édits qui durent ---- */
 const EDL=12,edMax=s=>s>=4?3:s>=2?2:1;
@@ -6486,7 +6496,7 @@ const gSeg=(P,cur,a)=>`<div class="kgseg">${Object.entries(P).map(([k,q])=>GV(`$
 const OFFX={
  monnaie(){const M=mintCfg(),wk=(M.wk||[]).reduce((a,n)=>a+n,0);return`<div class="kgseg">${GV('mint:on',M.on?'Convois automatiques : oui':'Convois automatiques : non',true,M.on?'on':'')}</div>${M.on?gSeg(MPR,M.pr,'mint:pr')+`<p class="names">${MPR[M.pr][1]}.</p><div class="need" style="align-items:center"><span>Réserve que chaque ville garde</span><span>${GV('mint:kp:-1','−',M.keep>3)}<b>${M.keep} jours</b> ${GV('mint:kp:1','+',M.keep<15)}</span></div><p>${(M.log||[]).length?`<b>Ce matin :</b> ${M.log.slice(0,6).map(o=>`${o.n} ${rn(o.r)} ${deN(cityName(o.a))} vers ${cityName(o.b)}`).join(', ')}${M.log.length>6?`, et ${M.log.length-6} autres`:''}.`:realmCities().filter(c=>cityRef(c.i)).length<2?'Il faut au moins deux villes bâties.':'Nos villes sont à l’équilibre : aucun convoi n’était utile ce matin.'} <span class="names">${wk} denrées déplacées en une semaine.</span></p>`+
    ((M.miss||[]).length?`<p class="names" style="color:#e8a070">Personne n’en a assez pour partager :</p>${M.miss.map(q=>{const t=makerOf(q.r,q.i);return`<div class="xctr"><span>${ic(RM[q.r][1])}</span><span><b>${cityName(q.i)}</b> manque de ${q.food?'vivres':rn(q.r)}${t?`<br><small>à bâtir : ${DEF[t].name.toLowerCase()}</small>`:''}</span><span>${t?KB(`ord:${t}:${q.i}`,'Bâtir',!kMiss(t).length||kLoc(q.i).some(b=>b.type===t)):''}</span></div>`}).join('')}`:''):''}`},
- arsenal(){const at=rbAt('r_arsenal'),b=at.b,n=(b.workers||[]).length,w=b.want||0,mx=wmax(b),o=cityObj(at.i),id=o.villagers.filter(v=>!v.job&&v.age>=14&&v.age<50&&!v.noble&&!v.sick).length;return`<div class="need"><span>Garnison royale</span><span class="px">${n} / ${mx} soldats</span></div><div class="bar"><i style="width:${n/mx*100}%;background:#c0533a"></i></div><div>${GV('ars:'+Math.min(mx,w+5),'Recruter 5',w<mx)}${GV('ars:'+mx,'Recruter les '+mx,w<mx,'go')}${GV('ars:'+Math.max(0,w-5),'Libérer 5',w>0)}</div><p class="names">${w>n?`${w-n} place${w-n>1?'s':''} à prendre ; ${id} habitant${id>1?'s':''} sans emploi à ${cityName(at.i)}. Les colons viendront aussi pour ces postes.`:'La garnison est au complet.'} Solde : ${minOf('arsenal')?'1 or pour 2 soldats':'1 or par soldat'} et par jour.</p>${realmCities().filter(c=>cityRef(c.i)).length>1?GV('lev',G.world.arsL?'Conscription dans les autres villes : oui':'Conscription dans les autres villes : non',!!minOf('arsenal'),G.world.arsL?'on':'','Chaque jour, des sans-emploi des autres villes rejoignent la garnison'):''}`},
+ arsenal(){const at=rbAt('r_arsenal'),b=at.b,n=(b.workers||[]).length,w=b.want||0,mx=wmax(b),o=cityObj(at.i),id=o.villagers.filter(v=>!v.job&&!v.gar&&v.age>=14&&v.age<50&&!v.noble&&!v.sick).length;return`<div class="need"><span>Garnison royale</span><span class="px">${n} / ${mx} soldats</span></div><div class="bar"><i style="width:${n/mx*100}%;background:#c0533a"></i></div><div>${GV('ars:'+Math.min(mx,w+5),'Recruter 5',w<mx)}${GV('ars:'+mx,'Recruter les '+mx,w<mx,'go')}${GV('ars:'+Math.max(0,w-5),'Libérer 5',w>0)}</div><p class="names">${w>n?`${w-n} place${w-n>1?'s':''} à prendre ; ${id} habitant${id>1?'s':''} sans emploi à ${cityName(at.i)}. Les colons viendront aussi pour ces postes.`:'La garnison est au complet.'} Solde : ${minOf('arsenal')?'1 or pour 2 soldats':'1 or par soldat'} et par jour.</p>${realmCities().filter(c=>cityRef(c.i)).length>1?GV('lev',G.world.arsL?'Conscription dans les autres villes : oui':'Conscription dans les autres villes : non',!!minOf('arsenal'),G.world.arsL?'on':'','Chaque jour, des sans-emploi des autres villes rejoignent la garnison'):''}`},
  univ(){const k=G.world.res2,T=k&&TECH[k],pr=T?Math.min(100,Math.floor((G.tprog&&G.tprog[k]||0)/T.c*100)):0;return T?`<div class="need"><span>Seconde chaire : <b>${T.n}</b></span><span class="px">${pr} %</span></div><div class="bar"><i style="width:${pr}%;background:#7aa8d8"></i></div>${GV('ch','Changer de sujet')}`:'<p class="names">La seconde chaire commencera dès qu’un érudit étudie.</p>'},
  biblio(){return gSeg(Object.fromEntries(Object.entries(TDOM).map(([k,d])=>[k,[d[0],'']])),bibDom(),'bib')+`<p class="names">Recherche en cours : ${G.res?`${TECH[G.res].n} (${TDOM[tDom(G.res)][0].toLowerCase()})${tDom(G.res)===bibDom()?', accélérée':''}`:'aucune'}.</p>`},
  hotel(){return gSeg(HDP,hdPol(),'hd')+`<p class="names">${HDP[hdPol()][1]}. Malades : ${realmCities().map(c=>`${cityName(c.i)} ${realmInfo(c).sick||0}`).join(', ')}.</p>`},
@@ -6728,7 +6738,7 @@ function terrCost(i){const n=Math.max(1,terrN()),h=G.world.home,d=h!=null&&i!=nu
 const terrJoin=i=>Math.max(0,r5(terrCost(i).gold*.5));
 function terrPay(c){const g=terrJoin(c.i),p=Math.min(Math.floor(G.gold),g);if(!g)return;G.gold-=p;led('terres',-p);if(p<g){c.hap=Math.max(20,(c.hap??55)-Math.round(20*(1-p/g)));toast(`Le trésor ne couvre pas les ${g} or d’administration de ${c.n} : ses habitants grondent.`,1)}else toast(`Administration de ${c.n} : ${g} or.`)}
 const SRCK=[['p','pop','Colons'],['wood','wood','Bois'],['planks','planks','Planches'],['food','food','Vivres']];
-const colAd=o=>o.villagers.filter(v=>v.age>=16&&!v.noble&&!v.leaving&&!v.sick&&!v.merc&&!v.away&&!v.army&&!v.reinf&&!(o===G?isSoldier(v):(o.buildings.find(b=>b.id===v.job)||{}).type==='barracks'));
+const colAd=o=>o.villagers.filter(v=>v.age>=16&&!v.noble&&!v.leaving&&!v.sick&&!v.merc&&!v.away&&!v.army&&!v.reinf&&!v.gar&&!(o===G?isSoldier(v):(o.buildings.find(b=>b.id===v.job)||{}).type==='barracks'));
 const srcHas=(i,k)=>{const o=cityObj(i);if(!o)return 0;return k==='p'?colAd(o).length:k==='food'?Math.floor(FOOD.reduce((a,r)=>a+cvStock(i,r),0)):cvStock(i,k)};
 /* sans choix de votre part : la plus proche qui a de quoi, en laissant une marge à la ville qui donne */
 function srcOf(k,n,to){const v=(KG.src||{})[k],L=realmCities().filter(c=>cityRef(c.i));if(v!=null&&v>=0&&L.some(c=>c.i===v))return v;const M=k==='p'?1.8:1.3,S=L.map(c=>[c.i,srcHas(c.i,k),wDist(c.i,to)]).sort((a,b)=>a[2]-b[2]||b[1]-a[1]);const r=S.find(q=>q[1]>=n*M)||S.find(q=>q[1]>=n)||S.slice().sort((a,b)=>b[1]-a[1])[0];return r?r[0]:curCell()}
@@ -6970,7 +6980,7 @@ const ATK={
  fracas:[[.32,[-1.8,7, 2.4,0, -3.4,0, -1.8,18, 128, 1.4,14, -.6]],[.42,[3,6, 6,0, -4,0, 8.4,8.4, -14, 4.6,8, .9]],[.62,[3,5.9, 6,0, -4,0, 7.6,5.6, -40, 3.6,7, .9]]]};
 const lrp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),eas=t=>t*t*(3-2*t);
 /* renvoie la pose, et la rotation du corps pour les chutes */
-function rigPose(p,q,w){const g=wGrd(w),r=q/8;
+function rigPose(p,q,w){const g=wGrd(w),r=q/8;if(WDP[p])return WDP[p](r,q,w);
   if(p==='idle')return[lrp(g,[g[0]+.25,g[1]-.35,g[2],0,g[4],0,g[6],g[7]-.4,g[8]+3,g[9],g[10]-.4,0],.5+.5*Math.sin(r*6.283)),0];
   if(p==='repos'){const s=.5+.5*Math.sin(r*6.283);return[[0,7.2-s*.2,1.8,0,-1.8,0,2.6,7.6,w==='epee'||w==='masse'||w==='hache'?-62:86,-2.4,7.2,0],0]}
   if(p==='walk'||p==='run'){const a=r*6.283,R=p==='run'?5:3.1,s=Math.sin(a),c=Math.cos(a),up=w==='lance'||w==='pique'?84:w==='arc'||w==='arbalete'?80:58;return[[p==='run'?2.4:.7,7+Math.abs(c)*.7,R*s,Math.max(0,c)*2.1,-R*s,Math.max(0,-c)*2.1,(up>70?1.8:2.8)-s*1.2,8.6,p==='run'?up-26:up,3.6+s*.9,9,.2],0]}
@@ -6998,7 +7008,7 @@ function rigImg(S,p,q,bk){const key=S.k+'|'+p+q+(bk?'b':'');let im=RGC.get(key);
   const ln=(X0,Y0,X1,Y1,w,col,raw)=>{const[a,b]=raw?[X0,Y0]:T(X0,Y0),[c,d]=raw?[X1,Y1]:T(X1,Y1),n=Math.max(1,Math.ceil(Math.hypot(c-a,d-b)*1.3));x.fillStyle=col;for(let i=0;i<=n;i++)x.fillRect(Math.round(a+(c-a)*i/n-w/2),Math.round(b+(d-b)*i/n-w/2),w,w)};
   const disc=(X,Y,r,col)=>{const[a,b]=T(X,Y);x.fillStyle=col;for(let j=-Math.ceil(r);j<=r;j++)for(let i=-Math.ceil(r);i<=r;i++)if(i*i+j*j<=r*r+.3)x.fillRect(Math.round(a+i),Math.round(b+j),1,1)};
   const[le,hp,fRx,fRy,fLx,fLy,hRx,hRy,wa,hLx,hLy,hd]=K,st=CST[S.cu]||CST.europe,arm=S.ar,sk=S.skin,steel='#b9c0c8',dk='#6d747d',col=S.col,cd=sh(col,.72),cl=sh(col,1.18),tr=S.tr,LX=le,SY=hp+5.4,HX=le*1.25+hd*.5,HY=SY+3.6;
-  const leg=(fx,fy,c1,c2)=>{const kx=(fx)/2+1.1+Math.abs(fy)*.4,ky=(hp+fy)/2+.6;ln(0,hp,kx,ky,2,c1);ln(kx,ky,fx,fy+1,2,c1);ln(fx,fy+.6,fx+1.4,fy+.6,1,c2);if(arm>=3)ln(kx,ky,fx,fy+1.4,1,steel)};
+  const leg=(fx,fy,c1,c2)=>{const kx=(fx)/2+1.1+Math.abs(fy)*.4,ky=(hp+fy)/2+.6+(hp<2.6?2.7:0);ln(0,hp,kx,ky,2,c1);ln(kx,ky,fx,fy+1,2,c1);ln(fx,fy+.6,fx+1.4,fy+.6,1,c2);if(arm>=3)ln(kx,ky,fx,fy+1.4,1,steel)};
   const armL=(X,Y,c1,far)=>{const s0=far?-.6:.4,ex=(LX+s0+X)/2-(far?.3:.8),ey=(SY-1+Y)/2-1.1;ln(LX+s0,SY-1,ex,ey,2,c1);ln(ex,ey,X,Y,far?1:2,c1);disc(X,Y,.6,sk)};
   const lc=st.to==='nu'?sk:arm>=2?'#565c64':S.cu==='arabe'?'#d8ccb0':'#4a3828',bt=st.to==='nu'?'#5a3a22':'#2e2018';
   /* cheval, sous le cavalier */
@@ -7008,7 +7018,8 @@ function rigImg(S,p,q,bk){const key=S.k+'|'+p+q+(bk?'b':'');let im=RGC.get(key);
     if(S.cap){hl(-7,9.6,7,10,5,col);hl(-7,7.6,7,8,1,tr);hl(-7,12.4,6.6,12.8,1,cl)}else{hl(-3,13.4,2,13.6,3,col);hl(-3,12,2,12.2,1,tr)}
     gl(-6,3.7,0,hc);gl(7,2.1,1,hc);hl(7,13.4,11.4,18.4,4,S.cap?col:hc);hl(11.4,18.4,15.6,16.6,3,hc);hl(6,15.6,10.4,20.4,1,sh(hc,.42));hl(10.6,20.6,10.6,21.6,1,hc);{const E=H(13,18.2);px(E[0],E[1],1,1,'#120c08')}hl(12,16.4,2,14,1,'#3a2414')}
   const wpn=()=>{const a=wa*Math.PI/180,cx=Math.cos(a),sy=Math.sin(a),at=(d,o=0)=>[hRx+cx*d-sy*o,hRy+sy*d+cx*o],L=(d0,d1,w,c0,o=0)=>{const A=at(d0,o),B=at(d1,o);ln(A[0],A[1],B[0],B[1],w,c0)};
-    if(S.w==='epee'){const L1=S.st?10:9;if(st.cv){const n=6;for(let i=0;i<n;i++){const A=at(1+i*L1/n,-Math.sin(i/n*2.4)*st.cv*1.6),B=at(1+(i+1)*L1/n,-Math.sin((i+1)/n*2.4)*st.cv*1.6);ln(A[0],A[1],B[0],B[1],1.6,i<n-1?'#dfe4ea':'#f6f8fa')}}else{L(1,L1,2,S.st?'#dfe6ee':'#c2c8d0');L(1,L1+1,1,'#f4f7fa',.4)}L(-1.6,0,1,'#5a3a1e');const A=at(1,-1.8),B=at(1,1.8);ln(A[0],A[1],B[0],B[1],1,'#d8b050')}
+    if(S.w==='baton'){L(-8.6,2.4,1,'#8a6238');const A=at(2.6,-1.6),B=at(2.6,1.6);ln(A[0],A[1],B[0],B[1],1.4,'#a87a48')}
+    else if(S.w==='epee'){const L1=S.st?10:9;if(st.cv){const n=6;for(let i=0;i<n;i++){const A=at(1+i*L1/n,-Math.sin(i/n*2.4)*st.cv*1.6),B=at(1+(i+1)*L1/n,-Math.sin((i+1)/n*2.4)*st.cv*1.6);ln(A[0],A[1],B[0],B[1],1.6,i<n-1?'#dfe4ea':'#f6f8fa')}}else{L(1,L1,2,S.st?'#dfe6ee':'#c2c8d0');L(1,L1+1,1,'#f4f7fa',.4)}L(-1.6,0,1,'#5a3a1e');const A=at(1,-1.8),B=at(1,1.8);ln(A[0],A[1],B[0],B[1],1,'#d8b050')}
     else if(S.w==='lance'){L(-8,11,1,'#8a6238');L(11,14,2,'#dfe4ea');L(14,15.4,1,'#f6f8fa');if(S.ban2){const A=at(10,0);px(T(A[0],A[1])[0]-3,T(A[0],A[1])[1],3,2,col)}}
     else if(S.w==='pique'){L(-9,14,1,'#7a5530');L(13,18,1,'#e6eaee');const A=at(12.4,-2.4),B=at(12.4,1.6);ln(A[0],A[1],B[0],B[1],2,'#c2c8d0');const C=at(14,-2.8),D=at(11,-2.8);ln(C[0],C[1],D[0],D[1],1,'#eef1f4')}
     else if(S.w==='masse'){L(-1.5,6.5,1,'#6a4a2a');const A=at(7.6);disc(A[0],A[1],1.7,'#9aa2ac');const B=at(8.4,.6);disc(B[0],B[1],.6,'#e2e6ea')}
@@ -7023,7 +7034,9 @@ function rigImg(S,p,q,bk){const key=S.k+'|'+p+q+(bk?'b':'');let im=RGC.get(key);
     else if(f==='ovale'){for(let j=-7;j<=7;j++){const w=Math.round(3.2*Math.sqrt(Math.max(0,1-j*j/56)));px(a-w,b+j,w*2+1,1,(j%4===0||j%4===-0)&&!back?c2:back?c1:'#e8dcc0')}if(!back){px(a,b-7,1,15,'#3a2a1e');px(a-1,b-2,3,4,c1)}}
     else{const r=4;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const d=i*i+j*j;if(d<=r*r+1)px(a+i,b+j,1,1,d>=r*r-4?c2:i*j>0&&!back?cl:c1)}if(!back){px(a-1,b-1,2,2,'#d8dce0')}}
     if(S.bro)px(a-2,b-3,1,5,'#1e140c')};
-  const front=!bk;
+  const front=!bk,BD=S.bd||'',bnd=(k,X0,Y0,X1,Y1,w)=>{const m=BD.includes(k.toUpperCase());if(!m&&!BD.includes(k))return;ln(X0,Y0,X1,Y1,w,'#f2ecdc');if(m){const[a,b]=T((X0+X1)/2+.3,(Y0+Y1)/2);px(a,b,1,1,'#b0261c')}};
+  if(p==='lit'&&!S.car){px(RGX-23,RGY-1,25,2,'#7a6242');px(RGX-23,RGY,25,1,'#5c4830');px(RGX-23,RGY-3,5,2,'#e2d8c2')}else if(hp<2.6&&p!=='leve'){px(RGX-5,RGY-1,12,2,'#7a6242');px(RGX-5,RGY,12,1,'#5c4830')}
+  if(S.dos&&front){disc(LX-2.7,SY-3.2,3.2,sh(col,.62));disc(LX-3,SY-3.2,2.2,col);disc(LX-3.2,SY-3.2,.6,'#d8dce0')}
   /* ordre : ce qui est loin d’abord */
   if(!front){if(S.w==='arc')bow();else if(!S.cav)wpn();shield(1)}
   if(S.cav){ln(-.5,hp,1.6,hp-4,2,lc);ln(1.6,hp-4,2.4,hp-6,1,bt)}else{leg(fLx,fLy,sh(lc,.75),bt)}
@@ -7035,7 +7048,7 @@ function rigImg(S,p,q,bk){const key=S.k+'|'+p+q+(bk?'b':'');let im=RGC.get(key);
     else{ln(0,hp+.2,LX*.75,hp+3.9,4,col);ln(.2,hp+.2,LX*.8,hp+4.2,1,tr);if(st.to==='lame')for(let j=0;j<3;j++)ln(-2.2,hp+1+j*1.5,2.2,hp+1+j*1.5,1,sh(col,.62));if(st.to==='coton')for(const i of[-1.6,0,1.6])ln(i,hp,LX*.7+i,SY-.6,1,sh(col,.84));
       if(!S.cav){ln(-2,hp-.9,2,hp-.9,st.to==='robe'?4:3,cd);ln(-2.4,hp-2,2.4,hp-2,1,tr)}
       if(arm>=2){ln(LX-2.4,SY,LX+2.4,SY,2,arm>=3?'#d3d9df':'#a4abb3')}}
-    ln(-2.2,hp+.2,2.2,hp+.2,1,'#3a2616')}
+    ln(-2.2,hp+.2,2.2,hp+.2,1,'#3a2616');bnd('o',LX*.4-2.4,hp+2,LX*.7+2.4,hp+3.6,1.6);if(S.hip&&front){ln(-1.6,hp+.6,-5.2,Math.max(.4,hp-3.4),1,'#4a3220');ln(-1.4,hp+1,-.2,hp+2,1,'#d8b050')}}
   /* tête */
   {disc(HX,HY,2.1,bk?(S.hair||'#3a2a20'):sk);const hm=S.nh?'non':arm>=1||st.hm==='turban'||st.hm==='capuche'?st.hm:'non';
     if(!bk){const E=T(HX+1.2,HY+.3);px(E[0],E[1],1,1,'#1c120c')}
@@ -7046,9 +7059,13 @@ function rigImg(S,p,q,bk){const key=S.k+'|'+p+q+(bk?'b':'');let im=RGC.get(key);
     else if(hm==='plume'){ln(HX-1.8,HY+1.7,HX+1.8,HY+1.7,1,col);for(const i of S.of?[-2,-1,0,1,2]:[-1,0,1])ln(HX+i*.7,HY+2.2,HX+i*1.7,HY+5.2-Math.abs(i)*.6,1,i%2?tr:'#f2ece0')}
     else if(hm==='calotte'){disc(HX,HY+1.4,2.1,arm>=2?steel:col);ln(HX-2.2,HY+1,HX+2.2,HY+1,1,tr);if(S.of)ln(HX,HY+3.4,HX,HY+5.4,1,'#e8c040')}
     else if(hm==='capuche'){ln(HX-1.6,HY+1.9,HX+1.2,HY+2.2,2,'#4a3626');ln(HX-2,HY+1.8,HX-2,HY-1.4,2,'#4a3626')}
-    if(S.fem&&!bk)ln(HX-2,HY+.4,HX-2.4,HY-2,1,S.hair)}
+    if(S.fem&&!bk)ln(HX-2,HY+.4,HX-2.4,HY-2,1,S.hair);bnd('t',HX-1.9,HY+1.3,HX+1.9,HY+1.5,1.5);if(!bk&&BD.includes('b')){ln(HX-1.8,HY+1.6,HX+1.8,HY+.2,1,'#1c120c')}}
   if(front){if(S.w==='arc'){armL(hRx,hRy,st.to==='nu'?sk:col);bow()}else{if(S.w==='pique'||S.w==='fourche'||p==='fracas'&&!S.sh)armL(hLx,hLy,st.to==='nu'?sk:col);if(!(S.w==='cheval'&&p==='couche'))wpn();armL(hRx,hRy,st.to==='nu'?sk:arm>=3?steel:arm>=2?'#9097a0':col);if(S.w==='cheval'&&p==='couche')wpn();shield(0)}}else{if(S.w==='arc')armL(hRx,hRy,col);else armL(hLx,hLy,st.to==='nu'?sk:col);if(S.w==='arc'){ln(LX-1.8,SY,LX+.6,SY-5,2,'#6a4426');ln(LX-2,SY+1.4,LX-1,SY+.6,1,'#e8e0d0')}else if(S.of)ln(LX-1.4,SY,-1.8,hp-1,4,cd)}
-  if(S.of&&front)ln(LX-2.2,SY-.4,-3,hp-1.6,2,cd);
+  if(BD){if(!S.cav){bnd('r',fRx/2+1.1,(hp+fRy)/2+(hp<2.6?3.6:1.4),(fRx+fRx/2+1.1)/2,(fRy+1+(hp+fRy)/2+.6)/2+(hp<2.6?1.6:0),2);bnd('l',fLx/2+1.1,(hp+fLy)/2+(hp<2.6?3.6:1.4),(fLx+fLx/2+1.1)/2,(fLy+1+(hp+fLy)/2+.6)/2+(hp<2.6?1.6:0),2)}
+    if(front){bnd('d',(LX+hRx)/2-.2,(SY-1+hRy)/2-.8,hRx*.85+LX*.1,hRy*.85+SY*.12,1.8);bnd('g',(LX+hLx)/2,(SY-1+hLy)/2-.8,hLx*.85+LX*.1,hLy*.85+SY*.12,1.6);if((BD.includes('G')||BD.includes('D'))&&WDP[p]&&p!=='lit'){const X=BD.includes('G')?hLx:hRx,Y=BD.includes('G')?hLy:hRy;ln(LX-1.4,SY+.4,X,Y,1,'#f2ecdc')}}}
+  if(S.cov){const cc='#7c5a3e',c2='#5e422c',c3='#a07a54';if(p==='lit'){const br=q%8<4?1:0;px(RGX-13,RGY-4-br,13,4+br,cc);px(RGX-13,RGY-4-br,13,1,c3);px(RGX-13,RGY-3-br,1,3+br,'#e2d8c2');px(RGX-6,RGY-3,1,3,c2)}
+    else{for(let j=0;j<=6;j++){const t=j/6,X=LX*(1-t)-t*1.2,Y=SY+.6-(SY+.6-Math.max(.2,hp-2.6))*t;ln(X-2.6-t*1.4,Y,X+.4-t*.8,Y,1.6,j%3===2?c2:cc)}ln(LX-2.4,SY+.7,LX+2,SY+.5,1.4,c3)}}
+  if(S.of&&front&&!S.cov)ln(LX-2.2,SY-.4,-3,hp-1.6,2,cd);
   if(S.sang){const[a,b]=T(LX*.5+.6,hp+3);px(a,b,2,1,'#a8281e');px(a+1,b+1,1,2,'#8a1e16')}
   /* contour sombre : on lit la silhouette sur n’importe quel sol */
   {const I=x.getImageData(0,0,RGW,RGH),D=I.data,W0=RGW,o=new Uint8Array(W0*RGH);for(let i=0;i<o.length;i++)o[i]=D[i*4+3]>0?1:0;for(let y=1;y<RGH-1;y++)for(let X=1;X<W0-1;X++){const i=y*W0+X;if(o[i])continue;if(o[i-1]||o[i+1]||o[i-W0]||o[i+W0]){D[i*4]=26;D[i*4+1]=18;D[i*4+2]=12;D[i*4+3]=215}}x.putImageData(I,0,0)}
@@ -7209,21 +7226,22 @@ const HORSE=['#6a4426','#3a2a1e','#8a6a48','#b9b2a6','#54341e'];
 function warSpec(u){const c=u.cb,w=c?c.w:wpOf(u),ar=c?c.ar:arOf(u),foe=!!u.k,sh0=WPN[w].sh&&(!c||c.shd>0)?1:0;let cu,col,tr;
   if(foe){const fb=G.fb;cu=u.rv?u.cu||(fb&&fb.siege&&SIEGE?G.cult:0)||(G.siegeMap?G.cult:G.world&&G.world.rival&&G.world.rival.cult)||'europe':'brig';col=u.rv?(u.kc||(fb&&fb.col&&u.fb?fb.col:'#3a5a9e')):['#6a4a2a','#5a4a3a','#4a4a32'][u.id%3];tr=u.rv?'#eef0f4':'#8a6a3a'}
   else{cu=isSoldier(u)?(SIEGE?SIEGE.cult:G.cult)||'europe':'civ';col=u.merc?'#5a6a3a':cu==='civ'?SHIRT[jobType(u)]||'#8a7a5a':'#a8322a';tr=u.merc?'#c8b070':'#e8c063'}
-  const cp=!foe&&getB(u.job),of=foe?u.ban?1:0:u.rank==='ser'||cp&&cp.capt===u.id?1:0,skn=foe?(cu==='bantou'||cu==='ouest'?'#7a4a2c':cu==='arabe'?'#c08a5a':'#d8a880'):skinOf(u),hair=u.hair||'#3a2a20',cav=u.cav&&(foe||!u.sick)?1:0,bro=sh0&&c&&c.shd<45?1:0,sang=(u.hp??999)<(foe?u.max:hpMax(u))*.55?1:0,hc=HORSE[u.id%5],st=u.steel||of?1:0,fem=u.male===false?1:0;
-  const nh=!foe&&u.hd===0&&isSoldier(u)?1:0;return{nh,w,cu,col,tr,ar,sh:sh0,of,skin:skn,hair,cav,cap:cav&&(ar>=2||foe&&u.rv)?1:0,bro,sang,hc,st,fem,k:[w,cu,col,ar,sh0,of,skn,hair,cav,bro,sang,cav?hc:'',st,fem,nh].join('_')}}
-const warOn=u=>{if(u.k)return u.k!=='wolf'&&!u.ram;if(u.inside||u.age<14)return false;if(u.cb&&clock()-u.cb.at<.006&&(u.foe||u.fbat))return true;return isSoldier(u)&&!u.sick&&!u.carry&&!u.noble&&(u.armed||u.merc||u.sg||u.fbat)};
-function warPose(u){const c=u.cb,A=c&&c.ac,q8=v=>((v%8)+8|0)%8;const hot=u.fbat||u.fb||u.foe||u.tgt||G.alarm;
+  const cp=!foe&&getB(u.job),of=foe?u.ban?1:0:u.rank==='ser'||cp&&cp.capt===u.id?1:0;let skn=foe?(cu==='bantou'||cu==='ouest'?'#7a4a2c':cu==='arabe'?'#c08a5a':'#d8a880'):skinOf(u);const hair=u.hair||'#3a2a20',cav=u.cav&&(foe||!u.sick&&!u.brd&&u.act!=='bivou'&&u.act!=='leve')?1:0,bro=sh0&&c&&c.shd<45?1:0,sang=(u.hp??999)<(foe?u.max:hpMax(u))*.55?1:0,hc=HORSE[u.id%5],st=u.steel||of?1:0,fem=u.male===false?1:0;
+  const calm=!foe&&!u.fbat&&!u.foe,bd=calm?wdBand(u):'',nh=!foe&&isSoldier(u)&&(u.hd===0||/t/i.test(bd))?1:0;if(!foe&&u.sick)skn=mixHex(skn,u.dis==='peste'?'#8f927c':u.dis?'#b4c890':'#dccfc0',u.dis?.5:.28);return{nh,bd,w,cu,col,tr,ar,sh:sh0,of,skin:skn,hair,cav,cap:cav&&(ar>=2||foe&&u.rv)?1:0,bro,sang,hc,st,fem,k:[w,cu,col,ar,sh0,of,skn,hair,cav,bro,sang,cav?hc:'',st,fem,nh,bd].join('_')}}
+const warOn=u=>{if(u.k)return u.k!=='wolf'&&!u.ram;if(u.inside||u.age<14)return false;if(u.cb&&clock()-u.cb.at<.006&&(u.foe||u.fbat))return true;return isSoldier(u)&&!u.noble};
+function warPose(u){if(!u.k&&u.sick)return wdPose(u);const c=u.cb,A=c&&c.ac,q8=v=>((v%8)+8|0)%8;const hot=u.fbat||u.fb||u.foe||u.tgt||G.alarm;
   if(A){const r=clamp(A.t/A.d,0,1),q=Math.min(8,Math.round(r*8));if(A.k==='att'){const f=A.t<A.w?A.t/A.w*.42:.42+(A.t-A.w)/Math.max(.01,A.d-A.w)*.58;if(A.sh&&c.w==='arbalete')return A.t<A.w+.2?['idle',4]:['arme',Math.min(8,Math.round((A.t-A.w-.2)/Math.max(.01,A.d-A.w-.2)*8))];if(A.sh)return['tir',Math.min(8,Math.round((A.t<A.w?A.t/A.w*.78:.78+(A.t-A.w)/(A.d-A.w)*.22)*8))];return[A.an==='couche'?'couche':A.an,A.an==='couche'?q8(c.wk):Math.min(8,Math.round(f*10)/10*8)]}
     if(A.k==='dwn')return A.t<.4?['fall',Math.round(A.t/.4*8)]:['down',0];return[A.k==='rise'?'rise':A.k,q]}
   if(c&&hot&&c.mt>0){const w=q8(c.wk*1.6);return c.flee?['flee',w]:u.cav&&c.run>.3?['couche',w]:c.run>.25?['run',w]:['walk',w]}
-  if(!u.k){const a=u.act;if(u.path)return['walk',q8(u.walk*11)];if(a==='cheer')return['cheer',q8(animT*7+u.id)];if(a==='drill'){const t=(animT*.9)%1;return[c&&WPN[c.w].a[0]||'taille',Math.min(8,t*9|0)]}if(a==='spar'){const t=(animT*.8+(u.id%2)*.5)%1;return t<.5?['taille',Math.min(8,t*17|0)]:['par',Math.min(8,(t-.5)*17|0)]}if(a==='shootd')return['tir',Math.min(8,((animT*.55+u.id*.37)%1)*9|0)];if(a==='command')return['cheer',q8(animT*5)]}
+  if(!u.k){const a=u.act;if(a==='portar'||u.brd&&(vById(u.brd)||{}).act==='porte')return[a==='portar'?'portar':'portav',u.path||a==='portar'?q8(u.walk*9):0];if(u.path)return injMax(u,'jambe')>=2||permHas(u,'jambe')?['boite',q8(u.walk*9)]:['walk',q8(u.walk*11)];if(a==='leve')return['leve',clamp(Math.round((1-u.timer/2.4)*8),0,8)];if(a==='bivou')return['assis',q8(animT*2+u.id)];if(a==='cheer')return['cheer',q8(animT*7+u.id)];if(a==='drill'){const t=(animT*.9)%1;return[c&&WPN[c.w].a[0]||'taille',Math.min(8,t*9|0)]}if(a==='spar'){const t=(animT*.8+(u.id%2)*.5)%1;return t<.5?['taille',Math.min(8,t*17|0)]:['par',Math.min(8,(t-.5)*17|0)]}if(a==='shootd')return['tir',Math.min(8,((animT*.55+u.id*.37)%1)*9|0)];if(a==='command')return['cheer',q8(animT*5)]}
   else if(u.mv&&!(c&&u.fb))return[u.st==='flee'?'flee':u.st==='march'?'walk':'run',q8(animT*9+u.id)];else if(u.atk&&!c)return['fracas',q8(animT*9)];
   return[hot?'idle':'repos',q8(animT*(hot?5:2.4)+u.id*1.7)]}
-function drawWar(c,u){if(u.hid)return;const[sx,sy]=P(u.x+(u.k&&!u.cb?u.ox||0:0),u.y+(u.k&&!u.cb?u.oy||0:0),BDK?elev(u.x,u.y):0),S=warSpec(u),[p,q]=warPose(u);let bk=0;if(u.cb&&(u.fbat||u.fb||u.foe||u.tgt)){const f=u.cb.fa,y=Math.cos(f)*SS+Math.sin(f)*CC;bk=y<-.35?1:0}
-  let s=cam.Z/ZREF*.86;if(s>.86&&s<1.2)s=1;else if(s>1.75&&s<2.3)s=2;const im=rigImg(S,p,Math.max(0,Math.min(8,Math.round(q))),bk),w=RGW*s,h=RGH*s,k=Math.max(1,Math.round(cam.Z/16));c.fillStyle='rgba(20,15,10,.28)';const sw=(S.cav?22:10)*s;c.fillRect(Math.round(sx-sw/2),Math.round(sy-1.5*s),Math.round(sw),Math.max(1,Math.round(3*s)));
-  c.imageSmoothingEnabled=s<.7;if(u.fx>0)c.drawImage(im,Math.round(sx-RGX*s),Math.round(sy-RGY*s),Math.round(w),Math.round(h));else{c.save();c.translate(Math.round(sx),0);c.scale(-1,1);c.drawImage(im,Math.round(-RGX*s),Math.round(sy-RGY*s),Math.round(w),Math.round(h));c.restore()}c.imageSmoothingEnabled=false;
-  const cp=!u.k&&getB(u.job);if(u.ban||cp&&cp.capt===u.id){/* le porte-enseigne */const f=u.fx>0?-1:1,X=Math.round(sx+f*5*s),wv=Math.sin(animT*4+u.id)*s;c.fillStyle='#3a2616';c.fillRect(X,Math.round(sy-31*s),Math.max(1,Math.round(1.2*s)),Math.round(30*s));for(let i=0;i<9;i++){c.fillStyle=i===4||i===3?S.tr:S.col;c.fillRect(Math.round(X+f*(i*1.2+1)*s),Math.round(sy-31*s+Math.sin(animT*5+i*.6)*s*.7),Math.ceil(1.3*s),Math.round(8*s))}void wv}
-  const mx=u.k?u.max:hpMax(u);if(u.hp!=null&&u.hp<mx)hpBar(c,sx,sy-(S.cav?30:22)*s-3,Math.max(0,u.hp)/mx,Math.max(1,k>1?k-1:1));if(!u.k&&sel&&sel.v===u){c.strokeStyle='#ffe28a';c.lineWidth=1;c.strokeRect(Math.round(sx-7*s)+.5,Math.round(sy-20*s)+.5,Math.round(14*s),Math.round(21*s))}}
+function drawWar(c,u){if(u.hid)return;const[sx,sy]=P(u.x+(u.k&&!u.cb?u.ox||0:0),u.y+(u.k&&!u.cb?u.oy||0:0),BDK?elev(u.x,u.y):0),S0=warSpec(u),[p,q]=warPose(u),wd=!u.k&&(u.sick||WDREST[p]||p==='portav'||p==='portar'),S=wd?wdSpec(S0,u,p):S0;let bk=0;if(u.cb&&(u.fbat||u.fb||u.foe||u.tgt)){const f=u.cb.fa,y=Math.cos(f)*SS+Math.sin(f)*CC;bk=y<-.35?1:0}
+  let s=cam.Z/ZREF*.86;if(s>.86&&s<1.2)s=1;else if(s>1.75&&s<2.3)s=2;const qi=Math.max(0,Math.min(8,Math.round(q)));if(wd&&u.br&&u.br.s&&wdStretch(c,u,S,qi)){if(sel&&sel.v===u){c.strokeStyle='#ffe28a';c.lineWidth=1;c.strokeRect(Math.round(sx-11*s)+.5,Math.round(sy-16*s)+.5,Math.round(22*s),Math.round(16*s))}return}const im=rigImg(S,p,qi,bk),w=RGW*s,h=RGH*s,k=Math.max(1,Math.round(cam.Z/16));c.fillStyle='rgba(20,15,10,.28)';const sw=(S.cav?22:p==='lit'?20:10)*s,lx=p==='lit'?8*s:0;c.fillRect(Math.round(sx-sw/2),Math.round(sy-1.5*s),Math.round(sw),Math.max(1,Math.round(3*s)));
+  c.imageSmoothingEnabled=s<.7;if(u.fx>0)c.drawImage(im,Math.round(sx-RGX*s+lx),Math.round(sy-RGY*s),Math.round(w),Math.round(h));else{c.save();c.translate(Math.round(sx),0);c.scale(-1,1);c.drawImage(im,Math.round(-RGX*s+lx),Math.round(sy-RGY*s),Math.round(w),Math.round(h));c.restore()}c.imageSmoothingEnabled=false;
+  if(wd&&u.sick)wdSigns(c,u,p,sx,sy,s);if(u.carry&&!u.k){const Q=RM[u.carry],f=u.fx>0?-1:1;if(Q){c.fillStyle='#1a120c';c.fillRect(Math.round(sx+(f>0?1:-7)*s),Math.round(sy-15*s),Math.round(6*s),Math.round(6*s));c.fillStyle=Q[2];c.fillRect(Math.round(sx+(f>0?2:-6)*s),Math.round(sy-14*s),Math.round(4*s),Math.round(4*s))}}
+  const cp=!u.k&&!u.sick&&!u.brd&&getB(u.job);if(u.ban||cp&&cp.capt===u.id){/* le porte-enseigne */const f=u.fx>0?-1:1,X=Math.round(sx+f*5*s),wv=Math.sin(animT*4+u.id)*s;c.fillStyle='#3a2616';c.fillRect(X,Math.round(sy-31*s),Math.max(1,Math.round(1.2*s)),Math.round(30*s));for(let i=0;i<9;i++){c.fillStyle=i===4||i===3?S.tr:S.col;c.fillRect(Math.round(X+f*(i*1.2+1)*s),Math.round(sy-31*s+Math.sin(animT*5+i*.6)*s*.7),Math.ceil(1.3*s),Math.round(8*s))}void wv}
+  const mx=u.k?u.max:hpMax(u);if(u.hp!=null&&u.hp<mx)hpBar(c,sx,sy-(S.cav?30:p==='lit'?10:WDREST[p]&&p!=='leve'?17:22)*s-3,Math.max(0,u.hp)/mx,Math.max(1,k>1?k-1:1));if(!u.k&&sel&&sel.v===u){c.strokeStyle='#ffe28a';c.lineWidth=1;c.strokeRect(Math.round(sx-7*s)+.5,Math.round(sy-20*s)+.5,Math.round(14*s),Math.round(21*s))}}
 /* au sol : morts et flèches plantées ; en l’air : traits, pierres et effets */
 function drawWarGround(c){if(cam.Z<9)return;const s=cam.Z/ZREF*.86;for(const g of GRD){const[x,y]=P(g.x,g.y,0);if(x<-9||x>W+9||y<-9||y>H+9)continue;const f=Math.cos(g.a)*CC-Math.sin(g.a)*SS>0?-1:1;seg(c,[x,y],[x+f*3*s,y-6*s],'#6a4a2a');c.fillStyle='#e8e0d0';c.fillRect(Math.round(x+f*3*s)-1,Math.round(y-7*s),Math.max(1,Math.round(1.6*s)),Math.max(1,Math.round(1.6*s)))}
   const fb=G.fb;if(!fb||!fb.cor)return;for(const o of fb.cor){const[x,y]=P(o.x,o.y,0);if(x<-40||x>W+40||y<-40||y>H+40)continue;const S={...o.s,cav:0,k:o.s.k+'x'},im=rigImg(S,o.t<.5?'fall':'down',o.t<.5?Math.min(8,Math.round(o.t*16)):0,0);if(o.t>.4){c.fillStyle='rgba(110,24,18,.45)';c.fillRect(Math.round(x-5*s),Math.round(y-1.4*s),Math.round(9*s),Math.max(1,Math.round(2.4*s)))}
@@ -8136,7 +8154,7 @@ function foeRout(f){const R=G.raid;if(!R||f.rv||f.st==='defend'||f.st==='host')r
 /* ---- chacun sa place : les corps se repoussent doucement ----
    combattants : libres sur le terrain praticable ; habitants : sans quitter leur case, pour ne pas troubler leur travail */
 const SPH=new Int32Array(N*N).fill(-1),SPU=[],SPT=[];let SEPA=0,SEPN=new Int32Array(4096),SEPR=new Float32Array(4096),SEPM=new Uint8Array(4096);
-const PINA={drill:1,spar:1,shootd:1,command:1,sleep:1};
+const PINA={porte:1,aterre:1,portar:1,genou:1,bivou:1,drill:1,spar:1,shootd:1,command:1,sleep:1};
 /* deux marcheurs qui se bloquent face à face : l’un se faufile un instant, sinon la bande resterait plantée */
 function sepSlip(u,dt){if(!u.path||u.atk){u.qT=0;return false}if(u.qG>0){u.qG-=dt;return true}u.qT=(u.qT||0)+dt;if(u.qT>.8){const d=Math.hypot(u.x-(u.qx??-9),u.y-(u.qy??-9));u.qx=u.x;u.qy=u.y;u.qT=0;if(d<.35){u.qG=1.1;return true}}return false}
 function sepAdd(u,r,m){const x=u.x|0,y=u.y|0;if(x<0||y<0||x>=N||y>=N)return;const t=y*N+x,k=SPU.length;if(k>=4096)return;SPU.push(u);SEPN[k]=SPH[t];SEPR[k]=r;SEPM[k]=m;if(SPH[t]<0)SPT.push(t);SPH[t]=k}
@@ -8226,7 +8244,7 @@ function rigURL(S,p,q,cx,cy,cw,ch){const k='r|'+S.k+'|'+p+q+'|'+cx+cw,o=PIC5.get
 /* grande silhouette de la fiche : cadrée au plus juste, agrandie par un nombre entier */
 function dollIm(S,mw,mh){const k='d|'+S.k;let o=PIC5.get(k);if(!o){const im=rigImg(S,'repos',0,0),I=im.getContext('2d').getImageData(0,0,im.width,im.height).data;let x0=99,x1=0,y0=99,y1=0;for(let y=0;y<im.height;y++)for(let x=0;x<im.width;x++)if(I[(y*im.width+x)*4+3]>60){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}const w=x1-x0+1,h=y1-y0+1,c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x0,y0,w,h,0,0,w,h);o={u:c.toDataURL(),w,h};PIC5.set(k,o)}const z=Math.max(1,Math.min(6,Math.floor(Math.min(mw/o.w,mh/o.h))));return`<img class="pxi" src="${o.u}" style="width:${o.w*z}px;height:${o.h*z}px" alt="">`}
 /* fiche visuelle : villageois de la carte ou homme d’une armée en campagne */
-function porSpec(u){if(u.id&&u.x!=null){const S=warSpec(u),so=isSoldier(u);const T={...S,cav:0,cap:0,sang:0,bro:0,sh:so?WPN[S.w].sh?1:0:0,w:so?S.w:'main'};if(u.noble)T.col='#6a3a8a';T.k='p'+[T.w,T.cu,T.col,T.ar,T.sh,T.of,T.skin,T.hair,T.st,T.fem,T.nh||0].join('_');return T}
+function porSpec(u){if(u.id&&u.x!=null){const S=warSpec(u),so=isSoldier(u);const T={...S,cav:0,cap:0,sang:0,bro:0,sh:so?WPN[S.w].sh?1:0:0,w:so?S.w:'main'};if(u.noble)T.col='#6a3a8a';T.k='p'+[T.w,T.cu,T.col,T.ar,T.sh,T.of,T.skin,T.hair,T.st,T.fem,T.nh||0,T.bd||''].join('_');return T}
   let h=0;for(const c of u.name||'?')h=(h*31+c.charCodeAt(0))>>>0;const w=u.civ?'main':u.cav?'epee':u.bow?u.xb?'arbalete':'arc':u.wp||(u.armed===0?'fourche':ARMT.mix[2][h%5]),K=CU().skin,ar=u.civ?0:u.armor?u.steel||u.rank==='ser'?3:2:1,T={w,cu:u.civ?'civ':G.cult||'europe',col:u.civ||'#a8322a',tr:'#e8c063',ar,sh:WPN[w].sh?1:0,of:u.of||u.rank==='ser'?1:0,skin:K[h%K.length],hair:['#3a2a20','#5a3a20','#8a6a3a','#2a2018','#7a7068'][h%5],cav:0,cap:0,bro:0,sang:0,hc:'',st:u.steel||u.of?1:0,fem:u.male===false?1:0};T.k='p'+[w,T.cu,T.col,ar,T.sh,T.of,T.skin,T.hair,T.st,T.fem].join('_');return T}
 const porIm=(u,w)=>`<img class="pxi" src="${rigURL(porSpec(u),'repos',0,30,29,20,20)}" style="width:${w}px;height:${w}px" alt="">`;
 
@@ -8269,7 +8287,7 @@ function act51(a){const[,k,x,y]=a.split(':'),v=sel&&sel.v;
   if(k==='sl')EQ.sl=EQ.sl===x?'':x;else if(k==='put'&&v){if(eqPut(v,x,+y)){toast(`${v.name.split(' ')[0]} prend : ${RKN[x].toLowerCase()} ${RKQ[+y]}.`);bubble(v,'shield')}}else if(k==='off'&&v)eqOff(v,x);
   else if(k==='rack'){EQ.it=null;select({rack:1})}else if(k==='it')EQ.it=EQ.it&&EQ.it.t===x&&EQ.it.q===+y?null:{t:x,q:+y};else if(k==='give'){const w=vById(+x);if(w&&EQ.it&&eqPut(w,EQ.it.t,EQ.it.q)){toast(`${w.name.split(' ')[0]} reçoit : ${RKN[EQ.it.t].toLowerCase()} ${RKQ[EQ.it.q]}.`);bubble(w,'shield')}}
   else if(k==='fgo'){G.fgo=x==='auto'?'':x;toast(x==='auto'?'Les armuriers suivent les besoins des casernes.':`Les armuriers forgent : ${RKN[x].toLowerCase()}.`)}
-  else if(k==='sq')sqOpen(+x);else if(k==='harm')openHier('arm');else if(k==='mv1'&&v){if(SQ.md==='move')sqMode('');else{SQ.s=new Set([v.id]);SQ.g=G;sqMode('move')}}else if(k==='rel1'&&v)sqFree([v]);
+  else if(k==='civ'&&v&&v.gar){garCiv(v);if(sel)renderInfo()}else if(k==='sq')sqOpen(+x);else if(k==='harm')openHier('arm');else if(k==='mv1'&&v){if(SQ.md==='move')sqMode('');else{SQ.s=new Set([v.id]);SQ.g=G;sqMode('move')}}else if(k==='rel1'&&v)sqFree([v]);
   else if(k==='cap'&&v){const b=getB(v.job);b.cpl=v.id;b.capt=v.id;if(v.rank==='ser')v.rank='';life(v,'Nommé'+(v.male?'':'e')+' capitaine');chron(`${v.name} prend le commandement de la caserne.`,'shield');toast(`${v.name} est capitaine.`)}
   else if(k==='ser'&&v){v.serL=1;v.rank='ser';life(v,'Nommé'+(v.male?'':'e')+' sergent');chron(`${v.name} est nommé${v.male?'':'e'} sergent${v.male?'':'e'}.`,'shield')}else if(k==='unser'&&v){v.serL=-1;v.rank='';remember(v,'grade','A perdu son grade',-6,4)}}
 /* ================= v0.51 : bandeau de troupe, ordres de déplacement ================= */
@@ -8279,11 +8297,11 @@ const sqSel=()=>SQ.g!==G?[]:G.villagers.filter(v=>SQ.s.has(v.id)&&isSoldier(v)&&
 function sqPick(L){if(SQ.g!==G||!SQ.s.size)return L;const F=L.filter(v=>SQ.s.has(v.id));return F.length?F:L}
 const sqCls=v=>v.cav?'c':isArcher(v)?'a':'i';
 const sqOK=()=>G&&G.founded&&!G.fb&&!G.siegeMap&&!SIEGE&&!isOut()&&$('world').hidden;
-function sqOpen(bk){if(!$('world').hidden)worldView(false);if(SQ.g!==G){SQ.s=new Set();SQ.g=G}SQ.on=1;SQ.bk=bk||0;SQ.f='all';if(!sqAll().length){SQ.on=0;return toast('Aucun soldat ici : bâtissez une caserne (onglet Militaire).',1)}SQ.sig='';sqHUD()}
+function sqOpen(bk){if(!$('world').hidden)worldView(false);if(SQ.g!==G){SQ.s=new Set();SQ.g=G}SQ.on=1;SQ.bk=bk||0;SQ.f='all';if(!sqAll().length){SQ.on=0;return toast('Aucun soldat ici : bâtissez une caserne ou amenez une armée.',1)}SQ.sig='';sqHUD()}
 function sqClose(){SQ.on=0;sqMode('');SQ.s.clear();sqHUD()}
 function sqMode(m){SQ.md=m;cv.style.cursor=m?'crosshair':'';if(m==='move')toast('Cliquez l’endroit où ils doivent aller. Un ennemi ou un camp : ils l’attaquent.');SQ.sig='';sqHUD()}
 const sqList=()=>sqAll().filter(v=>(!SQ.bk||v.job===SQ.bk)&&(SQ.f==='all'||(SQ.f==='b'?v.sick||solHp(v)<.6:sqCls(v)===SQ.f))).sort((a,b)=>({cap:0,ser:1,vet:2,sol:3,rec:4}[rankOf(a)]??5)-({cap:0,ser:1,vet:2,sol:3,rec:4}[rankOf(b)]??5)||a.id-b.id);
-const sqSt=v=>v.sick?'blessé':v.foe?'combat':v.assault?'assaut':v.back?'se replie':v.ml?v.ml.go?'en marche':'en poste':v.inside?'repos':'service';
+const sqSt=v=>v.sick?v.br?'brancard':v.dis?'malade':'blessé':v.brd?'secours':v.foe?'combat':v.assault?'assaut':v.back?'se replie':v.ml?v.ml.go?'en marche':'en poste':v.inside?'repos':'service';
 function sqHUD(){let el=$('trB');const on=SQ.on&&sqOK();document.body.classList.toggle('sq',!!on);if(!on){if(el)el.hidden=true;return}
   if(!el){el=document.createElement('div');el.id='trB';el.className='panel';document.body.appendChild(el);el.innerHTML='<div class="sqh"></div><div class="sqw"><button class="sqa" data-t="l" title="Défiler">‹</button><div class="sqs"></div><button class="sqa" data-t="r" title="Défiler">›</button></div><div class="sqf"></div>';
     el.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b&&!b.disabled)safe(()=>sqAct(b.dataset.t,e),'troupe')});el.addEventListener('dblclick',e=>{const b=e.target.closest('[data-t^="v:"]');if(b){const v=vById(+b.dataset.t.slice(2));if(v){cam.xT=v.x;cam.yT=v.y;cam.ZT=Math.max(cam.ZT,22);select({v})}}});
@@ -8395,7 +8413,7 @@ function ashBuild(a,urg,q){if(!ashes().includes(a))return null;const ro=ashRot(a
   G.ash=G.ash.filter(o=>o!==a);WREV++;PCACHE.clear();if(!q){chron(`On relève ${ashNm(a)}, détruit${a.type==='house'?'e':''} par le feu.`,'hammer');toast(`Reconstruction ouverte : ${ashNm(a)}.`)}return b}
 /* chantier fini : les anciens occupants reviennent, puis les anciens employés sans travail */
 function ashDone(b){const q=b.rb;b.rb=null;if(!q)return;let n=0,m=0;if(b.type==='house')for(const id of q.r){const v=vById(id);if(v&&!v.leaving&&!v.home&&b.residents.length<hcapL(b)){moveHome(v,b);remember(v,'cendres','A retrouvé sa maison reconstruite',12,5);n++}}
-  else for(const id of q.w){const v=vById(id);if(v&&!v.leaving&&!v.noble&&(!v.job||isBk(b.type)&&!isSoldier(v))&&b.workers.length<(b.want??0)){if(v.job)fire(v);v.job=b.id;b.workers.push(id);interrupt(v);m++}}
+  else for(const id of q.w){const v=vById(id);if(v&&!v.leaving&&!v.noble&&(!v.job||isBk(b.type)&&!isSoldier(v))&&b.workers.length<(b.want??0)){if(v.job)fire(v);v.gar=0;v.job=b.id;b.workers.push(id);interrupt(v);m++}}
   chron(`${ashNm({type:b.type,s:b,id:b.id})} est debout de nouveau${n?` : ${n} habitant${n>1?'s y reviennent':' y revient'}`:m?` : ${m} ancien${m>1?'s employés reprennent':' employé reprend'} sa place`:''}.`.replace(/reprennent sa place/,'reprennent leur place'),'hammer');if(b.type==='house')toast(`${ashNm({type:b.type,s:b,id:b.id})} reconstruite${n?`, ${n} habitant${n>1?'s':''} de retour`:''}.`)}
 /* chaque matin, selon le réglage : on ouvre ce que les réserves permettent, trois à la fois */
 function ashDay(){const L=ashes();if(!L.length||!G.rbA)return;let on=G.buildings.filter(b=>b.rb&&b.built<1).length;for(const a of L.slice()){if(on>=3)break;if(G.rbA===1&&a.type!=='house'||ashLack(a).length||G.buildings.some(b=>b.fire))continue;if(ashBuild(a,0,1)){on++;chron(`L’intendant fait relever ${ashNm(a)}.`,'hammer')}}}
@@ -8451,7 +8469,162 @@ function tradeHTML(){const i=curCell(),c=sel.cv&&cvL().find(o=>o.id===sel.cv);le
 /* la charrette sous le doigt, ou son étiquette */
 function cvTouch(sx,sy){if(cam.Z<9)return null;let b=null,bd=1e9;for(const w of CVV){if(w.pv||!w.c)continue;const[x,y]=P(w.x,w.y,.4),d=Math.hypot(sx-x,sy-y);if(d<Math.max(11,cam.Z*.75)&&d<bd){bd=d;b=w}}return b&&b.c}
 
-window.__R={SQ,EQ,cvKeep,cvBack,cvTouch,pickAt,P,select,cvCan,mintDay,realmBalance,mintCfg,nbcOf:i=>NBC[i],wildEnt,ashCost,burnDown,startFire,ashes,ashBuild,ashDay,ashAct,ashAt,sqMode,sqCamp,sqFree,sqPick,serial,restoreG,armyRaise,armies,campaignArmy,garrisonDay,awaySoldiers,HI:()=>HIT,sqOpen,sqClose,sqAct,sqMove,sqGo,sqCmd,sqSel,sqHUD,eqPut,eqOff,eqArm,eqArmor,eqDay,eqSlots,rkG,rkSum,rkN,act51,armSplit,AS,openHier,itPic,cmdOf,hpMax,wpOf,isArcher,goTo,foeMind,foePick,sepTick,pathsNew,rerouteTick,pathCost,RRS:()=>RRQ.length,total,addAny,plMk,plCur,plIn,plFit,plAuto,plAdopt,plGrow,plStreets,plSite,plDay,plMorning,plWall,plTodo,plAct,plAll,plThumb,plHTML,KG,VIEW,TPL,townSpec,townLay,townFolk,cqDo,cqCh,cqTick,cqMark,twPop,wildEnt,NBC,kTake,avFrame,avFollow,avPick,avHTML,avStop,avEnt,avEta,avRoute,avG,armyMove,get AVO(){return AVO},get AVP(){return AVP},get fA(){return fA},gdOrder,gdAll,gdRun,gdOpen,hostTick,hostMake,hostBattle,hostAct,hostHTML,hostAssault,siegeCamp,siegeOn,armySee,armyAuto,hostSpot,armyLeaveSee,sgArmyDay,rivalResolve,get spd(){return speed},attackOutcome,colTown,renderWorld,cityName,cvStock,inCity,zoneGrow,comNeeds,comDay,comDo,comSet,comMode,terrCost,terrN,srcPlan,colFound,folkSend,comStreets,cartImg,shipImg,wadj,outSee,cityObj,cityRef,kFields,KS,kById,kOf,kLive,kSel,kP,kingsDay,kDeclare,kDeclares,kPeace,kOffer,kLim,kTermV,kDeal,kSign,kWhy,kAim,kMem,kAct,kMarchAA,kClashAA,kWarAA,kStartAA,leagueDay,embassy,wedAsk,amAsk,kHeir,kTake,kRevolt,docMix,DOC,KTR,KG,kTownImg,kBan,kCells,ksFix,kRep,rivalMarch,rvInvade,invasionAsk,cbOf,duel,strike,hurt,wpOf,arOf,WPN,ARMT,FORM,btTick,btInit,btUnit,btHUD,btAct,btPlan,btClick,btRight,btPick,BTS,engS,ENG,siegePrep,siegeGo,rigImg,engImg,warSpec,warPose,wallHit,sgOrder,sgDay,get PRJ(){return PRJ},get GRD(){return GRD},get FXL(){return FXL},get SIEGE(){return SIEGE},shoot,isWall,wxDay,geoRas,buildWorldTex,geoMake,geoOf,geoPar,geoStart,geoTile,geoMig,geoSeam,geoSeamN,geoHome,wxAt,wxNext,wxWorld,wxLocal,cityT,degNow,wildEnt,nbVisible,NBC,worldStat,cliA,WTY,wVis,cityAttr,cityFlow,cityGrow,cityHouses,colGrow,migTick,migIn,immSet,immOf,isOut,outOn,outOff,outCity,outEvent,gvPool,gvName,gvAll,gvPlan,gvBuild,gvFree,kFound,popD,flowHTML,askEvent,OFF,mSet,mCands,mL,minOf,vacant,mBest,mintDay,mintCfg,granDay,wGr,grTot,arsSet,arsDay,coDay,council,edDo,edOn,EDIT,wCo,wEd,panCands,panAdd,panN,govAct,govDayAll,kgGov,techMul,govMul,chairAdd,TECH,hasT,techOpen,siteCtx,siteOK,kLoc,kAdopt,kAdoptAll,kPrev,kSee,siteTxt,reqSpot,histAvg,cityDay,ST,MG,terrFor,terrSync,curRas,labor,growInfo,growZone,zoneGrow,zoneFree,cityGrow,cityLabor,colonsArrive,migration,nbPath,cvEdge,cvPath,cvTrace,trPoly,rdGate,rdField,wCellAt,nbEnt,homePos,wGeo,hpMax,get G(){return G},gamesSkip,moveWhy,houseWhy,realmOpen,realmClose,worldView,kgAct,kgFit,KG,cvSend,cvL,cvPh,cvTick,cvVis,cvStock,cvIn,get CVV(){return CVV},rtOpen,rtGo,rtRows,cvTrips,cvAct,RTF,cvSee,citySpec,specLv,SPEC,ecoData,ecoSug,ecoFar,kOrder,kSite,kSiteOf,kbTick,kL,kStim,kProd,rbHas,rbDay,RBK,kMiss,chnInfo,CHN,awayMul,jobMul,armyMove,mktMain,mkCap,mkRad,mktAct,mkUnserved,mktHTML,trGain,trOf,trAvg,trainAct,trainAway,setOrd,orders,solTick,solPick,solAI,rallySet,fbForm,startMan,ordHUD,cvAct,drillTry,drillSlot,isArcher,vocMul,vocDay,VOC,baseLink,basePieces,baseLv,isBaseMan,baseMen,baseHTML,baseAct,rectD,pStr,statuePx,statueSell,expRetAsk,expMarket,expHome,expSend,statueVar,drawStatue,depUp,depRich,forcesHTML,myForces,invasionAsk,vetFor,herdSickDay,around,walk,findPath,realmAct,realmBalance,realmCities,realmInfo,livingDay,canReach,get PFX(){return PFX},get SIMR(){return SIMR},setSpeed,nbReplace,hereReplace,rivalTarget,rivalPeace,herdInfect,houseSick,recountInb,siteMove,siteList,offlineHTML,armyRaiseFrom,awaySoldiers,rotateB,galleryVeins,mineVeins,mineVein,depInMtn,wolfHunt,wolfHTML,P,S2W,get tool(){return tool},hoverPlaceOK:()=>{const h=hoverPlace();return h?h.ok:null},hoverPlace,get hover(){return hover},canReq,regionShape,regSp,terroirHTML,TERR,VR,vWar,regOpen,regRender,betPlace,betOdds,betOpen,gamesSettle,arenaHTML,arenaDay,chName,ctRun,ctDay,ctSign,ctList,ctBonus,siegeGo,siegeLeave,siegeMap,get SIEGE(){return SIEGE},attackCell,armyEnter,xoOpen,xoAct,xoFill,xoRender,wagFree,wagUsed,seaSel,seaPort,rankOf,rankName,rankAura,drillGround,drillSlot,drillTry,reviewStart,reviewEnd,garrisonDay,retireAsk,triumphAsk,ennoble,garrisonHTML,nbWith,cx2Day,CXT,armyRaise,armyGo,armyDay,armyAct,armyHTML,armyClash,armyDisband,rivalMarch,rivalArmyArrive,aStr,armies,wPathCells,wallDrag,wallDay,wallHit,siegeStart,isWall,anyWall,cxUpgrade,cxStyle,cxPieces,cxDay,cxLv,weatherDay,rainDay,quake,erupt,springTide,tideTiles,volcTile,wxTick,hireCompany,compMission,startFieldBattle,fbEnd,fbTick,attackCell,replayOpen,get RP(){return RP},invasionAsk,campaignArmy,isArcher,startTourney,gamesTick,gamesFinish,ARENA,statueDay,jewelDay,artMerchant,drawStatue,stitchBorders,nbLinkDay,nbReinf,nbMarry,nbAwayThink,nbBack,nbWalker,newCityFrom,think,nbVisible,nbReach,entry,nbEnt,nbDet,nbPath,nbRoad,nbConvoy,nbAid,nbGo,nbPick,nbInfoHTML,nbLinkHTML,nbLinked,get NBVIS(){return NBVIS},get NBCV(){return NBCV},NBV,NBC,sceneDraw,genDeposits,mineDay,mineVein,depNear,mineHTML,prosHTML,ORE,reach,edgeTile,arrivalTile,charDay,charSetup,thought,lifeHTML,life,TRAITS,HAB,doHabit,axParentAt,axHTML,axAct,axDay,fleetCap,expCap,axN,axFor,takeFood,prodHTML,renderProd,toggleProd,prodAct,pZones,pBld,pFlows,get PV(){return PV},serial,saveMeta,renderSlots,get ERRS(){return ERRS},safe,shipBuild,fleetDay,pirDay,seaSend,seaIncident,fleetHTML,fleetAct,moored,portDock,get SEF(){return SEF},set SEF(v){SEF=v},siteList,siteMove,sitesHTML,eduDay,schoolGo,eduLvl,eduHTML,applyEdu,applyDrag,setTool,setDrag:(a,b)=>{drag={tool:1,a,b}},findPath,diagSegs,admDay,admHTML,admAct,assizes,mint,invest,invDay,setCharter,bookAct,chMul,bookMul,expDests,expSend,expTick,expMarket,expHome,expHTML,expAct,expPos,expIncident,get EXF(){return EXF},set EXF(v){EXF=v},cityDay,sTotal,cityPop,apFoodCap,pxDay,pxOf,contrDay,contrAcc,contrDel,fairDay,fairGo,carHTML,startProc,endProc,pilgDay,pilgTick,relicEvent,heresyEvent,religDay,flowAgg,get FLOWS(){return FLOWS},shopFor,mktHTML,foodDays,reqDay,reqCands,reqSpot,openReq,ownerTick,get evQ(){return evQ},worldView,buildWorldTex,wCellAt,camB,get WT(){return WT},VIEW,toggleView,vMatch,roadTodo,roadWork,openChains,mkCaravan,updateCaravans,waterPath,get ALLEY(){return ALLEY},alleyScan,redrawAll,taxDay,treasuryDay,takeLoan,repayLoan,extraTax,hasAdm,UPK,stew,stewardTick,stewNeeds,stewAdvice,jobPrio,FACT,factionsDay,facRequest,facOf,openHier,appointGov,govDay,govCands,fireGov,govHTML,DIS,infect,hospiceDay,hireMercs,militaryDay,wmax,healDay,lifeDay,openTree,treeLayout,setFollow,get follow(){return follow},actOf,spawnHouse,hamletDay,houseDemand,advice,computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,tryUpgrade,hcapL,qName,qRenameCult,cityThr,thrS,DEF,thumb,fireCov,startFire,updateFires,progress,spawnFoe,combatTick,phNeed,thrTrade,thrHTML,migration,cityDay,diffLabels,housing,resB,resPts,knowParts,houseNext,modelOf,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
+/* ================= v0.52 : un soldat blessé ou malade reste un soldat =================
+   Il garde sa tenue, porte ses pansements, boite, s’assied, tousse, s’alite ; les plus touchés partent sur un brancard. */
+const wdSev=u=>Math.max(0,...(u.inj||[]).map(x=>x.s));
+const wdLay=u=>wdSev(u)>=3||u.dis==='peste'||(u.dis&&u.dis!=='rhume'?(u.id+G.day)%2===0:!u.dis&&(u.id+G.day)%3===0);
+/* pansements visibles : une lettre par partie du corps, majuscule si la plaie est sérieuse */
+function wdBand(u){let s='';for(const x of u.inj||[]){const k={tete:'t',torse:'o',brasG:'g',brasD:'d',jambeG:'l',jambeD:'r'}[x.p];if(k)s+=x.s>=2?k.toUpperCase():k}if((u.perm||[]).includes('tete'))s+='b';return s}
+/* poses : [buste penché, bassin, pied D x,y, pied G x,y, main D x,y, angle, main G x,y, tête], rotation */
+const WSIT=[.9,2.5,5.6,0,4.4,0,3.9,4.4,40,1.5,6.2,.9],WLIT=[0,5.4,.5,0,-.6,0,1.9,9,0,1.7,7.9,0];
+const WDP={
+ boite:(r,q,w)=>{const a=r*6.283,s=Math.sin(a),c=Math.cos(a),dn=Math.max(0,-s),up=['lance','pique','baton','fourche'].includes(w)?88:w==='arc'||w==='arbalete'?80:58;return[[1.1+dn*1.5,6.8-dn*.9,-1.5*s+.3,Math.max(0,-c)*.5,2.7*s,Math.max(0,c)*1.7,4.4-s*1.1,8.8-dn*.9,up,1.2,7.6-dn*.8,.5+dn*.5],0]},
+ blesse:(r)=>{const a=r*6.283,s=Math.sin(a),c=Math.cos(a);return[[2.2+.3*s,6.5+Math.abs(c)*.4,2.3*s,Math.max(0,c)*1.2,-2.3*s,Math.max(0,-c)*1.2,2.6,9.2,20,2.4,8.2,1.2],0]},
+ malade:(r)=>{const a=r*6.283,s=Math.sin(a),c=Math.cos(a);return[[2.6,6.5+Math.abs(c)*.3,1.9*s,Math.max(0,c)*.9,-1.9*s,Math.max(0,-c)*.9,3.2,8.6,20,2.8,9.4,1.6],0]},
+ tient:(r,q,w)=>{const s=Math.sin(r*6.283),o=w==='lance'||w==='pique';return[[1.7,6.6+s*.2,2,0,-2,0,o?4.4:2.4,8.6+s*.2,o?88:20,2.2,7.9+s*.2,1.1],0]},
+ genou:(r,q,w)=>{const s=Math.sin(r*6.283),o=w==='lance'||w==='pique';return[[2.4+s*.3,3.7+s*.15,3.4,0,-4,0,o?5.4:5,o?8.4:9.8,o?88:-86,1.8,6+s*.2,1.4],0]},
+ assis:(r)=>{const s=Math.sin(r*6.283);return[lrp(WSIT,[1.1,2.5,5.6,0,4.4,0,4,4.5,40,1.7,6.5,1.2],.5+.5*s),0]},
+ frisson:(r,q)=>{const j=q%2?.45:-.45;return[[1.5+j,2.5,4.9,0,3.9,0,3+j,5.4,40,2.8+j,6.6,1.5],0]},
+ tousse:(r)=>{const s=Math.sin(r*12.566)*(r<.75?1:.2);return[[2+Math.max(0,s)*1.6,2.5,5.2,0,4,0,4.4+Math.max(0,s)*1.5,10.2-Math.max(0,s)*.6,40,1.8,5.8,1.4+Math.max(0,s)*.8],0]},
+ lit:(r)=>{const s=Math.sin(r*6.283)*.35,k=WLIT.slice();k[6]+=s;k[9]+=s;return[k,-88]},
+ leve:(r)=>{const L=[[0,WSIT],[.3,[2.6,4.4,3.6,0,-2.4,0,4.4,5,40,2.4,5.6,1.2]],[.55,[0,7.2,2,0,-2,0,2.6,9,80,-2.4,9,0]],[.78,[-.7,7.5,2.2,0,-2.2,0,3.6,17.6,92,-3.4,17.4,-.4]],[1,[0,7.2,1.8,0,-1.8,0,2.6,7.6,80,-2.4,7.2,0]]];let k=1;while(k<L.length-1&&r>L[k][0])k++;const a=L[k-1],b=L[k];return[lrp(a[1],b[1],eas(clamp((r-a[0])/(b[0]-a[0]),0,1))),0]},
+ /* brancardiers : celui de devant tient les bras en arrière, l’autre en avant */
+ portav:(r)=>{const a=r*6.283,s=Math.sin(a),c=Math.cos(a);return[[1,7+Math.abs(c)*.4,2.5*s,Math.max(0,c)*1.5,-2.5*s,Math.max(0,-c)*1.5,-2.6,6.7,0,-3,6.9,.3],0]},
+ portar:(r)=>{const a=r*6.283,s=Math.sin(a),c=Math.cos(a);return[[.2,7+Math.abs(c)*.4,2.5*s,Math.max(0,c)*1.5,-2.5*s,Math.max(0,-c)*1.5,4.2,6.7,0,3.8,6.9,.2],0]}};
+const WDREST={assis:1,frisson:1,tousse:1,lit:1,leve:1};
+/* pose d’un soldat hors de combat */
+function wdPose(u){const q8=v=>((Math.floor(v)%8)+8)%8,il=!!u.dis,leg=injMax(u,'jambe');
+  if(u.act==='porte'||u.act==='aterre')return['lit',q8(animT*2.6+u.id)];if(u.act==='genou')return['genou',q8(animT*5+u.id)];
+  if(u.path)return il?['malade',q8(u.walk*8)]:leg>=2?['boite',q8(u.walk*8)]:['blesse',q8(u.walk*9)];
+  if(u.act==='sick'){if(wdLay(u))return['lit',q8(animT*2.4+u.id)];if(!il)return['assis',q8(animT*2.6+u.id)];const t=(animT*.16+u.id*.37)%1;return t<.24?['tousse',Math.min(8,Math.floor(t/.24*9))]:['frisson',q8(animT*(u.dis==='rhume'?4:13)+u.id)]}
+  return['tient',q8(animT*3+u.id)]}
+/* l’équipement suit : bouclier au dos, lame au fourreau, casque ôté au repos, béquille, couverture */
+function wdSpec(S,u,p){const T={...S,sh:0,bro:0,cav:0,cap:0,sang:0},pole=S.w==='lance'||S.w==='pique',lie=p==='lit',rest=WDREST[p]||0;let x=p==='boite'?1:0;
+  T.w=p==='boite'?(pole?S.w:'baton'):p==='genou'&&S.w!=='arc'&&S.w!=='arbalete'&&S.w!=='cheval'?S.w:p==='tient'&&pole?S.w:'main';T.dos=!lie&&S.sh?1:0;T.hip=!lie&&p!=='genou'&&['epee','masse','hache'].includes(S.w)?1:0;if(rest&&p!=='leve')T.nh=1;
+  T.cov=u.sick&&u.dis&&p!=='genou'||lie?1:0;T.car=u.act==='porte'?1:0;void x;T.k=S.k+'~'+[T.w,T.dos,T.hip,T.nh,T.cov,T.car].join('');return T}
+/* civière : deux perches, une toile, et le blessé allongé qui suit la pente du terrain */
+function wdStretch(c,u,S,q){const A=vById(u.br.a),B=vById(u.br.b);if(!A||!B)return false;const s0=cam.Z/ZREF*.86,s=s0>.86&&s0<1.2?1:s0>1.75&&s0<2.3?2:s0,h=6.8*s,[ax,ay]=P(A.x,A.y,0),[bx,by]=P(B.x,B.y,0),f=A.fx>0?1:-1;let x1=ax-f*2.6*s,y1=ay-h,x0=bx+f*4*s,y0=by-h;const w=Math.max(1,Math.round(s));
+  if(Math.abs(x1-x0)<8*s){const m=(x0+x1)/2;x0=m-f*4*s;x1=m+f*4*s}const L=(ox,oy,w2,col,a=0,b=1)=>{const n=Math.max(2,Math.ceil(Math.hypot(x1-x0,y1-y0)/Math.max(1,w2*.7)));c.fillStyle=col;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;c.fillRect(Math.round(x0+(x1-x0)*t+ox-w2/2),Math.round(y0+(y1-y0)*t+oy-w2/2),w2,w2)}};
+  L(0,-1.6*s,w+Math.round(s),'#2a1c10');L(0,-1.6*s,w,'#8a6238');L(0,-.3*s,Math.round(3.6*s),'#1e150e',.1,.9);L(0,-.3*s,Math.round(2.6*s),'#d6c8a4',.11,.89);
+  const im=rigImg(S,'lit',q,0),k=24,u0=.1,u1=.94,X0=x0+(x1-x0)*u0,X1=x0+(x1-x0)*u1,Y0=y0+(y1-y0)*u0,Y1=y0+(y1-y0)*u1,wd=c.imageSmoothingEnabled;c.save();c.imageSmoothingEnabled=false;c.transform((X1-X0)/k,(Y1-Y0)/k,0,s,X0,Y0-1.2*s);c.drawImage(im,RGX-23,RGY-14,k,16,0,-14,k,16);c.restore();c.imageSmoothingEnabled=wd;
+  L(0,1.4*s,w+Math.round(s),'#2a1c10');L(0,1.4*s,w,'#a87a48');return true}
+/* sueur, toux, sommeil : de petits signes au-dessus du corps */
+function wdSigns(c,u,p,sx,sy,s){const f=u.fx>0?1:-1,k=Math.max(1,Math.round(s)),D=(x,y,col,w=1,h=1)=>{c.fillStyle=col;c.fillRect(Math.round(sx+x*s),Math.round(sy-y*s),w*k,h*k)};
+  if(p==='lit'){if(!u.br){const t=(animT*.32+u.id*.21)%1,X=f*-9+Math.sin(t*6)*1.5,Y=8+t*9;c.globalAlpha=1-t;for(const[a,b]of[[0,2],[1,2],[2,2],[1,1],[0,0],[1,0],[2,0]])D(X+a,Y+b,'#e8f0f4');c.globalAlpha=1}return}
+  if(u.dis){const t=(animT*1.1+u.id*.37)%1;if(u.dis!=='rhume'){c.globalAlpha=1-t*.6;D(f*-3.4,(u.path?17:12.5)-t*4,'#9cd0ee');c.globalAlpha=1}
+    if(p==='tousse'){const g=(animT*2.4+u.id)%1;c.globalAlpha=.8*(1-g);for(let i=0;i<3;i++)D(f*(7+g*5+i*.8),10+(i-1)*g*3,u.dis==='peste'?'#7a8a4a':'#dfe6d8');c.globalAlpha=1}}
+  else if(p==='genou'){const t=(animT*1.5+u.id*.3)%1;D(f*2.6,5-t*5,'#a8281e')}}
+/* ---- ce que fait le blessé ---- */
+const wdRest=v=>{if(v.dis==='peste')return null;const L=G.buildings.filter(b=>b.type==='ax_infirm'&&b.built>=1);if(!L.length)return null;return L.sort((a,b)=>dist2(v,a)-dist2(v,b))[0]};
+function wdSpots(b){const e=entry(b),L=around(b).filter(t=>t!==e&&!(G.bld[t])).sort((p,q)=>depth(q%N,(q/N)|0)-depth(p%N,(p/N)|0));return L.length?L:[e]}
+/* chacun garde sa place devant l’infirmerie */
+function wdSlot(v,B){if(v.ws&&v.ws[0]===B.id)return v.ws[1];const U=new Set(G.villagers.filter(o=>o!==v&&o.sick&&o.ws&&o.ws[0]===B.id).map(o=>o.ws[1]));let k=0;while(U.has(k))k++;v.ws=[B.id,k];return k}
+function wdThink(v,home){
+  if(v.br){wait(v,.5,v.br.s?'porte':'aterre');return true}
+  if(v.kn){v.kn=0;v.brN=0;wait(v,1.5+rnd()*.8,'genou');return true}
+  /* en bataille : il gagne l’arrière et s’y assied */
+  if(G.siegeMap||G.fb&&v.fbat===G.fb.id){const C=typeof SIEGE!=='undefined'&&SIEGE&&(SIEGE.prep||SIEGE.camp),fb=G.fb;if(!v.wb){const x=C&&C.x!=null?C.x:fb?fb.x-fb.ux*13:v.x,y=C&&C.y!=null?C.y:fb?fb.y-fb.uy*13:v.y,t=nearestTile(clamp(x+(rnd()-.5)*5,2,N-3),clamp(y+(rnd()-.5)*5,2,N-3),7,walk);v.wb=t<0?tileOf(v):t}
+    if(tileOf(v)===v.wb||!goTo(v,v.wb,()=>wait(v,8,'sick')))wait(v,8,'sick');return true}v.wb=0;
+  if(v.dis==='peste')return false;
+  /* gravement touché pendant l’alerte : il reste à terre jusqu’à ce qu’on puisse venir */
+  if(!v.dis&&wdSev(v)>=3&&G.alarm&&(v.dn=(v.dn||0)+1)<28){wait(v,1.5,'aterre');return true}if(!G.alarm)v.dn=0;
+  const B=wdRest(v)||home;if(brCall(v,B))return true;
+  const inf=B.type==='ax_infirm',L=wdSpots(B),P0=inf?wdSlot(v,B):v.id,out=G.time>.27&&G.time<.74&&(inf||hash2(v.id,G.day,52)<.6),t=out?L[((P0*2+(P0*2>=L.length?1:0))%L.length+L.length)%L.length]:entry(B),rest=()=>{v.inside=!out;if(out){const[bx,by]=bc(B),sx=(v.x-bx)*CC-(v.y-by)*SS;v.fx=sx>=0?1:-1}wait(v,out?7+rnd()*4:8,'sick')};
+  if(tileOf(v)===t)rest();else if(!goTo(v,t,rest))wait(v,4,'sick');return true}
+/* ---- brancardiers ---- */
+let BRL=[],BRA=0;
+const brFree=o=>!o.sick&&!o.foe&&!o.fbat&&!o.assault&&!o.ml&&!o.lk&&!o.back&&!o.brd&&!o.army&&!o.carry&&!o.leaving&&!o.merc&&!o.away&&!o.sg&&isSoldier(o)&&injMax(o,'bras')<2&&injMax(o,'jambe')<2;
+const brNeed=v=>!v.dis&&(wdSev(v)>=3||injMax(v,'jambe')>=2||(v.hp??99)<hpMax(v)*.16);
+function brCall(v,B){if(!B||v.brN||v.br||G.alarm||G.fb||G.siegeMap||v.inside||!brNeed(v))return false;const[x,y]=bc(B);if(Math.hypot(x-v.x,y-v.y)<5)return false;
+  const L=G.villagers.filter(o=>brFree(o)&&Math.hypot(o.x-v.x,o.y-v.y)<34).sort((a,b)=>dist3(a,v)-dist3(b,v)).slice(0,2);v.brN=1;if(L.length<2)return false;
+  interrupt(v);v.br={a:L[0].id,b:L[1].id,s:0,to:B.id,u:clock()+90/DAY};for(const o of L){interrupt(o);o.brd=v.id}BRL.push(v);wait(v,.5,'aterre');return true}
+const dist3=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
+function brThink(o){const p=vById(o.brd);if(!p||!p.br||!p.sick||p.br.a!==o.id&&p.br.b!==o.id){o.brd=0;return false}
+  if(!p.br.s){if(dist3(o,p)<2)wait(o,.3,'idle');else if(!goTo(o,tileOf(p)))brEnd(p);return true}
+  if(o.id===p.br.a){const B=getB(p.br.to);if(!B||(p.br.tr=(p.br.tr||0)+1)>5){brEnd(p);return true}const e=entry(B);if(tileOf(o)===e||!goTo(o,e,()=>brEnd(p)))brEnd(p);return true}wait(o,.4,'portar');return true}
+function brEnd(p){const r=p.br;p.br=null;if(!r)return;for(const id of[r.a,r.b]){const o=vById(id);if(!o)continue;o.brd=0;if(!walk(tileOf(o))){const t=nearestTile(o.x,o.y,4,walk);if(t>=0){o.x=t%N+.5;o.y=((t/N)|0)+.5}}interrupt(o)}if(!walk(tileOf(p))){const t=nearestTile(p.x,p.y,4,walk);if(t>=0){p.x=t%N+.5;p.y=((t/N)|0)+.5}}interrupt(p);p.act=''}
+function brTick(dt){BRA+=dt;if(BRA>=1){BRA=0;BRL=[];for(const v of G.villagers){if(v.br)BRL.push(v);else if(v.sick&&v.path&&!v.brN&&!v.dis&&!G.alarm&&isSoldier(v)){const h=wdRest(v)||getB(v.home)||G.buildings[0];if(h)brCall(v,h)}}}
+  for(const p of BRL){const r=p.br;if(!r)continue;const A=vById(r.a),B=vById(r.b);if(!A||!B||!p.sick||!G.villagers.includes(p)||G.alarm||G.fb||[A,B].some(o=>o.sick||o.foe||o.fbat||o.leaving||o.brd!==p.id)||clock()>r.u){brEnd(p);continue}
+    p.path=null;p.timer=.6;p.inside=false;p.act=r.s?'porte':'aterre';
+    if(!r.s){if(!A.path&&!B.path&&dist3(A,p)<2.2&&dist3(B,p)<2.2){r.s=1;A.timer=0;r.w0=.9}continue}
+    /* celui de derrière suit au bout des perches */
+    const dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||.01,L=1.5;if(d>L||d<L*.8){const R=d>L?L:Math.min(L,d+dt*1.5);B.x=A.x+dx/d*R;B.y=A.y+dy/d*R}B.path=null;B.timer=.5;B.act='portar';B.fx=A.fx;B.walk=A.walk+.45;
+    const mx=(A.x+B.x)/2,my=(A.y+B.y)/2,k=Math.min(1,dt*7);p.x+=(mx-p.x)*k;p.y+=(my-p.y)*k;p.fx=A.fx}}
+/* guéri : il se relève et s’étire devant la porte */
+function wdHealed(v){v.brN=0;v.kn=0;v.dn=0;v.wb=0;v.ws=null;if(isSoldier(v))v.upT=1}
+function wdUp(v){if(!isSoldier(v)||G.alarm||v.foe||v.fbat){v.upT=0;return false}if(G.time<.25||G.time>.72)return false;v.upT=0;v.inside=false;wait(v,2.4,'leve');bubble(v,'heart');return true}
+/* ================= v0.52 : une troupe sans caserne reste une troupe =================
+   Les soldats amenés dans une ville sans caserne (ou dont la caserne est pleine, brûlée, démolie) dressent un bivouac : gar=1. */
+const garL=()=>G.villagers.filter(v=>v.gar&&!v.leaving);
+function garSet(v){if(v.job)fire(v);v.gar=1;v.vet=0}
+/* des places se libèrent dans une caserne : ils y prennent leurs quartiers */
+function garJoin(){let n=0;for(const v of G.villagers)if(v.gar&&(v.job||v.noble))v.gar=0;const L=garL().filter(v=>!v.sick);if(!L.length)return 0;for(const b of G.buildings){if(!isBk(b.type)||b.built<1)continue;while(L.length&&b.workers.length<wmax(b)){const v=L.shift();v.gar=0;v.job=b.id;b.workers.push(v.id);b.want=Math.max(b.want,b.workers.length);if(!v.foe&&!v.fbat&&!v.ml&&!v.assault)interrupt(v);n++}}
+  if(n){chron(`${n} soldat${n>1?'s':''} du bivouac ${n>1?'prennent leurs':'prend ses'} quartiers à la caserne.`,'shield');toast(`${n} soldat${n>1?'s':''} du bivouac ${n>1?'rejoignent':'rejoint'} la caserne.`)}return n}
+/* anciennes parties : une ville sans caserne où vivent des gens armés avait perdu ses soldats */
+function garFix(){if(!G.founded||G.garF||G.wild)return;G.garF=1;if(G.buildings.some(b=>isBk(b.type)))return;let n=0;for(const v of G.villagers)if(v.armed&&v.age>=16&&!v.noble&&!v.vet&&!v.leaving&&!isSoldier(v)&&jobType(v)!=='hunter'&&jobType(v)!=='tower'){garSet(v);n++}if(n){chron(`${n} soldat${n>1?'s':''} sans caserne ${n>1?'reprennent':'reprend'} les armes et ${n>1?'dressent':'dresse'} un bivouac.`,'shield');toast(`${n} soldat${n>1?'s':''} de cette ville ${n>1?'reprennent':'reprend'} les armes.`)}}
+/* un coin d’herbe libre près du centre */
+const garOk=(x,y)=>{for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){if(!inMap(x+i,y+j))return false;const t=idx(x+i,y+j);if(!walk(t)||G.bld[t]||G.rock[t]||G.hgt[t]||G.road[t]||G.bridge[t]||G.zone[t]||(G.treeK[t]&&Math.abs(i)+Math.abs(j)<4)||G.wallT&&G.wallT[t])return false}return true};
+function garSpot(){const c=G.buildings[0];if(!c)return null;const q=G.biv;if(q&&garOk(q.x|0,q.y|0))return q;const[x,y]=bc(c),t=nearestTile(x,y,34,i=>Math.hypot(i%N-x,((i/N)|0)-y)>5&&garOk(i%N,(i/N)|0)&&nearC(i));G.biv=t<0?null:{x:t%N+.5,y:((t/N)|0)+.5};return G.biv}
+const nearC=i=>{const R=reach();return!R||!!R[i]};
+const GARP=[[1.45,.2],[-.2,1.5],[1.1,1.2],[.1,-1.45],[-1.3,.9],[1.3,-1],[-1.5,-.3],[-1,-1.2]];
+function garThink(v){const q=garSpot();if(!q){wander(v,G.buildings[0],5,'idle');return}const L=garL(),k=L.indexOf(v),r=hash2(v.id,Math.floor(clock()*5),53);
+  if(r<.5||winter()&&r<.7){const p=GARP[Math.max(0,k)%GARP.length],t=nearestTile(q.x+p[0],q.y+p[1],1.6,walk),sit=()=>{const sx=(q.x-v.x)*CC-(q.y-v.y)*SS;v.fx=sx>=0?1:-1;wait(v,8+rnd()*7,'bivou')};if(t<0||tileOf(v)===t)sit();else if(!goTo(v,t,sit))wait(v,3,'idle');return}
+  if(r<.78){const a=v.id*2.4,t=nearestTile(q.x+Math.cos(a)*3.4,q.y+Math.sin(a)*3.4,2.5,walk),go=()=>wait(v,7+rnd()*5,isArcher(v)?'shootd':'drill',()=>gainXp(v,1));if(t<0||tileOf(v)===t)go();else if(!goTo(v,t,go))wait(v,3,'idle');return}
+  wander(v,G.buildings[0],11,'idle')}
+function garPush(O,vis){if(!G.founded||G.siegeMap)return;let n=0;for(const v of G.villagers)if(v.gar&&!v.job)n++;if(!n)return;const q=G.biv;if(!q||!vis(q.x,q.y))return;const C={x:q.x,y:q.y,ux:1,uy:0,en:0},K={col:'#a8322a'},m=clamp(Math.ceil(n/3),1,4);O.push([depth(q.x,q.y),18,{t:'fire',at:[q.x,q.y],C,K}]);
+  [[-2.1,-1.3],[-1.6,1.9],[1.2,-2.5],[2.4,1.9]].slice(0,m).forEach(([a,b],i)=>O.push([depth(q.x+a,q.y+b),18,{t:'tent',at:[q.x+a,q.y+b],i,C:{...C,ux:i%2?0:1,uy:i%2?1:0},K}]))}
+function garHTML(v){const q=G.buildings.some(b=>isBk(b.type)&&b.built>=1);return`<p>${ic('shield')} En garnison, au bivouac${v.merc?'':` <span class="names">(${(v.sk&&v.sk.barracks)||0} expérience)</span>`}</p><p class="names">${q?'La caserne est pleine : une place libre, et il s’y installe.':'Cette ville n’a pas de caserne : la troupe campe, se bat et part en campagne comme les autres. Une caserne lui donnera un toit et un entraînement.'}</p>${trBars(v.trn||{})}${armHTML(v)}<div><button class="rvb" data-a="q:civ">Rendre à la vie civile</button></div>`}
+function garCiv(v){v.gar=0;v.vet=1;v.ml=null;v.assault=0;SQ.s.delete(v.id);interrupt(v);assignJobs();life(v,'Rendu'+(v.male?'':'e')+' à la vie civile');toast(`${v.name} dépose les armes.`)}
+/* hommes confiés à une colonie : ils gardent armes et expérience */
+function solKit(v,p){Object.assign(v,{armed:p.armed,armor:p.armor,steel:p.steel,bow:p.bow,cav:p.cav,...eqPk(p)});v.sk=v.sk||{};v.sk.barracks=p.xp||0;if(p.trn)v.trn=p.trn;v.gw=p.gw||0;v.rank=p.rank||'';v.gar=1;ensureBrain(v);v.hp=hpMax(v)}
+function garLeave(A,c){if(c.city&&inCity(c.i,()=>{const e=G.buildings[0]?entry(G.buildings[0]):edgeTile();for(const p of A.men)unpackSol(p,e,1);return 1}))return;for(const p of A.men){const pp={name:p.name,male:p.male,age:p.age,traits:p.traits,sol:p};if(c.city)(c.add=c.add||[]).push(pp);else c.col.push(pp)}}
+/* reprendre une troupe laissée dans une colonie qui n’est pas encore une ville */
+function garRaise(c,i,half){const S=c.col.filter(p=>p.sol);if(S.length<2)return toast(`Il faut au moins 2 soldats en état de marcher à ${cityName(i)}.`,1);if(armies().filter(a=>a.side==='p').length>=4)return toast('Quatre armées au plus.',1);
+  const vs=half?S.slice(0,Math.ceil(S.length/2)):S;c.col=c.col.filter(p=>!vs.includes(p));const A={id:G.nid++,side:'p',at:i,path:[],prog:0,men:vs.map(p=>p.sol),sup:vs.length*3,wins:0,home:i,d:G.day};pickGen(A);armies().push(A);chron(`${A.men.length} soldats quittent ${cityName(i)} sous le commandement de ${A.gen.name}.`,'flag');toast(`Armée levée à ${cityName(i)} : ${A.men.length} soldats, général ${A.gen.name}.`);return A}
+/* ================= v0.52 : formes de tracé =================
+   Zones, champs, gomme, chemins et murailles ne se tracent plus seulement au carré. */
+const SHP={rect:['Rectangle','Glissez d’un coin à l’autre.'],rond:['Cercle','Partez du centre, glissez vers le bord.'],los:['Losange','Partez du centre, glissez vers la pointe.'],poly:['Polygone','Touchez les coins un à un, puis « Terminer » ou le premier coin.'],lasso:['Lasso','Dessinez le contour à main levée : l’intérieur est rempli.'],bande:['Bande','Une bande droite, dans toutes les directions.'],pinc:['Pinceau','Peignez à main levée.'],
+ eq:['Équerre','Glissez : le tracé suit les cases, avec un angle droit.'],droit:['Ligne droite','Au plus court, même en biais.'],main:['Main levée','Le tracé suit votre geste, virages compris.'],pts:['Point par point','Touchez chaque étape du tracé, puis « Terminer ».'],cadre:['Cadre','Le tour d’un rectangle.'],anneau:['Anneau','Un tour rond : partez du centre.']};
+const SHZ={zone:['rect','rond','los','poly','lasso','bande','pinc'],voie:['eq','droit','main','pts','cadre','anneau']};
+const SHD={zone:'rect',voie:'eq',wz:3,wv:1};try{Object.assign(SHD,JSON.parse(localStorage.getItem('royaume_trace')||'{}'))}catch(e){}
+const shG=z=>z==='res'||z==='field'||z==='erase'?'zone':z==='road'||z==='wall'?'voie':'';
+const shOf=z=>{const g=shG(z);return g?SHZ[g].includes(SHD[g])?SHD[g]:SHZ[g][0]:''};
+const shW=z=>z==='wall'?1:shG(z)==='voie'?clamp(SHD.wv|0,1,3):['bande','pinc'].includes(shOf(z))?clamp(SHD.wz|0,1,9):1;
+const shPts=z=>{const f=shOf(z);return f==='poly'||f==='pts'};
+/* ligne d’un seul tenant : chaque case touche la suivante par un côté */
+function shLn(a,b,out){let x=a%N,y=(a/N)|0;const X=b%N,Y=(b/N)|0,dx=Math.abs(X-x),dy=Math.abs(Y-y),sx=Math.sign(X-x),sy=Math.sign(Y-y);let i=0,j=0;out.push(a);while(i<dx||j<dy){if((.5+i)*dy<(.5+j)*dx){x+=sx;i++}else{y+=sy;j++}out.push(y*N+x)}return out}
+function shFill(P,out){if(P.length<3)return;let y0=N,y1=0;for(const p of P){const y=(p/N)|0;y0=Math.min(y0,y);y1=Math.max(y1,y)}for(let y=y0;y<=y1;y++){const X=[];for(let k=0;k<P.length;k++){const a=P[k],b=P[(k+1)%P.length],ay=(a/N)|0,by=(b/N)|0;if(ay===by||(y<Math.min(ay,by))||(y>=Math.max(ay,by)))continue;X.push(a%N+(y-ay)/(by-ay)*(b%N-a%N))}X.sort((p,q)=>p-q);for(let k=0;k+1<X.length;k+=2)for(let x=Math.ceil(X[k]);x<=X[k+1];x++)out.push(y*N+x)}}
+function shFat(L,w,out){if(w<2){for(const i of L)out.push(i);return}const r=(w-1)/2,o=[];for(let j=-Math.floor(r);j<=Math.ceil(r);j++)for(let i=-Math.floor(r);i<=Math.ceil(r);i++){const X=i-(w%2?0:.5),Y=j-(w%2?0:.5);if(w<4||X*X+Y*Y<=r*r+.8)o.push([i,j])}for(const t of L){const x=t%N,y=(t/N)|0;for(const[i,j]of o)if(inMap(x+i,y+j))out.push((y+j)*N+x+i)}}
+/* cases couvertes par le geste en cours */
+function shTiles(z){const d=drag,f=shOf(z),w=shW(z),key=[f,w,d.a,d.b,d.p?d.p.length:0,d.q?d.q.length:0].join();if(d.k===key)return d.L;let L=[];const ax=d.a%N,ay=(d.a/N)|0,bx=d.b%N,by=(d.b/N)|0;
+  if(f==='rond'||f==='anneau'){const r=Math.hypot(bx-ax,by-ay)+.35,R=Math.ceil(r),In=(x,y)=>(x-ax)**2+(y-ay)**2<=r*r;for(let y=ay-R;y<=ay+R;y++)for(let x=ax-R;x<=ax+R;x++){if(!inMap(x,y)||!In(x,y))continue;if(f==='anneau'){let e=0;for(let q=0;q<8;q++)if(!In(x+DX[q],y+DY[q]))e=1;if(!e)continue}L.push(y*N+x)}if(f==='anneau'&&w>1){const O=[];shFat(L,w,O);L=O}}
+  else if(f==='los'){const r=Math.abs(bx-ax)+Math.abs(by-ay);for(let y=ay-r;y<=ay+r;y++)for(let x=ax-r;x<=ax+r;x++)if(inMap(x,y)&&Math.abs(x-ax)+Math.abs(y-ay)<=r)L.push(y*N+x)}
+  else if(f==='cadre'){const c=[ax,bx].map(x=>[ay,by].map(y=>y*N+x)),Q=[];shLn(c[0][0],c[1][0],Q);shLn(c[1][0],c[1][1],Q);shLn(c[1][1],c[0][1],Q);shLn(c[0][1],c[0][0],Q);shFat(Q,w,L)}
+  else if(f==='bande'||f==='droit')shFat(shLn(d.a,d.b,[]),w,L);
+  else if(f==='pinc'||f==='main')shFat(d.p,w,L);
+  else if(f==='lasso'){L=d.p.slice();shLn(d.p[d.p.length-1],d.p[0],L);shFill(d.p,L)}
+  else if(f==='poly'||f==='pts'){const Q=d.q.slice();if(Q[Q.length-1]!==d.b)Q.push(d.b);const T=[];for(let k=0;k+1<Q.length;k++)shLn(Q[k],Q[k+1],T);if(Q.length<2)T.push(Q[0]);if(f==='poly'){if(Q.length>2)shLn(Q[Q.length-1],Q[0],T);shFill(Q,T)}shFat(T,w,L)}
+  else{const Q=[];let x=ax,y=ay;Q.push(d.a);const H=Math.abs(bx-ax)>=Math.abs(by-ay),sX=()=>{while(x!==bx){x+=Math.sign(bx-x);Q.push(y*N+x)}},sY=()=>{while(y!==by){y+=Math.sign(by-y);Q.push(y*N+x)}};if(H){sX();sY()}else{sY();sX()}shFat(Q,w,L)}
+  d.k=key;d.L=[...new Set(L)];return d.L}
+/* le geste : début, mouvement, fin (vrai = le tracé continue) */
+function shDown(t){if(t<0)return drag&&drag.q?drag:null;if(shPts(tool.z)){if(drag&&drag.q){drag.b=t;return drag}return{tool:1,a:t,b:t,q:[]}}return{tool:1,a:t,b:t,p:[t]}}
+function shMove(t){if(!drag||!drag.tool||t<0||!tool||!shG(tool.z))return;if(drag.q){drag.b=t;shLbl();return}if(mouse.down!==0)return;const l=drag.p[drag.p.length-1];if(l!==t){const L=shLn(l,t,[]);for(let k=1;k<L.length;k++)drag.p.push(L[k])}drag.b=t;shLbl()}
+function shUp(){if(!drag||!drag.q)return false;const Q=drag.q,t=drag.b,l=Q[Q.length-1],nr=(a,b)=>Math.max(Math.abs(a%N-b%N),Math.abs(((a/N)|0)-((b/N)|0)))<=1;if(Q.length>2&&nr(t,Q[0])){drag.b=Q[0];if(shOf(tool.z)==='pts')Q.push(Q[0]);shEnd();return true}if(Q.length>1&&t===l){shEnd();return true}if(t!==l)Q.push(t);shBar();return true}
+function shBack(){if(!drag||!drag.q)return false;drag.q.pop();if(!drag.q.length)drag=null;else drag.b=drag.q[drag.q.length-1];shBar();return true}
+function shEnd(){if(!drag||!drag.q)return;const Q=drag.q;if(Q.length<2&&shOf(tool.z)==='poly'){drag=null;shBar();return}drag.b=Q[Q.length-1];shDone()}
+function shDone(){const n=applyDrag(),z=tool.z;drag=null;shBar();if(n&&z==='res')toast('Zone résidentielle peinte : les bâtisseurs y élèveront des maisons.')}
+function shSet(k){if(!tool||!shG(tool.z))return;const g=shG(tool.z);if(SHZ[g].includes(k))SHD[g]=k;else if(k==='+'||k==='-'){const m=g==='zone'?'wz':'wv',v=shW(tool.z)+(k==='+'?1:-1);SHD[m]=clamp(v,1,g==='zone'?9:3)}else if(k==='ok')return shEnd();else if(k==='undo')return shBack();if(k!=='+'&&k!=='-')drag=null;try{localStorage.setItem('royaume_trace',JSON.stringify(SHD))}catch(e){}shBar();updateHint()}
+const SHI={rect:'<rect x="3" y="4" width="14" height="12" fill="#e8c063"/>',rond:'<circle cx="10" cy="10" r="7.5" fill="#e8c063"/>',los:'<path d="M10 2 18 10 10 18 2 10Z" fill="#e8c063"/>',poly:'<path d="M4 4 16 3 18 12 9 17 2 12Z" fill="#e8c063"/>',lasso:'<path d="M5 14C0 7 7 1 13 4s6 9 1 11-5-2-9-1Z" fill="#e8c063" fill-opacity=".45" stroke="#e8c063" stroke-width="2"/>',bande:'<path d="M4 16 16 4" stroke="#e8c063" stroke-width="6"/>',pinc:'<path d="M3 14c4-9 6 3 9-3s3-6 5-6" stroke="#e8c063" stroke-width="5" fill="none" stroke-linecap="round"/>',eq:'<path d="M3 4V16H17" stroke="#e8c063" stroke-width="3" fill="none"/>',droit:'<path d="M3 17 17 3" stroke="#e8c063" stroke-width="3"/>',main:'<path d="M3 15c3-12 7 4 10-4s2-6 4-7" stroke="#e8c063" stroke-width="3" fill="none"/>',pts:'<path d="M4 16 8 6 14 12 17 4" stroke="#e8c063" stroke-width="2" fill="none"/><g fill="#f6eed8"><circle cx="4" cy="16" r="2"/><circle cx="8" cy="6" r="2"/><circle cx="14" cy="12" r="2"/><circle cx="17" cy="4" r="2"/></g>',cadre:'<rect x="3.5" y="4.5" width="13" height="11" stroke="#e8c063" stroke-width="3" fill="none"/>',anneau:'<circle cx="10" cy="10" r="6.5" stroke="#e8c063" stroke-width="3" fill="none"/>'};
+function shTxt(){if(!drag||!drag.tool||!tool)return'';const n=dragTiles().length;return`${n} case${n>1?'s':''}${tool.z==='wall'?`, ${wallCost()} pierres`:''}`}
+const wallCost=()=>{const W=wallArr();return dragTiles().filter(i=>G.ter[i]!==1&&!G.bld[i]&&!G.hgt[i]&&!G.bridge[i]&&!W[i]).length*5};
+function shLbl(){const e=$('shN');if(e)e.textContent=shTxt()}
+function shBar(){let el=$('shB');const g=tool&&G&&G.founded?shG(tool.z):'';if(!g){if(el)el.hidden=true;return}
+  if(!el){el=document.createElement('div');el.id='shB';el.className='panel';$('bottom').insertBefore(el,$('menu'));el.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b&&!b.disabled)safe(()=>shSet(b.dataset.f),'tracé')})}
+  el.hidden=false;const f=shOf(tool.z),w=shW(tool.z),wd=tool.z!=='wall'&&(g==='voie'||f==='bande'||f==='pinc'),on=drag&&drag.q&&drag.q.length;
+  el.innerHTML=`<span class="shs">${SHZ[g].map(k=>`<button data-f="${k}" class="${k===f?'on':''}" title="${SHP[k][0]}. ${SHP[k][1]}"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true">${SHI[k]}</svg><small>${SHP[k][0]}</small></button>`).join('')}</span>${wd?`<span class="shw"><button data-f="-" title="Moins large" ${w<2?'disabled':''}>−</button><b>Largeur ${w}</b><button data-f="+" title="Plus large" ${w>=(g==='zone'?9:3)?'disabled':''}>+</button></span>`:''}${shPts(tool.z)?`<span class="shw"><button data-f="undo" ${on?'':'disabled'}>Annuler le point</button><button data-f="ok" ${on>1?'':'disabled'}>Terminer</button></span>`:''}<span class="names" id="shN">${shTxt()}</span>`}
+function shDraw(c){if(!drag||!drag.q)return;for(const[k,t]of drag.q.entries()){c.fillStyle=k?'#f6eed8':'#ffe28a';c.fillRect(t%N+.25,((t/N)|0)+.25,.5,.5)}}
+
+window.__R={shTiles,shSet,SHD,setTool,dragOf:()=>drag,rigImg,warSpec,warPose,wdPose,wdSpec,brCall,brTick,garJoin,garFix,garSet,garSpot,garCiv,garL,armyDisband,awaySoldiers,armyRaiseFrom,injure,healDay,packSol,isSoldier,campaignArmy,soldiers,think,interrupt,SQ,EQ,cvKeep,cvBack,cvTouch,pickAt,P,select,cvCan,mintDay,realmBalance,mintCfg,nbcOf:i=>NBC[i],wildEnt,ashCost,burnDown,startFire,ashes,ashBuild,ashDay,ashAct,ashAt,sqMode,sqCamp,sqFree,sqPick,serial,restoreG,armyRaise,armies,campaignArmy,garrisonDay,awaySoldiers,HI:()=>HIT,sqOpen,sqClose,sqAct,sqMove,sqGo,sqCmd,sqSel,sqHUD,eqPut,eqOff,eqArm,eqArmor,eqDay,eqSlots,rkG,rkSum,rkN,act51,armSplit,AS,openHier,itPic,cmdOf,hpMax,wpOf,isArcher,goTo,foeMind,foePick,sepTick,pathsNew,rerouteTick,pathCost,RRS:()=>RRQ.length,total,addAny,plMk,plCur,plIn,plFit,plAuto,plAdopt,plGrow,plStreets,plSite,plDay,plMorning,plWall,plTodo,plAct,plAll,plThumb,plHTML,KG,VIEW,TPL,townSpec,townLay,townFolk,cqDo,cqCh,cqTick,cqMark,twPop,wildEnt,NBC,kTake,avFrame,avFollow,avPick,avHTML,avStop,avEnt,avEta,avRoute,avG,armyMove,get AVO(){return AVO},get AVP(){return AVP},get fA(){return fA},gdOrder,gdAll,gdRun,gdOpen,hostTick,hostMake,hostBattle,hostAct,hostHTML,hostAssault,siegeCamp,siegeOn,armySee,armyAuto,hostSpot,armyLeaveSee,sgArmyDay,rivalResolve,get spd(){return speed},attackOutcome,colTown,renderWorld,cityName,cvStock,inCity,zoneGrow,comNeeds,comDay,comDo,comSet,comMode,terrCost,terrN,srcPlan,colFound,folkSend,comStreets,cartImg,shipImg,wadj,outSee,cityObj,cityRef,kFields,KS,kById,kOf,kLive,kSel,kP,kingsDay,kDeclare,kDeclares,kPeace,kOffer,kLim,kTermV,kDeal,kSign,kWhy,kAim,kMem,kAct,kMarchAA,kClashAA,kWarAA,kStartAA,leagueDay,embassy,wedAsk,amAsk,kHeir,kTake,kRevolt,docMix,DOC,KTR,KG,kTownImg,kBan,kCells,ksFix,kRep,rivalMarch,rvInvade,invasionAsk,cbOf,duel,strike,hurt,wpOf,arOf,WPN,ARMT,FORM,btTick,btInit,btUnit,btHUD,btAct,btPlan,btClick,btRight,btPick,BTS,engS,ENG,siegePrep,siegeGo,rigImg,engImg,warSpec,warPose,wallHit,sgOrder,sgDay,get PRJ(){return PRJ},get GRD(){return GRD},get FXL(){return FXL},get SIEGE(){return SIEGE},shoot,isWall,wxDay,geoRas,buildWorldTex,geoMake,geoOf,geoPar,geoStart,geoTile,geoMig,geoSeam,geoSeamN,geoHome,wxAt,wxNext,wxWorld,wxLocal,cityT,degNow,wildEnt,nbVisible,NBC,worldStat,cliA,WTY,wVis,cityAttr,cityFlow,cityGrow,cityHouses,colGrow,migTick,migIn,immSet,immOf,isOut,outOn,outOff,outCity,outEvent,gvPool,gvName,gvAll,gvPlan,gvBuild,gvFree,kFound,popD,flowHTML,askEvent,OFF,mSet,mCands,mL,minOf,vacant,mBest,mintDay,mintCfg,granDay,wGr,grTot,arsSet,arsDay,coDay,council,edDo,edOn,EDIT,wCo,wEd,panCands,panAdd,panN,govAct,govDayAll,kgGov,techMul,govMul,chairAdd,TECH,hasT,techOpen,siteCtx,siteOK,kLoc,kAdopt,kAdoptAll,kPrev,kSee,siteTxt,reqSpot,histAvg,cityDay,ST,MG,terrFor,terrSync,curRas,labor,growInfo,growZone,zoneGrow,zoneFree,cityGrow,cityLabor,colonsArrive,migration,nbPath,cvEdge,cvPath,cvTrace,trPoly,rdGate,rdField,wCellAt,nbEnt,homePos,wGeo,hpMax,get G(){return G},gamesSkip,moveWhy,houseWhy,realmOpen,realmClose,worldView,kgAct,kgFit,KG,cvSend,cvL,cvPh,cvTick,cvVis,cvStock,cvIn,get CVV(){return CVV},rtOpen,rtGo,rtRows,cvTrips,cvAct,RTF,cvSee,citySpec,specLv,SPEC,ecoData,ecoSug,ecoFar,kOrder,kSite,kSiteOf,kbTick,kL,kStim,kProd,rbHas,rbDay,RBK,kMiss,chnInfo,CHN,awayMul,jobMul,armyMove,mktMain,mkCap,mkRad,mktAct,mkUnserved,mktHTML,trGain,trOf,trAvg,trainAct,trainAway,setOrd,orders,solTick,solPick,solAI,rallySet,fbForm,startMan,ordHUD,cvAct,drillTry,drillSlot,isArcher,vocMul,vocDay,VOC,baseLink,basePieces,baseLv,isBaseMan,baseMen,baseHTML,baseAct,rectD,pStr,statuePx,statueSell,expRetAsk,expMarket,expHome,expSend,statueVar,drawStatue,depUp,depRich,forcesHTML,myForces,invasionAsk,vetFor,herdSickDay,around,walk,findPath,realmAct,realmBalance,realmCities,realmInfo,livingDay,canReach,get PFX(){return PFX},get SIMR(){return SIMR},setSpeed,nbReplace,hereReplace,rivalTarget,rivalPeace,herdInfect,houseSick,recountInb,siteMove,siteList,offlineHTML,armyRaiseFrom,awaySoldiers,rotateB,galleryVeins,mineVeins,mineVein,depInMtn,wolfHunt,wolfHTML,P,S2W,get tool(){return tool},hoverPlaceOK:()=>{const h=hoverPlace();return h?h.ok:null},hoverPlace,get hover(){return hover},canReq,regionShape,regSp,terroirHTML,TERR,VR,vWar,regOpen,regRender,betPlace,betOdds,betOpen,gamesSettle,arenaHTML,arenaDay,chName,ctRun,ctDay,ctSign,ctList,ctBonus,siegeGo,siegeLeave,siegeMap,get SIEGE(){return SIEGE},attackCell,armyEnter,xoOpen,xoAct,xoFill,xoRender,wagFree,wagUsed,seaSel,seaPort,rankOf,rankName,rankAura,drillGround,drillSlot,drillTry,reviewStart,reviewEnd,garrisonDay,retireAsk,triumphAsk,ennoble,garrisonHTML,nbWith,cx2Day,CXT,armyRaise,armyGo,armyDay,armyAct,armyHTML,armyClash,armyDisband,rivalMarch,rivalArmyArrive,aStr,armies,wPathCells,wallDrag,wallDay,wallHit,siegeStart,isWall,anyWall,cxUpgrade,cxStyle,cxPieces,cxDay,cxLv,weatherDay,rainDay,quake,erupt,springTide,tideTiles,volcTile,wxTick,hireCompany,compMission,startFieldBattle,fbEnd,fbTick,attackCell,replayOpen,get RP(){return RP},invasionAsk,campaignArmy,isArcher,startTourney,gamesTick,gamesFinish,ARENA,statueDay,jewelDay,artMerchant,drawStatue,stitchBorders,nbLinkDay,nbReinf,nbMarry,nbAwayThink,nbBack,nbWalker,newCityFrom,think,nbVisible,nbReach,entry,nbEnt,nbDet,nbPath,nbRoad,nbConvoy,nbAid,nbGo,nbPick,nbInfoHTML,nbLinkHTML,nbLinked,get NBVIS(){return NBVIS},get NBCV(){return NBCV},NBV,NBC,sceneDraw,genDeposits,mineDay,mineVein,depNear,mineHTML,prosHTML,ORE,reach,edgeTile,arrivalTile,charDay,charSetup,thought,lifeHTML,life,TRAITS,HAB,doHabit,axParentAt,axHTML,axAct,axDay,fleetCap,expCap,axN,axFor,takeFood,prodHTML,renderProd,toggleProd,prodAct,pZones,pBld,pFlows,get PV(){return PV},serial,saveMeta,renderSlots,get ERRS(){return ERRS},safe,shipBuild,fleetDay,pirDay,seaSend,seaIncident,fleetHTML,fleetAct,moored,portDock,get SEF(){return SEF},set SEF(v){SEF=v},siteList,siteMove,sitesHTML,eduDay,schoolGo,eduLvl,eduHTML,applyEdu,applyDrag,setTool,setDrag:(a,b)=>{drag={tool:1,a,b}},findPath,diagSegs,admDay,admHTML,admAct,assizes,mint,invest,invDay,setCharter,bookAct,chMul,bookMul,expDests,expSend,expTick,expMarket,expHome,expHTML,expAct,expPos,expIncident,get EXF(){return EXF},set EXF(v){EXF=v},cityDay,sTotal,cityPop,apFoodCap,pxDay,pxOf,contrDay,contrAcc,contrDel,fairDay,fairGo,carHTML,startProc,endProc,pilgDay,pilgTick,relicEvent,heresyEvent,religDay,flowAgg,get FLOWS(){return FLOWS},shopFor,mktHTML,foodDays,reqDay,reqCands,reqSpot,openReq,ownerTick,get evQ(){return evQ},worldView,buildWorldTex,wCellAt,camB,get WT(){return WT},VIEW,toggleView,vMatch,roadTodo,roadWork,openChains,mkCaravan,updateCaravans,waterPath,get ALLEY(){return ALLEY},alleyScan,redrawAll,taxDay,treasuryDay,takeLoan,repayLoan,extraTax,hasAdm,UPK,stew,stewardTick,stewNeeds,stewAdvice,jobPrio,FACT,factionsDay,facRequest,facOf,openHier,appointGov,govDay,govCands,fireGov,govHTML,DIS,infect,hospiceDay,hireMercs,militaryDay,wmax,healDay,lifeDay,openTree,treeLayout,setFollow,get follow(){return follow},actOf,spawnHouse,hamletDay,houseDemand,advice,computeQuarters,livingDay,routesDay,cityDay,sTotal,goCity,packCity,curCell,applyRelig,RELS,chooseReligion,jobType,rivalAttack,setCult,cultModel,CULTS,getB,relocateDay,commute,initWorld,worldDay,worldAct,renderWorld,toggleWorld,pStr,worldDissident,diffLabels,brainDay,computeClans,plotDay,revolt,feudEvent,chainHTML,ecoGraphs,seasonBlend,tileSI,AMB,get SB(){return SB},TECH,setRes,researchDay,techHTML,techLock,knowRate,tryUpgrade,hcapL,qName,qRenameCult,cityThr,thrS,DEF,thumb,fireCov,startFire,updateFires,progress,spawnFoe,combatTick,phNeed,thrTrade,thrHTML,migration,cityDay,diffLabels,housing,resB,resPts,knowParts,houseNext,modelOf,techInit,refreshMenu,computeQuarters,qStats,quarterHTML,quarterDay,MAPS,nobleDay,nobleArrive,tradeDay,spawnCaravan,carAt,tradeBuy,tradeSell,banquet,kingVisit,complete,renderInfo,attractParts,nobles,immigBlock,occ,treeHTML,injure,healDay,doHabit,packA,unpackA,renderSlots,SLOTS,CLIM,newGame,climUI,canPlace,addHerd,herdDay,tavernNight,startTourney,endTourney,randEvent,EVENTS,gainXp,skLvl,wishDay,spawnVillager,spawnFoe,spawnCamp,launchRaid,farForest,threatDay,select,save,load,lifeDay,lifeSeason,startFire,die,marry,computeRegions,initAnimals,get BIRDS(){return BIRDS},startMass,endMass,answerEv,chooseReligion,get evQ(){return evQ},N,assignJobs,wantJob,jobAdjust,attract,moveB,cam,simStep,setTool,place,found,render,total,startNew};
 requestAnimationFrame(frame);
 }
 </script>
