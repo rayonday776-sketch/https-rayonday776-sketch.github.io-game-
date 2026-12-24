@@ -5,9 +5,21 @@ Ouvrir `index.html` dans Chrome, Edge ou Firefox. Aucune installation.
 
 ## Jouer hors ligne
 
-- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.56.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
+- **Télécharger le jeu** : menu ☰ → « ⤓ Télécharger le jeu (hors ligne) ». Vous obtenez un seul fichier `royaume-v0.57.html` (environ 1 Mo, polices comprises) qui se lance dans n’importe quel navigateur sans Internet, en double-cliquant dessus. Sur téléphone, ouvrez-le depuis l’application Fichiers.
 - **Garder sa partie** : chaque fichier a ses propres sauvegardes. Pour continuer une partie dans le fichier téléchargé, faites ☰ → Sauvegardes → « Exporter la partie en fichier », puis « Importer un fichier » dans la version hors ligne.
 - **Depuis le site GitHub Pages** : le jeu se met en cache tout seul après une première visite, et peut s’installer comme une application (« Installer » / « Ajouter à l’écran d’accueil »). Il s’ouvre ensuite même sans connexion.
+
+## Version 0.57 : la vie de garnison
+
+Le mode Soldat ne passe plus d'une mission à l'autre. Il y a une journée à vivre, des salles où entrer, et l'on revient à pied.
+
+- **Une journée** : l'appel dans la cour à l'aube (avec la solde), le service, le repas à midi, le quartier libre, la soirée, la nuit. Le bandeau du haut donne l'heure et ce qui vous attend. Rien n'est obligatoire, mais manquer l'appel prive de solde, et rester sans dormir ni manger se paie. Une journée dure deux fois plus longtemps que chez le bâtisseur.
+- **Entrer dans les bâtiments** (`F` devant la porte) : caserne, taverne, église, forge, grande salle, maisons, infirmerie, école, entrepôt, écurie, ateliers. Chaque culture a ses murs et ses sols, la lumière suit l'heure. Les habitants qu'on y croise sont ceux de la ville quand ils s'y trouvent ; quelques figurants complètent les salles.
+- **Y faire quelque chose** : manger, dormir jusqu'à l'aube, prier ou suivre l'office, allumer un cierge, boire, jouer aux dés, faire un bras de fer, offrir une tournée, partager le repas d'une famille, se faire soigner, lire, travailler pour trois pièces, demander audience.
+- **Des services** : la garde, la ronde, un pli à porter, la corvée, l'entraînement. Il s'y passe des choses, et vous choisissez.
+- **Des amis** : parler à quelqu'un chaque jour finit par compter. Les amis soldats marchent avec vous en premier. S'ils tombent, vous l'apprenez.
+- **Plus de téléportation** : on part à pied, la colonne se rassemble à la sortie de la ville, on rentre avec ses compagnons, la foule vient au retour d'un siège, et l'on fait son rapport au sergent pour toucher sa récompense et monter en grade. L'alerte sonne sans prévenir, où que vous soyez.
+- **La garnison a la même vie** : les soldats dorment à la caserne, se mettent en rang, mangent ensemble, vont à la taverne le soir.
 
 ## Version 0.56 : des bâtiments peints et des métiers à l'œuvre
 

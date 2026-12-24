@@ -207,3 +207,12 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Habitants : `hbSpec(v)` (tenue, table `TENUE`), poses `HBP`, choix du geste `hbAct`, image gardée `hbImg(F,pose,image 0-7,outil,charge)`. Charge : lettre de prise (`D` dos ou épaule, `F` devant), lettre de forme, couleur.
 - Métiers : un travailleur `inside` est dessiné à un poste près du bâtiment (`wkSlots`, `wkScene`, `wkDraw`), selon la table `MET` et le décor `prImg`. Purement visuel. Tout nouveau métier doit avoir une ligne dans `TENUE` et dans `MET`.
 - Tests : t311 (grande ville, toutes cultures), t312 et t313 (vitesse, zoom, rotation), t314 (réglage, chantiers, sélection), g1, g2, g3 (planches de bâtiments, personnages, scènes).
+
+## Vie de garnison et intérieurs (v0.57)
+- `INN` = salle courante (null dehors). `rmKind(b)` dit quel genre de salle (table `RMK`, exclusions `RMO`, sinon `atelier` si `MET[type]`), `rmMake(b)` la construit : meubles `fu`, obstacles `sol`, places `st` (classe `c`), postes `wk`, points d’action `hs` [libellé, texte, fonction], décors muraux `dec`, lumières `lit`.
+- Pendant une salle, `render()` appelle `rmRender` et s’arrête là ; la simulation de la ville continue. `rmRender` change `cam` puis le remet dans un `finally`. Fond mis en cache par salle et par lumière (`rmBg`), meubles par forme (`rmFurn`). Dans ces dessins, une couleur passée à `rmBx`/`q4` doit rester en hexadécimal : utiliser `rmS`, jamais `sh` imbriqué (devient noir).
+- `rmWant` = qui devrait être là (vrais habitants `inside` près du bâtiment, puis figurants `wkFig`) ; `rmSync` les fait entrer, s’asseoir, sortir. `rmDo(pose, outil, durée, suite)` = action qui dure. `rmStep` remplace `heroStep` à l’intérieur.
+- Journée : `vjD()` → `h.vj` (remis à zéro à minuit), `sdAim()` = objectif courant (bâtiment + point d’action), `sdObj()` = bandeau, `sdClk()` = vitesse de l’horloge (0,5 ; 3 en dormant). `sdRout(v)` = routine des soldats, appelée dans `think`.
+- Missions : `sdWin` ne montre plus de carte ; il pose `h.rap` (rapport), `h.rt` (retour avec les siens), payé par `sdRapH` dans `sdOrders`. Sièges et batailles passent par `st:'depart'` puis `sdDep`. `sdArrive` ramène au bord de la ville, `sdWake` au lit après une chute.
+- Services : `SDM[k].sv`, `svGo/svTick/svDone`, incidents `SDEV`. `defense` et `assaut` (`SDAL`) arrivent par l’alerte dans `sdLife`.
+- Tests : harnais `sdw.js` (`__walk`, `__ent`, `__hot`, `__ppl`, `__card`, `__st`).
