@@ -12,7 +12,15 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Mac (Safari)** : Fichier, « Ajouter au Dock ».
 - **Mises à jour** : téléchargées en arrière-plan. L'accueil propose « Nouvelle version prête : l'ouvrir ».
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
-- **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.64.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
+- **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
+
+## Version 0.65 : musique et ambiance
+
+- **Musique** : un thème pour l'accueil et treize climats (campagne, ville, nuit, hiver, tempête, alerte, guerre, fête, messe, deuil, mer, royaume, intérieur). Chaque culture a ses modes et ses instruments. Les morceaux sont composés par le jeu et varient à chaque fois.
+- **Ambiance** : vent, feuillages, pluie, mer, ruisseau, foule, incendie, grillons et cigales, selon ce que montre la caméra.
+- **Bruitages** : métiers au travail, animaux, cloches, tocsin, tonnerre, armes, pas du soldat selon le sol.
+- **Réglages** : trois volumes et un bouton pour tout couper, aussi à l'accueil.
+- Aucun fichier son : tout est calculé par le jeu, donc rien à télécharger et tout marche hors ligne.
 
 ## Version 0.64 : une vraie appli
 

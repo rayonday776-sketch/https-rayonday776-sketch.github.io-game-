@@ -279,3 +279,10 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - `a_inst` : `insApp()` (lancé comme appli), `insSite()` (page installable), `insOpen()` (carte d'installation), `insOut/insIn` (toutes les parties dans un fichier `{royaume:1,k}`).
 - Sur iPhone, l'appli a sa propre mémoire, séparée de Safari : prévoir l'import des parties.
 - Le site GitHub Pages est servi depuis `main`. Une version n'arrive chez les joueurs qu'une fois sur `main`.
+
+## Son (v0.65)
+
+- `a_son1` : orchestre `auMake(cx)` (bus musique, ambiance, bruitages), bruitages `AUG`, boucles `AUB`, nappes `AUL` réglées par `auSet`. `a_son2` : compositeur `mzMake(climat, culture, graine)`, table `MZK`, cultures `MZC`, thème écrit `MZTH`. `a_son3` : `auScan` (ce que la caméra voit), `auMood`, `auMix`, `auOne`, `auAct` (coups, appelé par `act`).
+- Le hasard du son utilise `AUR` ou `Math.random`, **jamais `rnd()`** : sinon la simulation change.
+- Le contexte audio ne naît qu'au premier geste (`auGo`). Les gros sons sont calculés dans un Worker, avec repli sur place.
+- Contrôle sans oreille : rendre dans un `OfflineAudioContext`, mesurer crête, volume moyen et justesse (retard de la corde pincée = N0+1+u−fr).
