@@ -14,6 +14,16 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.76 : des pays fixés, cinq qualités, des arènes et des jeux
+
+- **Chaque histoire a son pays.** Plus de choix de carte ni de terrain. Carthage, la mer du milieu et les Alpes pour les Arabes, l'Empire et ses deux fleuves pour l'Asie, l'embouchure du grand fleuve pour les Bantous, les vallées des deux cierges pour l'Europe, la boucle du fleuve et le désert pour l'Afrique de l'Ouest. Les villes et les royaumes voisins sont à leur place et portent leur nom. Au départ, on choisit seulement son peuple, son histoire, son nom et son arme.
+- **Cinq qualités, cinq niveaux** : garde, puissance, vitesse, santé, tactique. Un point par grade, par grande mission et par jeux gagnés, à placer dans le Carnet. L'arme de départ donne déjà le niveau 2 dans une qualité. Les effets comptent sur le terrain, en duel, à la lutte, à la course et dans les grandes batailles. Une partie ancienne reçoit ses points en retard.
+- **Le duel entre dans l'arène** : les grands jeux de la campagne se jouent avec le mode de duel et les coups visés, en trois épreuves (un jeu du pays, une mêlée de trois adversaires, le champion). La foule prend parti : saluez-la, elle vous porte.
+- **Neuf arènes au choix** dans le mode Duel : le colisée, les lices, la cour du palais, le cercle des tambours, la cour aux arcades, le vieux pont, le pont du navire, le lac gelé, le champ de bataille. La glace fait glisser, le pont du navire penche. On peut aussi enchaîner trois adversaires.
+- **Trois jeux jouables** depuis l'accueil et dans la campagne : la lutte et le sumo (pousser, tirer, soulever, tenir bon), et la course à cheval (couloirs, obstacles, souffle du cheval, abri derrière un autre cavalier). Dans la guerre des chefs, la lutte contre Tong Ba et la course du Khan se jouent vraiment.
+- **Des champs de bataille plus grands, avec du relief** : large, très large ou immense, avec crêtes, col, vallée, plateau, falaises, fleuve ou siège, et jusqu'à 1400 hommes par camp. La hauteur compte pour le tir, la charge et la fatigue. Une petite carte montre tout le terrain.
+- Les batailles des cinq histoires ont été rééquilibrées pour ces nouveaux terrains.
+
 ## Version 0.75 : l'Asie, la guerre des chefs et la trêve des trois hivers
 
 L'histoire d'Asie a maintenant son propre déroulé. Deux nouvelles étapes remplacent des missions communes aux autres peuples.

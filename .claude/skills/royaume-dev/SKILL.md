@@ -359,3 +359,13 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Portraits de cour sans casque : `cqW(n,role,'asie',{m,age,k:0,tn:couleur,ar:0,noble:1})`. `k` met une armure à la couleur du camp.
 - Avant d'ajouter un module, vérifier que ses noms globaux n'existent pas déjà dans la page.
 - Un test qui marche dans la ville au premier matin doit répondre aux dialogues : la scène du chapitre 1 peut s'ouvrir et fige le personnage, c'est voulu.
+
+## Pays, qualités, arènes, jeux (v0.76)
+- **Pays des histoires** : entrées `pays:1` de `WTY` (`medit`, `trois`, `kongo`, `cierges`, `sahel`). `mer(u,v)` = terre ou eau, `mt` = chaînes, `lit` = fleuves, `p`/`roy`/`aut` = cases du joueur et des royaumes, `nom` = noms des cases, `home`, `s` (graine). `PAYC[cult]` donne le pays, `payKings` pose les royaumes, `payTerr` rétablit les frontières après l'histoire simulée, `payCard` dessine l'aperçu. `sdForm0` ignore le choix de carte.
+- **Qualités** : `G.hr.pr` (1 à 5) et `G.hr.pp`. `prL(k)` = niveaux au-dessus de 1, hissée car la sauvegarde se lit avant les modules. En duel les valeurs sont copiées dans `f.A.q` (`prQ()`). `prPt(n)` donne des points.
+- **Arènes** : `ARNE[k]` (décor peint une fois dans `ARLG`), `arOuvre({arn,foes,…})`, `duOpen` pour l'accueil. `rx/ry` = piste, `gl` = glisse, `ho` = roulis, `jeu:1` = réservée aux jeux.
+- **Jeux** : `jeOuvre({k:'lutte'|'sumo'|'course',cu,ad,lv,foe,fin,cmd})`. `f.jeu.tick` remplace la boucle du duel. `jeDefi(q,gagné,perdu)` ouvre un jeu au milieu d'un dialogue de carte et reprend avec les répliques rendues.
+- **Grands jeux** : `jxDeb`, `jxTour`, `jxFin`, `jxCmd` ; `jxOut` reste la sortie commune.
+- **Terrain de bataille** : `gbHt(x,y)` hauteur, `gbHill` avantage, `BLI` lieux, `BLS` tailles, `KBZ[peuple][mission]` = effectif ennemi, réglé avec le robot. Un écart de 0,1 suffit à renverser une bataille : bouger par petits pas.
+- **Piège** : avant de livrer, comparer les noms globaux des modules à la version précédente. `PRC` et `ARW` étaient déjà pris : l'un cassait les objets portés, l'autre le choix des armes, sans erreur au chargement.
+
