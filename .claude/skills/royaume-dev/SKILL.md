@@ -314,3 +314,8 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 ## Parler, entrer, agir (v0.69)
 - `itScan()` range à part les gens (`IT.p`), la porte (`IT.d`) et le geste possible (`IT.a`), avec une marge pour que la cible ne saute pas. `itGo('talk'|'door'|'act')` exécute. Ne jamais remélanger les trois dans une seule liste triée.
 - `itPick` met le jeu en pause : la liste ne bouge plus tant qu'elle est ouverte. `itConv`/`itTop` ouvrent les sujets ; `STY[peuple].tp=[{t,if,r}]` ajoute des sujets propres à un peuple.
+
+## Portraits et lumière (v0.70)
+- `ptURL(u,{e,m,b})` dessine un visage de 64 points (`ptSp` déduit les traits de l'identité, toujours les mêmes). `porIm(u,w)` passe par là, mais seulement si `ptRl(u)` dit que la personne a un rôle dans l'histoire ; sinon elle montre sa silhouette en pied (`.ptn`) ; `ptDl` empile bouche fermée, yeux clos et bouche ouverte dans la boîte de dialogue ; `ptEx(texte,qui)` choisit l'expression.
+- `lqDraw(c)` pose la lumière à la fin de `render()` : une nappe basse définition (couleur du ciel `lqSky`, plus un halo par entrée de `LIGHTS`) multipliée sur l'image. Pour éclairer quelque chose de nuit : `LIGHTS.push({glow:[x,y],r})` pendant le dessin.
+- `lqLit(b)` dit quels bâtiments veillent. `LUX` est déjà pris dans le jeu : préfixe `lq`/`LQ`.

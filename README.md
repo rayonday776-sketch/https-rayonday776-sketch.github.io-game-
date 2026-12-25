@@ -14,6 +14,12 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.70 : des visages et de la lumière
+
+- **De vrais portraits, pour ceux qui comptent.** Les personnages de l'histoire (vous, vos compagnons, votre famille, vos chefs, les rois, les meneurs) ont chacun leur visage : âge, peau, coiffure, barbe, rides, cicatrices, bijoux, casque ou couronne de son peuple. La bouche bouge quand elle parle, les yeux clignent, et l'expression suit ce qui se dit : joie, colère, peur, doute, larmes. Les autres habitants et les simples soldats se montrent en pied, avec leur tenue : on repère d'un coup d'œil qui a un rôle.
+- **La lumière suit l'heure.** Aube rosée, plein jour, or du soir avec des rayons rasants, crépuscule violet, nuit bleue. La pluie et la neige éteignent les couleurs.
+- **Des nuits habitées.** Les fenêtres s'allument au crépuscule, puis les maisons s'éteignent l'une après l'autre. La taverne et la caserne veillent. Lanternes, feux et brasiers éclairent vraiment les murs autour d'eux.
+
 ## Version 0.69 : parler, entrer, agir
 
 En mode Soldat, la liste de choix qui bougeait sous le doigt est remplacée par trois boutons à place fixe, au clavier comme sur téléphone.
