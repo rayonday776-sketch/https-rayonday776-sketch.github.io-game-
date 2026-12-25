@@ -14,6 +14,15 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.67 : des cinématiques qui jouent ce qu'elles racontent
+
+- **Les gestes suivent les mots.** Quand votre ami dit qu'il a couru avec un bébé dans les bras, on le voit courir avec le bébé dans les bras, s'arrêter, bercer, pleurer, puis le rendre à sa mère.
+- **La chute de la ville** est refaite : la porte tenue par le sergent, la fuite sur la route, puis le bourg sous la pluie avec les blessés sur des brancards.
+- **Nouvelles postures** : pleurer, sangloter, s'étreindre, prêter serment, veiller un mort, tendre la main, se faire enchaîner ou libérer, porter un enfant, un baluchon, une torche ou un luth.
+- **De la vraie ambiance** : fumée, braises, cendres, pluie, éclairs, brume, neige, secousses, souvenirs en sépia.
+- **Des sons accordés** : pleurs du bébé, sanglots, essoufflement, chaînes, battements de cœur, pas sur la terre ou dans l'eau.
+- Un arbre qui cache un acteur s'efface le temps de la scène. Les scènes ne se jouent plus dans les champs de blé.
+
 ## Version 0.66 : le plan de bataille, et des combats qui se sentent
 
 **Un vrai plan de bataille**, à la place de la liste de choix

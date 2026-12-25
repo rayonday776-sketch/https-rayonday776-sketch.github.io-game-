@@ -294,3 +294,11 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Carte de guerre : `gmBase()` peint le fond depuis `geoMake` (en cache), `gmReg()` étend chaque région depuis sa ville avec un coût fort sur fleuves et crêtes, `gmMap(S)` ajoute teintes, front, villes, noms et flèches. Ces frontières sont décoratives : le jeu garde `geoRas()`.
 - `gm*` = carte de guerre, armes, sièges, dilemmes, ordres ; `eqv*` = équipement ; `nr*` = choix de la personne.
 - `SDH.lk` appartient à la caméra : ne pas réutiliser. Une position non numérique (NaN) envoie la caméra hors du monde sans erreur visible.
+
+## Cinématiques (v0.67)
+- `kq*` = moteur : `KQP` (postures communes soldats et habitants), `v.cq` (ce que l'acteur porte et ressent), `kqStep` (étapes `pr`, `at`, `tint`, `sou`, `snd`, `sh`, `ecl`, `mus`, `bg`, `br`). La liste des clés est en commentaire en tête du module.
+- `kpSc({p,t,r,cast,st,end})` place les acteurs autour d'un point dégagé (`kpClr`) ; `at(x,y,zoom)` donne une position de caméra, `kpO(A,x,y)` une position d'acteur.
+- `kpAc` crée un acteur de passage (`tmp`), effacé à la fin. `kqRoad()` donne la vraie route qui sort de la ville.
+- Vérifier une scène par planche d'images (une capture toutes les 1,5 s), sur ordinateur et en 390x844, jamais seulement par test sans image.
+- Les tests qui copient le fichier du jeu doivent recevoir un chemin sans `#jeu`, sinon ils échouent sans rien vérifier.
+
