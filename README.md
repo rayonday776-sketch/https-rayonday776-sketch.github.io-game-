@@ -14,6 +14,18 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.78 : l'Europe, la foi, l'escorte et les États
+
+L'histoire européenne se joue maintenant du point de vue d'un croyant convaincu, avec deux grandes étapes qu'aucun autre peuple ne joue.
+
+- **Un vœu** : on choisit sa foi après la levée du siège, et on dit tout haut ce qu'on défend. Ce choix revient dans les sermons, dans les prières et dans la fin.
+- **Sept clochers** : une vallée de sept villages à ramener à votre foi. On y va à pied, avec une relique, des sœurs, un prédicateur ou des familles à protéger. **L'escorte** se joue en marchant : placer les gardes à l'avant, au milieu ou à l'arrière, chanter, s'agenouiller, courir. **Le sermon** se compose phrase par phrase, selon ce que le village a vécu. On peut aussi convaincre par le pain, par la peur ou par la force.
+- **Le carnet à deux encres** : ce que vous avez fait, et ce que vous avez écrit. Les deux ne disent pas toujours la même chose. Plus tard, vous relisez, et vous pouvez corriger… ou pas.
+- **Les États** : trois votes à gagner entre nobles, bourgeois et gens d'Église, avec trois envoyés étrangers. On place les invités à table, on écoute aux portes, on rend visite, on promet. Qui s'assoit à côté de qui change les voix. Quais, Estrie, Cantons ou personne : l'alliance choisie a un prix.
+- **Dix styles d'églises** : du pays, romane, gothique, en bois, fortifiée, à dôme, en brique, temple rond, temple-grange, à flèche blanche, rouge du Nord. En mode souverain, un bouton « Architecture » sur la chapelle, l'église et la cathédrale fait passer d'un style à l'autre.
+- **Prier** en mode soldat : on choisit pour qui, on s'agenouille vraiment, et une vérité du carnet peut enfin être dite.
+- Plusieurs dernières scènes, selon les clochers qui sonnent encore, les votes, l'alliance, et la phrase que vous avez écrite.
+
 ## Version 0.77 : les Bantous, le palabre, les ports et la table
 
 L'histoire bantoue a maintenant son propre déroulé, en trois grandes étapes qu'aucun autre peuple ne joue.

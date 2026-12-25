@@ -379,3 +379,16 @@ Trois campagnes de carte (`CQD`) propres aux Bantous, dans l'ordre : `chefs` (re
 - **Table** (`tz*`) : `TZC` sept clauses à quatre rédactions, `TZA` atouts tirés de `chf`, `cmt` et des compagnons, `TZS` séances, `TZNU` nuits, `tzOu(e)` choisit la fin (`paix frag tria soum`, plus `resi` si on quitte la table). Résultat `G.hr.trt`. Les textes de fin et la dernière scène dépendent de `trt.o` ; sans `trt` (vieille partie), l'ancien texte reste.
 - `D.scn=1` : un appui sur le dessin ferme la scène et revient à la carte. `D.noed` et un nœud factice suffisent quand il n'y a pas de carte : la scène est peinte par `D.over`.
 - Ne jamais utiliser une clé de `S.f` déjà prise par le palabre (`P`). Les objets évalués au chargement ne doivent pas appeler `pbW`, `czVi()` ou `kpV` : passer par des fonctions.
+
+## Europe : foi, escorte, États (v0.78)
+
+Deux campagnes de carte (`CQD`) propres à l'Europe : `conv` (remplace `sieg1`) et `etats` (remplace `bourg2`). La scène du vœu (`STY.europe.S.voeu`) suit la levée et pose `h.vf` (1 vieille foi, 2 réforme) et `h.voe`.
+
+- **Églises** (`eg*`, `EGS` styles, `EGP` styles permis par religion, `EGD` tailles) : `egOf(b)` donne le style (choisi dans `b.es`, sinon tiré de l'id). `G.relig` peut être `null` : passer par `egRe()`.
+- **Escorte** (`es*`, `ESC[clé]`, état `S.f.E`) : trois gardes `g`, trois files `b`, allure `m`, embûches `pl` placées au départ, donc rejouables après une sauvegarde.
+- **Conversion** (`clo*`, `CL*`) : villages `S.f.V`, carnet `S.f.H` (`eu` = version écrite, `vt` = version vraie, `c` = corrigée), sermon `S.f.P`. Résultat `G.hr.cnv`.
+- **États** (`et*`) : sièges `S.f.st`, motions `ETO`, votes `S.f.vt`, promesses `S.f.D`. Résultat `G.hr.eta`. `eta.py` et `pre.py` (bloc-notes) ont servi à régler la difficulté.
+- `CQD.x.scnOn(S)` : quand une scène recouvre la carte, le pion de la troupe n'est pas dessiné.
+- `cloP(nom,rôle,options)` : portrait civil. Sans `ar:0`, un personnage de campagne sort en armure.
+- Les poses ajoutées dans `WDP` doivent l'être aussi dans `HBP` pour servir dans les intérieurs (`rmDo`).
+- Fins : les textes lisent `h.cnv` et `h.eta`, chacun peut manquer (vieille partie). Les tester séparément.
