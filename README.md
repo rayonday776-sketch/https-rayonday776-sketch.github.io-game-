@@ -14,6 +14,20 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.68 : une histoire par peuple
+
+En mode Soldat, chaque peuple a maintenant sa propre histoire. L'histoire commune, « La guerre des deux royaumes », reste jouable avec tous. Le choix se fait à l'enrôlement, sous « Votre histoire ».
+
+- **Afrique de l'Ouest : « Le prix du sel ».** Un jeune seigneur, vous, et des caravanes qui emportent des gens. Un empire voisin en vit, un autre plus loin les achète.
+- **Bantous : « Les gens de la mer ».** Des voiles à l'horizon, des croix, des miroirs, et un comptoir qui grandit. L'ami d'enfance est apprenti forgeron.
+- **Europe : « Deux cierges ».** Deux façons de prier dans la même église, deux princes qui se disputent un héritage. Vous choisissez votre foi, ou vous refusez de choisir.
+- **Asie : « Les trois bannières ».** Trois royaumes pour un seul pays, un serment autour de trois bols, et une partie de go qui dure toute la guerre.
+- **Arabe : « Le serment de la mer ».** Carthage, Syrakos et Rome. Un serment d'enfant, une éléphante qui grandit, et la montagne à passer dans la neige.
+
+Chaque histoire a ses cinq chapitres, ses royaumes, ses noms, ses compagnons, ses dialogues, ses choix de guerre, ses fins, et ses propres scènes animées. De nouveaux décors apparaissent dans les scènes : navires, autels, cerisiers, lanternes sur l'eau, éléphants, radeau, bannières.
+
+Une partie déjà commencée garde l'histoire commune.
+
 ## Version 0.67 : des cinématiques qui jouent ce qu'elles racontent
 
 - **Les gestes suivent les mots.** Quand votre ami dit qu'il a couru avec un bébé dans les bras, on le voit courir avec le bébé dans les bras, s'arrêter, bercer, pleurer, puis le rendre à sa mère.

@@ -302,3 +302,12 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Vérifier une scène par planche d'images (une capture toutes les 1,5 s), sur ordinateur et en 390x844, jamais seulement par test sans image.
 - Les tests qui copient le fichier du jeu doivent recevoir un chemin sans `#jeu`, sinon ils échouent sans rien vérifier.
 
+## Une histoire par peuple (v0.68)
+- `STY[culture]` = tout ce qui remplace l'histoire commune : `CH` chapitres, `R` rôles, `M` missions, `G` buts, `P` répliques avant et après, `T` conversations, `O` textes des scènes communes, `S` scènes propres, `A` scènes ajoutées après une mission, `D` choix de guerre, `ep`/`fin`/`co` fins. `G.hr.st` garde l'histoire choisie, vide pour l'histoire commune.
+- `stSync()` réécrit les tables communes (`SDM`, `KPR`, `KPT`, `KPM`, `KPS`, `CHA`...) à partir de la copie `ST0`. Ajouter une clé dans une table commune oblige à vérifier qu'elle est bien remise en place.
+- Les conséquences des choix communs sont dans `STE`, pour que chaque peuple change les mots sans changer l'effet.
+- Genre : `{masc|fém}` selon qui parle, `[masc|fém]` selon le héros. Pas dans les descriptions de `D`.
+- Décors de scène : `{k,x,y,s}` dans `pp` ; `v` et `dx`/`dy` pour suivre un acteur. `mer:1` dans `kpSc` cherche un rivage. `stNeige(1)` met tout le sol en hiver, à remettre à 0 dans `end`.
+- Dans un dialogue de scène, 'x', 'y', 'z' désignent les acteurs de passage dans l'ordre de `cast`, pas dans l'ordre de création.
+- Vérifier chaque histoire en homme et en femme, à la recherche de `undefined`, `{..|..}` ou `[..|..]` restés dans le texte.
+
