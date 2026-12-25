@@ -670,7 +670,7 @@ body.iton #sdA,body.iton #sdJ,body.iton #sdPr{visibility:hidden}body.sdin.sdtc #
 <div id="sys" hidden>
   <div class="panel">
     <h2>Royaume</h2>
-    <p>Chroniques d'un nouveau monde · version 0.69</p>
+    <p>Chroniques d'un nouveau monde · version 0.69.1</p>
     <button id="bResume">Reprendre</button>
     <button id="bSave">Sauvegarde rapide</button>
     <button id="bLoad">Sauvegardes…</button>
@@ -4777,7 +4777,7 @@ const SLOTS=['royaume_v05','royaume_s2','royaume_s3','royaume_s4','royaume_s5'],
 /* plans de ville : caches lus dès l’ouverture d’une partie, donc déclarés tôt */
 const PLC={},PLR={},PLM={};let PLOFF=0,KWD=0,PLV=null;
 const SQ={on:0,s:new Set(),g:null,md:'',f:'all',bk:0,sig:'',bx:null,fx:null},EQ={sl:'',it:null};let HIT='roy';
-const VER='0.69';
+const VER='0.69.1';
 function slotMeta(k){try{const m=localStorage.getItem(k+'_m');if(m)return JSON.parse(m);const s=localStorage.getItem(k);if(!s)return null;const o=JSON.parse(s);return{n:o.name,d:o.day,p:(o.villagers||[]).length,c:(CLIM[o.clim]||CLIM.tempere).n}}catch(e){return null}}
 function snapThumb(){try{const c=document.createElement('canvas');c.width=192;c.height=120;const x=c.getContext('2d');x.imageSmoothingEnabled=false;const r=Math.max(192/cv.width,120/cv.height),w=192/r,h=120/r;x.drawImage(cv,(cv.width-w)/2,(cv.height-h)/2,w,h,0,0,192,120);return c.toDataURL('image/jpeg',.72)}catch(e){return null}}
 function saveMeta(kb){const W=G.world,nc=W?W.cells.filter(c=>c.own==='p'&&(c.city||c.i===W.home)).length:1;
@@ -14203,7 +14203,7 @@ safe(stSync,'histoire');
 var IT={p:[],d:null,a:null,k:''};
 var itNm=b=>b?b.type.startsWith('house')?capF(sdHouse(b)):DEF[b.type].name:'';
 function itOff(){const v=sdV(),h=G.hr;if(!v||h.dn||SIEGE||G.fb||cnOn()||SEA||rtOn()||G.tourney&&G.tourney.hr||SDH.bf||INN&&INN.ac)return 1;if(!INN&&(G.alarm||h.ms&&h.ms.on&&!SDM[h.ms.k].sv&&sdFoes().some(f=>Math.hypot(f.x-v.x,f.y-v.y)<16)))return 1;return 0}
-function itScan(){const v=sdV(),h=G.hr,I=IT,op=new Set(I.p.map(n=>n.key)),od=I.d&&I.d.key,oa=I.a&&I.a.key;I.p=[];I.d=I.a=null;if(itOff()){const b=v&&!h.dn&&!INN&&!SIEGE&&!G.fb&&bkNear(v);if(b)I.a={...b,key:'bk'};return I}
+function itScan(){const v=sdV(),h=G.hr,I=IT,op=new Set(I.p.map(n=>n.key)),od=I.d&&I.d.key,oa=I.a&&I.a.key;I.p=[];I.d=I.a=null;I.in=INN;if(itOff()){const b=v&&!h.dn&&!INN&&!SIEGE&&!G.fb&&bkNear(v);if(b)I.a={...b,key:'bk'};return I}
   if(INN){const R=INN;for(const p of R.pp){if(p.c==='lit'&&p.sit)continue;const d=Math.hypot(p.x-R.x,p.y-R.y),K='r'+p.id;if(d<(op.has(K)?3.4:2.8))I.p.push({key:K,r:p,d})}
     let b=null,bs=9;for(const q of R.hs){const d=Math.hypot(q.x-R.x,q.y-R.y),K='h'+q.l,s=d-(oa===K?.45:0);if(d<1.7&&s<bs){bs=s;b={key:K,h:q,d}}}I.a=b;I.d={key:'x',x:1}}
   else{const bk=bkNear(v);if(bk)I.a={...bk,key:'bk'};else if(vyNear(v))I.a={key:'voy',c:'voy'};
@@ -14211,7 +14211,7 @@ function itScan(){const v=sdV(),h=G.hr,I=IT,op=new Set(I.p.map(n=>n.key)),od=I.d
     let b=null,bs=9;for(const q of G.buildings){if(!(q.built>=1))continue;const k=rmKind(q),x=q.type==='market'||q.type==='etal'||q.type==='port';if(!k&&!x)continue;const e=entry(q),r=Math.hypot(Math.max(q.x-v.x,0,v.x-q.x-q.w),Math.max(q.y-v.y,0,v.y-q.y-q.h)),d=Math.min(Math.hypot(e%N+.5-v.x,((e/N)|0)+.5-v.y),r+.9),K='b'+q.id;if(k){const s=d-(od===K?.7:0);if(d<(od===K?3.1:2.4)&&s<bs){bs=s;b={key:K,b:q,d}}}else if(!I.a&&r<1.7)I.a={key:K,b:q,d}}I.d=b}
   I.p.sort((a,b)=>a.d-itKin(a)-b.d+itKin(b));return I}
 var itKin=n=>{const o=n.v||n.r&&n.r.v;return n.r&&n.r.c==='serg'?3:n.r&&n.r.lord?2:o?nrKin(o)*2:0};
-function itHtml(){const I=IT;if(itOff()&&!I.a)return'';const n=I.p.length,T=SDI.touch,k=(q,t)=>T?'':`<kbd>${t}</kbd>`,bt=(q,key,ic0,a,b,on)=>`<button data-it="${q}" class="it-${q}${on?'':' off'}"${on?'':' aria-disabled="true"'}>${k(q,key)}<i>${ic(ic0)}</i><span><b>${a}</b><small>${b}</small></span></button>`;
+function itHtml(){const I=IT;if(I.in!==INN||I.p.some(n=>n.v&&(n.v.inside||n.v.sick)))itScan();if(itOff()&&!I.a)return'';const n=I.p.length,T=SDI.touch,k=(q,t)=>T?'':`<kbd>${t}</kbd>`,bt=(q,key,ic0,a,b,on)=>`<button data-it="${q}" class="it-${q}${on?'':' off'}"${on?'':' aria-disabled="true"'}>${k(q,key)}<i>${ic(ic0)}</i><span><b>${a}</b><small>${b}</small></span></button>`;
   const who=n===1?nrTxt(I.p[0])[0]:n?`${n} personnes`:'Personne à côté',d=I.d,a=I.a;let al='',as='';if(a){if(a.c==='voy'){al='Partir';as='Les villes voisines'}else if(a.c){al=a.c==='leve'?'Porter':a.c==='soin'?'Confier':'Poser';as=bkNm(a.p)}else if(a.h){const m=/<b>(.*?)<\/b>\s*(.*)$/.exec(sdPrm(a))||[];al=(m[2]||'Agir').replace(/<[^>]*>/g,'');as=m[1]||a.h.l}else{al='Marchander';as=itNm(a.b)}}
   return`<div class="itb">${bt('talk','F','scroll','Parler',who,n)}${bt('door','G','flag',d&&d.x?'Sortir':'Entrer',d?d.x?'La porte':itNm(d.b):'Aucune porte',d)}${bt('act','B','helm',al||'Agir',as||'Rien ici',a)}</div>`}
 function itGo(k){if(!sdOn()||dlOn()||cnOn())return;const h=G.hr;if(!speed||h.dn&&k!=='act')return;itScan();if(k==='door'){const d=IT.d;if(!d)return;if(d.x)return rmExit();return rmEnter(d.b)}
