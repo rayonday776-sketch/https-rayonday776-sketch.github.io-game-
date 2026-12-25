@@ -347,3 +347,15 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Un changement d'aspect (bandage, bouclier lâché, bras perdu) exige une nouvelle clé `S.k`, sinon l'image en mémoire ressort.
 - Gestes : attaques `c0..c3`, `d0..d3` (lames), `l0..l3`, `m0..m3` (lance) dans `ATK` ; réactions `h*`, `s*`, gardes `bh bb ph pb`, parades `xh xb yh yb`, blessés `zi*`, `zw*` dans `WDP`. `dzPo` choisit. Garder la pointe de l'arme au-dessus du sol : hauteur de main > longueur × sin(angle).
 - Bataille libre : `BAL` (choix), `blPage`, `blMk` (fabrique les options, utilisable avec `gbSim`), `blOpen` ; `g.o.lb`. `BLF` = poids mesuré de chaque peuple : le remesurer en faisant jouer l'ordinateur des deux côtés si `KBA` ou `GBT` change.
+
+## Campagne d'Asie (v0.75)
+
+- `CPX.asie={sieg1:'trois',bourg2:'dynas'}` : deux cartes du moteur `cq` (`CQD.trois`, `CQD.dynas`). `vengee` n'est jamais remplacée.
+- Crochets de `CQD[k]` : `tour` (jeu par tours, pas de marche), `solo`, `noed` (ni routes ni noms dessinés par le moteur), `bg()` (fond peint), `under`, `over(x,S,sc,r)`, `ui(S,C,bt,n)` (panneau), `men(S)`.
+- `trois` : préfixes `tr*`/`TR*` (`TRX` chefs, `TQH`/`TQC`/`TQW`, `TRZ`). `TRK TRW TRC TRH` sont déjà des variables du jeu.
+- `dynas` : préfixes `dy*`/`DY*`. `DYM` maisons (chacune a un `hab` qui sert d'indice), `DYN` pavillons, `DYP` partis, `DYA` actions, `DYT.an[saison]` puis `DYT.ev[clé].f(S,q,suite)` : renvoie des répliques, `null` pour passer, `undefined` si l'événement appelle `suite` lui-même. `dyX({san,leg,or,co,af,…})` applique les effets, `dyTomb` rejoue l'année.
+- Le résultat reste dans `G.hr.dynas` et `G.hr.trois` : force des dernières batailles, épilogue (`dyEpi`).
+- Scénographie : `vsGen` (entrée d'un général), `vsCite` (vue de cité).
+- Portraits de cour sans casque : `cqW(n,role,'asie',{m,age,k:0,tn:couleur,ar:0,noble:1})`. `k` met une armure à la couleur du camp.
+- Avant d'ajouter un module, vérifier que ses noms globaux n'existent pas déjà dans la page.
+- Un test qui marche dans la ville au premier matin doit répondre aux dialogues : la scène du chapitre 1 peut s'ouvrir et fige le personnage, c'est voulu.

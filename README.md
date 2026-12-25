@@ -14,6 +14,20 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.75 : l'Asie, la guerre des chefs et la trêve des trois hivers
+
+L'histoire d'Asie a maintenant son propre déroulé. Deux nouvelles étapes remplacent des missions communes aux autres peuples.
+
+- **La guerre des chefs de guerre** : une carte de trois royaumes, jouée lune par lune. On lève des troupes, on envoie jusqu'à trois bannières, on rallie, on affaiblit ou on affronte des chefs qui gagnent de l'influence en même temps que nous. Les batailles réunissent souvent plus de mille hommes, avec stratagèmes et duels.
+- **La trêve des trois hivers** : douze saisons au palais, trois audiences par saison, neuf pavillons à visiter.
+- **Quatre grandes maisons** à contenter ou à froisser. Une maison dévouée envoie ses hommes à la guerre, une maison froide peut comploter.
+- **Le mariage et les enfants** : six partis possibles, selon l'histoire, ou personne. Un enfant peut naître, ne pas venir, ou être adopté, et on choisit qui l'élève.
+- **Trois sortes de complots** : le poison, le faux édit, la nuit des lanternes. Les indices désignent une maison, à nous de ne pas accuser la mauvaise.
+- **La quête d'immortalité** : l'alchimiste et ses pilules, ou une expédition vers la source de jouvence. Ses recherches peuvent aussi donner la poudre.
+- **L'éducation du petit empereur**, et à la fin la question de sa succession.
+- **L'épilogue montre la dynastie** : le couple, les enfants, l'empereur adulte et la génération suivante, selon les choix faits.
+- Si la légitimité ou la santé tombe à zéro, l'année est rejouée.
+
 ## Version 0.74 : la grande bataille libre et les coups visés
 
 - **Grande bataille depuis l'accueil** : on choisit son peuple, celui d'en face, le lieu (rase campagne, fleuve, crêtes ou siège), le pays, le nombre d'hommes (de 260 à 900 par camp), la force et le plan de l'ennemi, les lames ou les fusils et canons. Aucune partie à commencer. À « même force », les cinq peuples ont à peu près autant de chances.
