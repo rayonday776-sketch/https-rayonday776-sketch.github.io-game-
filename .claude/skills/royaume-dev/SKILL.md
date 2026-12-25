@@ -392,3 +392,15 @@ Deux campagnes de carte (`CQD`) propres à l'Europe : `conv` (remplace `sieg1`) 
 - `cloP(nom,rôle,options)` : portrait civil. Sans `ar:0`, un personnage de campagne sort en armure.
 - Les poses ajoutées dans `WDP` doivent l'être aussi dans `HBP` pour servir dans les intérieurs (`rmDo`).
 - Fins : les textes lisent `h.cnv` et `h.eta`, chacun peut manquer (vieille partie). Les tester séparément.
+
+## Peuples précis et jeux (v0.79)
+
+- **Données** (`PEU[clé]`, 30 peuples ; `PRG` les régions) : `c` région (clé de `CULTS`), `n d nm nf sur towns rival ti col`, `wx` armes propres, `u` unités propres, `ar` armure, `j:{k,v,ti,d,arn,w,wx,pi,out,nu}` le jeu. Helpers : `ppR(k)` région d'un peuple (ou d'une région), `ppN(k)` nom, `ppL(region)` liste, `ppAd` adjectif, `ppPk` valide un choix.
+- **Champ `.pe`** partout (`G.pe`, `G.hr.pe`, royaumes). Surtout pas `.pp` : c'est déjà la population des royaumes.
+- Une fonction qui reçoit une « culture » peut recevoir un peuple : passer par `ppR()` avant de lire une table par région. `gbSpec`, `kbCol`, `KBA`, `BLF` acceptent les deux.
+- **Le choix du peuple n'existe pas dans les histoires écrites** (demande de l'utilisateur) : seulement ville, `commune`, bataille libre, duel et jeux.
+- **Jeux** : registre `ppJo` (clé `k` ou `k:v`), ouverts par `jeOuvre`. Un jeu dessiné pose `J.tick` et `J.draw`, finit par `joFin(f,gagné,[titre,texte,conseil])`. Aides de dessin `jo*`, décors `ppDec`, public `joPub`. Lutte : variantes dans `LTV`. Duels : `PPDT`, sortie d'estrade `ppOut`. L'écran de fin d'un duel lit `f.jtx` et jamais `f.jeu` (sinon le dessin croit être dans un jeu et plante).
+- **Arènes** : une entrée de `ARNE` (sol, gradins `gr()`, `deco`), puis son nom dans `ARO` pour la page du duel. On peut partir d'une autre avec `{...ARNE.lices, …}`.
+- **Équilibre** : `BLF.lames` et `BLF.poudre` ont un facteur par peuple (plus grand = plus fort à nombre égal, donc moins d'hommes). À refaire avec `gbSim(blMk())` si on touche aux unités. La difficulté des jeux se règle avec un robot qui appelle `dzTick(1/60)` en boucle, dessin coupé.
+- **Vérifier les noms globaux** : `ppLs` était déclaré dans deux modules, le second écrasait le premier sans erreur.
+

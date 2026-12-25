@@ -14,6 +14,20 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.79 : trente peuples
+
+Chaque grande région se divise maintenant en six peuples précis, avec ses noms, ses villes, sa troupe d'élite, ses armes, ses maisons et son jeu.
+
+- **Europe** : Francs, Anglais, Allemands, Castillans, Toscans, Norrois. **Orient et Maghreb** : Andalous, Égyptiens, Bédouins, Amazighs, Perses, Turcs. **Asie** : Han, Japonais, Coréens, Mongols, Viêts, Khmers. **Afrique centrale et australe** : Kongo, Téké, Luba, Zoulous, Shona, Swahilis. **Afrique de l'Ouest** : Mandingues, Wolofs, Yorubas, Akans, Haoussas, Touaregs.
+- **Où on le choisit** : à la fondation d'une ville, dans « La guerre des deux royaumes », en bataille libre, au duel et aux jeux. Les histoires écrites gardent leur cadre : on y choisit seulement son arme.
+- **Un onglet Les peuples** à l'accueil montre pour chacun sa figure, ses troupes, ses maisons et son jeu.
+- **Les autres royaumes** ont aussi un peuple précis, donc d'autres noms, d'autres armures et d'autres régiments en face.
+- **Trente jeux** : la joute, le concours d'archers, le palio, la course des bagues, le qabaq, la tbourida, la lutte à l'huile, le leitai (tomber de l'estrade suffit pour perdre), les pirogues du fleuve, la course de ngalawas à la voile, l'oware et le kisolo (jeux de graines), le dambe, le laamb, le ssireum, le grand naadam, les courses de dromadaires… Chacun a son décor, son public, ses règles et son record.
+- **Un bouton Commencer** laisse lire les règles avant chaque première partie.
+- Trois arènes de plus au duel : l'estrade, la cour de sable et le pré aux tentes.
+- **Les grands jeux** de « La guerre des deux royaumes » ouvrent sur l'épreuve de votre peuple, contre des champions qui portent les noms et la tenue du leur.
+- Les trente armées ont été réglées en se battant entre elles par simulation, à l'épée comme à la poudre.
+
 ## Version 0.78 : l'Europe, la foi, l'escorte et les États
 
 L'histoire européenne se joue maintenant du point de vue d'un croyant convaincu, avec deux grandes étapes qu'aucun autre peuple ne joue.
