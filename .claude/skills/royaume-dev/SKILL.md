@@ -341,3 +341,9 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Mission : `Object.assign(SDM,{k:{...,...cqMi(k)}})`, textes dans `STY[x].M/P/G/A`. Batailles par `cqFight(o,ok,ko)`, armée adverse par `cqFoe(L,force,camp)`.
 - `h.cqo[k]` garde le résultat (armée, ressources, drapeaux) ; `cqF1` le fait peser sur `dernier` et `cap2`.
 - Le dossier de test hors ligne (t127) doit contenir les icônes et le manifeste, sinon le service worker n'est jamais prêt et le test se bloque.
+
+## Coups visés et bataille libre (v0.74)
+- Endroits : 0 bras d'arme, 1 bras du bouclier, 2 jambe droite, 3 jambe gauche (vus de face). `u.w[z]` 0..100, ajouté par `dzWd` ; effets lus par `dzLg` (jambes) et `dzAr` (bras d'arme). `u.gz` = garde haute 0 ou basse 1, `I.z` = endroit visé par le joueur, `dzZone` celui de l'adversaire, `f.hz` = habitudes du joueur.
+- Un changement d'aspect (bandage, bouclier lâché, bras perdu) exige une nouvelle clé `S.k`, sinon l'image en mémoire ressort.
+- Gestes : attaques `c0..c3`, `d0..d3` (lames), `l0..l3`, `m0..m3` (lance) dans `ATK` ; réactions `h*`, `s*`, gardes `bh bb ph pb`, parades `xh xb yh yb`, blessés `zi*`, `zw*` dans `WDP`. `dzPo` choisit. Garder la pointe de l'arme au-dessus du sol : hauteur de main > longueur × sin(angle).
+- Bataille libre : `BAL` (choix), `blPage`, `blMk` (fabrique les options, utilisable avec `gbSim`), `blOpen` ; `g.o.lb`. `BLF` = poids mesuré de chaque peuple : le remesurer en faisant jouer l'ordinateur des deux côtés si `KBA` ou `GBT` change.

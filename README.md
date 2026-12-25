@@ -14,6 +14,15 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.74 : la grande bataille libre et les coups visés
+
+- **Grande bataille depuis l'accueil** : on choisit son peuple, celui d'en face, le lieu (rase campagne, fleuve, crêtes ou siège), le pays, le nombre d'hommes (de 260 à 900 par camp), la force et le plan de l'ennemi, les lames ou les fusils et canons. Aucune partie à commencer. À « même force », les cinq peuples ont à peu près autant de chances.
+- **En duel, on vise** : haut gauche, haut droite, bas gauche, bas droite. Au clavier `U` `I` `J` `K`, à la souris un clic sur la partie du corps, au doigt sur la silhouette. Garder appuyé donne un coup fort.
+- **Les blessures montent peu à peu** : le bras d'arme frappe moins fort et moins vite, le bras du bouclier fatigue puis le lâche, une jambe touchée ralentit et fait boiter. Un bras déjà hors d'usage peut être perdu sur un coup fort d'épée ou de hache.
+- **La garde a une hauteur** : haute ou basse (`L`, puis `S` pour couvrir les jambes, ou le manche vers le bas). Une flèche montre où l'adversaire va frapper, et il apprend de vos habitudes.
+- **Des gestes propres à chaque coup, des deux côtés** : huit attaques à la lame et huit à la lance, le membre touché qui part, le genou à terre, la garde qui encaisse, l'arme rejetée par une parade, la boiterie, deux façons de tomber.
+- Ces coups visés ne servent qu'en duel, y compris dans les duels des batailles de l'histoire.
+
 ## Version 0.73 : la marche de Carthage
 
 L'histoire arabe et carthaginoise a maintenant son propre déroulé. Après la trahison, deux étapes se jouent sur une grande carte, à la tête de l'armée.
