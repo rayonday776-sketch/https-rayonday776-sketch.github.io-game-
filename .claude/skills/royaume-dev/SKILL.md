@@ -333,3 +333,11 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Tester avec de vraies touches et de vrais doigts (événements tactiles), pas seulement en écrivant dans l'état.
 - Dans un dialogue, toujours passer le titre par `nrTit` : il coupe la description du rôle. Le rôle complet n'apparaît que dans le Carnet (`kpChf`, `kpKit`).
 - Duel libre : `duPage` (accueil), `duOpen`, `duFin`, `duCmd` ; `g.o.libre` coupe tout lien avec le soldat de la partie, `g.o.dz` règle l'adversaire. Doit marcher sans aucune partie commencée.
+
+## Campagnes sur la carte (v0.73)
+
+- `CPX[histoire]={mission commune:mission propre}` remplace une étape par une autre, une pour une (`cpFlow`, appelé par `stSync`). Le nombre d'étapes de `CPL` ne change jamais : les anciennes parties restent valides.
+- `CQD[k]` décrit une carte : `nodes`, `ed` (chemins), `res`, `init`, `open`, `goal`, `arr`, `acts`, `ev`, `chk`, `way`, et le décor (`land riv mt fo des nei nom pal`). `suite:'k2'` enchaîne sans retour à la caserne.
+- Mission : `Object.assign(SDM,{k:{...,...cqMi(k)}})`, textes dans `STY[x].M/P/G/A`. Batailles par `cqFight(o,ok,ko)`, armée adverse par `cqFoe(L,force,camp)`.
+- `h.cqo[k]` garde le résultat (armée, ressources, drapeaux) ; `cqF1` le fait peser sur `dernier` et `cap2`.
+- Le dossier de test hors ligne (t127) doit contenir les icônes et le manifeste, sinon le service worker n'est jamais prêt et le test se bloque.

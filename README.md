@@ -14,6 +14,16 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.73 : la marche de Carthage
+
+L'histoire arabe et carthaginoise a maintenant son propre déroulé. Après la trahison, deux étapes se jouent sur une grande carte, à la tête de l'armée.
+
+- **La marche d'Ibérie** : treize lieux entre Nouvelle-Carthage et le pied des Alpes. Il faut tenir l'argent, les vivres, le moral et les couvertures, choisir son allure de marche et arriver avant la neige.
+- **Rallier ou forcer** : Libyens, frondeurs des îles, Orisses, Celtibères, Volques, Allobroges, Insubres. On paie, on promet, on ruse ou on se bat, et les promesses reviennent à la fin.
+- **Par-dessus la montagne** : route haute ou gorge, embuscade du défilé, corniche effondrée, puis l'Italie, le Ticin, les marais ou les crêtes, et le lac aux brumes.
+- **L'armée qui passe est celle qui se bat ensuite** : ses pertes, son moral et ses éléphants comptent jusqu'à la dernière bataille.
+- La carte se glisse au doigt, et une marche commencée est sauvegardée.
+
 ## Version 0.72 : le duel des chefs, et des dialogues plus nets
 
 - **Le duel des chefs est un vrai combat.** Quand votre régiment touche celui du chef ennemi et que vous acceptez, les soldats s'écartent, forment un cercle, et vous vous battez en temps réel : se déplacer, frapper, garder appuyé pour un coup fort, lever la garde, esquiver. Une garde levée au dernier instant ouvre l'adversaire. À mi-combat, il change de rythme.
