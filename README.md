@@ -14,6 +14,16 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.69 : parler, entrer, agir
+
+En mode Soldat, la liste de choix qui bougeait sous le doigt est remplacée par trois boutons à place fixe, au clavier comme sur téléphone.
+
+- **Parler (F).** Une seule personne à côté : la conversation s'ouvre. Plusieurs : le jeu s'arrête et une liste figée demande à qui parler, avec le visage, le nom et le métier de chacun.
+- **Choisir de quoi on parle.** Sa vie, les nouvelles de la ville, la guerre, ce dont la personne a besoin, et plus tard « Viens avec nous ». Les réponses dépendent de ce qui se passe vraiment : récoltes, camps, malades, chantiers.
+- **Entrer (G).** Le nom du bâtiment est écrit sur le bouton. La porte choisie ne change pas quand on bouge un peu. Dans une salle, le même bouton fait sortir.
+- **Agir (B).** Marchander, porter un blessé, s'asseoir à table, prier, prendre la route.
+- Toucher directement une personne ou une porte fonctionne toujours.
+
 ## Version 0.68 : une histoire par peuple
 
 En mode Soldat, chaque peuple a maintenant sa propre histoire. L'histoire commune, « La guerre des deux royaumes », reste jouable avec tous. Le choix se fait à l'enrôlement, sous « Votre histoire ».

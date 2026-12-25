@@ -311,3 +311,6 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Dans un dialogue de scène, 'x', 'y', 'z' désignent les acteurs de passage dans l'ordre de `cast`, pas dans l'ordre de création.
 - Vérifier chaque histoire en homme et en femme, à la recherche de `undefined`, `{..|..}` ou `[..|..]` restés dans le texte.
 
+## Parler, entrer, agir (v0.69)
+- `itScan()` range à part les gens (`IT.p`), la porte (`IT.d`) et le geste possible (`IT.a`), avec une marge pour que la cible ne saute pas. `itGo('talk'|'door'|'act')` exécute. Ne jamais remélanger les trois dans une seule liste triée.
+- `itPick` met le jeu en pause : la liste ne bouge plus tant qu'elle est ouverte. `itConv`/`itTop` ouvrent les sujets ; `STY[peuple].tp=[{t,if,r}]` ajoute des sujets propres à un peuple.
