@@ -20,6 +20,7 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Quatre manières de se battre** en face : la percée, la muraille, la grêle de coups, la ruse. Votre arme, votre grade et votre équipement comptent.
 - **On peut rompre** : le duel s'arrête, mais les hommes l'ont vu.
 - Clavier et souris (J ou clic, K ou clic droit, Espace), ou manette tactile sur téléphone, en portrait et en paysage.
+- **Duel libre depuis l'accueil** (« Duel des chefs ») : on choisit les deux peuples, son arme et la manière de l'adversaire, sans commencer de campagne. Chaque victoire amène un adversaire plus dur, et la meilleure série est gardée.
 - **Dialogues** : sous le nom, seulement le titre (« Le sergent »). Qui fait quoi est expliqué dans le Carnet, sections « Vos chefs » et « Vos compagnons ».
 
 ## Version 0.71 : de vraies grandes batailles

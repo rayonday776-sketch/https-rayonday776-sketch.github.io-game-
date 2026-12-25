@@ -332,3 +332,4 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - `gbDuT` propose le duel au contact, `dzGo` l'ouvre ; état dans `GB.dz`, un pas de jeu dans `dzStep`, l'adversaire dans `dzAi`, le dessin dans `dzDraw`, la fin dans `dzEnd('gagne'|'perdu'|'fuit')`. Styles d'adversaire : `DZL`. `dzLieu` cherche un cercle au sec.
 - Tester avec de vraies touches et de vrais doigts (événements tactiles), pas seulement en écrivant dans l'état.
 - Dans un dialogue, toujours passer le titre par `nrTit` : il coupe la description du rôle. Le rôle complet n'apparaît que dans le Carnet (`kpChf`, `kpKit`).
+- Duel libre : `duPage` (accueil), `duOpen`, `duFin`, `duCmd` ; `g.o.libre` coupe tout lien avec le soldat de la partie, `g.o.dz` règle l'adversaire. Doit marcher sans aucune partie commencée.
