@@ -369,3 +369,13 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - **Terrain de bataille** : `gbHt(x,y)` hauteur, `gbHill` avantage, `BLI` lieux, `BLS` tailles, `KBZ[peuple][mission]` = effectif ennemi, réglé avec le robot. Un écart de 0,1 suffit à renverser une bataille : bouger par petits pas.
 - **Piège** : avant de livrer, comparer les noms globaux des modules à la version précédente. `PRC` et `ARW` étaient déjà pris : l'un cassait les objets portés, l'autre le choix des armes, sans erreur au chargement.
 
+## Bantous : palabre, ports, table (v0.77)
+
+Trois campagnes de carte (`CQD`) propres aux Bantous, dans l'ordre : `chefs` (remplace `sieg1`), `compt` (remplace `bourg2`), `traite` (remplace `cap2` et termine l'histoire : `SDM.traite.fin=1`, accepté par `sdWin` et `cpSkip`).
+
+- **Palabre** (`pb*`, `PBD[clé]`) : moteur de discussion à jauges, scène dessinée (`pbBg`, `pbScn`). `D.eu=1` passe à la table européenne (`pbBgT`, `pbScnT`), `D.N` remplace les libellés des gestes.
+- **Chefferies** (`nz*`, `NZC`, `NZCI`) : l'état est dans `S.f.C`. Le résultat est `G.hr.chf={L,pro,rp,par}`, L = alliées.
+- **Ports** (`cz*`, `CZP`, `S.f.T` ports, `S.f.N` navires, `S.f.D` débarquement, `S.f.Q` file d'événements). Résultat `G.hr.cmt`. Scène du port dessinée à partir de l'état (`czBg`, `czScn`, `czNef`).
+- **Table** (`tz*`) : `TZC` sept clauses à quatre rédactions, `TZA` atouts tirés de `chf`, `cmt` et des compagnons, `TZS` séances, `TZNU` nuits, `tzOu(e)` choisit la fin (`paix frag tria soum`, plus `resi` si on quitte la table). Résultat `G.hr.trt`. Les textes de fin et la dernière scène dépendent de `trt.o` ; sans `trt` (vieille partie), l'ancien texte reste.
+- `D.scn=1` : un appui sur le dessin ferme la scène et revient à la carte. `D.noed` et un nœud factice suffisent quand il n'y a pas de carte : la scène est peinte par `D.over`.
+- Ne jamais utiliser une clé de `S.f` déjà prise par le palabre (`P`). Les objets évalués au chargement ne doivent pas appeler `pbW`, `czVi()` ou `kpV` : passer par des fonctions.

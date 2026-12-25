@@ -14,6 +14,16 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.77 : les Bantous, le palabre, les ports et la table
+
+L'histoire bantoue a maintenant son propre déroulé, en trois grandes étapes qu'aucun autre peuple ne joue.
+
+- **Le grand palabre** : huit chefferies à rallier, chacune avec son chef, ses alliés, ses rancunes et ce qu'elle attend. On s'assoit sous l'arbre et on parle des anciens, du marché, du danger, de l'honneur ou de la justice, on se tait, on fait un cadeau, on donne sa parole. Une promesse faite à l'un se sait chez l'autre. On peut aussi se battre, et l'armée d'un allié rejoint la vôtre avec ses guerriers.
+- **Fusils et canons pris à la bataille** : ils se ramassent sur le terrain, s'usent, et demandent de la poudre. On les place dans ses ports pour tenir la côte.
+- **Les ports** : trois ports à équiper (quai, batterie, grue, entrepôt), des navires qui vont et viennent chaque lune, une île, et deux comptoirs à encercler, à convaincre ou à prendre d'assaut. Certains navires ont les volets fermés : à vous de décider si vous regardez ce qu'il y a dedans.
+- **La table** : la guerre ne finit pas par une bataille mais par un traité de sept lignes, une par jour, avec un navire ennemi de plus chaque matin. Vos alliés, vos ports et vos prises deviennent des atouts à poser sur la table. Trop de tension, et les canons reprennent. Signer trop tard, et l'amiral fait rayer un mot.
+- **Cinq fins** selon ce qui est vraiment écrit : une paix qui dure, une paix fragile, le commerce triangulaire, la soumission ou la résistance. Aucune n'est propre.
+
 ## Version 0.76 : des pays fixés, cinq qualités, des arènes et des jeux
 
 - **Chaque histoire a son pays.** Plus de choix de carte ni de terrain. Carthage, la mer du milieu et les Alpes pour les Arabes, l'Empire et ses deux fleuves pour l'Asie, l'embouchure du grand fleuve pour les Bantous, les vallées des deux cierges pour l'Europe, la boucle du fleuve et le désert pour l'Afrique de l'Ouest. Les villes et les royaumes voisins sont à leur place et portent leur nom. Au départ, on choisit seulement son peuple, son histoire, son nom et son arme.
