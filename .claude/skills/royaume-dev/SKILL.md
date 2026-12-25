@@ -286,3 +286,11 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Le hasard du son utilise `AUR` ou `Math.random`, **jamais `rnd()`** : sinon la simulation change.
 - Le contexte audio ne naît qu'au premier geste (`auGo`). Les gros sons sont calculés dans un Worker, avec repli sur place.
 - Contrôle sans oreille : rendre dans un `OfflineAudioContext`, mesurer crête, volume moyen et justesse (retard de la corde pincée = N0+1+u−fr).
+
+## Soldat : plan de bataille, difficulté, personnes (v0.66)
+- `gp*` / `GPL` = plan de bataille. `gpStart()` l'ouvre quand l'armée est rangée ; `gpOpen(k,ed,live)` : `ed` = on commande, `live` = réouverture en plein combat. Repère : `r` vers la droite, `f` vers l'ennemi, autour de `cx,cy`. `gpGo()` pose les troupes et donne les ordres (`btPlan`, puis ordres propres à chaque bloc).
+- Dessin dans `gpBg` (terrain, une seule fois), `gpUn` (figurines par `warSpec`/`rigImg`), `gpArr`, `gpDraw`. `GPM` = données du siège en cours, `gpCamp` choisit le camp devant la porte par parcours en largeur.
+- `PDT` = réglages par mission : `us` coups reçus par les nôtres, `th` coups reçus par l'ennemi de la part des nôtres, `fh` vie ennemie, `hd` coups du héros, `hr` coups reçus par le héros, `rg` récupération, `bd` bandages. Mesurer avec un joueur automatique avant de changer.
+- Carte de guerre : `gmBase()` peint le fond depuis `geoMake` (en cache), `gmReg()` étend chaque région depuis sa ville avec un coût fort sur fleuves et crêtes, `gmMap(S)` ajoute teintes, front, villes, noms et flèches. Ces frontières sont décoratives : le jeu garde `geoRas()`.
+- `gm*` = carte de guerre, armes, sièges, dilemmes, ordres ; `eqv*` = équipement ; `nr*` = choix de la personne.
+- `SDH.lk` appartient à la caméra : ne pas réutiliser. Une position non numérique (NaN) envoie la caméra hors du monde sans erreur visible.

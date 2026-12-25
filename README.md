@@ -14,6 +14,33 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.66 : le plan de bataille, et des combats qui se sentent
+
+**Un vrai plan de bataille**, à la place de la liste de choix
+
+- Devant l'ennemi, le plan se déplie : votre ville ou la leur, les bois, l'eau, les hauteurs, les remparts, et les forces d'en face, estimées à vue. Des éclaireurs donnent les chiffres exacts et découvrent les troupes cachées.
+- **Vous placez chaque troupe** en la faisant glisser, puis vous choisissez la manœuvre : de front, tenaille, marteau et enclume, ou tenir la position. Pour un siège : bélier, échelles, machines, ou l'égout de nuit.
+- Touchez une troupe puis un ennemi pour le lui désigner, et choisissez le côté de l'attaque. Une troupe posée dans un bois et qui tient sa place tend une embuscade.
+- Le plan se rouvre en pleine bataille (bouton Plan, ou V) pour changer les ordres.
+- Avant d'être chef, on voit le plan du capitaine et sa propre place.
+- Avant de partir, on arme les hommes (piques, arcs, hauberts, chevaux, lames, chirurgien) et on tranche des choix durs.
+
+**La guerre se comprend**
+
+- La carte de guerre est dessinée comme un vieil atlas, d'après le vrai monde : côtes, fleuves, montagnes, forêts et petites villes fortifiées. Les frontières suivent les crêtes et les rivières.
+- **Carte de guerre** (M) : terres perdues, à reprendre et à prendre, retraite, plan de la campagne et raison de chaque étape.
+- **Des combats plus longs et plus grands** : 26 contre 28 dans la plaine, jusqu'à 40 contre 40 pour la dernière capitale. Une réserve ennemie arrive en cours de bataille.
+- **La chute de la ville** se vit comme une défaite : les vagues grossissent, les vôtres tombent, on les nomme, la fumée monte.
+- **Difficulté propre à chaque époque** de l'histoire.
+- **Se soigner** : en marchant doucement, ou à la tente du chirurgien. Un bandage ne casse plus au moindre coup.
+
+**Jouer plus simplement**
+
+- **Équipement libre** à tout grade : arme en main, arme de rechange (X), monter à cheval ou aller à pied.
+- **Choisir la personne** : chacune a son bouton avec son nom et son poste. On peut aussi la toucher, ou passer à la suivante avec T. Un bâtiment ne prend plus la place d'une personne.
+- **Qui est qui** dans le carnet : qui commande, qui tient quel poste.
+- Corrigé : ennemis invisibles ou coincés à la fin d'un combat, camp de siège placé derrière une rivière, message qui annonçait des morts à tort.
+
 ## Version 0.65 : musique et ambiance
 
 - **Musique** : un thème pour l'accueil et treize climats (campagne, ville, nuit, hiver, tempête, alerte, guerre, fête, messe, deuil, mer, royaume, intérieur). Chaque culture a ses modes et ses instruments. Les morceaux sont composés par le jeu et varient à chaque fois.
