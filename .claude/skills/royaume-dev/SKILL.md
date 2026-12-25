@@ -327,3 +327,8 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - Batailles de campagne : `KBB[histoire][mission]` (`f` = taille de l'ennemi, `na` = taille de notre armée, `q`/`c` = la question et les choix). Les missions passent par `SDM[k].go/tk` ; `ms.st==='gb'` survit au rechargement, et `kbTk` rouvre la bataille.
 - Équilibrer par simulation, jamais à l'oeil : au moins 10 parties par choix, en délégant. Le choix le plus faible doit garder environ une victoire sur trois.
 - Dans un siège, vérifier que l'assaut continue quand le bélier est détruit (échelles, piquiers), sinon la bataille se fige.
+
+## Duel des chefs et titres (v0.72)
+- `gbDuT` propose le duel au contact, `dzGo` l'ouvre ; état dans `GB.dz`, un pas de jeu dans `dzStep`, l'adversaire dans `dzAi`, le dessin dans `dzDraw`, la fin dans `dzEnd('gagne'|'perdu'|'fuit')`. Styles d'adversaire : `DZL`. `dzLieu` cherche un cercle au sec.
+- Tester avec de vraies touches et de vrais doigts (événements tactiles), pas seulement en écrivant dans l'état.
+- Dans un dialogue, toujours passer le titre par `nrTit` : il coupe la description du rôle. Le rôle complet n'apparaît que dans le Carnet (`kpChf`, `kpKit`).

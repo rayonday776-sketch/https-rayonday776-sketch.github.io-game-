@@ -14,6 +14,14 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.72 : le duel des chefs, et des dialogues plus nets
+
+- **Le duel des chefs est un vrai combat.** Quand votre régiment touche celui du chef ennemi et que vous acceptez, les soldats s'écartent, forment un cercle, et vous vous battez en temps réel : se déplacer, frapper, garder appuyé pour un coup fort, lever la garde, esquiver. Une garde levée au dernier instant ouvre l'adversaire. À mi-combat, il change de rythme.
+- **Quatre manières de se battre** en face : la percée, la muraille, la grêle de coups, la ruse. Votre arme, votre grade et votre équipement comptent.
+- **On peut rompre** : le duel s'arrête, mais les hommes l'ont vu.
+- Clavier et souris (J ou clic, K ou clic droit, Espace), ou manette tactile sur téléphone, en portrait et en paysage.
+- **Dialogues** : sous le nom, seulement le titre (« Le sergent »). Qui fait quoi est expliqué dans le Carnet, sections « Vos chefs » et « Vos compagnons ».
+
 ## Version 0.71 : de vraies grandes batailles
 
 En mode Soldat, les cinq batailles qui décident de la campagne se jouent maintenant sur un vrai champ de bataille, avec jusqu'à un millier d'hommes à l'écran.
