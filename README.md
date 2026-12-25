@@ -14,6 +14,20 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.71 : de vraies grandes batailles
+
+En mode Soldat, les cinq batailles qui décident de la campagne se jouent maintenant sur un vrai champ de bataille, avec jusqu'à un millier d'hommes à l'écran.
+
+- **Le terrain vient du monde du jeu.** Mêmes herbes, mêmes rivières, mêmes forêts, vrais champs en lanières, hameaux et villes tracées selon les plans du jeu. Colline d'automne, neige, désert, savane, jungle, rivage, brume : chaque bataille a son paysage.
+- **Des régiments, pas une mêlée.** Lanciers, garde, archers, cavalerie, cavalerie cuirassée, chacun dessiné homme par homme. On choisit un régiment, on montre où aller ou qui attaquer, on tient, on recule, on change de formation.
+- **Trente batailles**, cinq par histoire, chacune avec son lieu, ses troupes et une décision à prendre avant de se battre.
+- **À chaque peuple son armée.** Éléphants, frondeurs et Numides pour Carthage ; piquiers et archers montés en Asie ; grands boucliers et arquebuses en face chez les Bantous ; méharistes en Afrique de l'Ouest ; chevaliers et compagnies à racheter en Europe.
+- **Les sièges.** Bélier, catapultes, échelles, porte à enfoncer, archers sur le mur, et la ville ennemie derrière.
+- **Des généraux.** Vos compagnons mènent leurs régiments, chacun avec sa manœuvre. L'ennemi a les siens, et ils peuvent se défier.
+- **Le commandement se mérite.** Première bataille : votre seul régiment. Ensuite, toute l'armée. « Déléguer » laisse vos capitaines faire, « Retraite » sauve les hommes.
+- **Sur téléphone** : un doigt pour déplacer la vue, deux pour zoomer, une touche pour choisir et ordonner.
+- Recharger la page en pleine bataille la recommence au lieu de perdre la mission.
+
 ## Version 0.70 : des visages et de la lumière
 
 - **De vrais portraits, pour ceux qui comptent.** Les personnages de l'histoire (vous, vos compagnons, votre famille, vos chefs, les rois, les meneurs) ont chacun leur visage : âge, peau, coiffure, barbe, rides, cicatrices, bijoux, casque ou couronne de son peuple. La bouche bouge quand elle parle, les yeux clignent, et l'expression suit ce qui se dit : joie, colère, peur, doute, larmes. Les autres habitants et les simples soldats se montrent en pied, avec leur tenue : on repère d'un coup d'œil qui a un rôle.

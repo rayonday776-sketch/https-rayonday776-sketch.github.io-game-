@@ -319,3 +319,11 @@ description: Méthode de travail sur « Royaume », le city-builder médiéval e
 - `ptURL(u,{e,m,b})` dessine un visage de 64 points (`ptSp` déduit les traits de l'identité, toujours les mêmes). `porIm(u,w)` passe par là, mais seulement si `ptRl(u)` dit que la personne a un rôle dans l'histoire ; sinon elle montre sa silhouette en pied (`.ptn`) ; `ptDl` empile bouche fermée, yeux clos et bouche ouverte dans la boîte de dialogue ; `ptEx(texte,qui)` choisit l'expression.
 - `lqDraw(c)` pose la lumière à la fin de `render()` : une nappe basse définition (couleur du ciel `lqSky`, plus un halo par entrée de `LIGHTS`) multipliée sur l'image. Pour éclairer quelque chose de nuit : `LIGHTS.push({glow:[x,y],r})` pendant le dessin.
 - `lqLit(b)` dit quels bâtiments veillent. `LUX` est déjà pris dans le jeu : préfixe `lq`/`LQ`.
+
+## Grandes batailles (v0.71)
+- `gbOpen(o)` ouvre le champ de bataille (`GB`), `gbSim` le joue sans image (`o.auto`). Règles et IA : `gbTick`, `gbAi` ; dessin : `gbRender` ; commandes : `gbTap`, `gbCmd`, `gbUi`.
+- Le décor est un vrai morceau de monde : `glWith` fabrique une partie provisoire, `glMake` y pose terrain, champs, hameau, ville selon un plan et rempart, `gbLand` en tire une image (environ 2 s, faites pendant l'écran d'annonce). `glWith` doit toujours remettre la partie du joueur en place.
+- Options de paysage : `bio` (terrain), `cl` (climat forcé), `pays` (culture des maisons), `ville` (0 à 4), `sd` (graine).
+- Batailles de campagne : `KBB[histoire][mission]` (`f` = taille de l'ennemi, `na` = taille de notre armée, `q`/`c` = la question et les choix). Les missions passent par `SDM[k].go/tk` ; `ms.st==='gb'` survit au rechargement, et `kbTk` rouvre la bataille.
+- Équilibrer par simulation, jamais à l'oeil : au moins 10 parties par choix, en délégant. Le choix le plus faible doit garder environ une victoire sur trois.
+- Dans un siège, vérifier que l'assaut continue quand le bélier est détruit (échelles, piquiers), sinon la bataille se fige.
