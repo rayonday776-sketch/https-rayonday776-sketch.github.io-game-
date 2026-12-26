@@ -404,3 +404,12 @@ Deux campagnes de carte (`CQD`) propres à l'Europe : `conv` (remplace `sieg1`) 
 - **Équilibre** : `BLF.lames` et `BLF.poudre` ont un facteur par peuple (plus grand = plus fort à nombre égal, donc moins d'hommes). À refaire avec `gbSim(blMk())` si on touche aux unités. La difficulté des jeux se règle avec un robot qui appelle `dzTick(1/60)` en boucle, dessin coupé.
 - **Vérifier les noms globaux** : `ppLs` était déclaré dans deux modules, le second écrasait le premier sans erreur.
 - **Tester les boutons avec de vrais appuis** (`touchscreen.tap`, `mouse.click`), pas en appelant la fonction : la couche `.dzu` couvrait le panneau `.gbm`, et les tests par appel direct ne voyaient rien.
+
+## Course 3D, arc, enchaînements, dangers, mer (v0.80)
+
+- **Course** (`c3*`, `C3PL`) : pistes fermées par terrain (`c3Piste`), quatre couloirs, `crTick` pour les règles, `c3Scene` pour la vue (petite image `C3B` agrandie), `c3Cav` pour les cavaliers vus de dos. Le doigt passe par `J.ptr=c3Ptr` (moitié gauche ou droite de l'écran).
+- **Arc** (`vz*`) : `J.Z` décrit le cadre de visée, `vzPtr` gère le doigt et la souris, `VZV` choisit entre les deux vues (retenu dans `localStorage`).
+- **Combat** (`kd*`) : `KDC` enchaînements du joueur, `KDE`/`KDX` ceux des adversaires par style, `kdSt(n)` tire un style selon le niveau, `kdTic` gère la fatigue (`f.fg`, `u.smx`), `kdLieu` les dangers (état dans `f.kl`), `kdPeur` la peur de l'adversaire devant eux, `kdSol/kdObj/kdDev` le dessin dessous, au milieu et devant. Un nouveau lieu se déclare dans `KDD` (textes) et dans ces quatre fonctions.
+- **Le duel attend « Commencer »** : `f.wt` reste à 1e6 tant que `ppGoj()` n'a pas été appelé (bouton, Espace ou Entrée). Un test automatique doit l'appeler.
+- **Mer** (`vg*`) : `vgMer` (houle autour du navire et grosse vague), `vgPont` (la lame sur le pont), `vgDev` (écume et embruns), `vgEau` (pirogues et voile). Tout est calculé dans une petite image `Uint32Array` à la taille des pixels du jeu. Le bateau peint devient transparent là où il est bleu (`vgNav`).
+- `gbSpec` renvoie un objet en cache : toujours le copier et lui donner une clé `k` propre avant de changer une option.

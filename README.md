@@ -14,6 +14,18 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.80 : la course en 3D, l'arc de près et les lieux qui se battent
+
+- **La course à cheval en vraie perspective** : la caméra est derrière le cavalier et on fait le tour du terrain, avec virages, côtes, public et plan de la piste. **Quatre couloirs** : on change de ligne pour éviter troncs, murets, ravins, moutons et boue, on saute ce qu'on ne peut pas contourner, on garde du souffle pour la fin, et on peut serrer un rival d'un coup d'épaule. Au téléphone : toucher la moitié gauche ou droite de l'écran change de couloir. Six pistes : hippodrome, campagne, steppe, savane, place de ville et dunes (en dromadaire).
+- **Le tir à l'arc de près** : écran partagé, votre archer d'un côté et la cible de l'autre, ou vue à la première personne (bouton « Vue de l'œil », touche V). Au téléphone, on pose le doigt pour bander, on glisse pour viser, on lâche pour tirer.
+- **Le vent se voit** : manche à air, herbe et poussière. Il souffle par rafales et pousse la flèche. Il faut attendre l'accalmie ou viser de l'autre côté.
+- **Des enchaînements au duel** : L'escalier (le sonne), La faux (le jette à terre), La croix (ouvre sa garde), et un quatrième propre à l'arme : Le moulinet, Les trois pointes, Le marteau ou Le crochet. On touche les zones dans l'ordre et on garde appuyé pour le dernier coup. Le jeu allume la zone suivante.
+- **Dix styles d'adversaires** au lieu de quatre. Les nouveaux : le danseur, le colosse, le faucheur, le lanceur de couteaux, l'enragé et le miroir. Chacun a ses propres enchaînements, annoncés au-dessus de sa tête.
+- **Chaque lieu a son danger** : la grosse vague du navire (en garde, on s'accroche), le cercle de soldats qui se resserre sur le champ de bataille et qui repousse vers le centre quand on approche du camp adverse, les trappes du Colisée et la foule qui jette des fruits, le cheval emballé des lices, les lanternes qui s'éteignent au palais, le bassin qui déborde au riad, les pierres du pont qui tombent, la glace qui fend sous celui qui ne bouge plus, le tambour de la cour de sable.
+- **La fatigue** : l'énergie maximale baisse peu à peu, pour les deux combattants. Les duels durent une trentaine de secondes, rarement plus d'une minute.
+- **La mer redessinée** : houle en rangs, crêtes d'écume, et une vague qui monte derrière le bastingage, passe par-dessus et court sur le pont. Même eau pour les pirogues et la course à la voile.
+- **Un panneau avant chaque duel** : le danger du lieu, vos enchaînements, et un bouton « Commencer ».
+
 ## Version 0.79 : trente peuples
 
 Chaque grande région se divise maintenant en six peuples précis, avec ses noms, ses villes, sa troupe d'élite, ses armes, ses maisons et son jeu.
