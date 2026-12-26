@@ -14,6 +14,17 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.84 : le tournoi des villes
+
+- **Six villes, cinq jours, un trophée** : une ville tient un trophée et invite cinq délégations. Chaque jour, on joue l'épreuve d'un des peuples présents (tir, lutte, course, joute, pirogues, voile, duel, plateau). Les deux premiers des visiteurs défient l'hôte à son propre jeu, le cinquième jour.
+- **Une équipe de quatre** : chacun a ses forces (selle, œil, bras, lame, tête) et sa fatigue. On choisit qui y va, puis on joue l'épreuve soi-même, ou on reste à la corde et on crie trois conseils pendant que la scène se déroule.
+- **Les paris** : une cote par délégation, une bourse de 30 pièces, et un homme aux ardoises qui paie (ou pas).
+- **Les soirs du camp** : une vingtaine de rencontres autour du feu, entre deux épreuves. Un marchand trop aimable, un enfant perdu, une partie de graines, un voleur dans la tente. Ce qu'on y fait compte le lendemain.
+- **Trente trophées**, un par peuple, dessinés un par un, avec leur légende et leur gardien. Ils s'alignent sur l'étagère du menu, et le camp montre derrière lui la vraie ville de l'hôte, le jour, au couchant et la nuit.
+- **Trois façons d'y aller** : depuis le menu (« Tournoi des villes »), en soldat par le tableau de la caserne, ou en régnant, quand un héraut vient inviter la ville. Le souverain peut suivre sa délégation ou attendre les nouvelles. Un trophée gagné est posé sur un socle au milieu de la ville, et rangé dans l'onglet « Trophées » du registre.
+- On peut quitter un tournoi à tout moment et le reprendre où on l'avait laissé. En régnant, la délégation n'attend que cinq jours, puis elle finit sans vous.
+- Correction : l'icône de la corvée, cassée au tableau de la caserne.
+
 ## Version 0.83 : cinq villes, cinq façons de raconter
 
 - **Une ville à l'image de chaque histoire** : trois lieux propres par histoire, à l'abord de la ville. Jardin de la porte ronde, pagode aux cinq toits et tour du tambour en Asie ; grand arbre à palabre, enclos royal et forge chez les Bantous ; église aux deux portes, maison aux presses et halle aux draps en Europe, et ainsi de suite en Afrique de l'Ouest et à Carthage. On s'approche, on appuie sur « Regarder », et le lieu raconte quelque chose.

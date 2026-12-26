@@ -405,6 +405,17 @@ Deux campagnes de carte (`CQD`) propres à l'Europe : `conv` (remplace `sieg1`) 
 - **Vérifier les noms globaux** : `ppLs` était déclaré dans deux modules, le second écrasait le premier sans erreur.
 - **Tester les boutons avec de vrais appuis** (`touchscreen.tap`, `mouse.click`), pas en appelant la fonction : la couche `.dzu` couvrait le panneau `.gbm`, et les tests par appel direct ne voyaient rien.
 
+## Tournoi des villes (v0.84)
+
+Préfixes `tr*` (fonctions, minuscule) et `TR*` (tables). **Le module des chefs de guerre d'Asie possède déjà `TRT`, `TRH`, `trLv`, `trNm`, `trSw`, `trP` et les classes `.trb .trh .trt .trf .trd .tral`** : vérifier avec une recherche avant d'ajouter un nom. Deux `var` du même nom dans deux modules ne provoquent aucune erreur, le second écrase le premier au chargement.
+
+- **État** `T` (JSON pur, sauvegardable tel quel) : `m` mode (`libre`, `soldat`, `regne`), `p` peuple du joueur, `h` hôte, `d` jour 0 à 4, `s` écran (`arr mat vu mi res soir soirR fin0 fin`), `D[0]` nous, `D[1]` l'hôte, `eq` l'équipe, `ev` les peuples dont on joue l'épreuve, `or` la bourse. Rangement : `localStorage.royaume_tournoi`, `G.hr.trn`, `G.trn`.
+- **Déroulé** : `trOuvre(T)` → `trCmd('go'|'j'|'v'|'m:i'|'x'…)`. `trJeu` lance l'épreuve dans `GB` et récupère le résultat ; `trVuGo/trVuDit/trVuFin` font l'épreuve depuis la corde ; `trJour` donne les points ; `trSoir` tire une soirée ; `trFin0` puis `trDefi` règlent la finale ; `trRentre` rend la bourse et pose le trophée.
+- **Textes** : `TRCO` (7 familles d'épreuves, 6 situations, trois cris bon/neutre/mauvais), `TRSO` (soirées `{k,h,n,x(V),c(V)}`, chaque choix rend un texte ou `{jeu}`), `TRTO` (trophées et gardiens). Le nom court d'un gardien passe par `trCh`.
+- **Dessin** : `trCamp` (ville de l'hôte derrière, tentes, foule, feu), `trVue` (épreuve animée vue de la corde), `trIm(p,taille)` (trophée), `trGloire`.
+- **En ville** : bâtiment `tr_soc` (haut lieu `hl`), ses trophées lus dans `G.trp`.
+- **Essais** : jouer un tournoi entier en mode corde et en mode jeu sur ordinateur, téléphone debout et couché ; toutes les soirées et tous leurs choix ; les six fins ; reprise d'une sauvegarde dans chacun des trois modes.
+
 ## Hauts lieux, missions propres, chapitres, vent (v0.83)
 
 - **Hauts lieux** `HL` : trois bâtiments `hl_*` par histoire (type dans `DEF`/`MODELS`, `HLD(type)` pour les reconnaître). `hlOld()` les ajoute aux anciennes parties et fait une seule fois la migration des chapitres (`h.v83`). « Regarder » passe par `hlSee` ; textes dans `a_2dits`.
