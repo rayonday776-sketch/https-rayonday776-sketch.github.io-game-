@@ -405,6 +405,10 @@ Deux campagnes de carte (`CQD`) propres à l'Europe : `conv` (remplace `sieg1`) 
 - **Vérifier les noms globaux** : `ppLs` était déclaré dans deux modules, le second écrasait le premier sans erreur.
 - **Tester les boutons avec de vrais appuis** (`touchscreen.tap`, `mouse.click`), pas en appelant la fonction : la couche `.dzu` couvrait le panneau `.gbm`, et les tests par appel direct ne voyaient rien.
 
+## Bateaux (v0.81)
+
+Préfixe `bx`. Profils au demi-pixel : `bxPeint(type,couleur,image,'nu'?)` → `bxImg` (cache `BXI`), posés par `bxPose(ctx,img,X,Y,s,sens)` ; types dans `BXG` par pays (`bxPays(peuple)`). Volume : `drawShip(c,x,y,a,taille,mv,id,{cu,own,war,kd,e,col,nh,...})`, gabarits `BXK`, choix par pays `BXV`. Le navire commandé passe par `bxCapN`. Pont du duel : `bxNavire` (aucun pixel où bleu > 2 × rouge : `vgNav` le rend transparent). Mer vue d'en haut : `bxMer`.
+
 ## Course 3D, arc, enchaînements, dangers, mer (v0.80)
 
 - **Course** (`c3*`, `C3PL`) : pistes fermées par terrain (`c3Piste`), quatre couloirs, `crTick` pour les règles, `c3Scene` pour la vue (petite image `C3B` agrandie), `c3Cav` pour les cavaliers vus de dos. Le doigt passe par `J.ptr=c3Ptr` (moitié gauche ou droite de l'écran).

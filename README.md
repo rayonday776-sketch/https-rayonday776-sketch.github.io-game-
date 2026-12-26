@@ -14,6 +14,14 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.81 : les bateaux
+
+- Tous les bateaux sont redessinés, chacun à la mode de son pays : galères et caraques en Europe, navires à tête sculptée chez les Norrois, boutres à voile latine dans le monde arabe, jonques à voiles lattées en Asie, longues pirogues à voile de natte en Afrique de l'Ouest et chez les Bantous.
+- Au port et en mer, les navires sont en volume : coque bordée de planches, châteaux, cargaison, équipage, rameurs, voiles gonflées, fanions, sillage.
+- Navire que l'on commande, pirates, pont de l'abordage et pont du duel refaits (voile armoriée, haubans, boucliers, fanaux, sabords, cordages).
+- Pirogues de course (tête de dragon, proue dorée, tête sculptée) et voiliers à balanciers refaits, avec reflets, éclaboussures et sillage.
+- La mer vue d'en haut a de vraies crêtes et de grandes nappes de houle.
+
 ## Version 0.80 : la course en 3D, l'arc de près et les lieux qui se battent
 
 - **La course à cheval en vraie perspective** : la caméra est derrière le cavalier et on fait le tour du terrain, avec virages, côtes, public et plan de la piste. **Quatre couloirs** : on change de ligne pour éviter troncs, murets, ravins, moutons et boue, on saute ce qu'on ne peut pas contourner, on garde du souffle pour la fin, et on peut serrer un rival d'un coup d'épaule. Au téléphone : toucher la moitié gauche ou droite de l'écran change de couloir. Six pistes : hippodrome, campagne, steppe, savane, place de ville et dunes (en dromadaire).
