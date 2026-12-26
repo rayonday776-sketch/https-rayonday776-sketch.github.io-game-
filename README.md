@@ -14,6 +14,17 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.82 : les routes de l'or et du sel, et la marche vers le sultan
+
+Deux campagnes nouvelles dans l'histoire d'Afrique de l'Ouest. La carte y vit en temps réel : tout ce qui marche se voit marcher, et le temps s'arrête dès qu'on touche quelque chose pour donner un ordre.
+
+- **Les routes du sel et de l'or** : on voit passer les caravanes de sel, les porteurs d'or et les pirogues du fleuve. Quatre colonnes (la grande colonne, les éclaireurs, les méharistes, les lances du seigneur) à envoyer où l'on veut : garder une route, suivre une caravane, prendre un port, défendre un puits.
+- **Tenir les ports** : chaque port se prend (par l'eau, par la porte, ou en discutant avec ceux qui y travaillent), se garde avec une garnison, et fixe son péage : juste, lourd ou nul. Un caravansérail attire les caravanes. L'Empire envoie ses armées les reprendre.
+- **On ne gagne pas en tuant** : on gagne en vidant le trésor de l'Empire avant les pluies, ou en tenant trois ports. Le commerce muet, les poids à peser l'or, les mines de sel, les lettres du trésorier racontent le reste.
+- **La marche vers le sultan** : deux armées traversent le même désert, chacune avec dix jours d'eau. On ne voit que ce que voient les éclaireurs. On marche de jour ou de nuit, on garde les puits ou on les comble, on choisit l'endroit de la rencontre : dunes, plaine de sel, défilé, palmeraie, puits. Le lieu, la soif et le courage des deux camps changent la bataille.
+- Les deux campagnes pèsent sur la bataille finale et sur la fin de l'histoire.
+- Paysages dessinés pour elles : villes et ports de terre crue, tentes noires, salines, puits d'or, baobabs, acacias, dunes, troupeaux.
+
 ## Version 0.81 : les bateaux
 
 - Tous les bateaux sont redessinés, chacun à la mode de son pays : galères et caraques en Europe, navires à tête sculptée chez les Norrois, boutres à voile latine dans le monde arabe, jonques à voiles lattées en Asie, longues pirogues à voile de natte en Afrique de l'Ouest et chez les Bantous.

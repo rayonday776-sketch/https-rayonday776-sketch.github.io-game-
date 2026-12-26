@@ -405,6 +405,15 @@ Deux campagnes de carte (`CQD`) propres à l'Europe : `conv` (remplace `sieg1`) 
 - **Vérifier les noms globaux** : `ppLs` était déclaré dans deux modules, le second écrasait le premier sans erreur.
 - **Tester les boutons avec de vrais appuis** (`touchscreen.tap`, `mouse.click`), pas en appelant la fonction : la couche `.dzu` couvrait le panneau `.gbm`, et les tests par appel direct ne voyaient rien.
 
+## Carte vivante des campagnes (v0.82)
+
+- Une campagne `CQD[k]` peut être en temps réel : `live(S,dt)` est appelé par `cqLoop`, `tap(x,y)` remplace le clic sur un lieu, `rt` = jours par seconde (défaut `RZT`).
+- Moteur `rz…` : marcheurs `S.f.C` = `{id,k,s:0 nous|1 eux|2 marchands,n,at,p,to,d,pv,fo,es,pa,wt,ml}` ; `rzGo` (chemin), `rzStep` (un pas), `rzChase`, `rzTurn`, `rzDs` (distance), `rzPos`, `rzEta`. `rzRun(S,dt,f)` arrête le temps pendant un choix, un dialogue ou une bataille. Les évènements passent par la file `S.f.Q` et une table (`RZEV`, `MREV`) dont chaque entrée rend une liste de dialogue ou `null`.
+- `rzLose(n)` répartit les pertes en gardant huit hommes à chaque chef (`cqLose` avec `!u.g` ne trouve plus personne quand toutes les troupes ont un chef).
+- La carte de décor : `nar` (nombre d'arbres semés au hasard), `deco(R,rn,x,q,at,D)` pour dessiner le sol. Noms des lieux : `rzNoms`. Articles : `rzDe/rzAu/rzMi` (« Le », « Les », « La », « L’ »).
+- `routes` (préfixe `rz`) remplace `sieg1`, `marche` (préfixe `mr`) remplace `vengee`, par `CPX.ouest`. Résultats : `G.hr.rts`, `G.hr.mrc`, lus par `cqF1` et par `STY.ouest.fin`.
+- Équilibrage vérifié par un joueur automatique : ne rien faire perd (ou une fois sur deux au bac), foncer perd, tenir les puits gagne.
+
 ## Bateaux (v0.81)
 
 Préfixe `bx`. Profils au demi-pixel : `bxPeint(type,couleur,image,'nu'?)` → `bxImg` (cache `BXI`), posés par `bxPose(ctx,img,X,Y,s,sens)` ; types dans `BXG` par pays (`bxPays(peuple)`). Volume : `drawShip(c,x,y,a,taille,mv,id,{cu,own,war,kd,e,col,nh,...})`, gabarits `BXK`, choix par pays `BXV`. Le navire commandé passe par `bxCapN`. Pont du duel : `bxNavire` (aucun pixel où bleu > 2 × rouge : `vgNav` le rend transparent). Mer vue d'en haut : `bxMer`.
