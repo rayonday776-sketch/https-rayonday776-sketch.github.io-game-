@@ -403,4 +403,4 @@ Deux campagnes de carte (`CQD`) propres à l'Europe : `conv` (remplace `sieg1`) 
 - **Arènes** : une entrée de `ARNE` (sol, gradins `gr()`, `deco`), puis son nom dans `ARO` pour la page du duel. On peut partir d'une autre avec `{...ARNE.lices, …}`.
 - **Équilibre** : `BLF.lames` et `BLF.poudre` ont un facteur par peuple (plus grand = plus fort à nombre égal, donc moins d'hommes). À refaire avec `gbSim(blMk())` si on touche aux unités. La difficulté des jeux se règle avec un robot qui appelle `dzTick(1/60)` en boucle, dessin coupé.
 - **Vérifier les noms globaux** : `ppLs` était déclaré dans deux modules, le second écrasait le premier sans erreur.
-
+- **Tester les boutons avec de vrais appuis** (`touchscreen.tap`, `mouse.click`), pas en appelant la fonction : la couche `.dzu` couvrait le panneau `.gbm`, et les tests par appel direct ne voyaient rien.

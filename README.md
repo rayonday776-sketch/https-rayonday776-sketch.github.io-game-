@@ -26,6 +26,7 @@ Chaque grande région se divise maintenant en six peuples précis, avec ses noms
 - **Un bouton Commencer** laisse lire les règles avant chaque première partie.
 - Trois arènes de plus au duel : l'estrade, la cour de sable et le pré aux tentes.
 - **Les grands jeux** de « La guerre des deux royaumes » ouvrent sur l'épreuve de votre peuple, contre des champions qui portent les noms et la tenue du leur.
+- **v0.79.1** : les boutons « Commencer », « Au suivant » et « Retour » répondent de nouveau, au doigt comme à la souris.
 - Les trente armées ont été réglées en se battant entre elles par simulation, à l'épée comme à la poudre.
 
 ## Version 0.78 : l'Europe, la foi, l'escorte et les États

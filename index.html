@@ -735,6 +735,8 @@ body.gbon #sys{z-index:64}
 .ppjx .ppjv{width:264px;height:132px;image-rendering:pixelated;border:2px solid #5a3a22}.ppjx label{display:block;margin-top:4px}.lt4.jb1 button{min-width:112px}
 @media (max-width:760px){.ppjx .ppjv{width:100%;height:auto}.jos{font-size:17px}}
 @media (max-height:520px){.crh:has(.jon)+.crs{width:180px;top:12px}.jos{font-size:15px;margin-top:-4px}}
+/* v0.80 : le panneau passe au-dessus de la couche tactile des commandes */
+#gb .gbm:not([hidden]){z-index:6}#gb .gbm.bas{pointer-events:none}#gb .gbm.bas .gbd{pointer-events:auto}
 </style>
 </head>
 <body>
@@ -803,7 +805,7 @@ body.gbon #sys{z-index:64}
 <div id="sys" hidden>
   <div class="panel">
     <h2>Royaume</h2>
-    <p>Chroniques d'un nouveau monde · version 0.79</p>
+    <p>Chroniques d'un nouveau monde · version 0.79.1</p>
     <button id="bResume">Reprendre</button>
     <button id="bSave">Sauvegarde rapide</button>
     <button id="bLoad">Sauvegardes…</button>
@@ -4943,7 +4945,7 @@ const SLOTS=['royaume_v05','royaume_s2','royaume_s3','royaume_s4','royaume_s5'],
 /* plans de ville : caches lus dès l’ouverture d’une partie, donc déclarés tôt */
 const PLC={},PLR={},PLM={};let PLOFF=0,KWD=0,PLV=null;
 const SQ={on:0,s:new Set(),g:null,md:'',f:'all',bk:0,sig:'',bx:null,fx:null},EQ={sl:'',it:null};let HIT='roy';
-const VER='0.79';
+const VER='0.79.1';
 function slotMeta(k){try{const m=localStorage.getItem(k+'_m');if(m)return JSON.parse(m);const s=localStorage.getItem(k);if(!s)return null;const o=JSON.parse(s);return{n:o.name,d:o.day,p:(o.villagers||[]).length,c:(CLIM[o.clim]||CLIM.tempere).n}}catch(e){return null}}
 function snapThumb(){try{const c=document.createElement('canvas');c.width=192;c.height=120;const x=c.getContext('2d');x.imageSmoothingEnabled=false;const r=Math.max(192/cv.width,120/cv.height),w=192/r,h=120/r;x.drawImage(cv,(cv.width-w)/2,(cv.height-h)/2,w,h,0,0,192,120);return c.toDataURL('image/jpeg',.72)}catch(e){return null}}
 function saveMeta(kb){const W=G.world,nc=W?W.cells.filter(c=>c.own==='p'&&(c.city||c.i===W.home)).length:1;
