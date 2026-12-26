@@ -14,6 +14,16 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.83 : cinq villes, cinq façons de raconter
+
+- **Une ville à l'image de chaque histoire** : trois lieux propres par histoire, à l'abord de la ville. Jardin de la porte ronde, pagode aux cinq toits et tour du tambour en Asie ; grand arbre à palabre, enclos royal et forge chez les Bantous ; église aux deux portes, maison aux presses et halle aux draps en Europe, et ainsi de suite en Afrique de l'Ouest et à Carthage. On s'approche, on appuie sur « Regarder », et le lieu raconte quelque chose.
+- **Dix missions qui n'existent que dans leur histoire** : deux enquêtes où l'on interroge puis accuse, un duel sur la place, le passage d'un fleuve en pirogue, une course de méharis, une lutte autour d'un puits, une partie de kisolo contre un chef de poste, un abordage, une baliste à régler… Si on échoue, on recommence, ou on passe par la force.
+- **Des chapitres mieux réglés** : 6, 4, 4, 4 et 4 missions. Le dernier chapitre s'ouvre après la trahison, et la veillée se joue juste avant la bataille finale.
+- **Le combat en mer revu** : le vent compte (rose des vents à l'écran), les bordées partent des flancs, une enfilade fait très mal, et chaque pays a son navire et son ordre spécial : raser les rames, entrer en fureur, lancer des pots à feu, virer de bord, lâcher les pirogues légères. Les capitaines ennemis ont leur caractère, et leurs coups spéciaux se voient venir.
+- **Des dialogues qui ne se ressemblent plus** : les grandes scènes (le chef vaincu, l'arrivée des compagnons, l'adieu à la porte, le doute, la vérité) étaient bâties de la même façon dans les cinq histoires. Elles sont réécrites une par une, avec leurs propres choix.
+- **Chaque histoire a son lieu de culte** : jusqu'ici, les cinq villes avaient une église et un curé. Il y a maintenant une mosquée de banco en Afrique de l'Ouest, un grand temple en Asie, un sanctuaire des ancêtres chez les Bantous, un temple de Melqart à Carthage, et l'église reste en Europe. Dedans, tout change : tapis et mihrab, bouddha doré et gong, statues à clous et tambours, stèles et feu sacré. On y prie autrement, avec d'autres mots et d'autres gestes. La foi punique peut aussi être choisie quand on bâtit un royaume.
+- Les anciennes parties s'ouvrent normalement : les nouveaux lieux s'ajoutent à la ville.
+
 ## Version 0.82 : les routes de l'or et du sel, et la marche vers le sultan
 
 Deux campagnes nouvelles dans l'histoire d'Afrique de l'Ouest. La carte y vit en temps réel : tout ce qui marche se voit marcher, et le temps s'arrête dès qu'on touche quelque chose pour donner un ordre.

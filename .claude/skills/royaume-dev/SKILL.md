@@ -405,6 +405,17 @@ Deux campagnes de carte (`CQD`) propres à l'Europe : `conv` (remplace `sieg1`) 
 - **Vérifier les noms globaux** : `ppLs` était déclaré dans deux modules, le second écrasait le premier sans erreur.
 - **Tester les boutons avec de vrais appuis** (`touchscreen.tap`, `mouse.click`), pas en appelant la fonction : la couche `.dzu` couvrait le panneau `.gbm`, et les tests par appel direct ne voyaient rien.
 
+## Hauts lieux, missions propres, chapitres, vent (v0.83)
+
+- **Hauts lieux** `HL` : trois bâtiments `hl_*` par histoire (type dans `DEF`/`MODELS`, `HLD(type)` pour les reconnaître). `hlOld()` les ajoute aux anciennes parties et fait une seule fois la migration des chapitres (`h.v83`). « Regarder » passe par `hlSee` ; textes dans `a_2dits`.
+- **Missions propres** `JMD[st][k]` : elles prennent la place de `voleurs` et `repr2` sans changer la campagne (`jmSync` remplace l'entrée de `SDM`, `JMO` garde l'original). Sur échec : recommencer ou `h.jmf=k` (mission d'origine). Enquêtes : `ENC` (affaires), `ENQ` (en cours), `enqGo/enqUi/enqTap`, panneau `#eqP`. Ne pas déclarer `EQ`, déjà pris.
+- **Chapitres** `CPB=[0,6,10,14,18,22]` ; `cpI(k)` retombe sur `CPL0` quand une histoire a retiré la mission `k`.
+- **Mer** : `MEK` (types de navire), `S.wi` (vent), `mePol` (allure), `meFl` (flanc ou étrave), `meEn` (enfilade), `METP` (caractères des capitaines), `meHud`. Avant la v0.83 le vent n'existait pas en mer.
+- **Scènes communes** : elles sont dans `STY[st].O.<scène>` (pas dans `P`, réservé aux missions). Les suites passent par `STE.*` : `grace(1|0)`, `adi(1|2|3)` (3 = bandage), `doute(1|0)`, `ban()`. Attention, `STE.doute(0)` met la personne en geôle : la faire parler **avant**, avec `kpV('trans')` capturé, sinon `kpD` retire sa réplique.
+- **Ne pas répéter la charpente** : quand une scène existe dans les cinq histoires, changer qui parle en premier, le nombre et la nature des choix (geste, parole, silence), et les indices sous les boutons. Un audit des phrases communes aux cinq histoires repère les reprises.
+- **Lieux de culte** (`fo*`) : `foK()` rend la foi du joueur, sinon celle de l'histoire (arabe→`punique`, asie→`bouddhisme`, bantou→`bantou`, ouest→`islam`, europe→`null`). `foB(b)` choisit le modèle (`RELM`, avec `sahel` pour l'islam d'Afrique de l'Ouest), `foRoom` meuble l'intérieur, `foL('a'|'l'|'d')` écrit « à la mosquée », `FOG[foi]` porte les phrases et les gestes. Ne plus écrire « église », « messe » ou « curé » dans un texte commun aux cinq histoires. Les noms de bâtiments viennent d'`applyRelig()`, appelé par `stSync`.
+- `SEA`, `GB`, `ENQ` sont des écrans pleins : au téléphone, vérifier que le bouton « Carte » et la barre du haut ne passent pas dessous.
+
 ## Carte vivante des campagnes (v0.82)
 
 - Une campagne `CQD[k]` peut être en temps réel : `live(S,dt)` est appelé par `cqLoop`, `tap(x,y)` remplace le clic sur un lieu, `rt` = jours par seconde (défaut `RZT`).
