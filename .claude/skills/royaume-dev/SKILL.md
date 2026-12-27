@@ -405,6 +405,12 @@ Deux campagnes de carte (`CQD`) propres à l'Europe : `conv` (remplace `sieg1`) 
 - **Vérifier les noms globaux** : `ppLs` était déclaré dans deux modules, le second écrasait le premier sans erreur.
 - **Tester les boutons avec de vrais appuis** (`touchscreen.tap`, `mouse.click`), pas en appelant la fonction : la couche `.dzu` couvrait le panneau `.gbm`, et les tests par appel direct ne voyaient rien.
 
+## Boutons touchables et changement de partie (v0.84.1)
+
+- Le panneau `#gb .gbm` change de classe selon l'écran (`bas` = `pointer-events:none` pour laisser voir le jeu). **Toujours remettre `className='gbm'`** en ouvrant un nouvel écran (`gbOpen`, `gbIntro`, `gbDuelAsk`).
+- `scFerme()` ferme tous les plein écrans ; `capReset` l'appelle au chargement d'une partie. Tout nouvel écran avec sa propre boucle doit y être ajouté, et sa boucle s'arrêter seule si `G.hr` a disparu.
+- **Robot tactile** : pour chaque bouton visible, `scrollIntoView` puis `document.elementFromPoint` au centre ; si l'élément trouvé n'est pas le bouton, le bouton est mort. À passer en 390×844 et 844×390, après un duel et après un mini-jeu.
+
 ## Tournoi des villes (v0.84)
 
 Préfixes `tr*` (fonctions, minuscule) et `TR*` (tables). **Le module des chefs de guerre d'Asie possède déjà `TRT`, `TRH`, `trLv`, `trNm`, `trSw`, `trP` et les classes `.trb .trh .trt .trf .trd .tral`** : vérifier avec une recherche avant d'ajouter un nom. Deux `var` du même nom dans deux modules ne provoquent aucune erreur, le second écrase le premier au chargement.

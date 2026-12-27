@@ -14,6 +14,13 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.84.1 : « Placer l’armée » et tour de tous les boutons
+
+- **« Placer l’armée »** ne répondait plus dès qu’un duel ou un mini-jeu avait été joué avant la bataille : le panneau gardait un réglage qui laissait passer le doigt au travers. Vérifié dans les cinq histoires, sur les cinq grandes batailles, téléphone debout et couché
+- **Ouvrir le menu ≡ pendant une carte de campagne**, puis charger une autre partie, laissait la carte tourner dans le vide et plantait. Tout se ferme maintenant quand on change de partie
+- **Écrans tactiles** : les aides parlent des boutons et non plus des touches du clavier
+- Les 22 étapes de la campagne ont été rejouées au doigt, dans les cinq histoires et dans les deux sens de l’écran, à la recherche de boutons morts
+
 ## Version 0.84 : le tournoi des villes
 
 - **Six villes, cinq jours, un trophée** : une ville tient un trophée et invite cinq délégations. Chaque jour, on joue l'épreuve d'un des peuples présents (tir, lutte, course, joute, pirogues, voile, duel, plateau). Les deux premiers des visiteurs défient l'hôte à son propre jeu, le cinquième jour.
