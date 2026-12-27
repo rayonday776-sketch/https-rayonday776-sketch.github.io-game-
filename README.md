@@ -14,6 +14,30 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.85 : cinq histoires, cinq déroulés
+
+Les cinq histoires ne se racontent plus sur le même plan. Chacune a son nombre de chapitres, son découpage du temps, son ordre, ses missions et sa façon de donner une arme. L’ancien schéma (on vous interpelle, une ronde au marché, des mannequins, trois questions, l’attaque du lendemain) ne sert plus que dans l’histoire « Commune ».
+
+| Histoire | Le fil | Comment on trouve son arme | Ce qu’on ne fait que là |
+| --- | --- | --- | --- |
+| **Afrique de l’Ouest**, « Le prix du sel » | Un voyage à pied, jour par jour, d’une porte à une estrade, puis le retour | Celle de son père, sauf si l’on en veut une autre : une femme qui suit la caravane la met à l’épreuve | La route et ses puits, le registre, la caravane de nuit, la vente aux enchères |
+| **Asie**, « Les trois bannières » | Une guerre de douze ans, commencée au milieu d’une charge | Ramassée sur le champ, à quelqu’un que l’on connaissait | Les années qui passent, la partie de go, les quatre sceaux, la fête, les brûlots |
+| **Bantous**, « Les gens de la mer » | Trois navires, l’un après l’autre | Forgée de sa main : souffler, frapper, tremper | Le commerce muet, le palabre, la chaloupe, les tambours |
+| **Europe**, « Deux cierges » | Une seule ville et son calendrier : dimanche, lundi, sept jours, quarante jours, trois soirs, un matin | Prêtée par un voisin, qui la voudra | L’église à retourner en dix minutes, les croix à la craie, les livres, le siège jour par jour, les cloches |
+| **Carthage**, « Le serment de la mer » | Une nuit, quatre veilles : tout est raconté à une petite Romaine, et ce que l’on raconte change ce qui arrive | Celle d’un feu parmi cinq, sur une plage, après avoir goûté les soupes | Les osselets, le traité à deux colonnes, la bataille navale, la solde des mercenaires, le radeau de l’éléphante, le traité à écrire |
+
+- **Aucune question d’arme ou de carte avant de commencer** : l’histoire s’ouvre directement sur sa première scène
+- **Perdre ne bloque pas** : la plupart des nouvelles épreuves continuent avec leurs conséquences (un allié en moins, un coffre plus léger, des vivres perdus)
+- **Une partie déjà commencée garde son ancien déroulé** jusqu’au bout. Pour voir le nouveau, commencer une nouvelle histoire
+- **Trois nouveaux lieux de duel** : le creux des dunes la nuit (le vent pousse et fatigue), la plage aux cinq feux (la mer remonte sous les pieds), et le cercle de cordes devant la porte du bourg. Les deux premiers se choisissent aussi dans le mode Duel
+- **Le bouton « Commencer » d’un duel** reste toujours visible sur téléphone couché
+- **Téléphone couché** : les scènes étaient poussées hors du haut de l’écran. Elles sont recadrées partout
+- **Visages d’enfants** : la bouche tombait sur le menton. Redessinés
+- **« Placer l’armée », la deuxième cause** : après un duel d’arène, la bataille suivante s’ouvrait sans aucun bouton. L’habillage du duel restait en place et cachait tout. Corrigé, et contrôlé au doigt
+- **« Placer l’armée » répond tout de suite** : à l’ouverture d’une bataille, le terrain se dessinait d’un seul bloc et l’écran ne réagissait plus pendant ce temps (deux à trois secondes sur un ordinateur, plus de dix sur un téléphone modeste). Il se peint maintenant par petits morceaux, avec une ligne « Le terrain se dessine… », et l’on peut déjà placer ses régiments
+- **Téléphone** : la fiche du héros tient sur une ligne, le bandeau d’objectif passe dessous au lieu de la couvrir, et les ordres de bataille ne passent plus sous les cartes des régiments quand l’écran est couché
+- **Plus de panneau oublié** : « À qui parler ? » ou le bilan resté ouvert pendant un départ ne recouvre plus la bataille qui s’ouvre
+
 ## Version 0.84.2 : l’histoire d’Asie ne se bloque plus après le serment
 
 - **Le serment des trois bols** effaçait le journal du héros : après cette scène, plus aucune mission ne se terminait. Corrigé, et les parties déjà touchées se réparent toutes seules au chargement

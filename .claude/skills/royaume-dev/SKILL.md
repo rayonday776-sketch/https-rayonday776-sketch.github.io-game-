@@ -405,6 +405,21 @@ Deux campagnes de carte (`CQD`) propres à l'Europe : `conv` (remplace `sieg1`) 
 - **Vérifier les noms globaux** : `ppLs` était déclaré dans deux modules, le second écrasait le premier sans erreur.
 - **Tester les boutons avec de vrais appuis** (`touchscreen.tap`, `mouse.click`), pas en appelant la fonction : la couche `.dzu` couvrait le panneau `.gbm`, et les tests par appel direct ne voyaient rien.
 
+## Déroulés d'histoire (v0.85)
+
+- **`FLW[histoire]`** décrit un déroulé : `C` (chapitres `{l,n,d,a,S:[étapes]}`), `j` (anciens repères vers les nouvelles étapes), `rg` (une phrase par grade), `Y` (ce qui remplace `STY[histoire]`). **`flDef(histoire,{étape:{…}})`** décrit une étape : `au` (`suite`, `lieu`, `nuit`, `aube`), `at`, `ob`, `ti`, `t`, `sc`, `intro()`, `play(gagné,perdu,ms)`, `ok(r)`, `ko(r)`, `perdu()`, `une` (ne se rejoue pas), `saut()` (étapes à sauter ensuite).
+- `h.fl` marque une partie au nouveau déroulé. Sans lui, la partie garde `CPL` classique : toute condition d'enchaînement ancienne doit tester `!h.fl` (le bilan de `cqEnd` se disait deux fois).
+- **Panneaux de jeu** : `flPanel(html,classe)`, boutons `data-fl`, objet `FLJ={tap,auto,get oc}`. Chaque jeu fournit `auto()` (bien jouer) : c'est ce qui permet au robot `fil.js` de finir une histoire en une minute. Bouton de validation en `position:sticky;bottom:0` si la liste dépasse.
+- **Équilibrer hors du jeu** : sortir la logique en fonctions pures (`solIni`, `solAct`, `solNuit`) et comparer dans Node un joueur attentif, un joueur au hasard, un partage égal et « ne rien faire ». Un jeu où le partage égal gagne toujours n'est pas un jeu.
+- **Bataille navale d'histoire** : `SEA.hist={w,l,nv}` ; ne pas utiliser `SEA.fl` (c'est l'éclair des orages). `capAI` vise `SEA.me` : pour des alliés, échanger `SEA.me` le temps de l'appel.
+- **Scènes** : `at()` recadre seul quand l'écran fait moins de 480 px de haut. Personne à `(0, 1.3)` quand `fire:1` : on croit que la personne brûle.
+- **Duels** : le style d'un adversaire (`st`) doit exister dans `DZL` et l'arène (`arn`) dans `ARNE`, sinon le duel plante ou s'affiche faux. Un robot qui termine le duel par `o.fin(...)` ne le voit pas : lancer aussi chaque duel avec le vrai moteur (`dzGo`) pendant quelques secondes.
+- **Arène sans gradins** : `sol:null, libre:1, gr:()=>({n:…,H:0,dh:0})` et `peint(px)` pour toute l'image. Son danger se met dans `KDD[k]` et `kdLieu`, son dessin au sol dans `kdSol`.
+- **Jamais plus de 100 ms d'un seul bloc quand un bouton est à l'écran.** `gbLand` figeait 2 à 3 s (×4 sur téléphone) : le bouton semblait mort. Mesurer avec `PerformanceObserver({entryTypes:['longtask']})` et `Emulation.setCPUThrottlingRate` 4. Le remède : `glPart(climat,jour,culture,graine,function*(){… yield …})` entre dans la région du terrain, peint 16 à 26 ms, puis ressort (`glEtat`/`glPose` gardent et rendent tous les globaux). Une valeur `yield .4` donne l'avancement.
+- **`#gb` sert aux duels et aux batailles** : la classe `dz` cache `.gbt`, `.gbs`, `.gbb`, `.gbk`. Elle restait après un duel d'arène et la bataille suivante n'avait plus de boutons. `gbOpen` et `gbClose` remettent `className` à vide. Tester les écrans **à la suite** (duel puis bataille), pas seulement chacun depuis une page neuve.
+- **Robot tactile** : un arrêt « pas fini » est souvent un écran que le robot ne connaît pas (mise en scène `#vs` et son « Continuer », partie de go, carte de campagne longue). Regarder l'image avant de conclure à un blocage.
+- Une nouvelle histoire ne reprend aucun de ces temps déjà usés : être interpellé au début, la ronde au marché, les cinq mannequins, l'interrogatoire en trois questions, « le lendemain ils attaquent ».
+
 ## Champs du héros déjà pris (v0.84.2)
 
 - `h.jr` est le journal (liste), `h.pt` le blessé porté, `h.pp` les points de qualité, `h.fb`, `h.foi`, `h.stb`, `h.or`, `h.lord` servent au moteur. **Avant de poser un drapeau d'histoire `h.xx`, chercher `h.xx` partout.** Le serment d'Asie écrivait `h.jr=1` et plus rien ne se terminait ensuite.
