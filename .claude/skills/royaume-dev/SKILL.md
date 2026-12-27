@@ -405,6 +405,11 @@ Deux campagnes de carte (`CQD`) propres à l'Europe : `conv` (remplace `sieg1`) 
 - **Vérifier les noms globaux** : `ppLs` était déclaré dans deux modules, le second écrasait le premier sans erreur.
 - **Tester les boutons avec de vrais appuis** (`touchscreen.tap`, `mouse.click`), pas en appelant la fonction : la couche `.dzu` couvrait le panneau `.gbm`, et les tests par appel direct ne voyaient rien.
 
+## Champs du héros déjà pris (v0.84.2)
+
+- `h.jr` est le journal (liste), `h.pt` le blessé porté, `h.pp` les points de qualité, `h.fb`, `h.foi`, `h.stb`, `h.or`, `h.lord` servent au moteur. **Avant de poser un drapeau d'histoire `h.xx`, chercher `h.xx` partout.** Le serment d'Asie écrivait `h.jr=1` et plus rien ne se terminait ensuite.
+- Essai à garder : jouer chaque scène (`{s:'…'}`) avec chaque choix, et comparer la nature (liste, nombre, texte) de tous les champs de `G.hr` avant et après.
+
 ## Boutons touchables et changement de partie (v0.84.1)
 
 - Le panneau `#gb .gbm` change de classe selon l'écran (`bas` = `pointer-events:none` pour laisser voir le jeu). **Toujours remettre `className='gbm'`** en ouvrant un nouvel écran (`gbOpen`, `gbIntro`, `gbDuelAsk`).

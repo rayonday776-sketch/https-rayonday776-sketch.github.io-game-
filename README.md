@@ -14,6 +14,11 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.84.2 : l’histoire d’Asie ne se bloque plus après le serment
+
+- **Le serment des trois bols** effaçait le journal du héros : après cette scène, plus aucune mission ne se terminait. Corrigé, et les parties déjà touchées se réparent toutes seules au chargement
+- Toutes les scènes des cinq histoires ont été rejouées avec tous leurs choix, à la recherche d’erreurs du même genre
+
 ## Version 0.84.1 : « Placer l’armée » et tour de tous les boutons
 
 - **« Placer l’armée »** ne répondait plus dès qu’un duel ou un mini-jeu avait été joué avant la bataille : le panneau gardait un réglage qui laissait passer le doigt au travers. Vérifié dans les cinq histoires, sur les cinq grandes batailles, téléphone debout et couché
