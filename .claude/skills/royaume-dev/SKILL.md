@@ -405,6 +405,15 @@ Deux campagnes de carte (`CQD`) propres à l'Europe : `conv` (remplace `sieg1`) 
 - **Vérifier les noms globaux** : `ppLs` était déclaré dans deux modules, le second écrasait le premier sans erreur.
 - **Tester les boutons avec de vrais appuis** (`touchscreen.tap`, `mouse.click`), pas en appelant la fonction : la couche `.dzu` couvrait le panneau `.gbm`, et les tests par appel direct ne voyaient rien.
 
+## Cadrage des cartes de campagne et tailles d'écran (v0.85.1)
+
+- **Tailles à tester** : 390×664 et 750×342 (iPhone à encoche dans Safari), 667×331 et 375×548 (iPhone SE), en plus de 390×844. **Ne jamais se contenter de 844×390** : sans `viewport-fit=cover`, Safari retire l'encoche et un téléphone couché fait moins de 760 px. Toujours en `deviceScaleFactor: 2`, sinon la taille des icônes sur toile est fausse.
+- **Règles CSS** : pour une mise en page qui change de structure, `(max-width:760px) and (orientation:portrait)` d'un côté, `(max-height:520px) and (orientation:landscape)` de l'autre. Deux règles qui peuvent s'appliquer ensemble se mélangent (la carte avait disparu ainsi).
+- **Caméra** : `cqView` cadre les points de `cqFoc()` (armée et destinations, ou tout si `cqLoin()`), avec des marges en pixels. `C.zm` zoom du joueur, `C.tv` carte entière, `C.ox/oy` décalage **en unités de carte**, `C.cx/cy/k` ce qu'on voit. `cqPlan()` est faux pour les salles et les scènes. Nouvelle carte qui déborde vers le haut (bannières) ou le bas (effectifs) : ajuster `mg`.
+- **Noms** : passer par `cqLab(x,liste,r,k)`, qui évite les recouvrements. **Destinations en boutons** : `cqDe`.
+- **La toile suit `.cqm`** par `ResizeObserver` : ne pas supposer que le bandeau a sa hauteur finale à l'ouverture.
+- **Contrôle** : `lieux.js` vérifie sur onze tailles que chaque lieu est à l'écran, sous aucun bouton, et répond au doigt ; `trajet.js` joue un vrai déplacement, un glissement et un pincement.
+
 ## Déroulés d'histoire (v0.85)
 
 - **`FLW[histoire]`** décrit un déroulé : `C` (chapitres `{l,n,d,a,S:[étapes]}`), `j` (anciens repères vers les nouvelles étapes), `rg` (une phrase par grade), `Y` (ce qui remplace `STY[histoire]`). **`flDef(histoire,{étape:{…}})`** décrit une étape : `au` (`suite`, `lieu`, `nuit`, `aube`), `at`, `ob`, `ti`, `t`, `sc`, `intro()`, `play(gagné,perdu,ms)`, `ok(r)`, `ko(r)`, `perdu()`, `une` (ne se rejoue pas), `saut()` (étapes à sauter ensuite).

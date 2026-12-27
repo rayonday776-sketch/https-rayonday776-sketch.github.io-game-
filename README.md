@@ -14,6 +14,15 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
 - **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
+## Version 0.85.1 : la carte de campagne tient sur tous les téléphones
+
+- **Téléphone couché, la carte avait disparu.** Sous 760 pixels de large (tous les iPhone à encoche dans Safari), deux mises en page se mélangeaient et la carte tombait hors du cadre. La carte est de nouveau à gauche, le panneau à droite. Même correction pour le tournoi des villes.
+- **Téléphone debout, la carte était coupée.** Le cadrage garde maintenant à l’écran l’armée et tous les lieux où elle peut aller. Les petites cartes s’affichent en entier. Cela vaut pour les onze campagnes, pas seulement l’Europe.
+- **Se déplacer sur la carte** : un doigt fait glisser, deux doigts agrandissent, et trois boutons font pareil (+, −, Tout ou Armée). À la souris, la molette agrandit.
+- **« Partir vers »** : les destinations possibles sont aussi des boutons, dans le panneau.
+- **Le bas de la carte** n’est plus caché à l’ouverture : elle suit la taille de son cadre, y compris quand on tourne le téléphone.
+- **Noms et icônes** : les noms de lieux cherchent une place libre au lieu de se recouvrir, et les icônes ne rapetissent plus de moitié sur les écrans très fins.
+
 ## Version 0.85 : cinq histoires, cinq déroulés
 
 Les cinq histoires ne se racontent plus sur le même plan. Chacune a son nombre de chapitres, son découpage du temps, son ordre, ses missions et sa façon de donner une arme. L’ancien schéma (on vous interpelle, une ronde au marché, des mannequins, trois questions, l’attaque du lendemain) ne sert plus que dans l’histoire « Commune ».
