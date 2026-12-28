@@ -483,3 +483,17 @@ Préfixe `bx`. Profils au demi-pixel : `bxPeint(type,couleur,image,'nu'?)` → `
 - **Le duel attend « Commencer »** : `f.wt` reste à 1e6 tant que `ppGoj()` n'a pas été appelé (bouton, Espace ou Entrée). Un test automatique doit l'appeler.
 - **Mer** (`vg*`) : `vgMer` (houle autour du navire et grosse vague), `vgPont` (la lame sur le pont), `vgDev` (écume et embruns), `vgEau` (pirogues et voile). Tout est calculé dans une petite image `Uint32Array` à la taille des pixels du jeu. Le bateau peint devient transparent là où il est bleu (`vgNav`).
 - `gbSpec` renvoie un objet en cache : toujours le copier et lui donner une clé `k` propre avant de changer une option.
+
+## Ordres, table de guerre, lieux, ateliers, choix, vie des peuples (v0.86)
+
+- **Atelier en modules** : le jeu se construit hors du dépôt à partir de la version en ligne + modules `a_*.js` (insérés), `b_*.css` (ajoutés), `p_*.py` (remplacements exacts). Une erreur dans un `p_` arrête la suite sans bruit : lire la fin de la sortie. Vérifier les noms globaux à chaque nouveau module.
+- **Ordres** (`kv*`) : `u.o={k:'att',t,me:1}` = ordre donné à la main. Rien d’automatique ne doit le remplacer tant que la cible tient debout.
+- **Buts de bataille** (`mj*`, `MJB` noms, `MJM` par mission, `MJZ` effectif ennemi) : passer par `mjHud()` pour l’état. Équilibrer en déléguant tout, 6 à 8 parties : viser 60 à 80 % de victoires. Un écart de 0,1 fait passer de 8/8 à 0/3.
+- **Enceintes** (`wq*`) : `wqIn(g,x,y)` dit si l’on est dedans. Ne plus supposer un mur droit (`mur.f`).
+- **Lieux de scène** (`lz*`, `LZS[clé]`) : `kpSc({lieu:'clé'})` peint un décor derrière les acteurs au lieu de la ville. Tout récit qui nomme un endroit doit avoir son lieu.
+- **Rencontres et compagnie** (`rl*`) : colonne, page « Avec nous », rencontres par histoire.
+- **Ateliers** (`atl*`) : `atlOuvre('pir'|'che'|'arm',{hj})`. `hj` = partie de soldat (or du héros), sinon bourse libre dans `localStorage`. `atlHw(k)` donne l’arme en main (`m` dégâts, `rn` portée, `i.us` solidité) ; `atlHW(k)` remplace `WPN[k]` partout où la portée compte.
+- **Choix** (`sx*`, `SXD`) : `h.sx={d1,d2}`, fins `localStorage royaume_fins`. `SDH.scq` empêche une scène d’en interrompre une autre.
+- **Peuples** (`vq*`) : `vqK(b)` donne le peuple d’un bâtiment ou de la ville. Données `VQI` (intérieurs), `VQT` (étoffes), `VQP[peuple]` (`f` fête, `m` marché, `t` métiers). `vqOuvre(peuple,'mar'|'met'|'fet'|'vit',hj)`. Fête en cours : `G.vqf={k,d,x,y,S}` ; `vqLieu()` cherche une place sans mur, arbre ni maison. Un métier est une famille (`tis trac frap cuve tour`), un dessin (`vqJd`), une règle (`vqPas`), et `vqRobot` sait y jouer.
+- **Pages plein écran** : les ajouter à la liste `body.home>*:not(…)` sinon elles restent invisibles à l’accueil sans aucune erreur.
+- **Téléphone couché de 750 px** : il tombe à la fois sous `max-width:760px` et sous `orientation:landscape`. Les onglets y sont vite écrasés : `flex:none` dans la règle paysage.

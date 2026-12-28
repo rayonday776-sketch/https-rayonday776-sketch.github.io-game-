@@ -12,7 +12,40 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Mac (Safari)** : Fichier, « Ajouter au Dock ».
 - **Mises à jour** : téléchargées en arrière-plan. L'accueil propose « Nouvelle version prête : l'ouvrir ».
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
-- **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.65.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
+- **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.86.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
+
+## Version 0.86 : vos ordres, vos choix, vos mains
+
+### En bataille
+- **Un ordre reste un ordre.** Un régiment envoyé sur une cible la garde : il contourne les autres, se dégage s’il est accroché, et reprend la poursuite si elle se rallie. Toucher un ennemi vise d’abord sa bannière
+- **La table de guerre.** Avant chaque bataille et chaque siège, un plan dessiné à la main sur une table, à la bougie : la ville en petit, son enceinte, les points faibles, les hauteurs. On y pose ses régiments, on choisit par où attaquer, et l’on dépense ses préparatifs : bélier, catapulte, tour de siège, échelles, sape, fascines, mantelets ou feinte devant une ville ; pieux, fossé, embuscade ou catapulte en plaine
+- **Des enceintes de toutes les formes** : rondes, coudées, à bastions, en tenaille, irrégulières, camps de pieux, selon le peuple. La même forme se retrouve sur la table et sur le terrain
+- **Dix buts de bataille** au lieu de « tuer tout le monde » : tenir un gué, prendre un étendard, couvrir une fuite, escorter un chariot, brûler les chariots, forcer un passage, attendre les renforts, prendre la couronne, arrêter une colonne, tenir une hauteur. Jamais deux fois le même dans une histoire. Ils se choisissent aussi en bataille libre
+
+### Sur les cartes de ralliement
+- **« Avec nous »** : les visages de ceux qui ont suivi, en bas de la carte, avec leurs hommes, leur humeur et ce qu’ils savent faire. La colonne marche derrière vous, chaque régiment avec le fanion de son peuple, et les terres ralliées prennent vos couleurs
+- **Les autres armées existent.** Croisées sur la route, elles s’arrêtent : on leur parle, on paie, on les rallie, on défie leur chef en duel, on les laisse passer, ou l’on se bat
+
+### Les scènes
+- **Chaque scène a son lieu.** L’église brûlée est une église sans toit, avec le ciel dans la nef. Tentes, cales, palais, caves, forêts, quais : les scènes du récit se jouent là où il dit qu’on est
+
+### Votre équipement
+- **La pirogue, refaite.** La vue suit la coque, l’eau et les obstacles viennent de face, les commandes sont sous les pouces et les indications au même endroit que les yeux. Un départ calme, puis les rapides
+- **Le chantier** : bois, longueur, proue, pagaies, à assembler soi-même en quatre gestes. Vitesse, relance, maniement et solidité en dépendent
+- **L’écurie** : acheter, dresser et nommer son cheval, avec vitesse, départ, souffle, agilité et saut
+- **La forge** : six armes, des métaux, une longueur, à forger ou à acheter. Tranchant, dureté, fragilité, poids, et une **portée qui compte vraiment** : l’arc doré au sol montre jusqu’où l’arme touche. Elle s’use, elle casse, elle se répare. La même page sert en soldat, en duel et aux jeux
+
+### Les histoires
+- **Deux grandes décisions par histoire**, où deux compagnons ne sont pas d’accord. Celui qu’on n’écoute pas peut partir, revenir, ou passer en face
+- **Cinq fins par histoire**, avec leur image. À la fin, on peut revenir devant une décision et choisir autrement. Les fins déjà vues sont marquées à l’écran de départ
+- **Vos compagnons vous suivent** d’une ville à l’autre au lieu de disparaître
+
+### La vie des peuples
+- **Trente et un intérieurs** : murs, sols, étoffes, meubles et objets propres à chaque peuple. Une maison japonaise, une yourte, une case zouloue et une maison andalouse ne se ressemblent plus
+- **Une fête par peuple.** En gouvernant, une fois par an : grande fête, fête entre voisins, ou pas cette année. Les décors se montent sur une place dégagée et les habitants viennent danser le soir. En soldat, la fête arrive aussi pendant la campagne : on s’y joint avec ses compagnons, on choisit quoi faire, et l’on peut tenter le jeu du pays
+- **Un marché par peuple.** Quatre articles du pays, et un usage à deviner : ici l’on se tait, là on demande des nouvelles, ailleurs on part. Le bon geste fait tomber le prix, le mauvais le fait monter. Certaines marchandises se revendent plus cher loin de chez elles
+- **Soixante-deux métiers à essayer**, avec cinq tours de main : tisser, frapper, tracer, tourner, chauffer. On vend son ouvrage, on l’offre, ou on le garde. Trois réussites font un compagnon, sept font un maître
+- **Une vitrine de 186 pièces**, commune à toutes les parties. Accueil, « Peuples », puis « Son marché », « Ses métiers », « Sa fête »
 
 ## Version 0.85.1 : la carte de campagne tient sur tous les téléphones
 
