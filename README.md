@@ -12,7 +12,38 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Mac (Safari)** : Fichier, « Ajouter au Dock ».
 - **Mises à jour** : téléchargées en arrière-plan. L'accueil propose « Nouvelle version prête : l'ouvrir ».
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
-- **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.86.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
+- **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.87.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
+
+## Version 0.87 : le pays (bêta), et la vie autour
+
+### Gouverner un pays (bêta)
+Troisième façon de jouer, après « Bâtir un royaume » et « Vivre en soldat ». Accueil, Nouvelle partie, « Gouverner un pays ». Ou bien depuis votre royaume : **500 habitants et tous les bâtiments nationaux**, puis « Proclamer le pays » dans le Conseil. La partie de royaume reste enregistrée telle quelle.
+
+- **La carte** : des régions, une grande ville dans chacune, une capitale. Routes, rails, champs, ports et fumées changent avec le temps. Chaque ville a sa spécialité, ses grands bâtiments et son panorama
+- **Quatre époques** : Moyen Âge, Renaissance, révolution industrielle, époque contemporaine. On passe à la suivante avec des découvertes et des « gloires », en choisissant une vocation
+- **L’économie** : PIB, trois impôts réglables, dépenses, dette, production par secteur. Les gens quittent les champs quand la ville paie mieux, et passent les frontières quand on vit mieux ailleurs
+- **La politique** : un hémicycle dessiné siège par siège, une ou deux chambres selon le régime, quatre ou cinq partis selon l’époque, avec leurs demandes, des coalitions, des lois votées en direct, des élections, des campagnes, des changements de régime
+- **La société** : cinq groupes, ce que chacun pense de vous, et pourquoi
+- **Le monde** : relations expliquées, accords, alliances, tributs, classement, guerres et traités
+- **Le savoir et les arts** : sciences par époque, commandes d’œuvres peintes d’après leur sujet, expositions qui attirent les autres pays
+- **L’armée** : des corps qui marchent sur la carte. Une bataille se livre soi-même sur le champ de bataille du jeu, avec les troupes de l’époque, ou se délègue
+- C’est une bêta : l’équilibre bougera
+
+### Les compagnons
+- **Vingt-cinq quêtes personnelles**, une par compagnon et par histoire, à partir du moment où il vous fait assez confiance. Trois points au-dessus de sa tête, et une phrase de plus quand on lui parle
+- Chacune a son lieu, sa scène et **son jeu** : retrouver un rythme à l’oreille, suivre quelqu’un sans être vu, traverser un bois piégé, plaider, trouver un remède, corriger une page à l’envers, trois problèmes de go, équilibrer une machine, dire qui ment
+- **Deux fins au choix, et une troisième si l’on échoue.** On ne recommence pas. Le Carnet la garde, et l’épilogue en parle
+
+### Défendre sa ville
+- **La table de guerre sert aussi en défense.** Quand une armée campe devant chez vous : « Préparer la défense ». Votre vraie ville vue d’en haut, vos murs, vos rues, vos soldats
+- Barricades, tas de pierres, poix, fossé, habitants armés, réserve sur la place. Les journées de travail sont comptées
+- **Une sortie de nuit** dans leur camp, à plat ventre entre les sentinelles, pour brûler leurs échelles ou leurs vivres
+- L’assaut se mène sur la table, en déplaçant ses groupes. À la fin, on compte les noms
+
+### Les peuples en ville
+- **L’atelier du pays** : un nouveau bâtiment qui fabrique ce que votre peuple sait faire. Plus l’acheteur vit loin, plus il paie, et il se lasse si on lui envoie toujours la même chose
+- **S’asseoir à l’établi** : faire soi-même la pièce, avec le jeu de métier du pays
+- **La foire des peuples** : cinq étals en ville, chacun avec ses usages, un concours de métiers, et parfois quelqu’un qui demande à rester
 
 ## Version 0.86 : vos ordres, vos choix, vos mains
 

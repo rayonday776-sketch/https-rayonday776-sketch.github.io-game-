@@ -497,3 +497,17 @@ Préfixe `bx`. Profils au demi-pixel : `bxPeint(type,couleur,image,'nu'?)` → `
 - **Peuples** (`vq*`) : `vqK(b)` donne le peuple d’un bâtiment ou de la ville. Données `VQI` (intérieurs), `VQT` (étoffes), `VQP[peuple]` (`f` fête, `m` marché, `t` métiers). `vqOuvre(peuple,'mar'|'met'|'fet'|'vit',hj)`. Fête en cours : `G.vqf={k,d,x,y,S}` ; `vqLieu()` cherche une place sans mur, arbre ni maison. Un métier est une famille (`tis trac frap cuve tour`), un dessin (`vqJd`), une règle (`vqPas`), et `vqRobot` sait y jouer.
 - **Pages plein écran** : les ajouter à la liste `body.home>*:not(…)` sinon elles restent invisibles à l’accueil sans aucune erreur.
 - **Téléphone couché de 750 px** : il tombe à la fois sous `max-width:760px` et sous `orientation:landscape`. Les onglets y sont vite écrasés : `flex:none` dans la règle paysage.
+
+## Le pays, les quêtes, la défense, les peuples en ville (v0.87)
+
+- **Pays** (`py*`/`PY*`, écran `#py`) : mode à part, état `PY` (`C` pays, `R` régions, `ar` corps, `wr` guerres), enregistré seul par `pySave` sous `PYKEY`, jamais dans `G`. `pyTer(g)` est un générateur qui peint la terre par tranches ; `pyMk` crée ; `pyEc(id)` calcule l’économie ; `pyTurn` joue un tour. Données dans `a_1py` : époques `PYE`, sciences `PYT`, bâtiments `PYB`, partis `PYP`, lois `PYL`, événements `PYX`.
+- Une guerre s’écrit toujours avec ses pertes `l:[0,0]` : `pyBtX` les lit. Un test qui pousse une guerre à la main doit le faire aussi.
+- **Batailles du pays** : `gbOpen({py:1,pyc:{couleur:époque}})`. `pyTbW(e)` remplace les noms et les poids des troupes le temps de la bataille et doit être remis à 0 dans `end`.
+- **Équilibrer le pays** : `pysim.js culture époque tours` joue seul et imprime une ligne tous les quatre tours. Regarder la part des villes, la stabilité et la dette, pas seulement le PIB.
+- **Proclamation** : `pyCd()` (500 habitants, tous les bâtiments nationaux), bloc `pyKgH` dans le Conseil.
+- **Quêtes** (`kz*`/`KZ*`) : `KZQ[histoire][rôle]` porte le texte, le lieu, le jeu `j` et les fins `f` ; `KZJ[nom](réglage, fin(1|0), quête, compagnon)` est le mini-jeu ; chacun fournit `auto()`. Résultat dans `kpR(rôle).qe` : 'a', 'b' ou 'x'. **Ne jamais mettre dans `j` une clé déjà lue par le moteur** (`k` est le nom du jeu : une couleur `k` faisait sauter la filature sans erreur visible).
+- Un prénom écrit en dur dans une quête doit être absent des listes de prénoms du peuple, sinon il se confond avec un compagnon.
+- **Panneau en paysage** : `.kzr4` met le plateau à gauche et les commandes à droite sous 520 px de haut ; en portrait tout s’empile.
+- **Défense** (`df*`) : tout dans `G.host.df` (donc enregistré), secteurs `s`, groupes `q`. Règles sans image dans `dfPas(L,dt)`, joueur attentif `dfBot`. La sortie de nuit est dans `a_df3`.
+- **Peuples en ville** (`np*`) : ressource `ouvr`, bâtiment `natel`, état `G.np` (`l` lassitude des acheteurs, `f` foire en cours). La ressource et le bâtiment sont posés tôt par `p_2.py`, car une partie se charge avant les modules.
+- **Tester un jeu lancé depuis un autre écran** : un robot qui appuie au hasard ouvre l’écurie ou l’équipement et ne joue rien. Lister les écrans traversés et vérifier qu’on arrive bien à la fin.
