@@ -12,7 +12,49 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Mac (Safari)** : Fichier, « Ajouter au Dock ».
 - **Mises à jour** : téléchargées en arrière-plan. L'accueil propose « Nouvelle version prête : l'ouvrir ».
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
-- **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.88.1.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
+- **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.89.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
+
+## Version 0.89 : un pays qui a déjà vécu
+
+Le pays ne commence plus à zéro. Le monde a un passé, les villes dépendent les unes des autres, et l'on gouverne d'abord en nommant des gens.
+
+### La carte en trois vues, en pixels
+- **Monde** : les pays et les noms des villes, rien d'autre
+- **Pays** : les villes, les routes, les convois, les bateaux et les corps d'armée
+- **Région** : on descend au ras des toits, avec le même dessin que le jeu de base. Les villes de votre royaume y sont comme vous les avez bâties
+- Molette, pincement, ou trois boutons à droite. Tout est redessiné en pixels, et rien ne clignote au repos
+- Les villes industrielles et modernes ont été refaites : îlots, cheminées, tours, gares. De loin, les grandes villes prennent moins de place
+
+### Un passé
+- Des siècles sont joués avant votre arrivée : fondations, guerres, pactes, chantiers, malheurs, découvertes, lignées de souverains. Onglet « Mémoire », pour nous et pour chaque pays
+- Des œuvres sont déjà accrochées, des monuments debout, des accords signés, des rancunes ouvertes
+- Un pays né de votre royaume garde vos vraies chroniques, vos souverains et vos bâtiments nationaux
+
+### L'économie, de ville en ville
+- **Flux** : une ville grenier nourrit la capitale, une ville minière alimente les forges d'une autre. Chaque ligne a un départ, une arrivée et un volume, et on la voit rouler sur la carte
+- Ce qui manque est écrit, avec le moyen d'y remédier : bâtir, ouvrir un comptoir, refaire une route, acheter au dehors
+- **Des maîtres nommés** (grains, mines, chantiers, étoffes, commerce) achètent, vendent et bâtissent seuls, avec l'enveloppe et la consigne que vous leur donnez. Un poste vide se voit dans les greniers
+- **Le budget change vraiment quelque chose** : chaque cran d'impôt ou de dépense montre ses effets avant d'être choisi
+
+### Le pouvoir, personne par personne
+- **Des fiches** : une vie, une ville, des origines, une qualité, un défaut, de la loyauté, de l'ambition. On peut recevoir quelqu'un, lui verser une pension, lui donner un titre, lui retirer sa charge
+- **Le conseil** est une place avec ses maisons : on touche une porte pour entrer
+- **La hiérarchie** revient : le souverain, le conseil, les régions, l'armée, les métiers, les envoyés
+- **Les assemblées naissent avec le temps** : un conseil nommé, puis des ordres convoqués, une chambre élue, enfin deux chambres et tout le pays qui vote. Chaque peuple a ses mots et sa salle
+- **Les lois suivent** : on signe un édit, on négocie avec les ordres, ou l'on dépose un texte qui passe en commission et en séance. Trois versions par texte (souple, tel quel, ferme), et des lois en plus
+
+### La diplomatie à table
+- On s'assoit en face du souverain voisin. On parle d'abord : le passé, sa ville, ce qui lui manque. Puis on pose des clauses des deux côtés
+- **Des choses précises** : tant de charretées de grain par an contre tant de métal, une rente, une œuvre, un savoir, un droit de passage, une région, un mariage
+- Un curseur dit s'ils signeraient. Ils répondent par leurs propres conditions. La bougie baisse, leur patience aussi
+- Les accords ont une durée, se renouvellent, et leurs marchandises circulent pour de vrai
+
+### Les arts et la foire
+- Une grande foire se prépare un an à l'avance : lieu, taille, thème, pièce maîtresse, invités, commissaire
+- Pendant qu'elle est ouverte, on la voit : des tentes sur la carte, et tout un champ de foire dans la région, avec ses pavillons et sa foule
+- Ce qui arrive pendant la foire demande des choix. À la fin : recettes, visiteurs, commandes, amitiés
+
+Les pays commencés en 0.88 s'ouvrent ici : leur passé, leurs maîtres et leurs gouverneurs sont complétés à l'ouverture.
 
 ## Version 0.88 : d'un coin de carte au monde entier
 

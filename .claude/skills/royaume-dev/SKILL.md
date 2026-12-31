@@ -525,3 +525,18 @@ Préfixe `bx`. Profils au demi-pixel : `bxPeint(type,couleur,image,'nu'?)` → `
 - **Parties prêtes** : `PYKT` (textes, départ, objectifs), emplacement à part `royaume_pays_pret` ; royaume d'essai `royaume_essai`.
 - **Passage** : `pyCd()` (conditions), `pyProc` (proclamer), regard sans engagement avec `peek`. Le royaume est enregistré avant.
 - **Passer un chemin complet** (`$PWD/...`) aux tests qui ouvrent une page : un chemin relatif donne une adresse invalide. Bloquer les tests si la construction n'affiche pas « R true ».
+
+## Le pays a un passé (v0.89)
+
+- **Carte en pixels** (`px*`/`PX*`) : trois vues par `PYW.z`. `pxTile(o,L)` peint un carreau de 128 points dans des tableaux, `pxTw(L,r,s)` les villes, `pyDraw` tout ce qui bouge. Les îlots industriels et modernes sont dans `yl*`/`YLK`. Une couleur se nuance avec `ylH(hex,f)`, qui accepte d'être imbriquée ; `sh` ne l'accepte pas (noir).
+- **Clignotement** : la mémoire des carreaux doit dépasser largement ce qu'un grand écran affiche, sinon elle jette et repeint sans fin. Toujours mesurer en 1728×1000 avec `n22.js` (carreaux repeints au repos : zéro) et `n23.js` (carte des points qui bougent : seulement convois et bateaux).
+- **Région vue de près** (`pv*`, état `PYV9`) : `pvIn(i)` construit une vraie partie de ville et la met à la place de `G` le temps du dessin, `pvOff` rend le monde. `r.vi` garde la photo des villes du joueur. Toute sortie anticipée doit passer par `pvOff`.
+- **Personnes** (`zk*`) : `{n,m,a,cu,q,tr:[qualité,travers],or,lo,am}`. `zkFix` complète une personne incomplète, `zkUi` la fiche, `zkPick` une nomination. Après 1840, `zkMo` remplace les mots d'une autre époque.
+- **Passé** (`jd*`, `PY.hi`) : `jdMk` écrit les siècles d'avant, `jdKg` relit les chroniques du royaume, `jdOld` complète une ancienne partie. `pyOld()` est appelé à l'ouverture : tout nouveau champ de `PY` doit y être complété.
+- **Flux** (`zf*`) : `PY._E.fl` = lignes `{a,b,g,q}` (`a<0` : pays `-1-a`), `PY.ma` = maîtres nommés. `zfPm`/`zfPal`/`ZFP` = effets concrets des budgets.
+- **Pouvoir** (`qp*`, `hg*`) : `qpAsm()` = 0 conseil, 1 ordres, 2 chambre, 3 suffrage. `qpUp(n)` fait passer. Un texte vit dans `PY.bil`. Dessins vivants : `<canvas data-cv="clé" data-lv>` et une entrée dans `HGV`.
+- **Table** (`ng*`, `PYZ.ng`) : `ngVal(pays,clause)` positif quand ils y gagnent, `ngCan` ce qu'on peut poser, `ngCtr` leur réponse, `ngDo` applique et écrit dans `PY.tt`. Équilibrer avec `g1.js` : une demande modeste doit coûter un geste, pas une région.
+- **Foire** (`gf*`, `PY.xpo`) : préparation `t`, ouverture `op`, fin `gfFin`. Se voit sur la carte (`gfMap`) et dans la région (`pvFair`).
+- **Noms déjà pris** : `pvTick` est la course de voile du jeu de base ; `flRoute` et `PYLV` existaient aussi. `dup.py` écrit « existe déjà » : c'est toujours un vrai défaut, à corriger avant de tester.
+- **Contrôles** : `mk.js` (un joueur au hasard clique partout pendant que le temps passe, et signale tout `undefined` à l'écran), `b1.js` (vrais appuis sur chaque bouton), `st.js` (les quatre âges du pouvoir), `f1.js` (une foire entière), `migp.js` (partie de la version précédente), `s1.js` (années simulées). Une fenêtre qui défile cache le bouton du bas : `scrollIntoView({block:'center'})`.
+- **Textes** : « de » + pays passe par `pyDe(pays)`, jamais « de ${pyA(pays)} ». Les espaces insécables des guillemets sont posées par `pyNb2` pour les panneaux et les fenêtres.
