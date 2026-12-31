@@ -12,7 +12,7 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Mac (Safari)** : Fichier, « Ajouter au Dock ».
 - **Mises à jour** : téléchargées en arrière-plan. L'accueil propose « Nouvelle version prête : l'ouvrir ».
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
-- **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.88.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
+- **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.88.1.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
 
 ## Version 0.88 : d'un coin de carte au monde entier
 
@@ -47,6 +47,8 @@ La carte où l'on a toujours joué n'est plus qu'un bout du monde. On façonne s
 - La carte se peint par carreaux : elle reste fluide quand on glisse, qu'on zoome ou que le temps file
 
 Les pays commencés dans la première bêta (0.87) s'ouvrent dans le nouveau monde.
+
+**0.88.1** : sur un grand écran, la carte ne clignote plus au repos (elle jetait des morceaux de terrain pour en repeindre d'autres, sans fin). De loin, les villes laissent la place aux noms.
 
 ## Version 0.87 : le pays (bêta), et la vie autour
 
