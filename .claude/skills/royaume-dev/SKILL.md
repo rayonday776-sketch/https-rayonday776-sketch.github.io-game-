@@ -511,3 +511,17 @@ Préfixe `bx`. Profils au demi-pixel : `bxPeint(type,couleur,image,'nu'?)` → `
 - **Défense** (`df*`) : tout dans `G.host.df` (donc enregistré), secteurs `s`, groupes `q`. Règles sans image dans `dfPas(L,dt)`, joueur attentif `dfBot`. La sortie de nuit est dans `a_df3`.
 - **Peuples en ville** (`np*`) : ressource `ouvr`, bâtiment `natel`, état `G.np` (`l` lassitude des acheteurs, `f` foire en cours). La ressource et le bâtiment sont posés tôt par `p_2.py`, car une partie se charge avant les modules.
 - **Tester un jeu lancé depuis un autre écran** : un robot qui appuie au hasard ouvre l’écurie ou l’équipement et ne joue rien. Lister les écrans traversés et vérifier qu’on arrive bien à la fin.
+
+## Le monde entier et le pays en temps réel (v0.88)
+
+- **Temps** : plus de tours. `PY.m` = mois écoulés, `pyClk(dt)` fait avancer selon `PYZ.sp` (`PYVT=[0,1,2,5,10]`), `pyMonth()` joue un mois, `pyMvT(dt)` fait marcher les corps. Une décision passe par `pyQ` (file) : l'horloge attend tant que `PYZ.md` ou `PYZ.q` n'est pas vide. Les montants affichés sont annuels, les coûts passent par `pyK()`.
+- **Monde** : `PYT1` (relief, régions, routes, traversées), fait par `a_4py` à partir de la graine ; `PYT1.kx,ky,ks` = place de la carte du royaume dedans. Tout se recalcule depuis la graine, rien du relief n'est enregistré.
+- **Peinture du sol** : `PWB` = ouvrier de fond et ses carreaux `l:x:y` (`PWTS` tailles, `PWLOD` finesses), `pwLay` les pose, `pwGot` reçoit.
+- **Carreaux de l'écran** (`a_5py`) : `PYW.L` = couche en cours (`pyLyN`, carreaux de `PYTS` points), `PYW.P` = couche précédente étirée dessous pendant un zoom. `pyScn(x,l,h)` choisit deux ou trois carreaux à peindre par image. **Ne jamais repeindre tout le fond d'un bloc** (75 à 255 ms). Après un changement, `PYW.dirty=1` suffit : `pyLyG(r,fl)` donne la signature d'une région, et seuls ses carreaux sont repeints. Toute nouvelle chose dessinée par `pyStat` doit entrer dans cette signature, sinon elle n'apparaît qu'au zoom suivant.
+- **Contrôle des carreaux** : `n21.js` laisse passer des années, puis compare l'image tenue à jour à une image neuve : zéro point différent. `n19.js` mesure les images par seconde avec de vrais gestes.
+- **Villes** : `pwPlO(r)` plan d'une ville (graine, taille, siècle), `pyTown(r,l)` image en cache à trois finesses.
+- **Guerre** : `pyOrd` (ordre de marche), `pyWarS` (déclaration), `pyBtAsk` → `pyBtGo` → `gbOpen` (bataille). `PYBQ` règle la force par époque (attaque, défense, siège) : viser une victoire sur deux à forces égales, mesurée sur 10 parties déléguées (`n13.js`).
+- **Rivaux** : `ksFix` crée deux ou trois royaumes, `ksLand` leur donne trois ou quatre régions quand la partie commence. Vérifier avec `n16.js` après toute retouche : un oubli de condition avait laissé un seul rival d'une région sans aucune erreur.
+- **Parties prêtes** : `PYKT` (textes, départ, objectifs), emplacement à part `royaume_pays_pret` ; royaume d'essai `royaume_essai`.
+- **Passage** : `pyCd()` (conditions), `pyProc` (proclamer), regard sans engagement avec `peek`. Le royaume est enregistré avant.
+- **Passer un chemin complet** (`$PWD/...`) aux tests qui ouvrent une page : un chemin relatif donne une adresse invalide. Bloquer les tests si la construction n'affiche pas « R true ».

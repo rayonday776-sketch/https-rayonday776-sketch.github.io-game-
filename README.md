@@ -12,7 +12,41 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Mac (Safari)** : Fichier, « Ajouter au Dock ».
 - **Mises à jour** : téléchargées en arrière-plan. L'accueil propose « Nouvelle version prête : l'ouvrir ».
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
-- **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.87.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
+- **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.88.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
+
+## Version 0.88 : d'un coin de carte au monde entier
+
+La carte où l'on a toujours joué n'est plus qu'un bout du monde. On façonne sa région, on affronte ses deux ou trois rivaux, puis on prend de la hauteur et l'on gouverne un pays, avec les mêmes villes et les mêmes ateliers.
+
+### Quatre parties prêtes à jouer
+À l'accueil, un appui suffit. Chacune a son propre emplacement : vos parties ne bougent pas.
+- **À la veille** : un royaume juste avant la proclamation, pour voir le passage au pays
+- **La frontière** (1250) : trois régions, un voisin qui s'arme, une ville perdue à reprendre
+- **Vapeur et barricades** (1832) : les campagnes se vident, le charbon manque, la chambre gronde
+- **Le grand bond** (1958) : des tours, un scrutin, un rival armé à la frontière
+
+### Du royaume au pays
+- **Deux ou trois royaumes rivaux** dès le départ, chacun avec trois ou quatre régions déjà bâties. Quand il n'y a plus de terre libre, ils regardent la vôtre
+- **On devient un pays** avec 500 habitants, les neuf bâtiments nationaux, et tous ses rivaux vaincus, vassaux ou alliés
+- **Aucune coupure** : la vue part de votre carte et monte. Mêmes côtes, mêmes fleuves, mêmes villes, mêmes armées, même trésor. On peut aussi regarder le monde sans rien proclamer, et redescendre dans son royaume
+
+### L'économie vient de ce que vous avez bâti
+- Vos champs, mines, scieries, forges et ateliers deviennent les **secteurs** de chaque région, vos quais et vos ports ses **routes de commerce**, vos neuf charges des **ministères**
+- Chaque marchandise a son offre, sa demande et son prix. Il faut une route ou un port pour vendre à un voisin
+
+### Le temps coule
+- Plus de tours : une date, une pause et quatre vitesses. Le jeu s'arrête seul quand une décision vous attend
+- Les chantiers, les marches et les sièges prennent des mois. Les autres pays vivent en même temps, se font la guerre et signent la paix
+- **Guerre** : corps en marche sur la carte, sièges, score, motifs, régions à réclamer à la table de paix, trêve, vassaux. Une bataille se livre soi-même ou se délègue
+
+### Une autre carte
+- Un relief peint, avec de vraies côtes, des forêts, des neiges, des fleuves et des frontières qui suivent le terrain
+- **Des villes vues d'en haut**, avec leurs rues, leur enceinte, leurs monuments, leurs champs et leurs hameaux, dans le style de chaque peuple et de chaque siècle
+- Huit cartes au choix : pays, relations, production, peuple, richesse, colère, villes, richesses du sol
+- Le monde non exploré reste blanc
+- La carte se peint par carreaux : elle reste fluide quand on glisse, qu'on zoome ou que le temps file
+
+Les pays commencés dans la première bêta (0.87) s'ouvrent dans le nouveau monde.
 
 ## Version 0.87 : le pays (bêta), et la vie autour
 
