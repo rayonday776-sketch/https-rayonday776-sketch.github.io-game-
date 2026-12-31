@@ -12,7 +12,16 @@ Adresse du jeu : https://rayonday776-sketch.github.io/https-rayonday776-sketch.g
 - **Mac (Safari)** : Fichier, « Ajouter au Dock ».
 - **Mises à jour** : téléchargées en arrière-plan. L'accueil propose « Nouvelle version prête : l'ouvrir ».
 - **Emporter ses parties** : accueil, « Installer l'appli », « Emporter mes parties ». Dans l'appli : Sauvegardes, « Importer un fichier ».
-- **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.89.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
+- **Sans installation** : « Télécharger le jeu en un fichier » donne `royaume-v0.89.1.html`, qui s'ouvre dans un navigateur sans Internet. Chaque fichier a ses propres sauvegardes.
+
+## Version 0.89.1 : un zoom continu
+
+- **Plus de carte redécoupée** : la carte du pays n'est plus repeinte à chaque cran de zoom. Elle existe à quatre distances fixes, déjà dessinées, et l'une se fond dans l'autre pendant le geste. Les arbres, les villes et les noms ne sautent plus de place
+- **La carte se pose toujours net** : à la fin du geste, elle glisse jusqu'à la distance la plus proche. Un effleurement du pavé tactile ne change plus de vue
+- **Entrer dans une région** : la carte reste à l'écran et s'approche de la ville pendant que la région se prépare, puis fondu, avec tous les bâtiments déjà en place. Revenir dans la même région est presque immédiat
+- **Ressortir d'une région** : le pavé tactile et le pincement le permettent enfin. Il suffit de continuer à reculer
+- **Quand le pays change** (frontière, chantier, autre carte), l'image se refait en coulisse et change d'un seul fondu, jamais carré par carré
+- Corrigé : des œuvres accrochées à l'étranger portaient le titre « undefined »
 
 ## Version 0.89 : un pays qui a déjà vécu
 
